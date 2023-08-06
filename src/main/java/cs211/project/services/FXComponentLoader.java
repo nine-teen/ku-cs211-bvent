@@ -89,21 +89,25 @@ public class FXComponentLoader {
 
     public static void setTop(String label) {
         Node component = fxComponentMap.get(label);
+        scene.getStylesheets().addAll(component.stylesheets);
         rootPane.setTop(component.view().getRoot());
     }
 
     public static void setLeft(String label) {
         Node component = fxComponentMap.get(label);
+        scene.getStylesheets().addAll(component.stylesheets);
         rootPane.setLeft(component.view().getRoot());
     }
 
     public static void setRight(String label) {
         Node component = fxComponentMap.get(label);
+        scene.getStylesheets().addAll(component.stylesheets);
         rootPane.setRight(component.view().getRoot());
     }
 
     public static void setBottom(String label) {
         Node component = fxComponentMap.get(label);
+        scene.getStylesheets().addAll(component.stylesheets);
         rootPane.setBottom(component.view().getRoot());
     }
 
