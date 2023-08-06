@@ -119,7 +119,6 @@ public class FXComponentLoader {
 
         rootPane.setCenter(component.view().getRoot());
 
-        scene.getStylesheets().clear();
         scene.getStylesheets().addAll(component.stylesheets);
 
         stage.setScene(scene);
