@@ -1,0 +1,13 @@
+.dropdown-box {
+    -fx-text-fill: white;
+    -fx-background-color: gray;
+}
+
+.dropdown-box .body {
+    -fx-padding: 0 0 0 40px;
+}
+
+.dropdown-box .button {
+}
+.dropdown-box .button:hover {
+}
