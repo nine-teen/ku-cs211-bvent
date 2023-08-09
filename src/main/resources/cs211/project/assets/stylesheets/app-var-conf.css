@@ -1,0 +1,6 @@
+* {
+    -app-text-fill: -contrast-background-color;
+    -app-bg-color: -primary-background-color;
+
+    -app-line-color: -contrast-background-color;
+}
