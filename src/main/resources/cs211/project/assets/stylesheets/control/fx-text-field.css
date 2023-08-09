@@ -1,7 +1,7 @@
 .fx-text-field .label {
     -fx-text-fill: #393E46;
     -fx-padding: 0px 0px 0px 0px;
-    -fx-font-size: 15px;
+    -fx-font-size: 1em;
 }
 
 .fx-text-field .text-field{
@@ -23,14 +23,8 @@
 
 .fx-text-field .text-field-bar{
     -fx-font-size: 15px;
-    -fx-padding: 5px 0px 0px 15px;
+    -fx-padding: 5px 0px 15px 15px;
 
-    -fx-min-width: 280px;
-    -fx-max-width: 280px;
-    -fx-pref-width: 280px;
-
-    -fx-min-height: 85px;
-    -fx-max-height: 85px;
-    -fx-pref-height: 85px;
     -fx-background-color: #EEEEEE;
 }
+

@@ -20,7 +20,7 @@ public class FXTextField extends FXView {
         root.getChildren().add(textFieldBar);
         root.getStyleClass().add("fx-text-field");
 
-        textFieldBar.setSpacing(10);
+        textFieldBar.setSpacing(5);
 
     }
 
