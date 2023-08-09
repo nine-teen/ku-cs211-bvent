@@ -29,7 +29,6 @@ public class HelloApplication extends Application {
         final String CONTROLLER_PATH = "controllers.";
         final String STYLESHEET_PATH = "assets/stylesheets/";
 
-        FXComponentLoader.StylesheetLoader.add("main", STYLESHEET_PATH+"main.css");
         FXComponentLoader.StylesheetLoader.add("login", STYLESHEET_PATH+"login.css");
         FXComponentLoader.StylesheetLoader.add("fx-button", STYLESHEET_PATH+"control/fx-button.css");
         FXComponentLoader.StylesheetLoader.add("fx-text-field", STYLESHEET_PATH+"control/fx-text-field.css");
