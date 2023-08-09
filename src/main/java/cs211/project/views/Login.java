@@ -55,8 +55,10 @@ public class Login extends FXView {
         //TextField
         FXTextField usernameTextField = new FXTextField("Username");
         usernameTextField.setInputPrompt("username");
+        usernameTextField.getRoot().setId("usernameTextField");
 
-        FXPasswordField passwordTextField= new FXPasswordField();
+        FXPasswordField passwordTextField = new FXPasswordField();
+        passwordTextField.getRoot().setId("passwordTextField");
 
         //checkBox
         CheckBox checkBox = new CheckBox();
