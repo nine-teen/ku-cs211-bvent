@@ -99,20 +99,5 @@ public class Login extends FXView {
 
         root.getChildren().add(leftBar);
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     }
 }

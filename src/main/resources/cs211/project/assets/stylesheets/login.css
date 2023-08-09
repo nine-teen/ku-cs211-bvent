@@ -48,7 +48,7 @@
 #signInButton{
     -fx-text-fill: #0c585e;
     -fx-font-size: 1.5em;
-    -fx-background-color:  #EEEEE;
+    -fx-background-color:  #EEEEEE;
     -fx-border-radius: 10px;
     -fx-background-radius: 10px;
     -fx-font-weight: bold;
@@ -85,7 +85,7 @@
 #signUpButton{
     -fx-text-fill: #393E46;
     -fx-font-size: 1em;
-    -fx-background-color:  #EEEEE;
+    -fx-background-color:  #EEEEEE;
     -fx-border-radius: 10px;
     -fx-background-radius: 10px;
     -fx-font-weight: bold;
