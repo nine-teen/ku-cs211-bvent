@@ -1,9 +1,10 @@
 .root{
     -fx-background-color: #EEEEEE;
+
 }
 
 #leftBar{
-    -fx-background-color: #393E46;
+    -fx-background-color: linear-gradient( #393E46,#0c585e);
     -fx-pref-width: 500px;
     -fx-min-width: 500px;
     -fx-max-width: 500px;
@@ -15,7 +16,7 @@
     -fx-text-fill: #EEEEEE;
     -fx-font-size: 2.6em;
     -fx-padding: 0px 0px 0px 0px;
-
+    -fx-font-weight: bold;
 }
 
 #welcomeText {
@@ -45,21 +46,30 @@
 
 
 #signInButton{
-    -fx-text-fill: #393E46;
-    -fx-font-size: 2em;
-    -fx-background-color:  #00ADB5;
+    -fx-text-fill: #0c585e;
+    -fx-font-size: 1.5em;
+    -fx-background-color:  #EEEEE;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-font-weight: bold;
 }
 
 #signInButton:hover{
     -fx-text-fill: #393E46;
-    -fx-font-size: 2em;
+    -fx-font-size: 1.5em;
     -fx-background-color: #0a8c92;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-font-weight: bold;
 }
 
 #signInButton:pressed {
     -fx-text-fill: #EEEEEE;
-    -fx-font-size: 2em;
-    -fx-background-color: #0c585e;
+    -fx-font-size: 1.5em;
+    -fx-background-color: #093d41;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-font-weight: bold;
 }
 
 #signUpBar{
@@ -68,25 +78,45 @@
 
 #signUpText{
     -fx-text-fill: #EEEEEE;
-    -fx-font-size: 1.2em;
+    -fx-font-size: 1em;
     -fx-padding: 5px 0px 10px 0px;
 }
 
 #signUpButton{
     -fx-text-fill: #393E46;
-    -fx-font-size: 1.2em;
-    -fx-background-color:  #00ADB5;
+    -fx-font-size: 1em;
+    -fx-background-color:  #EEEEE;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-font-weight: bold;
 }
 
 #signUpButton:hover{
     -fx-text-fill: #393E46;
-    -fx-font-size: 1.2em;
-    -fx-background-color:  #0a8c92;
+    -fx-font-size: 1em;
+    -fx-background-color: #0a8c92;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-font-weight: bold;
 }
 
 #signUpButton:pressed{
     -fx-text-fill: #EEEEEE;
-    -fx-font-size: 1.2em;
-    -fx-background-color: #0c585e;
+    -fx-font-size: 1em;
+    -fx-background-color: #093d41;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-font-weight: bold;
+
+}
+
+#usernameTextField .text-field{
+    -fx-min-width: 220px;
+    -fx-max-width: 220px;
+    -fx-pref-width: 220px;
+
+    fx-min-height: 30px;
+    -fx-max-height: 30px;
+    -fx-pref-height: 30px;
 
 }
