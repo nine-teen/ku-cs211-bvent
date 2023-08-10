@@ -1,0 +1,196 @@
+#leftBar{
+    -fx-background-color: linear-gradient( #393E46,#0c585e);
+    -fx-pref-width: 500px;
+    -fx-min-width: 500px;
+    -fx-max-width: 500px;
+    -fx-alignment: top-left;
+    -fx-padding:  50px 70px 70px 60px;
+}
+
+#registerText{
+    -fx-text-fill: #EEEEEE;
+    -fx-font-size: 2.6em;
+    -fx-padding: 0px 0px 0px 100px;
+}
+
+#announceText{
+    -fx-text-fill: #EEEEEE;
+    -fx-font-size: 1em;
+    -fx-padding: 0px 0px 0px 70px;
+
+}
+
+
+#lastNameTextField .text-field-bar{
+
+    -fx-min-width: 190px;
+    -fx-max-width: 190px;
+    -fx-pref-width: 190px;
+
+    -fx-min-height: 75px;
+    -fx-max-height: 75px;
+    -fx-pref-height: 75px;
+
+
+}
+
+#firstNameTextField .label{
+    -fx-font-size: 0.9em;
+
+}
+
+#firstNameTextField .text-field{
+    -fx-padding: 0px 0px 0px 0px;
+    -fx-min-width: 160px ;
+    -fx-max-width: 160px ;
+    -fx-pref-width: 160px ;
+
+    -fx-min-height: 30px ;
+    -fx-max-height: 30px ;
+    -fx-pref-height: 30px ;
+
+    -fx-background-color: #EEEEEE;
+}
+
+
+
+#lastNameTextField .label{
+    -fx-font-size: 0.9em;
+
+}
+
+#lastNameTextField .text-field{
+    -fx-padding: 0px 0px 0px 0px;
+    -fx-min-width: 160px ;
+    -fx-max-width: 160px ;
+    -fx-pref-width: 160px ;
+
+    -fx-min-height: 30px ;
+    -fx-max-height: 30px ;
+    -fx-pref-height: 30px ;
+
+    -fx-background-color: #EEEEEE;
+}
+
+#passwordField .password-bar{
+
+    -fx-min-height: 75px;
+    -fx-max-height: 75px;
+    -fx-pref-height: 75px;
+}
+
+#passwordField .password-field{
+    -fx-padding: 0px 0px 0px 0px;
+    -fx-min-width: 300px ;
+    -fx-max-width: 300px ;
+    -fx-pref-width: 300px ;
+
+    -fx-min-height: 30px ;
+    -fx-max-height: 30px ;
+    -fx-pref-height: 30px ;
+
+    -fx-background-color: #EEEEEE;
+}
+
+#passwordField .text-field{
+    -fx-padding: 0px 0px 0px 0px;
+    -fx-min-width: 300px ;
+    -fx-max-width: 300px ;
+    -fx-pref-width: 300px ;
+
+    -fx-min-height: 30px ;
+    -fx-max-height: 30px ;
+    -fx-pref-height: 30px ;
+
+    -fx-background-color: #EEEEEE;
+}
+
+#passwordConfirmField .password-bar{
+
+    -fx-min-height: 75px;
+    -fx-max-height: 75px;
+    -fx-pref-height: 75px;
+}
+
+#passwordConfirmField .password-field{
+    -fx-padding: 0px 0px 0px 0px;
+    -fx-min-width: 300px ;
+    -fx-max-width: 300px ;
+    -fx-pref-width: 300px ;
+
+    -fx-min-height: 30px ;
+    -fx-max-height: 30px ;
+    -fx-pref-height: 30px ;
+
+    -fx-background-color: #EEEEEE;
+}
+
+#passwordConfirmField .text-field{
+    -fx-padding: 0px 0px 0px 0px;
+    -fx-min-width: 300px ;
+    -fx-max-width: 300px ;
+    -fx-pref-width: 300px ;
+
+    -fx-min-height: 30px ;
+    -fx-max-height: 30px ;
+    -fx-pref-height: 30px ;
+
+    -fx-background-color: #EEEEEE;
+}
+
+#passwordConfirmField .password-field{
+    -fx-padding: 0px 0px 0px 0px;
+    -fx-min-width: 300px ;
+    -fx-max-width: 300px ;
+    -fx-pref-width: 300px ;
+
+    -fx-min-height: 30px ;
+    -fx-max-height: 30px ;
+    -fx-pref-height: 30px ;
+
+    -fx-background-color: #EEEEEE;
+}
+
+#passwordConfirmField .text-field{
+    -fx-padding: 0px 0px 0px 0px;
+    -fx-min-width: 300px ;
+    -fx-max-width: 300px ;
+    -fx-pref-width: 300px ;
+
+    -fx-min-height: 30px ;
+    -fx-max-height: 30px ;
+    -fx-pref-height: 30px ;
+
+    -fx-background-color: #EEEEEE;
+}
+
+
+
+#registerButton{
+    -fx-text-fill: #393E46;
+    -fx-font-size: 1.5em;
+    -fx-background-color:  #EEEEEE;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-font-weight: bold;
+}
+
+#registerButton:hover{
+    -fx-text-fill: #393E46;
+    -fx-font-size: 1.5em;
+    -fx-background-color: #0a8c92;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-font-weight: bold;
+}
+
+#registerButton:pressed {
+    -fx-text-fill: #EEEEEE;
+    -fx-font-size: 1.5em;
+    -fx-background-color: #093d41;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-font-weight: bold;
+
+}
+
