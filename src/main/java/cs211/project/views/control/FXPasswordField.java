@@ -23,10 +23,10 @@ public class FXPasswordField extends FXView {
     private final Button showPassButton = new Button("S");
     private final Button hidePassButton = new Button("H");
 
-    public FXPasswordField(){
+    public FXPasswordField(String inputPrompt){
 
-        passwordFieldShow.setPromptText("password");
-        passwordField.setPromptText("password");
+        passwordFieldShow.setPromptText(inputPrompt);
+        passwordField.setPromptText(inputPrompt);
 
         //passwordBarHide
 
@@ -65,7 +65,6 @@ public class FXPasswordField extends FXView {
 
         });
 
-
-
     }
+
 }
