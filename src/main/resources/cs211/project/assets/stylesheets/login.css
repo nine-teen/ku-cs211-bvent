@@ -1,10 +1,10 @@
-.root{
-    -fx-background-color: #EEEEEE;
+#login{
+    -fx-background-color: -app-line-color;
 
 }
 
 #leftBar{
-    -fx-background-color: linear-gradient( #393E46,#0c585e);
+    -fx-background-color: linear-gradient( -app-bg-color,#0c585e);
     -fx-pref-width: 500px;
     -fx-min-width: 500px;
     -fx-max-width: 500px;
@@ -13,28 +13,28 @@
 }
 
 #webName{
-    -fx-text-fill: #EEEEEE;
+    -fx-text-fill: -app-line-color;
     -fx-font-size: 2.6em;
     -fx-padding: 0px 0px 0px 0px;
     -fx-font-weight: bold;
 }
 
 #welcomeText {
-    -fx-text-fill: #EEEEEE;
+    -fx-text-fill: -app-line-color;
     -fx-font-size: 2em;
     -fx-padding: 0px 0px 0px 0px;
 
 }
 
 #announceText{
-    -fx-text-fill: #EEEEEE;
+    -fx-text-fill: -app-line-color;
     -fx-font-size: 1em;
     -fx-padding: 0px 0px 10px 0px;
 
 }
 
 #agreeText{
-    -fx-text-fill: #EEEEEE;
+    -fx-text-fill: -app-line-color;
     -fx-font-size: 1.3em;
     -fx-padding: 0px 0px 0px 10px;
 }
@@ -48,7 +48,7 @@
 #signInButton{
     -fx-text-fill: #0c585e;
     -fx-font-size: 1.5em;
-    -fx-background-color:  #EEEEEE;
+    -fx-background-color:  -app-line-color;
     -fx-border-radius: 10px;
     -fx-background-radius: 10px;
     -fx-font-weight: bold;
@@ -64,7 +64,7 @@
 }
 
 #signInButton:pressed {
-    -fx-text-fill: #EEEEEE;
+    -fx-text-fill: -app-line-color;
     -fx-font-size: 1.5em;
     -fx-background-color: #093d41;
     -fx-border-radius: 10px;
@@ -77,7 +77,7 @@
 }
 
 #signUpText{
-    -fx-text-fill: #EEEEEE;
+    -fx-text-fill: -app-line-color;
     -fx-font-size: 1em;
     -fx-padding: 5px 0px 10px 0px;
 }
@@ -85,7 +85,7 @@
 #signUpButton{
     -fx-text-fill: #393E46;
     -fx-font-size: 1em;
-    -fx-background-color:  #EEEEEE;
+    -fx-background-color:  -app-line-color;
     -fx-border-radius: 10px;
     -fx-background-radius: 10px;
     -fx-font-weight: bold;
@@ -101,7 +101,7 @@
 }
 
 #signUpButton:pressed{
-    -fx-text-fill: #EEEEEE;
+    -fx-text-fill: -app-line-color;
     -fx-font-size: 1em;
     -fx-background-color: #093d41;
     -fx-border-radius: 10px;

@@ -16,6 +16,7 @@ public class Login extends FXView {
     @Override
     public void initialize() {
         root = new HBox();
+        root.setId("login");
 
         //Box
         VBox leftBar = new VBox();
