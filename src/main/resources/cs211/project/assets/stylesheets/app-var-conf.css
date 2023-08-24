@@ -3,4 +3,10 @@
     -app-bg-color: -primary-background-color;
 
     -app-line-color: -contrast-background-color;
+
+    /* FXButton */
+    -app-fxbutton-bg-color-default: -primary-color;
+    -app-fxbutton-bg-color-warning: -orange;
+    -app-fxbutton-bg-color-success: -green;
+    -app-fxbutton-bg-color-danger: -red;
 }
