@@ -15,8 +15,10 @@ public class HelloApplication extends Application {
         config();
 
         FXComponentLoader.StylesheetLoader.load("main");
+        FXComponentLoader.StylesheetLoader.load("static-var");
         FXComponentLoader.StylesheetLoader.load("dark-theme");
         FXComponentLoader.StylesheetLoader.load("app-var-conf");
+        FXComponentLoader.StylesheetLoader.load("fx-button");
         FXComponentLoader.StylesheetLoader.load("fx-text-field");
         FXComponentLoader.StylesheetLoader.load("fx-password-field");
         FXComponentLoader.StylesheetLoader.load("fx-dropdown-box");
@@ -31,8 +33,10 @@ public class HelloApplication extends Application {
         final String STYLESHEET_PATH = "assets/stylesheets/";
 
         FXComponentLoader.StylesheetLoader.add("main", STYLESHEET_PATH+"main.css");
+        FXComponentLoader.StylesheetLoader.add("static-var", STYLESHEET_PATH+"static-var.css");
         FXComponentLoader.StylesheetLoader.add("dark-theme", STYLESHEET_PATH+"themes/dark-theme.css");
         FXComponentLoader.StylesheetLoader.add("app-var-conf", STYLESHEET_PATH+"app-var-conf.css");
+        FXComponentLoader.StylesheetLoader.add("fx-button", STYLESHEET_PATH+"control/fx-button.css");
         FXComponentLoader.StylesheetLoader.add("fx-text-field", STYLESHEET_PATH+"control/fx-text-field.css");
         FXComponentLoader.StylesheetLoader.add("fx-password-field", STYLESHEET_PATH+"control/fx-password-field.css");
         FXComponentLoader.StylesheetLoader.add("fx-dropdown-box", STYLESHEET_PATH+"control/fx-dropdown-box.css");

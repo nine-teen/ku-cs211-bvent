@@ -1,4 +1,27 @@
-.fx-button .button{
-    -fx-text-fill: #393E46;
-    -fx-background-color:  #00ADB5;
+.fx-button .button {
+    -fx-font-size: .8em;
+    -fx-text-fill: -app-text-fill;
+    -fx-font-weight: bold;
+
+    -fx-background-radius: 8px;
+    -fx-background-color: -app-fxbutton-bg-color-default;
+
+    -fx-padding: 12px 18px;
+
+    -fx-opacity: .8;
+}
+.fx-button .button:hover {
+    -fx-opacity: 1;
+}
+
+.fx-button.warning .button {
+    -fx-background-color: -app-fxbutton-bg-color-warning !important;
+}
+
+.fx-button.success .button {
+    -fx-background-color: -app-fxbutton-bg-color-success !important;
+}
+
+.fx-button.danger .button {
+    -fx-background-color: -app-fxbutton-bg-color-danger !important;
 }
