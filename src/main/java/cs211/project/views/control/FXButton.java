@@ -24,8 +24,6 @@ public class FXButton extends FXView {
 
     @Override
     public void initialize() {
-        root.getStyleClass().add("fx-button");
-
         root.getChildren().add(button);
     }
 
@@ -34,6 +32,9 @@ public class FXButton extends FXView {
     }
 
     public void setState(State state) {
+        root.getStyleClass().clear();
+        root.getStyleClass().add("fx-button");
+
         switch (state) {
             case DEFAULT -> root.getStyleClass().add("default");
             case WARNING -> root.getStyleClass().add("warning");
