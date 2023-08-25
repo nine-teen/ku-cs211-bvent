@@ -1,4 +1,8 @@
 * {
+    -app-warning: -orange;
+    -app-success: -green;
+    -app-danger: -red;
+
     -app-text-fill: -contrast-background-color;
     -app-bg-color: -primary-background-color;
 
@@ -9,4 +13,13 @@
     -app-fxbutton-bg-color-warning: -orange;
     -app-fxbutton-bg-color-success: -green;
     -app-fxbutton-bg-color-danger: -red;
+
+    /* FXTextField */
+    -app-fxtextfield-text-fill: -contrast-text-fill;
+    -app-fxtextfield-text-fill-onfocus: -primary-color;
+
+    -app-fxtextfield-border-color: -light-gray;
+    -app-fxtextfield-border-color-onfocus: -primary-color;
+
+    -app-fxtextfield-bg-color: -contrast-background-color;
 }
