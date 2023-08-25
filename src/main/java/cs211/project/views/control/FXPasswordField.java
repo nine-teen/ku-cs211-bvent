@@ -1,70 +1,75 @@
 package cs211.project.views.control;
 
-import cs211.project.component.FXView;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
+import javafx.scene.text.Text;
 import javafx.scene.control.PasswordField;
-import javafx.scene.control.TextField;
-import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
-import javafx.scene.layout.VBox;
 
-public class FXPasswordField extends FXView {
+import de.jensd.fx.glyphs.GlyphsDude;
+import de.jensd.fx.glyphs.fontawesome.FontAwesomeIcon;
 
-    private final Label labelHide = new Label("Password");
-    private final Label labelShow = new Label("Password");
-    private final VBox passwordBar = new VBox();
+public final class FXPasswordField extends FXTextField {
+    public enum State { SHOW, HIDE }
+
+    private final Text eye = GlyphsDude.createIcon(FontAwesomeIcon.EYE);
+    private final Text eyeSlash = GlyphsDude.createIcon(FontAwesomeIcon.EYE_SLASH);
+
+    private final HBox icon = new HBox();
     private final PasswordField passwordField = new PasswordField();
-    private final TextField passwordFieldShow = new TextField();
-    private final VBox passwordBarHide = new VBox();
-    private final VBox passwordBarShow = new VBox();
-    private final HBox inTextFieldBarHidePass = new HBox();
-    private final HBox inTextFieldBarShowPass = new HBox();
-    private final Button showPassButton = new Button("S");
-    private final Button hidePassButton = new Button("H");
 
-    public FXPasswordField(String inputPrompt){
+    private State state = State.SHOW;
 
-        passwordFieldShow.setPromptText(inputPrompt);
-        passwordField.setPromptText(inputPrompt);
-
-        //passwordBarHide
-
-        passwordBarHide.getChildren().add(labelHide);
-        passwordBarHide.getChildren().add(inTextFieldBarHidePass);
-        inTextFieldBarHidePass.getChildren().add(passwordField);
-        inTextFieldBarHidePass.getChildren().add(showPassButton);
-
-        //passwordBarShow
-        passwordBarShow.getChildren().add(labelShow);
-        passwordBarShow.getChildren().add(inTextFieldBarShowPass);
-        inTextFieldBarShowPass.getChildren().add(passwordFieldShow);
-        inTextFieldBarShowPass.getChildren().add(hidePassButton);
-
-        //passwordBar
-        passwordBar.getChildren().add(passwordBarHide);
-        passwordBar.getStyleClass().add("password-bar");
-
-        //root
-        root.getChildren().add(passwordBar);
-        root.getStyleClass().add("fx-password-field");
-
-        //setShowPassHidePass
-        showPassButton.setOnMousePressed((MouseEvent evt)->{
-            String passTemp = passwordField.getText();
-            passwordFieldShow.setText(passTemp);
-            passwordBar.getChildren().remove(passwordBarHide);
-            passwordBar.getChildren().add(passwordBarShow);
-        });
-
-        hidePassButton.setOnMousePressed((MouseEvent evt)->{
-            String passTemp = passwordFieldShow.getText();
-            passwordBar.getChildren().remove(passwordBarShow);
-            passwordBar.getChildren().add(passwordBarHide);
-            passwordFieldShow.setText(passTemp);
-
-        });
-
+    public FXPasswordField() {
+        this("");
     }
 
+    public FXPasswordField(String text) {
+        this(text, FXPasswordField.State.HIDE);
+    }
+
+    public FXPasswordField(String text, State state) {
+        super(text);
+        FXTextField.sync(textField, passwordField);
+
+        root.getStyleClass().add("fx-password-field");
+
+        passwordField.focusedProperty().addListener(((observableValue, aBoolean, t1) -> {
+            if (t1) setState(FXTextField.State.FOCUSED);
+            else setState(FXTextField.State.UNFOCUSED);
+        }));
+
+        body.getChildren().add(icon);
+        icon.getStyleClass().add("icon");
+        icon.getChildren().add(eye);
+
+        eye.setOnMouseClicked(mouseEvent -> setState(State.HIDE));
+        eyeSlash.setOnMouseClicked(mouseEvent -> setState(State.SHOW));
+
+        setState(state);
+    }
+
+    public void setState(State state) {
+        if (this.state != state) {
+            this.state = state;
+
+            icon.getChildren().clear();
+            switch (state) {
+                case SHOW -> {
+                    body.getChildren().remove(passwordField);
+                    body.getChildren().add(0, textField);
+                    icon.getChildren().add(eye);
+
+                    textField.requestFocus();
+                    label.setOnMouseClicked(mouseEvent -> textField.requestFocus());
+                }
+                case HIDE -> {
+                    body.getChildren().remove(textField);
+                    body.getChildren().add(0, passwordField);
+                    icon.getChildren().add(eyeSlash);
+
+                    passwordField.requestFocus();
+                    label.setOnMouseClicked(mouseEvent -> passwordField.requestFocus());
+                }
+            }
+        }
+    }
 }
