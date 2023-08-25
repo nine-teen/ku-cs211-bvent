@@ -1,6 +1,7 @@
 module cs211.project.cs211661project {
     requires javafx.controls;
     requires javafx.fxml;
+    requires fontawesomefx;
 
 
     opens cs211.project.cs211661project to javafx.fxml;
