@@ -3,7 +3,7 @@
     -fx-text-fill: -app-text-fill;
     -fx-font-weight: bold;
 
-    -fx-background-radius: 8px;
+    -fx-background-radius: 4px;
     -fx-background-color: -app-fxbutton-bg-color-default;
 
     -fx-padding: 12px 18px;
