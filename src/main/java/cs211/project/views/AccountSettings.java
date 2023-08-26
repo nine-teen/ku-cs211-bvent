@@ -2,24 +2,21 @@ package cs211.project.views;
 
 import cs211.project.component.FXView;
 import cs211.project.views.control.FXButton;
-import javafx.animation.KeyFrame;
-import javafx.animation.KeyValue;
-import javafx.animation.Timeline;
+import javafx.geometry.HPos;
 import javafx.geometry.Pos;
 import cs211.project.views.control.FXTextField;
 import javafx.geometry.Insets;
+import javafx.geometry.VPos;
 import javafx.scene.control.Label;
-import javafx.scene.control.TextField;
 import javafx.scene.layout.*;
-import javafx.util.Duration;
-
-import java.util.regex.Pattern;
+import javafx.scene.layout.Priority;
 
 public class AccountSettings extends FXView {
     private Label idLabel = new Label();
     @Override
     public void initialize() {
         root = new StackPane();
+        root.setId("accountSettings");
         root.setPrefSize(Region.USE_COMPUTED_SIZE, Region.USE_COMPUTED_SIZE);
 
         idLabel.setId("idLabel");
@@ -45,8 +42,8 @@ public class AccountSettings extends FXView {
 
     private VBox createMainVBox() {
         VBox main = new VBox();
-        main.setPadding(new Insets(30));
-        main.setStyle("-fx-background-color: #393e46;");
+        main.setId("main");
+        main.setPadding(new Insets(40));
         return main;
     }
 
@@ -68,11 +65,7 @@ public class AccountSettings extends FXView {
     }
 
     private GridPane createAccountInfoGrid() {
-        Pattern pattern = Pattern.compile(".*");
-
         GridPane accountInfoGrid = new GridPane();
-        accountInfoGrid.setGridLinesVisible(true);
-        accountInfoGrid.setHgap(20);
         accountInfoGrid.setPrefHeight(110);
         accountInfoGrid.setPrefWidth(860);
 
@@ -80,28 +73,40 @@ public class AccountSettings extends FXView {
         ColumnConstraints colAccountInfo2 = new ColumnConstraints();
         ColumnConstraints colAccountInfo3 = new ColumnConstraints();
 
-        colAccountInfo1.setHgrow(javafx.scene.layout.Priority.SOMETIMES);
-        colAccountInfo2.setHgrow(javafx.scene.layout.Priority.SOMETIMES);
-        colAccountInfo3.setHgrow(javafx.scene.layout.Priority.SOMETIMES);
+        colAccountInfo1.setHgrow(Priority.SOMETIMES);
+        colAccountInfo2.setHgrow(Priority.SOMETIMES);
+        colAccountInfo3.setHgrow(Priority.SOMETIMES);
 
-        colAccountInfo1.setMinWidth(50);
-        colAccountInfo2.setMinWidth(50);
-        colAccountInfo3.setMinWidth(50);
+        colAccountInfo1.setMinWidth(100);
+        colAccountInfo2.setMinWidth(110);
+        colAccountInfo3.setMinWidth(110);
 
         colAccountInfo1.setPrefWidth(340);
-        colAccountInfo2.setPrefWidth(100);
+        colAccountInfo2.setPrefWidth(110);
         colAccountInfo3.setPrefWidth(400);
+
+        colAccountInfo2.setMaxWidth(110);
+
+        colAccountInfo1.setHalignment(HPos.CENTER);
+        colAccountInfo2.setHalignment(HPos.CENTER);
+        colAccountInfo3.setHalignment(HPos.CENTER);
 
         accountInfoGrid.getColumnConstraints().addAll(colAccountInfo1, colAccountInfo2, colAccountInfo3);
 
-
         FXTextField displayNameField = new FXTextField("Display Name");
-
+        displayNameField.getRoot().setId("displayNameTextField");
 
         FXButton editButton = new FXButton("EDIT", FXButton.State.DEFAULT);
+        editButton.getRoot().setId("editButton");
+
         Pane iconPane = new Pane();
+        iconPane.setPrefSize(110,110);
+        iconPane.setMinSize(Region.USE_PREF_SIZE,Region.USE_PREF_SIZE);
+        iconPane.setMaxSize(Region.USE_PREF_SIZE,Region.USE_PREF_SIZE);
+        iconPane.setId("icon");
 
         accountInfoGrid.add(displayNameField.getRoot(), 0, 0);
+        GridPane.setValignment(displayNameField.getRoot(), VPos.CENTER);
         accountInfoGrid.add(editButton.getRoot(), 1, 0);
         accountInfoGrid.add(iconPane, 2, 0);
 
@@ -110,29 +115,30 @@ public class AccountSettings extends FXView {
 
     private GridPane createPersonalGrid() {
         GridPane personalGrid = new GridPane();
-        personalGrid.setGridLinesVisible(true);
         personalGrid.setHgap(20);
-        personalGrid.setVgap(20);
-        personalGrid.setPrefSize(860, 120);
 
         ColumnConstraints personalCol1 = new ColumnConstraints();
         ColumnConstraints personalCol2 = new ColumnConstraints();
 
-        personalCol1.setHgrow(javafx.scene.layout.Priority.SOMETIMES);
-        personalCol2.setHgrow(javafx.scene.layout.Priority.SOMETIMES);
+        personalCol1.setHgrow(Priority.SOMETIMES);
+        personalCol2.setHgrow(Priority.SOMETIMES);
 
-        personalCol1.setMinWidth(50);
-        personalCol2.setMinWidth(50);
+        personalCol1.setMinWidth(100);
+        personalCol2.setMinWidth(100);
 
         personalCol1.setPrefWidth(400);
         personalCol2.setPrefWidth(400);
 
         personalGrid.getColumnConstraints().addAll(personalCol1, personalCol2);
 
-        FXTextField firstNameField = new FXTextField("First Name");
-        FXTextField lastNameField = new FXTextField("Last Name");
-        FXTextField ageField = new FXTextField("Age");
-        FXTextField phoneNumberField = new FXTextField("Phone Number");
+        FXTextField firstNameField = new FXTextField("First Name","\\w+","Alphabet Only");
+        firstNameField.getRoot().getStyleClass().add("textFieldPane");
+        FXTextField lastNameField = new FXTextField("Last Name","\\w+","Alphabet Only");
+        lastNameField.getRoot().getStyleClass().add("textFieldPane");
+        FXTextField ageField = new FXTextField("Age","0\\d{2}","Number Only");
+        ageField.getRoot().getStyleClass().add("textFieldPane");
+        FXTextField phoneNumberField = new FXTextField("Phone Number","0\\d{9}","Number Only");
+        phoneNumberField.getRoot().getStyleClass().add("textFieldPane");
 
         personalGrid.add(firstNameField.getRoot(), 0, 0);
         personalGrid.add(lastNameField.getRoot(), 1, 0);
@@ -144,27 +150,29 @@ public class AccountSettings extends FXView {
 
     private Label createPersonalDetailsLabel() {
         Label personalDetailsLabel = new Label("Personal Details");
-        personalDetailsLabel.setTextFill(javafx.scene.paint.Color.WHITE);
+        personalDetailsLabel.setId("personalDetailsLabel");
         personalDetailsLabel.setPadding(new Insets(30, 0, 20, 0));
         return personalDetailsLabel;
     }
     private VBox createLabelsAndDescription() {
         VBox vboxLabelGroup = new VBox();
-        vboxLabelGroup.setPadding(new Insets(0,0,30,0));
-        vboxLabelGroup.setSpacing(30);
+        vboxLabelGroup.setPadding(new Insets(0,0,20,0));
+        vboxLabelGroup.setSpacing(20);
 
         HBox idHbox = new HBox();
         Label idShow = new Label("ID: ");
+        idShow.getStyleClass().add("idLabel");
+        idLabel.getStyleClass().add("idLabel");
         idHbox.getChildren().addAll(idShow, idLabel);
 
         Label accountSettingsLabel = new Label("Account Settings");
-        accountSettingsLabel.setTextFill(javafx.scene.paint.Color.WHITE);
+        accountSettingsLabel.setId("accountSettingsLabel");
 
         Label discriptionLabel = new Label("Manage your account’s details.");
-        discriptionLabel.setTextFill(javafx.scene.paint.Color.WHITE);
+        discriptionLabel.setId("descriptionLabel");
 
         Label accountInformationLabel = new Label("Account Information");
-        accountInformationLabel.setTextFill(javafx.scene.paint.Color.WHITE);
+        accountInformationLabel.setId("accountInformationLabel");
 
         vboxLabelGroup.getChildren().addAll(
                 accountSettingsLabel,

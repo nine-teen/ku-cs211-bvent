@@ -1,0 +1,67 @@
+#accountSettings #main{
+    -fx-background-color: -primary-background-color;
+}
+#accountSettings .idLabel{
+    -fx-text-fill: -text-fill;
+    -fx-font-size: .8em;
+}
+#accountSettings #accountSettingsLabel{
+    -fx-font-size: 2em;
+    -fx-text-fill: -text-fill;
+}
+#accountSettings #descriptionLabel {
+    -fx-font-size: 0.8em;
+    -fx-text-fill: -text-fill;
+}
+
+#accountSettings #accountInformationLabel {
+    -fx-font-size: 1.25em;
+    -fx-text-fill: -text-fill;
+}
+#accountSettings #personalDetailsLabel {
+    -fx-font-size: 1.25em;
+    -fx-text-fill: -text-fill;
+}
+
+#accountSettings .textFieldPane .stack-pane .text-field{
+    -fx-background-color: transparent;
+    -fx-text-fill: -text-fill;
+    -fx-padding: 10 0 0 0;
+}
+
+#accountSettings #displayNameTextField {
+    -fx-padding: 20 0 0 0;
+    -fx-alignment: center_left;
+}
+
+#accountSettings #displayNameTextField .stack-pane .text-field{
+    -fx-background-color: transparent;
+    -fx-text-fill: -text-fill;
+    -fx-padding: 10 0 0 0;
+}
+#accountSettings #displayNameTextField .stack-pane {
+    -fx-background-color: transparent; ;
+    -fx-min-height: 50;
+}
+#accountSettings #displayNameTextField .stack-pane .label{
+    -fx-background-color: -primary-background-color ;
+    -fx-text-fill: -text-fill;
+}
+#accountSettings .textFieldPane {
+    -fx-alignment: center_left;
+}
+#accountSettings .textFieldPane .stack-pane {
+    -fx-background-color: transparent; ;
+    -fx-min-height: 50;
+}
+#accountSettings .textFieldPane .stack-pane .label{
+    -fx-background-color: -primary-background-color ;
+    -fx-text-fill: -text-fill;
+}
+#accountSettings #icon{
+    -fx-background-color: "gray";
+}
+
+#accountSettings #editButton  {
+    -fx-alignment: center;
+}
