@@ -22,4 +22,10 @@
     -app-fxtextfield-border-color-onfocus: -primary-color;
 
     -app-fxtextfield-bg-color: -contrast-background-color;
+
+    /* FXDropdownBox */
+    -app-fxdropdownbox-text-fill: -text-fill;
+    -app-fxdropdownbox-text-fill-onhover: -primary-color;
+
+    -app-fxdropdownbox-bg-color-onfocus: -primary-color;
 }
