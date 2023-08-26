@@ -8,6 +8,13 @@
 
     -app-line-color: -contrast-background-color;
 
+    -app-cons-bg-color: -contrast-background-color;
+    -app-cons-bg-color-fade: -primary-color;
+    -app-cons-text-fill: -contrast-text-fill;
+    -app-text-fill-header: -primary-color;
+    -app-text-fill-login: -dark-gray;
+
+
     /* FXButton */
     -app-fxbutton-bg-color-default: -primary-color;
     -app-fxbutton-bg-color-warning: -orange;
@@ -22,4 +29,10 @@
     -app-fxtextfield-border-color-onfocus: -primary-color;
 
     -app-fxtextfield-bg-color: -contrast-background-color;
+
+    /* FXDropdownBox */
+    -app-fxdropdownbox-text-fill: -text-fill;
+    -app-fxdropdownbox-text-fill-onhover: -primary-color;
+
+    -app-fxdropdownbox-bg-color-onfocus: -primary-color;
 }

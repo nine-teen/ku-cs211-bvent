@@ -1,196 +1,86 @@
-#leftBar{
-    -fx-background-color: linear-gradient( #393E46,#0c585e);
+#register{
+    -fx-background-color: linear-gradient(-app-bg-color,-app-cons-bg-color-fade);
+}
+
+#register #leftBar{
+    -fx-background-color: -app-cons-bg-color;
     -fx-pref-width: 500px;
     -fx-min-width: 500px;
     -fx-max-width: 500px;
-    -fx-alignment: top-left;
-    -fx-padding:  50px 70px 70px 60px;
+    -fx-padding:  40px 100px 70px 70px;
+    -fx-alignment: center;
 }
 
-#registerText{
-    -fx-text-fill: #EEEEEE;
+#register #leftBar{
+    -fx-spacing: 30px;
+}
+
+#register #registerText{
     -fx-font-size: 2.6em;
+    -fx-font-weight: bold;
+    -fx-text-fill: -app-text-fill-header;
     -fx-padding: 0px 0px 0px 100px;
 }
 
-#announceText{
-    -fx-text-fill: #EEEEEE;
+#register #announceText{
+    -fx-text-fill: -app-text-fill-login;
     -fx-font-size: 1em;
     -fx-padding: 0px 0px 0px 70px;
+    -fx-font-weight: bold;
 
 }
 
-
-#lastNameTextField .text-field-bar{
-
-    -fx-min-width: 190px;
-    -fx-max-width: 190px;
-    -fx-pref-width: 190px;
-
-    -fx-min-height: 75px;
-    -fx-max-height: 75px;
-    -fx-pref-height: 75px;
-
-
-}
-
-#firstNameTextField .label{
-    -fx-font-size: 0.9em;
-
-}
-
-#firstNameTextField .text-field{
-    -fx-padding: 0px 0px 0px 0px;
+#register #firstNameTextField .stack-pane{
     -fx-min-width: 160px ;
     -fx-max-width: 160px ;
     -fx-pref-width: 160px ;
 
-    -fx-min-height: 30px ;
-    -fx-max-height: 30px ;
-    -fx-pref-height: 30px ;
-
-    -fx-background-color: #EEEEEE;
-}
-
-
-
-#lastNameTextField .label{
-    -fx-font-size: 0.9em;
 
 }
 
-#lastNameTextField .text-field{
-    -fx-padding: 0px 0px 0px 0px;
+#register #lastNameTextField .stack-pane{
     -fx-min-width: 160px ;
     -fx-max-width: 160px ;
     -fx-pref-width: 160px ;
 
-    -fx-min-height: 30px ;
-    -fx-max-height: 30px ;
-    -fx-pref-height: 30px ;
 
-    -fx-background-color: #EEEEEE;
 }
 
-#passwordField .password-bar{
-
-    -fx-min-height: 75px;
-    -fx-max-height: 75px;
-    -fx-pref-height: 75px;
+#register #passwordConfirmField .stack-pane{
+    -fx-pref-width: 330px;
+    -fx-min-width: 330px;
+    -fx-max-width: 330px;
 }
 
-#passwordField .password-field{
-    -fx-padding: 0px 0px 0px 0px;
-    -fx-min-width: 300px ;
-    -fx-max-width: 300px ;
-    -fx-pref-width: 300px ;
-
-    -fx-min-height: 30px ;
-    -fx-max-height: 30px ;
-    -fx-pref-height: 30px ;
-
-    -fx-background-color: #EEEEEE;
+#register #passwordField .stack-pane{
+    -fx-pref-width: 330px;
+    -fx-min-width: 330px;
+    -fx-max-width: 330px;
 }
 
-#passwordField .text-field{
-    -fx-padding: 0px 0px 0px 0px;
-    -fx-min-width: 300px ;
-    -fx-max-width: 300px ;
-    -fx-pref-width: 300px ;
+#register #usernameTextField .stack-pane{
+    -fx-pref-width: 330px;
+    -fx-min-width: 330px;
+    -fx-max-width: 330px;
 
-    -fx-min-height: 30px ;
-    -fx-max-height: 30px ;
-    -fx-pref-height: 30px ;
-
-    -fx-background-color: #EEEEEE;
 }
 
-#passwordConfirmField .password-bar{
+#register #registerButton .button{
+    -fx-background-color: linear-gradient(to left ,-app-bg-color,-app-cons-bg-color-fade);
 
-    -fx-min-height: 75px;
-    -fx-max-height: 75px;
-    -fx-pref-height: 75px;
+    -fx-pref-width: 330px;
+    -fx-min-width: 330px;
+    -fx-max-width: 330px;
 }
 
-#passwordConfirmField .password-field{
-    -fx-padding: 0px 0px 0px 0px;
-    -fx-min-width: 300px ;
-    -fx-max-width: 300px ;
-    -fx-pref-width: 300px ;
-
-    -fx-min-height: 30px ;
-    -fx-max-height: 30px ;
-    -fx-pref-height: 30px ;
-
-    -fx-background-color: #EEEEEE;
-}
-
-#passwordConfirmField .text-field{
-    -fx-padding: 0px 0px 0px 0px;
-    -fx-min-width: 300px ;
-    -fx-max-width: 300px ;
-    -fx-pref-width: 300px ;
-
-    -fx-min-height: 30px ;
-    -fx-max-height: 30px ;
-    -fx-pref-height: 30px ;
-
-    -fx-background-color: #EEEEEE;
-}
-
-#passwordConfirmField .password-field{
-    -fx-padding: 0px 0px 0px 0px;
-    -fx-min-width: 300px ;
-    -fx-max-width: 300px ;
-    -fx-pref-width: 300px ;
-
-    -fx-min-height: 30px ;
-    -fx-max-height: 30px ;
-    -fx-pref-height: 30px ;
-
-    -fx-background-color: #EEEEEE;
-}
-
-#passwordConfirmField .text-field{
-    -fx-padding: 0px 0px 0px 0px;
-    -fx-min-width: 300px ;
-    -fx-max-width: 300px ;
-    -fx-pref-width: 300px ;
-
-    -fx-min-height: 30px ;
-    -fx-max-height: 30px ;
-    -fx-pref-height: 30px ;
-
-    -fx-background-color: #EEEEEE;
-}
-
-
-
-#registerButton{
-    -fx-text-fill: #393E46;
-    -fx-font-size: 1.5em;
-    -fx-background-color:  #EEEEEE;
-    -fx-border-radius: 10px;
-    -fx-background-radius: 10px;
+#register #logoBox * {
+    -fx-fill: -app-text-fill;
+    -fx-font-size: 3em;
     -fx-font-weight: bold;
 }
-
-#registerButton:hover{
-    -fx-text-fill: #393E46;
-    -fx-font-size: 1.5em;
-    -fx-background-color: #0a8c92;
-    -fx-border-radius: 10px;
-    -fx-background-radius: 10px;
-    -fx-font-weight: bold;
+#register #logoBox{
+    -fx-spacing: 10px;
+    -fx-padding: 250px 350px 250px 370px;
 }
 
-#registerButton:pressed {
-    -fx-text-fill: #EEEEEE;
-    -fx-font-size: 1.5em;
-    -fx-background-color: #093d41;
-    -fx-border-radius: 10px;
-    -fx-background-radius: 10px;
-    -fx-font-weight: bold;
-
-}
 
