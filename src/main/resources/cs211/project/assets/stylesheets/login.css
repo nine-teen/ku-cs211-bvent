@@ -1,122 +1,98 @@
 #login{
-    -fx-background-color: -app-line-color;
-
+    -fx-background-color: linear-gradient(-app-bg-color,-app-cons-bg-color-fade);
 }
 
-#leftBar{
-    -fx-background-color: linear-gradient( -app-bg-color,#0c585e);
+#login #leftBar{
+    -fx-background-color: -app-cons-bg-color;
     -fx-pref-width: 500px;
     -fx-min-width: 500px;
     -fx-max-width: 500px;
-    -fx-alignment: top-left;
-    -fx-padding:  70px 100px 70px 100px;
+    -fx-padding:  60px 100px 70px 100px;
 }
 
-#webName{
-    -fx-text-fill: -app-line-color;
+#login #leftBar{
+    -fx-spacing: 20px;
+}
+
+#login #textFieldBar {
+
+}
+
+#login #appName{
     -fx-font-size: 2.6em;
-    -fx-padding: 0px 0px 0px 0px;
     -fx-font-weight: bold;
+    -fx-text-fill: -app-text-fill-header;
+
 }
 
-#welcomeText {
-    -fx-text-fill: -app-line-color;
+#login #welcomeText{
     -fx-font-size: 2em;
-    -fx-padding: 0px 0px 0px 0px;
-
+    -fx-text-fill: -app-text-fill-login;
 }
 
-#announceText{
-    -fx-text-fill: -app-line-color;
-    -fx-font-size: 1em;
-    -fx-padding: 0px 0px 10px 0px;
-
-}
-
-#agreeText{
-    -fx-text-fill: -app-line-color;
-    -fx-font-size: 1.3em;
-    -fx-padding: 0px 0px 0px 10px;
-}
-
-#checkBoxBar{
-    -fx-padding: 0px 0px 40px 10px;
-
-}
-
-
-#signInButton{
-    -fx-text-fill: #0c585e;
+#login #signInText{
     -fx-font-size: 1.5em;
-    -fx-background-color:  -app-line-color;
-    -fx-border-radius: 10px;
-    -fx-background-radius: 10px;
+    -fx-padding:  0px 0px 20px 0px;
+    -fx-text-fill: -app-text-fill-login;
+}
+
+#login #signInButton{
+
+}
+
+#login #usernameField .stack-pane {
+    -fx-pref-width: 250px;
+    -fx-min-width: 250px;
+    -fx-max-width: 250px;
+
+}
+
+#login #passwordField .stack-pane {
+    -fx-pref-width: 250px;
+    -fx-min-width: 250px;
+    -fx-max-width: 250px;
+
+}
+
+#login #checkBar {
+    -fx-spacing: 10px;
+    -fx-padding: 0px  0px 50px 0px;
+}
+
+#login #signUpText{
+    -fx-text-fill: -app-text-fill-login;
+}
+
+#login #agreeText{
+    -fx-text-fill: -app-text-fill-login;
+}
+
+#login #signInButton .button{
+    -fx-background-color: linear-gradient(to left ,-app-bg-color,-app-cons-bg-color-fade);
+
+    -fx-pref-width: 250px;
+    -fx-min-width: 250px;
+    -fx-max-width: 250px;
+
+}
+
+#login #signUp{
+    -fx-text-fill: -app-text-fill-header;
+}
+
+#login #signUpBar{
+    -fx-spacing: 5px;
+}
+
+#login #logoBox{
+    -fx-spacing: 10px;
+    -fx-padding: 250px 350px 250px 370px;
+}
+
+#login #logoBox *{
+    -fx-fill: -app-text-fill;
+    -fx-font-size: 3em;
     -fx-font-weight: bold;
-}
 
-#signInButton:hover{
-    -fx-text-fill: #393E46;
-    -fx-font-size: 1.5em;
-    -fx-background-color: #0a8c92;
-    -fx-border-radius: 10px;
-    -fx-background-radius: 10px;
-    -fx-font-weight: bold;
-}
-
-#signInButton:pressed {
-    -fx-text-fill: -app-line-color;
-    -fx-font-size: 1.5em;
-    -fx-background-color: #093d41;
-    -fx-border-radius: 10px;
-    -fx-background-radius: 10px;
-    -fx-font-weight: bold;
-}
-
-#signUpBar{
-    -fx-padding: 10px 0px 0px 0px;
-}
-
-#signUpText{
-    -fx-text-fill: -app-line-color;
-    -fx-font-size: 1em;
-    -fx-padding: 5px 0px 10px 0px;
-}
-
-#signUpButton{
-    -fx-text-fill: #393E46;
-    -fx-font-size: 1em;
-    -fx-background-color:  -app-line-color;
-    -fx-border-radius: 10px;
-    -fx-background-radius: 10px;
-    -fx-font-weight: bold;
-}
-
-#signUpButton:hover{
-    -fx-text-fill: #393E46;
-    -fx-font-size: 1em;
-    -fx-background-color: #0a8c92;
-    -fx-border-radius: 10px;
-    -fx-background-radius: 10px;
-    -fx-font-weight: bold;
-}
-
-#signUpButton:pressed{
-    -fx-text-fill: -app-line-color;
-    -fx-font-size: 1em;
-    -fx-background-color: #093d41;
-    -fx-border-radius: 10px;
-    -fx-background-radius: 10px;
-    -fx-font-weight: bold;
-
-}
-
-#usernameTextField .text-field{
-    -fx-min-width: 220px;
-    -fx-max-width: 220px;
-    -fx-pref-width: 220px;
-
-    fx-min-height: 30px;
-    -fx-max-height: 30px;
-    -fx-pref-height: 30px;
 
 }
