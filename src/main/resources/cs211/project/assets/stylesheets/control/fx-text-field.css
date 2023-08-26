@@ -3,13 +3,6 @@
 }
 
 .fx-text-field .stack-pane {
-    -fx-min-width: 200px;
-    -fx-pref-width: 200px;
-    -fx-max-width: 200px;
-    -fx-min-height: 50px;
-    -fx-pref-height: 50px;
-    -fx-max-height: 50px;
-
     -fx-border-width: 1px;
     -fx-border-color: -app-fxtextfield-border-color;
     -fx-border-radius: 4px;
@@ -19,7 +12,7 @@
 
     -fx-alignment: center-left;
 
-    -fx-padding: 10px;
+    -fx-padding: 0 10px;
 }
 .fx-text-field.focus .stack-pane {
     -fx-border-width: 2px;
@@ -32,11 +25,14 @@
     -fx-border-color: -app-danger !important;
 }
 
-.fx-text-field .stack-pane .body {
-    -fx-alignment: center;
-}
-
 .fx-text-field .stack-pane .text-field {
+    -fx-min-width: 200px;
+    -fx-pref-width: 200px;
+    -fx-max-width: 200px;
+    -fx-min-height: 50px;
+    -fx-pref-height: 50px;
+    -fx-max-height: 50px;
+
     -fx-background-color: -app-fxtextfield-bg-color;
 }
 
