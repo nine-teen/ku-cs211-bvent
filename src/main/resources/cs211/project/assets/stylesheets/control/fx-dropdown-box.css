@@ -1,20 +1,46 @@
-.dropdown-box .button {
-    -fx-padding: 10px 0;
+.dropdown-box {
+    -fx-background-color: transparent;
 }
-
-/* Head */
 
 .dropdown-box .head {
-    -fx-font-size: 1em;
+    -fx-font-weight: bold;
+    -fx-background-radius: 4px;
+
+    -fx-padding: 15px 20px;
+
+    -fx-spacing: 15px;
+}
+.dropdown-box.focus > .head {
+    -fx-background-color: -app-fxdropdownbox-bg-color-onfocus;
 }
 
-/* Body */
+.dropdown-box .head .chevron-right-box {
+    -fx-alignment: center;
+}
+.dropdown-box .head .chevron-right-box * {
+    -fx-fill: -app-fxdropdownbox-text-fill !important;
+}
+
+.dropdown-box .head .icon-box {
+    -fx-alignment: center;
+}
+.dropdown-box .head .icon-box * {
+    -fx-fill: -app-fxdropdownbox-text-fill !important;
+}
+
+.dropdown-box .head .label {
+    -fx-text-fill: -app-fxdropdownbox-text-fill !important;
+}
 
 .dropdown-box .body {
-    -fx-spacing: 5px;
     -fx-padding: 0 0 0 40px;
 }
-
-.dropdown-box .body * {
+.dropdown-box .body > * {
     -fx-font-size: .9em;
+    -fx-text-fill: -app-fxdropdownbox-text-fill;
+
+    -fx-padding: 15px 0;
+}
+.dropdown-box .body > *:hover {
+    -fx-text-fill: -app-fxdropdownbox-text-fill-onhover;
 }
