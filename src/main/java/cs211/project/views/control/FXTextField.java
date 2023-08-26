@@ -6,6 +6,7 @@ import javafx.animation.KeyValue;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 
+import javafx.scene.layout.Priority;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.HBox;
@@ -69,7 +70,7 @@ public class FXTextField extends FXView {
         final KeyFrame end = new KeyFrame(
                 Duration.millis(50),
                 new KeyValue(label.styleProperty(), "-fx-font-size: .8em;"),
-                new KeyValue(label.translateYProperty(), -27.5)
+                new KeyValue(label.translateYProperty(), -25.5)
         );
         timeline.getKeyFrames().addAll(start, end);
 
@@ -77,6 +78,8 @@ public class FXTextField extends FXView {
         body.getStyleClass().add("body");
 
         body.getChildren().add(textField);
+        body.setHgrow(textField,Priority.SOMETIMES);
+
         textField.focusedProperty().addListener(((observableValue, aBoolean, t1) -> {
             if (t1) setState(State.FOCUSED);
             else setState(State.UNFOCUSED);
