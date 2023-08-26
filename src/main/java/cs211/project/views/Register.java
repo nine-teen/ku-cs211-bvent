@@ -37,16 +37,13 @@ public class Register extends FXView {
         //textField
 
         FXTextField firstNameTextField = new FXTextField("First name");
-        firstNameTextField.setInputPrompt("First name");
         firstNameTextField.getRoot().setId("firstNameTextField");
 
 
         FXTextField lastNameTextField = new FXTextField("Last name");
-        lastNameTextField.setInputPrompt("Last name");
         lastNameTextField.getRoot().setId("lastNameTextField");
 
         FXTextField usernameTextField = new FXTextField("Username");
-        usernameTextField.setInputPrompt("Username");
         usernameTextField.getRoot().setId("usernameTextField");
 
         FXPasswordField passwordField = new FXPasswordField("password");
