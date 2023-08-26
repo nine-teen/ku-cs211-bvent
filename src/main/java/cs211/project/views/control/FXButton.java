@@ -4,12 +4,25 @@ import cs211.project.component.FXView;
 import javafx.scene.control.Button;
 
 public class FXButton extends FXView {
-    public enum State { DEFAULT, WARNING, SUCCESS, DANGER; }
+    public enum State {
+        DEFAULT(""),
+        WARNING("warning"),
+        SUCCESS("success"),
+        DANGER("danger");
+
+        private final String styleClass;
+
+        State(String styleClass) {
+            this.styleClass = styleClass;
+        }
+    }
 
     private final Button button = new Button();
 
+    private State state = State.DEFAULT;
+
     public FXButton() {
-        this("", State.DEFAULT);
+        this("");
     }
 
     public FXButton(String text) {
@@ -17,14 +30,12 @@ public class FXButton extends FXView {
     }
 
     public FXButton(String text, State state) {
-        initialize();
+        root.getStyleClass().add("fx-button");
+
+        root.getChildren().add(button);
+
         setText(text);
         setState(state);
-    }
-
-    @Override
-    public void initialize() {
-        root.getChildren().add(button);
     }
 
     public void setText(String text) {
@@ -32,14 +43,13 @@ public class FXButton extends FXView {
     }
 
     public void setState(State state) {
-        root.getStyleClass().clear();
-        root.getStyleClass().add("fx-button");
+        root.getStyleClass().remove(this.state.styleClass);
 
-        switch (state) {
-            case DEFAULT -> root.getStyleClass().add("default");
-            case WARNING -> root.getStyleClass().add("warning");
-            case SUCCESS -> root.getStyleClass().add("success");
-            case DANGER -> root.getStyleClass().add("danger");
-        }
+        this.state = state;
+        root.getStyleClass().add(state.styleClass);
+    }
+
+    public State getState() {
+        return state;
     }
 }
