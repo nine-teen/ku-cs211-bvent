@@ -1,135 +1,178 @@
 package cs211.project.views;
 
 import cs211.project.component.FXView;
-import javafx.scene.control.Button;
+import cs211.project.views.control.FXButton;
+import javafx.animation.KeyFrame;
+import javafx.animation.KeyValue;
+import javafx.animation.Timeline;
+import javafx.geometry.Pos;
+import cs211.project.views.control.FXTextField;
+import javafx.geometry.Insets;
 import javafx.scene.control.Label;
-import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextField;
-import javafx.scene.layout.HBox;
-import javafx.scene.layout.Pane;
-import javafx.scene.layout.VBox;
+import javafx.scene.layout.*;
+import javafx.util.Duration;
 
+import java.util.regex.Pattern;
 
 public class AccountSettings extends FXView {
-
+    private Label idLabel = new Label();
     @Override
     public void initialize() {
+        root = new StackPane();
+        root.setPrefSize(Region.USE_COMPUTED_SIZE, Region.USE_COMPUTED_SIZE);
 
-        ScrollPane root2 = new ScrollPane();
+        idLabel.setId("idLabel");
+        idLabel.setText("Test");
 
-        VBox mainPane = new VBox();
-        mainPane.setId("mainPane");
+        VBox main = createMainVBox();
+        GridPane accountInfoGrid = createAccountInfoGrid();
+        GridPane personalGrid = createPersonalGrid();
+        HBox saveHbox = createSaveHBox();
+        HBox accoutDeleteHbox = createAccountDeleteHBox();
 
-        VBox subPane = new VBox(); // sub pane
-        subPane.setId("subPane");
-
-        root2.setContent(mainPane);
-
-        Label accoutSettingsLabel = new Label("Accout Settings");
-        accoutSettingsLabel.setId("accountSettingsText");      // SetId
-        Label descriptionLabel = new Label("Manage your account’s details.");
-        descriptionLabel.setId("descriptionText");      // SetId
-
-        Label accountInformationLabel = new Label("Account Information");
-        accountInformationLabel.setId("accountInformationText");      // SetId
-
-
-        HBox boxPane1 = new HBox(); // Box1
-        boxPane1.setId("boxPane");      // StyleClass
-
-        VBox subBox1Pane1 = new VBox();
-        subBox1Pane1.getStyleClass().add("subBoxPane1");      // StyleClass
-
-        HBox textFieldPane1Button1 = crateTextFieldPane("User ID",true);
-        textFieldPane1Button1.getStyleClass().add("textFieldPaneButton");      // StyleClass
-
-        subBox1Pane1.getChildren().add(textFieldPane1Button1);
-
-        VBox subBox1Pane2 = new VBox();
-        subBox1Pane2.getStyleClass().add("subBoxPane1");      // StyleClass
-
-        Pane iconProfile = new Pane();
-        iconProfile.setId("iconPane");      // SetId
-
-        subBox1Pane2.getChildren().add(iconProfile);
-
-        boxPane1.getChildren().addAll(subBox1Pane1,subBox1Pane2);
-
-        Label personalDetailsLabel = new Label("Personal Details");   // Personal Details
-        personalDetailsLabel.setId("personalDetailsLabel");      // SetId
-
-
-        HBox boxPane2 = new HBox(); // Box2
-        boxPane2.setId("boxPane2"); // SetId
-
-        VBox subBox2Pane1 = new VBox();
-        subBox2Pane1.getStyleClass().add("subBoxPane2");      // StyleClass
-
-        HBox textFieldPane2Button1 = crateTextFieldPane("First Name",false);
-        textFieldPane2Button1.getStyleClass().add("textFieldPane");      // StyleClass
-        HBox textFieldPane2Button2 = crateTextFieldPane("Age",false);
-        textFieldPane2Button2.getStyleClass().add("textFieldPane");      // StyleClass
-
-        subBox2Pane1.getChildren().addAll(textFieldPane2Button1,textFieldPane2Button2);
-
-        VBox subBox2Pane2 = new VBox();
-        subBox2Pane2.getStyleClass().add("subBoxPane2");      // StyleClass
-
-        HBox textFieldPane2Button3 = crateTextFieldPane("Last Name",false);
-        textFieldPane2Button3.getStyleClass().add("textFieldPane");      // StyleClass
-        HBox textFieldPane2Button4 = crateTextFieldPane("Phone number",false);
-        textFieldPane2Button4.getStyleClass().add("textFieldPane");      // StyleClass
-
-        subBox2Pane2.getChildren().addAll(textFieldPane2Button3,textFieldPane2Button4);
-
-        boxPane2.getChildren().addAll(subBox2Pane1,subBox2Pane2);
-
-        VBox savePane = new VBox();
-        savePane.setId("savePane");      // SetId
-        Button saveButton = new Button("SAVE CHANGE");
-        saveButton.setId("saveButton");
-        savePane.getChildren().add(saveButton);
-
-        Label accountDeleteLabel = new Label("Delete Account");     // Account Delete
-        accountDeleteLabel.setId("accountDeleteLabel");      // SetId
-
-        Button deleteButton = new Button("ACCOUNT DELETE");
-        deleteButton.setId("deleteButton");      // SetId
-
-        subPane.getChildren().addAll(
-                accoutSettingsLabel,descriptionLabel,accountInformationLabel,
-                boxPane1,personalDetailsLabel, boxPane2,savePane,accountDeleteLabel,
-                deleteButton
+        main.getChildren().addAll(
+                createLabelsAndDescription(),
+                accountInfoGrid,
+                createPersonalDetailsLabel(),
+                personalGrid,
+                saveHbox,
+                accoutDeleteHbox
         );
 
-        mainPane.getChildren().add(subPane);
-
-        root.getChildren().add(root2);
+        root.getChildren().add(main);
     }
 
-    private  HBox crateTextFieldPane(String label, boolean setButton){
-        HBox hPane = new HBox();
-        Button button = null;
+    private VBox createMainVBox() {
+        VBox main = new VBox();
+        main.setPadding(new Insets(30));
+        main.setStyle("-fx-background-color: #393e46;");
+        return main;
+    }
 
-        if(setButton){
-            button = new Button("EDIT");
-            button.setId("button");
-        }
+    private HBox createSaveHBox() {
+        HBox saveHbox = new HBox();
+        FXButton saveButton = new FXButton("SAVE", FXButton.State.DEFAULT);
+        saveHbox.getChildren().add(saveButton.getRoot());
+        saveHbox.setPadding(new Insets(20, 0, 0, 0));
+        return saveHbox;
+    }
 
-        VBox vPane = new VBox();
-        vPane.setId("vPane");
-        Label headLabel = new Label(label);
-        headLabel.setId("headLabel");
-        TextField textField = new TextField();
-        textField.setId("textField");
+    private HBox createAccountDeleteHBox() {
+        HBox accoutDeleteHbox = new HBox();
+        FXButton accoutDeleteButton = new FXButton("ACCOUNT DELETE", FXButton.State.DANGER);
+        accoutDeleteHbox.getChildren().add(accoutDeleteButton.getRoot());
+        accoutDeleteHbox.setPadding(new Insets(10, 0, 0, 0));
+        accoutDeleteHbox.setAlignment(Pos.TOP_RIGHT);
+        return accoutDeleteHbox;
+    }
 
-        vPane.getChildren().addAll(headLabel,textField);
-        if(setButton){
-            hPane.getChildren().addAll(vPane,button);
-        }else{
-            hPane.getChildren().add(vPane);
-        }
+    private GridPane createAccountInfoGrid() {
+        Pattern pattern = Pattern.compile(".*");
 
-        return  hPane;
+        GridPane accountInfoGrid = new GridPane();
+        accountInfoGrid.setGridLinesVisible(true);
+        accountInfoGrid.setHgap(20);
+        accountInfoGrid.setPrefHeight(110);
+        accountInfoGrid.setPrefWidth(860);
+
+        ColumnConstraints colAccountInfo1 = new ColumnConstraints();
+        ColumnConstraints colAccountInfo2 = new ColumnConstraints();
+        ColumnConstraints colAccountInfo3 = new ColumnConstraints();
+
+        colAccountInfo1.setHgrow(javafx.scene.layout.Priority.SOMETIMES);
+        colAccountInfo2.setHgrow(javafx.scene.layout.Priority.SOMETIMES);
+        colAccountInfo3.setHgrow(javafx.scene.layout.Priority.SOMETIMES);
+
+        colAccountInfo1.setMinWidth(50);
+        colAccountInfo2.setMinWidth(50);
+        colAccountInfo3.setMinWidth(50);
+
+        colAccountInfo1.setPrefWidth(340);
+        colAccountInfo2.setPrefWidth(100);
+        colAccountInfo3.setPrefWidth(400);
+
+        accountInfoGrid.getColumnConstraints().addAll(colAccountInfo1, colAccountInfo2, colAccountInfo3);
+
+
+        FXTextField displayNameField = new FXTextField("Display Name");
+
+
+        FXButton editButton = new FXButton("EDIT", FXButton.State.DEFAULT);
+        Pane iconPane = new Pane();
+
+        accountInfoGrid.add(displayNameField.getRoot(), 0, 0);
+        accountInfoGrid.add(editButton.getRoot(), 1, 0);
+        accountInfoGrid.add(iconPane, 2, 0);
+
+        return accountInfoGrid;
+    }
+
+    private GridPane createPersonalGrid() {
+        GridPane personalGrid = new GridPane();
+        personalGrid.setGridLinesVisible(true);
+        personalGrid.setHgap(20);
+        personalGrid.setVgap(20);
+        personalGrid.setPrefSize(860, 120);
+
+        ColumnConstraints personalCol1 = new ColumnConstraints();
+        ColumnConstraints personalCol2 = new ColumnConstraints();
+
+        personalCol1.setHgrow(javafx.scene.layout.Priority.SOMETIMES);
+        personalCol2.setHgrow(javafx.scene.layout.Priority.SOMETIMES);
+
+        personalCol1.setMinWidth(50);
+        personalCol2.setMinWidth(50);
+
+        personalCol1.setPrefWidth(400);
+        personalCol2.setPrefWidth(400);
+
+        personalGrid.getColumnConstraints().addAll(personalCol1, personalCol2);
+
+        FXTextField firstNameField = new FXTextField("First Name");
+        FXTextField lastNameField = new FXTextField("Last Name");
+        FXTextField ageField = new FXTextField("Age");
+        FXTextField phoneNumberField = new FXTextField("Phone Number");
+
+        personalGrid.add(firstNameField.getRoot(), 0, 0);
+        personalGrid.add(lastNameField.getRoot(), 1, 0);
+        personalGrid.add(ageField.getRoot(), 0, 1);
+        personalGrid.add(phoneNumberField.getRoot(), 1, 1);
+
+        return personalGrid;
+    }
+
+    private Label createPersonalDetailsLabel() {
+        Label personalDetailsLabel = new Label("Personal Details");
+        personalDetailsLabel.setTextFill(javafx.scene.paint.Color.WHITE);
+        personalDetailsLabel.setPadding(new Insets(30, 0, 20, 0));
+        return personalDetailsLabel;
+    }
+    private VBox createLabelsAndDescription() {
+        VBox vboxLabelGroup = new VBox();
+        vboxLabelGroup.setPadding(new Insets(0,0,30,0));
+        vboxLabelGroup.setSpacing(30);
+
+        HBox idHbox = new HBox();
+        Label idShow = new Label("ID: ");
+        idHbox.getChildren().addAll(idShow, idLabel);
+
+        Label accountSettingsLabel = new Label("Account Settings");
+        accountSettingsLabel.setTextFill(javafx.scene.paint.Color.WHITE);
+
+        Label discriptionLabel = new Label("Manage your account’s details.");
+        discriptionLabel.setTextFill(javafx.scene.paint.Color.WHITE);
+
+        Label accountInformationLabel = new Label("Account Information");
+        accountInformationLabel.setTextFill(javafx.scene.paint.Color.WHITE);
+
+        vboxLabelGroup.getChildren().addAll(
+                accountSettingsLabel,
+                discriptionLabel,
+                accountInformationLabel,
+                idHbox
+        );
+
+        return vboxLabelGroup;
     }
 }
