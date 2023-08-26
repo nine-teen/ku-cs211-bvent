@@ -141,4 +141,12 @@ public class FXTextField extends FXView {
         if (status == Status.DANGER) error.setText(errorMessage);
         else error.setText("");
     }
+
+    public State getState() {
+        return state;
+    }
+
+    public Status getStatus() {
+        return status;
+    }
 }
