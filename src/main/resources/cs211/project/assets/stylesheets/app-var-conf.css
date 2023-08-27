@@ -34,8 +34,6 @@
     -app-fxtextfield-bg-color: -contrast-background-color;
 
     /* FXDropdownBox */
-    -app-fxdropdownbox-text-fill: -text-fill;
-    -app-fxdropdownbox-text-fill-onhover: -primary-color;
-
+    -app-fxdropdownbox-text-fill-onfocus: -text-fill;
     -app-fxdropdownbox-bg-color-onfocus: -primary-color;
 }
