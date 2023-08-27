@@ -6,7 +6,6 @@ import javafx.animation.Timeline;
 import javafx.util.Duration;
 
 import javafx.scene.text.Text;
-import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.scene.layout.Region;
@@ -19,81 +18,62 @@ import cs211.project.component.FXView;
 public class FXDropdownBox extends FXView {
     public enum State { OPEN, CLOSE }
 
-    private final Text chevronRight = GlyphsDude.createIcon(FontAwesomeIcon.CHEVRON_RIGHT, ".7em");
+    private final Text icon = GlyphsDude.createIcon(FontAwesomeIcon.CHEVRON_RIGHT, ".7em");
     protected final Timeline timeline = new Timeline();
 
-    private final Label label = new Label();
-    private final HBox chevronRightBox = new HBox();
     private final HBox iconBox = new HBox();
-    private final HBox head = new HBox();
     private final VBox body = new VBox();
+    private final FXIconNavigator head;
 
-    private Text icon;
     private State state;
 
-    public FXDropdownBox(String text, Text icon) {
-        this(text, icon, State.CLOSE);
+    public FXDropdownBox(FXIconNavigator head) {
+        this(head, State.CLOSE);
     }
 
-    public FXDropdownBox(String text, Text icon, State state) {
+    public FXDropdownBox(FXIconNavigator head, State state) {
+        this.head = head;
+
         root.getStyleClass().add("dropdown-box");
 
         final KeyFrame start = new KeyFrame(
                 Duration.ZERO,
-                new KeyValue(chevronRight.rotateProperty(), 0)
+                new KeyValue(icon.rotateProperty(), 0)
         );
         final KeyFrame end = new KeyFrame(
                 Duration.millis(50),
-                new KeyValue(chevronRight.rotateProperty(), 90)
+                new KeyValue(icon.rotateProperty(), 90)
         );
         timeline.getKeyFrames().addAll(start, end);
 
-        root.getChildren().add(head);
-        head.getStyleClass().add("head");
-        head.setOnMouseClicked(mouseEvent -> {
+        root.getChildren().add(head.getRoot());
+        head.getRoot().getStyleClass().add("head");
+        head.getRoot().setOnMouseClicked(mouseEvent -> {
             switch (this.state) {
                 case OPEN -> setState(State.CLOSE);
                 case CLOSE -> setState(State.OPEN);
             }
         });
 
-        head.getChildren().add(chevronRightBox);
-        chevronRightBox.getStyleClass().add("chevron-right-box");
+        head.getRoot().getChildren().add(0, iconBox);
+        iconBox.getStyleClass().add("iconBox");
 
-        chevronRightBox.getChildren().add(chevronRight);
-
-        head.getChildren().add(iconBox);
-        iconBox.getStyleClass().add("icon-box");
-
-        head.getChildren().add(label);
+        iconBox.getChildren().add(icon);
 
         body.getStyleClass().add("body");
 
-        setLabel(text);
-        setIcon(icon);
         setState(state);
         clear();
     }
 
     public void add(Region element) {
         body.getChildren().add(element);
-        chevronRightBox.setVisible(true);
+        iconBox.setVisible(true);
     }
 
     public void clear() {
         body.getChildren().clear();
-        chevronRightBox.setVisible(false);
-    }
-
-    public void setLabel(String text) {
-        label.setText(text);
-    }
-
-    public void setIcon(Text icon) {
-        this.icon = icon;
-
-        iconBox.getChildren().clear();
-        iconBox.getChildren().add(icon);
+        iconBox.setVisible(false);
     }
 
     public void setState(State state) {
@@ -116,7 +96,7 @@ public class FXDropdownBox extends FXView {
         }
     }
 
-    public Text getIcon() {
-        return icon;
+    public FXIconNavigator getHead() {
+        return head;
     }
 }
