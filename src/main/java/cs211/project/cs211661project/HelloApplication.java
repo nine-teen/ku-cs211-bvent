@@ -21,6 +21,7 @@ public class HelloApplication extends Application {
         FXComponentLoader.StylesheetLoader.load("fx-button");
         FXComponentLoader.StylesheetLoader.load("fx-text-field");
         FXComponentLoader.StylesheetLoader.load("fx-password-field");
+        FXComponentLoader.StylesheetLoader.load("fx-navigator");
         FXComponentLoader.StylesheetLoader.load("fx-dropdown-box");
 
         FXComponentLoader.set("login", FXComponentLoader.RootLayout.CENTER);
@@ -39,6 +40,7 @@ public class HelloApplication extends Application {
         FXComponentLoader.StylesheetLoader.add("fx-button", STYLESHEET_PATH+"control/fx-button.css");
         FXComponentLoader.StylesheetLoader.add("fx-text-field", STYLESHEET_PATH+"control/fx-text-field.css");
         FXComponentLoader.StylesheetLoader.add("fx-password-field", STYLESHEET_PATH+"control/fx-password-field.css");
+        FXComponentLoader.StylesheetLoader.add("fx-navigator", STYLESHEET_PATH+"control/fx-navigator.css");
         FXComponentLoader.StylesheetLoader.add("fx-dropdown-box", STYLESHEET_PATH+"control/fx-dropdown-box.css");
         FXComponentLoader.StylesheetLoader.add("login", STYLESHEET_PATH+"login.css");
 

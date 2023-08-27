@@ -14,6 +14,9 @@
     -app-text-fill-header: -primary-color;
     -app-text-fill-login: -dark-gray;
 
+    /* FXNavigator */
+    -app-fxnavigator-text-fill-onhover: -primary-color;
+    -app-fxnavigator-bg-color-onhover: -contrast-background-color-onhover;
 
     /* FXButton */
     -app-fxbutton-bg-color-default: -primary-color;
