@@ -2,9 +2,9 @@
     -fx-spacing: 15px;
 }
 
-.fx-icon-navigator .iconBox {
+.fx-icon-navigator .icon-box {
     -fx-alignment: center;
 }
-.fx-icon-navigator:hover .iconBox > * {
-    -fx-fill: -app-fxnavigator-text-fill-onhover;
+.fx-icon-navigator:hover .icon-box > * {
+    -fx-fill: -app-fxnavigator-text-fill-onhover !important;
 }

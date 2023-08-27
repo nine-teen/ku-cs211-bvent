@@ -19,7 +19,7 @@ public class FXIconNavigator extends FXNavigator {
         root.getStyleClass().add("fx-icon-navigator");
 
         root.getChildren().add(0, iconBox);
-        iconBox.getStyleClass().add("iconBox");
+        iconBox.getStyleClass().add("icon-box");
 
         setIcon(icon);
     }

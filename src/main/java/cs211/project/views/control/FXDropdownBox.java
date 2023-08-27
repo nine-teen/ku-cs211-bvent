@@ -56,7 +56,7 @@ public class FXDropdownBox extends FXView {
         });
 
         head.getRoot().getChildren().add(0, iconBox);
-        iconBox.getStyleClass().add("iconBox");
+        iconBox.getStyleClass().add("icon-box");
 
         iconBox.getChildren().add(icon);
 
