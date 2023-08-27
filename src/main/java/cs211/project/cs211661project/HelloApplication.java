@@ -1,17 +1,26 @@
 package cs211.project.cs211661project;
 
+import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import javafx.application.Application;
 
 import java.io.IOException;
 import java.util.ArrayList;
 
+import de.jensd.fx.glyphs.GlyphsDude;
+import de.jensd.fx.glyphs.fontawesome.FontAwesomeIcon;
+
 import cs211.project.services.FXComponentLoader;
 
 public class HelloApplication extends Application {
+    private static final String NAME = "BVent";
+    private static final Text ICON = GlyphsDude.createIcon(FontAwesomeIcon.BOOK);
+
+    public static final ApplicationVariableConfig app = new ApplicationVariableConfig(NAME, ICON);
+
     @Override
     public void start(Stage stage) throws IOException {
-        FXComponentLoader.bind(this, stage, "cs211.project");
+        FXComponentLoader.bind(this, stage, "cs211.project", NAME);
         config();
 
         FXComponentLoader.StylesheetLoader.load("main");
@@ -27,6 +36,7 @@ public class HelloApplication extends Application {
         FXComponentLoader.StylesheetLoader.load("account-settings");
         FXComponentLoader.StylesheetLoader.load("password-setting");
 
+        FXComponentLoader.set("sideNavMenu", FXComponentLoader.RootLayout.LEFT);
         // FXComponentLoader.set("accountSetting",FXComponentLoader.RootLayout.CENTER);
 //        FXComponentLoader.set("passwordSetting",FXComponentLoader.RootLayout.CENTER);
 //         FXComponentLoader.set("login", FXComponentLoader.RootLayout.CENTER);
@@ -49,10 +59,12 @@ public class HelloApplication extends Application {
         FXComponentLoader.StylesheetLoader.add("fx-navigator", STYLESHEET_PATH+"control/fx-navigator.css");
         FXComponentLoader.StylesheetLoader.add("fx-icon-navigator", STYLESHEET_PATH+"control/fx-icon-navigator.css");
         FXComponentLoader.StylesheetLoader.add("fx-dropdown-box", STYLESHEET_PATH+"control/fx-dropdown-box.css");
+        FXComponentLoader.StylesheetLoader.add("side-nav-menu", STYLESHEET_PATH+"side-nav-menu.css");
         FXComponentLoader.StylesheetLoader.add("login", STYLESHEET_PATH+"login.css");
         FXComponentLoader.StylesheetLoader.add("account-settings", STYLESHEET_PATH+"account-settings.css");
         FXComponentLoader.StylesheetLoader.add("password-setting", STYLESHEET_PATH+"password-setting.css");
 
+        FXComponentLoader.add("sideNavMenu", VIEW_PATH+"SideNavMenu", CONTROLLER_PATH+"SideNavMenuController", new ArrayList<>() {{ add("side-nav-menu"); }});
         FXComponentLoader.add("accountSetting", VIEW_PATH+"AccountSetting",new ArrayList<>() {{ add("account-settings");}});
         FXComponentLoader.add("login", VIEW_PATH+"Login", new ArrayList<>() {{ add("login"); }});
         FXComponentLoader.add("passwordSetting", VIEW_PATH+"PasswordSetting", new ArrayList<>() {{ add("password-setting");}});
