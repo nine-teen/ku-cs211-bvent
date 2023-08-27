@@ -3,11 +3,15 @@
 }
 
 .fx-text-field .stack-pane {
+    -fx-min-height: 50px;
+    -fx-pref-height: 50px;
+    -fx-max-height: 50px;
+
     -fx-border-width: 1px;
     -fx-border-color: -app-fxtextfield-border-color;
     -fx-border-radius: 4px;
 
-    -fx-background-color: -app-fxtextfield-bg-color;
+    -fx-background-color: transparent;
     -fx-background-radius: 4px;
 
     -fx-alignment: center-left;
@@ -25,8 +29,12 @@
     -fx-border-color: -app-danger !important;
 }
 
+.fx-text-field .stack-pane .body {
+    -fx-alignment: center-left;
+}
+
 .fx-text-field .stack-pane .text-field {
-    -fx-background-color: -app-fxtextfield-bg-color;
+    -fx-background-color: transparent;
 }
 
 .fx-text-field .stack-pane .label {

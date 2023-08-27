@@ -6,11 +6,11 @@ import javafx.animation.KeyValue;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 
-import javafx.scene.layout.Priority;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
+import javafx.scene.layout.Priority;
 
 import javafx.util.Duration;
 
@@ -78,7 +78,7 @@ public class FXTextField extends FXView {
         body.getStyleClass().add("body");
 
         body.getChildren().add(textField);
-        body.setHgrow(textField,Priority.SOMETIMES);
+        HBox.setHgrow(textField, Priority.SOMETIMES);
 
         textField.focusedProperty().addListener(((observableValue, aBoolean, t1) -> {
             if (t1) setState(State.FOCUSED);

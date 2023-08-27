@@ -24,9 +24,7 @@
 }
 
 #accountSettings .textFieldPane .stack-pane .text-field{
-    -fx-background-color: transparent;
     -fx-text-fill: -text-fill;
-    -fx-padding: 10 0 0 0;
 }
 
 #accountSettings #displayNameTextField {
@@ -35,13 +33,7 @@
 }
 
 #accountSettings #displayNameTextField .stack-pane .text-field{
-    -fx-background-color: transparent;
     -fx-text-fill: -text-fill;
-    -fx-padding: 10 0 0 0;
-}
-#accountSettings #displayNameTextField .stack-pane {
-    -fx-background-color: transparent; ;
-    -fx-min-height: 50;
 }
 #accountSettings #displayNameTextField .stack-pane .label{
     -fx-background-color: -primary-background-color ;
@@ -49,10 +41,6 @@
 }
 #accountSettings .textFieldPane {
     -fx-alignment: center_left;
-}
-#accountSettings .textFieldPane .stack-pane {
-    -fx-background-color: transparent; ;
-    -fx-min-height: 50;
 }
 #accountSettings .textFieldPane .stack-pane .label{
     -fx-background-color: -primary-background-color ;
