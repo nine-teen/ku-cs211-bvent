@@ -22,8 +22,12 @@ public class HelloApplication extends Application {
         FXComponentLoader.StylesheetLoader.load("fx-text-field");
         FXComponentLoader.StylesheetLoader.load("fx-password-field");
         FXComponentLoader.StylesheetLoader.load("fx-dropdown-box");
+        FXComponentLoader.StylesheetLoader.load("account-settings");
+        FXComponentLoader.StylesheetLoader.load("password-setting");
 
-        FXComponentLoader.set("login", FXComponentLoader.RootLayout.CENTER);
+        // FXComponentLoader.set("accountSettings",FXComponentLoader.RootLayout.CENTER);
+        FXComponentLoader.set("passwordSetting",FXComponentLoader.RootLayout.CENTER);
+        // FXComponentLoader.set("login", FXComponentLoader.RootLayout.CENTER);
         FXComponentLoader.load();
     }
 
@@ -41,8 +45,12 @@ public class HelloApplication extends Application {
         FXComponentLoader.StylesheetLoader.add("fx-password-field", STYLESHEET_PATH+"control/fx-password-field.css");
         FXComponentLoader.StylesheetLoader.add("fx-dropdown-box", STYLESHEET_PATH+"control/fx-dropdown-box.css");
         FXComponentLoader.StylesheetLoader.add("login", STYLESHEET_PATH+"login.css");
+        FXComponentLoader.StylesheetLoader.add("account-settings", STYLESHEET_PATH+"account-settings.css");
+        FXComponentLoader.StylesheetLoader.add("password-setting", STYLESHEET_PATH+"password-setting.css");
 
+        FXComponentLoader.add("accountSettings", VIEW_PATH+"AccountSettings",new ArrayList<>() {{ add("account-settings");}});
         FXComponentLoader.add("login", VIEW_PATH+"Login", new ArrayList<>() {{ add("login"); }});
+        FXComponentLoader.add("passwordSetting", VIEW_PATH+"PasswordSetting", new ArrayList<>() {{ add("password-setting");}});
     }
 
     public static void main(String[] args) {

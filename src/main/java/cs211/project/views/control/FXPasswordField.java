@@ -1,11 +1,11 @@
 package cs211.project.views.control;
 
-import javafx.scene.text.Text;
-import javafx.scene.control.PasswordField;
-import javafx.scene.layout.HBox;
-
 import de.jensd.fx.glyphs.GlyphsDude;
 import de.jensd.fx.glyphs.fontawesome.FontAwesomeIcon;
+import javafx.scene.control.PasswordField;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
+import javafx.scene.text.Text;
 
 public final class FXPasswordField extends FXTextField {
     public enum State { SHOW, HIDE }
@@ -38,6 +38,7 @@ public final class FXPasswordField extends FXTextField {
         }));
 
         body.getChildren().add(icon);
+        HBox.setHgrow(passwordField, Priority.SOMETIMES);
         icon.getStyleClass().add("icon");
         icon.getChildren().add(eye);
 
