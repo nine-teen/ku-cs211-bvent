@@ -26,7 +26,7 @@ public class HelloApplication extends Application {
         FXComponentLoader.StylesheetLoader.load("account-settings");
         FXComponentLoader.StylesheetLoader.load("password-setting");
 
-        // FXComponentLoader.set("accountSettings",FXComponentLoader.RootLayout.CENTER);
+        // FXComponentLoader.set("accountSetting",FXComponentLoader.RootLayout.CENTER);
         FXComponentLoader.set("passwordSetting",FXComponentLoader.RootLayout.CENTER);
         // FXComponentLoader.set("login", FXComponentLoader.RootLayout.CENTER);
         FXComponentLoader.load();
@@ -50,7 +50,7 @@ public class HelloApplication extends Application {
         FXComponentLoader.StylesheetLoader.add("account-settings", STYLESHEET_PATH+"account-settings.css");
         FXComponentLoader.StylesheetLoader.add("password-setting", STYLESHEET_PATH+"password-setting.css");
 
-        FXComponentLoader.add("accountSettings", VIEW_PATH+"AccountSettings",new ArrayList<>() {{ add("account-settings");}});
+        FXComponentLoader.add("accountSetting", VIEW_PATH+"AccountSetting",new ArrayList<>() {{ add("account-settings");}});
         FXComponentLoader.add("login", VIEW_PATH+"Login", new ArrayList<>() {{ add("login"); }});
         FXComponentLoader.add("passwordSetting", VIEW_PATH+"PasswordSetting", new ArrayList<>() {{ add("password-setting");}});
     }

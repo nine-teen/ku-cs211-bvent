@@ -11,7 +11,7 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.*;
 import javafx.scene.layout.Priority;
 
-public class AccountSettings extends FXView {
+public class AccountSetting extends FXView {
     private Label idLabel = new Label();
     @Override
     public void initialize() {
