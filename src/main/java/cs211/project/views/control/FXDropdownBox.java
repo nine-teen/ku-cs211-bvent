@@ -23,15 +23,15 @@ public class FXDropdownBox extends FXView {
 
     private final HBox iconBox = new HBox();
     private final VBox body = new VBox();
-    private final FXNavigator head;
+    private final FXIconNavigator head;
 
     private State state;
 
-    public FXDropdownBox(FXNavigator head) {
+    public FXDropdownBox(FXIconNavigator head) {
         this(head, State.CLOSE);
     }
 
-    public FXDropdownBox(FXNavigator head, State state) {
+    public FXDropdownBox(FXIconNavigator head, State state) {
         this.head = head;
 
         root.getStyleClass().add("dropdown-box");
@@ -96,7 +96,7 @@ public class FXDropdownBox extends FXView {
         }
     }
 
-    public FXNavigator getHead() {
+    public FXIconNavigator getHead() {
         return head;
     }
 }

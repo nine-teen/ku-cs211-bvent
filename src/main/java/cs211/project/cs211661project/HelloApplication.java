@@ -22,13 +22,14 @@ public class HelloApplication extends Application {
         FXComponentLoader.StylesheetLoader.load("fx-text-field");
         FXComponentLoader.StylesheetLoader.load("fx-password-field");
         FXComponentLoader.StylesheetLoader.load("fx-navigator");
+        FXComponentLoader.StylesheetLoader.load("fx-icon-navigator");
         FXComponentLoader.StylesheetLoader.load("fx-dropdown-box");
         FXComponentLoader.StylesheetLoader.load("account-settings");
         FXComponentLoader.StylesheetLoader.load("password-setting");
 
         // FXComponentLoader.set("accountSetting",FXComponentLoader.RootLayout.CENTER);
 //        FXComponentLoader.set("passwordSetting",FXComponentLoader.RootLayout.CENTER);
-         FXComponentLoader.set("login", FXComponentLoader.RootLayout.CENTER);
+//         FXComponentLoader.set("login", FXComponentLoader.RootLayout.CENTER);
 //        FXComponentLoader.set("test", FXComponentLoader.RootLayout.CENTER);
         FXComponentLoader.load();
     }
@@ -46,6 +47,7 @@ public class HelloApplication extends Application {
         FXComponentLoader.StylesheetLoader.add("fx-text-field", STYLESHEET_PATH+"control/fx-text-field.css");
         FXComponentLoader.StylesheetLoader.add("fx-password-field", STYLESHEET_PATH+"control/fx-password-field.css");
         FXComponentLoader.StylesheetLoader.add("fx-navigator", STYLESHEET_PATH+"control/fx-navigator.css");
+        FXComponentLoader.StylesheetLoader.add("fx-icon-navigator", STYLESHEET_PATH+"control/fx-icon-navigator.css");
         FXComponentLoader.StylesheetLoader.add("fx-dropdown-box", STYLESHEET_PATH+"control/fx-dropdown-box.css");
         FXComponentLoader.StylesheetLoader.add("login", STYLESHEET_PATH+"login.css");
         FXComponentLoader.StylesheetLoader.add("account-settings", STYLESHEET_PATH+"account-settings.css");

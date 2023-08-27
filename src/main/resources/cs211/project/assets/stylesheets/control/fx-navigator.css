@@ -1,5 +1,4 @@
 .fx-navigator {
-    -fx-spacing: 15px;
     -fx-alignment: center-left;
 
     -fx-padding: 15px 20px;
@@ -10,11 +9,4 @@
 .fx-navigator:hover > * {
     -fx-text-fill: -app-fxnavigator-text-fill-onhover;
     -fx-font-weight: bold;
-}
-.fx-navigator:hover .iconBox > * {
-    -fx-fill: -app-fxnavigator-text-fill-onhover;
-}
-
-.fx-navigator .iconBox {
-    -fx-alignment: center;
 }
