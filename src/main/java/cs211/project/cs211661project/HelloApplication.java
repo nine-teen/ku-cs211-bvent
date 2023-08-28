@@ -35,9 +35,6 @@ public class HelloApplication extends Application {
         FXComponentLoader.StylesheetLoader.load("fx-icon-navigator");
         FXComponentLoader.StylesheetLoader.load("fx-dropdown-box");
         FXComponentLoader.StylesheetLoader.load("fx-card");
-        FXComponentLoader.StylesheetLoader.load("account-settings");
-        FXComponentLoader.StylesheetLoader.load("password-setting");
-        FXComponentLoader.StylesheetLoader.load("event");
 
         FXComponentLoader.set("sideNavMenu", FXComponentLoader.RootLayout.LEFT);
         FXComponentLoader.set("accountSetting", FXComponentLoader.RootLayout.CENTER);
@@ -64,12 +61,12 @@ public class HelloApplication extends Application {
         FXComponentLoader.StylesheetLoader.add("side-nav-menu", STYLESHEET_PATH+"side-nav-menu.css");
         FXComponentLoader.StylesheetLoader.add("login", STYLESHEET_PATH+"login.css");
         FXComponentLoader.StylesheetLoader.add("register", STYLESHEET_PATH+"register.css");
-        FXComponentLoader.StylesheetLoader.add("account-settings", STYLESHEET_PATH+"account-settings.css");
+        FXComponentLoader.StylesheetLoader.add("account-setting", STYLESHEET_PATH+"account-setting.css");
         FXComponentLoader.StylesheetLoader.add("password-setting", STYLESHEET_PATH+"password-setting.css");
         FXComponentLoader.StylesheetLoader.add("event", STYLESHEET_PATH+"event.css");
 
         FXComponentLoader.add("sideNavMenu", VIEW_PATH+"SideNavMenu", CONTROLLER_PATH+"SideNavMenuController", new ArrayList<>() {{ add("side-nav-menu"); }});
-        FXComponentLoader.add("accountSetting", VIEW_PATH+"AccountSetting",new ArrayList<>() {{ add("account-settings");}});
+        FXComponentLoader.add("accountSetting", VIEW_PATH+"AccountSetting",new ArrayList<>() {{ add("account-setting");}});
         FXComponentLoader.add("login", VIEW_PATH+"Login", new ArrayList<>() {{ add("login"); }});
         FXComponentLoader.add("register", VIEW_PATH+"Register", new ArrayList<>() {{ add("register"); }});
         FXComponentLoader.add("passwordSetting", VIEW_PATH+"PasswordSetting", new ArrayList<>() {{ add("password-setting");}});
