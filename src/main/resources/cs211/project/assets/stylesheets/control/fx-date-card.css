@@ -1,0 +1,25 @@
+.fx-date-card {
+    -fx-background-color:-background-color;
+    -fx-background-radius: 4;
+}
+.fx-date-card.monday {
+    -fx-background-color:-app-fxdatecard-bg-color-monday;
+}
+.fx-date-card.tuesday {
+    -fx-background-color:-app-fxdatecard-bg-color-tuesday;
+}
+.fx-date-card.wednesday {
+    -fx-background-color:-app-fxdatecard-bg-color-wednesday;
+}
+.fx-date-card.thursday {
+    -fx-background-color:-app-fxdatecard-bg-color-thursday;
+}
+.fx-date-card.friday {
+    -fx-background-color:-app-fxdatecard-bg-color-friday;
+}
+.fx-date-card.saturday {
+    -fx-background-color:-app-fxdatecard-bg-color-saturday;
+}
+.fx-date-card.sunday{
+    -fx-background-color:-app-fxdatecard-bg-color-sunday;
+}
