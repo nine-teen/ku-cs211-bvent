@@ -1,16 +1,18 @@
 package cs211.project.views.control;
 
 import cs211.project.component.FXView;
-import javafx.animation.Timeline;
 import javafx.animation.KeyFrame;
-import javafx.util.Duration;
+import javafx.animation.Timeline;
 import javafx.event.EventHandler;
 import javafx.geometry.Insets;
 import javafx.scene.input.MouseButton;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.Background;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
+import javafx.scene.paint.Color;
+import javafx.util.Duration;
 
 public class FXCard extends FXView {
 
@@ -62,7 +64,7 @@ public class FXCard extends FXView {
         }
 
         setState(state);
-
+    
     }
 
     private void setupBehavior() {
