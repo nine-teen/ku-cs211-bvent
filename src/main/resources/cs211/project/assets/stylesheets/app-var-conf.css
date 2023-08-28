@@ -3,20 +3,20 @@
     -app-success: -green;
     -app-danger: -red;
 
-    -app-text-fill: -contrast-background-color;
-    -app-bg-color: -primary-background-color;
+    -app-text-fill: -text-fill;
+    -app-bg-color: -background-color;
 
-    -app-line-color: -contrast-background-color;
+    -app-line-color: -background-color;
 
-    -app-cons-bg-color: -contrast-background-color;
+    -app-cons-bg-color: -background-color;
     -app-cons-bg-color-fade: -primary-color;
-    -app-cons-text-fill: -contrast-text-fill;
+    -app-cons-text-fill: -text-fill;
     -app-text-fill-header: -primary-color;
     -app-text-fill-login: -dark-gray;
 
     /* FXNavigator */
     -app-fxnavigator-text-fill-onhover: -primary-color;
-    -app-fxnavigator-bg-color-onhover: -contrast-background-color-onhover;
+    -app-fxnavigator-bg-color-onhover: -background-color-onhover;
 
     /* FXButton */
     -app-fxbutton-bg-color-default: -primary-color;
@@ -25,13 +25,13 @@
     -app-fxbutton-bg-color-danger: -red;
 
     /* FXTextField */
-    -app-fxtextfield-text-fill: -contrast-text-fill;
-    -app-fxtextfield-text-fill-onfocus: -primary-color;
+    -app-fxtextfield-text-fill: -text-fill;
+    -app-fxtextfield-text-fill-onfocus: -text-fill;
 
     -app-fxtextfield-border-color: -light-gray;
     -app-fxtextfield-border-color-onfocus: -primary-color;
 
-    -app-fxtextfield-bg-color: -contrast-background-color;
+    -app-fxtextfield-bg-color: -background-color;
 
     /* FXDropdownBox */
     -app-fxdropdownbox-text-fill-onfocus: -text-fill;

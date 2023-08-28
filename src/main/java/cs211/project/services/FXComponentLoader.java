@@ -105,6 +105,12 @@ public class FXComponentLoader {
 
         StylesheetLoader.load(node.styleLabels, true);
 
+        node.controller.setRoot(node.view.getRoot());
+        node.controller.initialize();
+
+        scene.getStylesheets().clear();
+        StylesheetLoader.stylesheets.values().forEach(n -> scene.getStylesheets().add(n.style));
+
         rootLayoutComponentMap.put(layout, node);
     }
 
@@ -123,14 +129,6 @@ public class FXComponentLoader {
     }
 
     public static void load() {
-        for (Node node : rootLayoutComponentMap.values()) {
-            node.controller.setRoot(node.view.getRoot());
-            node.controller.initialize();
-        }
-
-        scene.getStylesheets().clear();
-        StylesheetLoader.stylesheets.values().forEach(node -> scene.getStylesheets().add(node.style));
-
         stage.setScene(scene);
         stage.setTitle(windowTitle);
         stage.setWidth(windowWidth);

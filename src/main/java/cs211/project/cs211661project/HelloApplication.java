@@ -25,7 +25,8 @@ public class HelloApplication extends Application {
 
         FXComponentLoader.StylesheetLoader.load("main");
         FXComponentLoader.StylesheetLoader.load("static-var");
-        FXComponentLoader.StylesheetLoader.load("dark-theme");
+//        FXComponentLoader.StylesheetLoader.load("dark-theme");
+        FXComponentLoader.StylesheetLoader.load("light-theme");
         FXComponentLoader.StylesheetLoader.load("app-var-conf");
         FXComponentLoader.StylesheetLoader.load("fx-button");
         FXComponentLoader.StylesheetLoader.load("fx-text-field");
@@ -39,11 +40,7 @@ public class HelloApplication extends Application {
         FXComponentLoader.StylesheetLoader.load("event");
 
         FXComponentLoader.set("sideNavMenu", FXComponentLoader.RootLayout.LEFT);
-        // FXComponentLoader.set("accountSetting",FXComponentLoader.RootLayout.CENTER);
-//        FXComponentLoader.set("passwordSetting",FXComponentLoader.RootLayout.CENTER);
-//         FXComponentLoader.set("login", FXComponentLoader.RootLayout.CENTER);
-    //    FXComponentLoader.set("test", FXComponentLoader.RootLayout.CENTER);
-        FXComponentLoader.set("event", FXComponentLoader.RootLayout.CENTER);
+        FXComponentLoader.set("accountSetting", FXComponentLoader.RootLayout.CENTER);
         FXComponentLoader.load();
     }
 
@@ -54,7 +51,8 @@ public class HelloApplication extends Application {
 
         FXComponentLoader.StylesheetLoader.add("main", STYLESHEET_PATH+"main.css");
         FXComponentLoader.StylesheetLoader.add("static-var", STYLESHEET_PATH+"static-var.css");
-        FXComponentLoader.StylesheetLoader.add("dark-theme", STYLESHEET_PATH+"themes/dark-theme.css");
+//        FXComponentLoader.StylesheetLoader.add("dark-theme", STYLESHEET_PATH+"themes/dark-theme.css");
+        FXComponentLoader.StylesheetLoader.add("light-theme", STYLESHEET_PATH+"themes/light-theme.css");
         FXComponentLoader.StylesheetLoader.add("app-var-conf", STYLESHEET_PATH+"app-var-conf.css");
         FXComponentLoader.StylesheetLoader.add("fx-button", STYLESHEET_PATH+"control/fx-button.css");
         FXComponentLoader.StylesheetLoader.add("fx-text-field", STYLESHEET_PATH+"control/fx-text-field.css");
@@ -65,6 +63,7 @@ public class HelloApplication extends Application {
         FXComponentLoader.StylesheetLoader.add("fx-card", STYLESHEET_PATH+"control/fx-card.css");
         FXComponentLoader.StylesheetLoader.add("side-nav-menu", STYLESHEET_PATH+"side-nav-menu.css");
         FXComponentLoader.StylesheetLoader.add("login", STYLESHEET_PATH+"login.css");
+        FXComponentLoader.StylesheetLoader.add("register", STYLESHEET_PATH+"register.css");
         FXComponentLoader.StylesheetLoader.add("account-settings", STYLESHEET_PATH+"account-settings.css");
         FXComponentLoader.StylesheetLoader.add("password-setting", STYLESHEET_PATH+"password-setting.css");
         FXComponentLoader.StylesheetLoader.add("event", STYLESHEET_PATH+"event.css");
@@ -72,6 +71,7 @@ public class HelloApplication extends Application {
         FXComponentLoader.add("sideNavMenu", VIEW_PATH+"SideNavMenu", CONTROLLER_PATH+"SideNavMenuController", new ArrayList<>() {{ add("side-nav-menu"); }});
         FXComponentLoader.add("accountSetting", VIEW_PATH+"AccountSetting",new ArrayList<>() {{ add("account-settings");}});
         FXComponentLoader.add("login", VIEW_PATH+"Login", new ArrayList<>() {{ add("login"); }});
+        FXComponentLoader.add("register", VIEW_PATH+"Register", new ArrayList<>() {{ add("register"); }});
         FXComponentLoader.add("passwordSetting", VIEW_PATH+"PasswordSetting", new ArrayList<>() {{ add("password-setting");}});
         FXComponentLoader.add("event", VIEW_PATH+"Event", new ArrayList<>() {{ add("event");}});
 //        FXComponentLoader.add("test", VIEW_PATH+"Test", CONTROLLER_PATH+"TestController");

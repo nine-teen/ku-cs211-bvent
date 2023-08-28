@@ -1,5 +1,5 @@
 #accountSettings #main{
-    -fx-background-color: -primary-background-color;
+    -fx-background-color: -background-color;
 }
 #accountSettings .idLabel{
     -fx-text-fill: -text-fill;
@@ -36,14 +36,14 @@
     -fx-text-fill: -text-fill;
 }
 #accountSettings #displayNameTextField .stack-pane .label{
-    -fx-background-color: -primary-background-color ;
+    -fx-background-color: -background-color ;
     -fx-text-fill: -text-fill;
 }
 #accountSettings .textFieldPane {
     -fx-alignment: center_left;
 }
 #accountSettings .textFieldPane .stack-pane .label{
-    -fx-background-color: -primary-background-color ;
+    -fx-background-color: -background-color ;
     -fx-text-fill: -text-fill;
 }
 #accountSettings #icon{

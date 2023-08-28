@@ -5,6 +5,7 @@ import javafx.scene.layout.VBox;
 import de.jensd.fx.glyphs.GlyphsDude;
 import de.jensd.fx.glyphs.fontawesome.FontAwesomeIcon;
 
+import cs211.project.services.FXComponentLoader;
 import cs211.project.component.FXController;
 import cs211.project.views.control.FXNavigator;
 import cs211.project.views.control.FXIconNavigator;
@@ -14,30 +15,33 @@ public class SideNavMenuController extends FXController {
     @Override
     public void initialize() {
         VBox body = (VBox) root.lookup("#sideNavMenu-body");
+        body.getChildren().clear();
 
         switch (role) {
             case GUEST -> {
-                FXDropdownBox event = new FXDropdownBox(new FXIconNavigator(GlyphsDude.createIcon(FontAwesomeIcon.BOOKMARK), "Event"));
-                event.add((new FXNavigator("Go to moon")).getRoot());
-                event.add((new FXNavigator("Go to sun")).getRoot());
+                FXDropdownBox test = new FXDropdownBox(new FXIconNavigator(GlyphsDude.createIcon(FontAwesomeIcon.BOOKMARK), "Test"));
 
-                FXDropdownBox event2 = new FXDropdownBox(new FXIconNavigator(GlyphsDude.createIcon(FontAwesomeIcon.BOOKMARK), "Event"));
-                event2.add((new FXNavigator("Go to moon")).getRoot());
-                event2.add((new FXNavigator("Go to sun")).getRoot());
-                event.add(event2.getRoot());
+                FXNavigator login = new FXNavigator("Login");
+                login.getRoot().setOnMouseClicked(mouseEvent -> FXComponentLoader.set("login", FXComponentLoader.RootLayout.CENTER));
+                test.add(login.getRoot());
 
-                FXDropdownBox event3 = new FXDropdownBox(new FXIconNavigator(GlyphsDude.createIcon(FontAwesomeIcon.BOOKMARK), "Event"));
-                event3.add((new FXNavigator("Go to moon")).getRoot());
-                event3.add((new FXNavigator("Go to sun")).getRoot());
+                FXNavigator register = new FXNavigator("Register");
+                register.getRoot().setOnMouseClicked(mouseEvent -> FXComponentLoader.set("register", FXComponentLoader.RootLayout.CENTER));
+                test.add(register.getRoot());
 
-                body.getChildren().addAll(event.getRoot(), event3.getRoot());
-            }
+                FXNavigator event = new FXNavigator("Event");
+                event.getRoot().setOnMouseClicked(mouseEvent -> FXComponentLoader.set("event", FXComponentLoader.RootLayout.CENTER));
+                test.add(event.getRoot());
 
-            case USER -> {
-                FXDropdownBox event = new FXDropdownBox(new FXIconNavigator(GlyphsDude.createIcon(FontAwesomeIcon.BOOKMARK), "User"));
-                event.add((new FXNavigator("Go to moon")).getRoot());
-                event.add((new FXNavigator("Go to sun")).getRoot());
-                body.getChildren().add(event.getRoot());
+                FXNavigator accountSetting = new FXNavigator("AccountSetting");
+                accountSetting.getRoot().setOnMouseClicked(mouseEvent -> FXComponentLoader.set("accountSetting", FXComponentLoader.RootLayout.CENTER));
+                test.add(accountSetting.getRoot());
+
+                FXNavigator sideNavMenu = new FXNavigator("SideNavMenu");
+                sideNavMenu.getRoot().setOnMouseClicked(mouseEvent -> FXComponentLoader.set("sideNavMenu", FXComponentLoader.RootLayout.LEFT));
+                test.add(sideNavMenu.getRoot());
+
+                body.getChildren().add(test.getRoot());
             }
         }
     }
