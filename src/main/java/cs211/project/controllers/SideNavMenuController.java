@@ -41,6 +41,10 @@ public class SideNavMenuController extends FXController {
                 sideNavMenu.getRoot().setOnMouseClicked(mouseEvent -> FXComponentLoader.set("sideNavMenu", FXComponentLoader.RootLayout.LEFT));
                 test.add(sideNavMenu.getRoot());
 
+                FXNavigator passwordSetting = new FXNavigator("PasswordSetting");
+                passwordSetting.getRoot().setOnMouseClicked(mouseEvent -> FXComponentLoader.set("passwordSetting", FXComponentLoader.RootLayout.CENTER));
+                test.add(passwordSetting.getRoot());
+
                 body.getChildren().add(test.getRoot());
             }
         }
