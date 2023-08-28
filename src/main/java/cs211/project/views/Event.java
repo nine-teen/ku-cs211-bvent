@@ -9,7 +9,6 @@ import cs211.project.views.control.FXCard;
 import cs211.project.views.control.FXCard.OnClick;
 import de.jensd.fx.glyphs.GlyphsDude;
 import de.jensd.fx.glyphs.fontawesome.FontAwesomeIcon;
-import javafx.application.Platform;
 import javafx.geometry.HPos;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -74,11 +73,6 @@ public class Event extends FXView {
         scrollPane.setPadding(new Insets(10));
         scrollPane.setFitToWidth(true);
         GridPane grid = createGridPane();
-        Platform.runLater(() -> {
-            double currentHeight = grid.getHeight();
-            double newHeight = currentHeight + 10;
-            grid.setPrefHeight(newHeight);
-        });
         scrollPane.setContent(grid);
         return scrollPane;
     }
@@ -87,8 +81,8 @@ public class Event extends FXView {
         GridPane grid = new GridPane();
         grid.setPadding(new Insets(0, 10, 0, 0));
         grid.getColumnConstraints().addAll(createColumnConstraints());
-        grid.setHgap(10);
-        grid.setVgap(20);
+        grid.setHgap(30);
+        grid.setVgap(30);
 
         List<FXCard> cards = createFXCards();
         int col = 0;
