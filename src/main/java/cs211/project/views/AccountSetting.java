@@ -18,6 +18,7 @@ public class AccountSetting extends FXView {
         root = new StackPane();
         root.setId("accountSettings");
         root.setPrefSize(Region.USE_COMPUTED_SIZE, Region.USE_COMPUTED_SIZE);
+        root.setPadding(new Insets(30,60,30,60));
 
         idLabel.setId("idLabel");
         idLabel.setText("Test");
@@ -43,7 +44,7 @@ public class AccountSetting extends FXView {
     private VBox createMainVBox() {
         VBox main = new VBox();
         main.setId("main");
-        main.setPadding(new Insets(40));
+        main.setPadding(new Insets(20,40,20,40));
         return main;
     }
 
@@ -51,7 +52,6 @@ public class AccountSetting extends FXView {
         HBox saveHbox = new HBox();
         FXButton saveButton = new FXButton("SAVE", FXButton.State.DEFAULT);
         saveHbox.getChildren().add(saveButton.getRoot());
-        saveHbox.setPadding(new Insets(20, 0, 0, 0));
         return saveHbox;
     }
 
