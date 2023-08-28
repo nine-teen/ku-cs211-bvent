@@ -33,6 +33,10 @@ public class SideNavMenuController extends FXController {
                 event.getRoot().setOnMouseClicked(mouseEvent -> FXComponentLoader.set("event", FXComponentLoader.RootLayout.CENTER));
                 test.add(event.getRoot());
 
+                FXNavigator history = new FXNavigator("History");
+                history.getRoot().setOnMouseClicked(mouseEvent -> FXComponentLoader.set("history", FXComponentLoader.RootLayout.CENTER));
+                test.add(history.getRoot());
+
                 FXNavigator accountSetting = new FXNavigator("AccountSetting");
                 accountSetting.getRoot().setOnMouseClicked(mouseEvent -> FXComponentLoader.set("accountSetting", FXComponentLoader.RootLayout.CENTER));
                 test.add(accountSetting.getRoot());
