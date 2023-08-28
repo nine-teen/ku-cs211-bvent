@@ -6,7 +6,6 @@ import java.util.List;
 
 import cs211.project.component.FXView;
 import cs211.project.views.control.FXCard;
-import cs211.project.views.control.FXCard.OnClick;
 import de.jensd.fx.glyphs.GlyphsDude;
 import de.jensd.fx.glyphs.fontawesome.FontAwesomeIcon;
 import javafx.application.Platform;
@@ -113,7 +112,7 @@ public class Event extends FXView {
             Label label = new Label("Hello " + (i + 1));
             vbox.setPrefSize(100, 100);
             vbox.getChildren().add(label);
-            FXCard card = new FXCard(vbox, OnClick.TRUE);
+            FXCard card = new FXCard(vbox, true);
             cards.add(card);
         }
         return cards;
