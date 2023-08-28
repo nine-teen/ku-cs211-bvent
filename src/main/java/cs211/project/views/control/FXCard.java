@@ -28,11 +28,7 @@ public class FXCard extends FXView {
             this.styleClass = styleClass;
         }
     }
-    
-    public enum OnClick {
-        TRUE,
-        FASLE;
-    }
+
     protected final StackPane stackPane = new StackPane();
     protected VBox body = new VBox();
     protected final Timeline scaleDownTimeline = new Timeline();
@@ -41,14 +37,14 @@ public class FXCard extends FXView {
     private State state = State.DEFAULT;
 
     public FXCard(VBox body) {
-        this(body,OnClick.FASLE,State.DEFAULT);
+        this(body,false,State.DEFAULT);
     }
     
-    public FXCard(VBox body,OnClick onclick){
-        this(body,onclick,State.DEFAULT);
+    public FXCard(VBox body,Boolean clickAnimation){
+        this(body,clickAnimation,State.DEFAULT);
     }
 
-    public FXCard(VBox body,OnClick onclick, State state) {
+    public FXCard(VBox body,Boolean clickAnimation, State state) {
         this.body = body;
         root.setPadding(new Insets(10));
         root.getStyleClass().add("fx-card");
@@ -59,7 +55,7 @@ public class FXCard extends FXView {
         body.getStyleClass().add("body");
         stackPane.getChildren().add(body);
 
-        if(onclick == OnClick.TRUE) {
+        if(clickAnimation) {
             setupBehavior();
         }
 
