@@ -2,14 +2,3 @@
     -fx-background-color:-background-color;
     -fx-background-radius: 4;
 }
-.fx-card.warning  {
-    -fx-background-color: -app-fxbutton-bg-color-warning !important;
-}
-
-.fx-card.success  {
-    -fx-background-color: -app-fxbutton-bg-color-success !important;
-}
-
-.fx-card.danger  {
-    -fx-background-color: -app-fxbutton-bg-color-danger !important;
-}
