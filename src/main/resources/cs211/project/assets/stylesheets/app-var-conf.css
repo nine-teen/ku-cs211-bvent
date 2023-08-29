@@ -29,6 +29,11 @@
     -app-fxtextfield-text-fill: -text-fill;
     -app-fxtextfield-text-fill-onfocus: -text-fill;
 
+    -app-fxtextfield-border-color: -light-gray;
+    -app-fxtextfield-border-color-onfocus: -primary-color;
+
+    -app-fxtextfield-bg-color: -background-color;
+
     /* FXDateCard */
     -app-fxdatecard-bg-color-default: -primary-color;
     -app-fxdatecard-bg-color-monday: -yellow;
