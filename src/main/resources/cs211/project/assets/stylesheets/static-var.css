@@ -1,11 +1,14 @@
-* {
-    -red: #D26C6C;
-    -pink: #EEC8C9;
-    -green: #00a86c;
-    -yellow: #F7E987;
-    -orange: #ff9767;
-    -blue: #CEE6F3;
-    -purple: #DBC4F0;
-    -light-gray: #d3d3d3;
-    -dark-gray: #7a7a7a;
+.root {
+    -white:         #FFFFFF;
+    -red:           #D26C6C;
+    -pink:          #EEC8C9;
+    -orange:        #FF9767;
+    -yellow:        #F7E987;
+    -green:         #00A86C;
+    -light-blue:    #CEE6F3;
+    -blue:          #00ADB5;
+    -purple:        #DBC4F0;
+    -light-gray:    #D3D3D3;
+    -dark-gray:     #5d5d5d;
+    -black:         #393E46;
 }

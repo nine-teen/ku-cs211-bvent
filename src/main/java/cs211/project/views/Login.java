@@ -76,10 +76,10 @@ public class Login extends FXView {
 
         //Button
         FXButton signInButton = new FXButton("Sign in", FXButton.State.DEFAULT);
-        signInButton.getRoot().setId("signInButton");
+        signInButton.setId("signInButton");
 
         FXButton signUpButton = new FXButton("Sign up", FXButton.State.DEFAULT);
-        signUpButton.getRoot().setId("signUpButton");
+        signUpButton.setId("signUpButton");
 
         //checkBox
 
@@ -105,7 +105,7 @@ public class Login extends FXView {
         leftBar.getChildren().add(signInText);
         leftBar.getChildren().add(textFieldBar);
         leftBar.getChildren().add(checkBar);
-        leftBar.getChildren().add(signInButton.getRoot());
+        leftBar.getChildren().add(signInButton);
         leftBar.getChildren().add(signUpBar);
 
         root.getChildren().add(leftBar);

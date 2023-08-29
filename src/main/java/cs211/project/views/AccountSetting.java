@@ -51,14 +51,14 @@ public class AccountSetting extends FXView {
     private HBox createSaveHBox() {
         HBox saveHbox = new HBox();
         FXButton saveButton = new FXButton("SAVE", FXButton.State.DEFAULT);
-        saveHbox.getChildren().add(saveButton.getRoot());
+        saveHbox.getChildren().add(saveButton);
         return saveHbox;
     }
 
     private HBox createAccountDeleteHBox() {
         HBox accoutDeleteHbox = new HBox();
         FXButton accoutDeleteButton = new FXButton("ACCOUNT DELETE", FXButton.State.DANGER);
-        accoutDeleteHbox.getChildren().add(accoutDeleteButton.getRoot());
+        accoutDeleteHbox.getChildren().add(accoutDeleteButton);
         accoutDeleteHbox.setPadding(new Insets(10, 0, 0, 0));
         accoutDeleteHbox.setAlignment(Pos.TOP_RIGHT);
         return accoutDeleteHbox;
@@ -97,7 +97,7 @@ public class AccountSetting extends FXView {
         displayNameField.getRoot().setId("displayNameTextField");
 
         FXButton editButton = new FXButton("EDIT", FXButton.State.DEFAULT);
-        editButton.getRoot().setId("editButton");
+        editButton.setId("editButton");
 
         Pane iconPane = new Pane();
         iconPane.setPrefSize(110,110);
@@ -107,7 +107,7 @@ public class AccountSetting extends FXView {
 
         accountInfoGrid.add(displayNameField.getRoot(), 0, 0);
         GridPane.setValignment(displayNameField.getRoot(), VPos.CENTER);
-        accountInfoGrid.add(editButton.getRoot(), 1, 0);
+        accountInfoGrid.add(editButton, 1, 0);
         accountInfoGrid.add(iconPane, 2, 0);
 
         return accountInfoGrid;

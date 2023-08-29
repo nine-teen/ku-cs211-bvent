@@ -1,57 +1,7 @@
-* {
-    -app-warning: -orange;
-    -app-success: -green;
-    -app-danger: -red;
+.root {
+    /* State Transformable */
 
-    -app-text-fill: -text-fill;
-    -app-bg-color: -background-color;
-    -app-fg-color: -foreground-color;
-
-    -app-line-color: -background-color;
-
-    -app-cons-bg-color: -background-color;
-    -app-cons-bg-color-fade: -primary-color;
-    -app-cons-text-fill: -text-fill;
-    -app-text-fill-header: -primary-color;
-    -app-text-fill-login: -dark-gray;
-
-    /* FXNavigator */
-    -app-fxnavigator-text-fill-onhover: -primary-color;
-    -app-fxnavigator-bg-color-onhover: -background-color-onhover;
-
-    /* FXButton */
-    -app-fxbutton-bg-color-default: -primary-color;
-    -app-fxbutton-bg-color-warning: -orange;
-    -app-fxbutton-bg-color-success: -green;
-    -app-fxbutton-bg-color-danger: -red;
-
-    /* FXTextField */
-    -app-fxtextfield-text-fill: -text-fill;
-    -app-fxtextfield-text-fill-onfocus: -text-fill;
-
-    -app-fxtextfield-border-color: -light-gray;
-    -app-fxtextfield-border-color-onfocus: -primary-color;
-
-    -app-fxtextfield-bg-color: -background-color;
-
-    /* FXDateCard */
-    -app-fxdatecard-bg-color-default: -primary-color;
-    -app-fxdatecard-bg-color-monday: -yellow;
-    -app-fxdatecard-bg-color-tuesday: -pink;
-    -app-fxdatecard-bg-color-wednesday: -green;
-    -app-fxdatecard-bg-color-thursday: -orange;
-    -app-fxdatecard-bg-color-friday: -blue;
-    -app-fxdatecard-bg-color-saturday: -purple;
-    -app-fxdatecard-bg-color-sunday: -red;
-
-
-    /* FXHistoryCard */
-    -app-fxhistory-bg-color-default: -primary-color;
-    -app-fxhistory-bg-color-done: -green;
-    -app-fxhistory-bg-color-inprocess: -blue;
-    -app-fxhistory-bg-color-notyet: -red;
-
-    /* FXDropdownBox */
-    -app-fxdropdownbox-text-fill-onfocus: -text-fill;
-    -app-fxdropdownbox-bg-color-onfocus: -primary-color;
+    -success:   -green;
+    -warning:   -orange;
+    -danger:    -red;
 }

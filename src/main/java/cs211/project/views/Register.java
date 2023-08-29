@@ -68,7 +68,7 @@ public class Register extends FXView {
         //Button
 
         FXButton registerButton = new FXButton("Register", FXButton.State.DEFAULT);
-        registerButton.getRoot().setId("registerButton");
+        registerButton.setId("registerButton");
 
         //add to nameBar
 
@@ -83,7 +83,7 @@ public class Register extends FXView {
         textFieldBar.getChildren().add(usernameTextField.getRoot());
         textFieldBar.getChildren().add(passwordField.getRoot());
         textFieldBar.getChildren().add(passwordConfirmField.getRoot());
-        textFieldBar.getChildren().add(registerButton.getRoot());
+        textFieldBar.getChildren().add(registerButton);
 
         //add to leftBar
         leftBar.getChildren().add(textFieldBar);
