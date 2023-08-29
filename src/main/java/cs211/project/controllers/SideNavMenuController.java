@@ -1,5 +1,6 @@
 package cs211.project.controllers;
 
+import cs211.project.cs211661project.HelloApplication;
 import javafx.scene.layout.VBox;
 
 import de.jensd.fx.glyphs.GlyphsDude;
@@ -17,7 +18,7 @@ public class SideNavMenuController extends FXController {
         VBox body = (VBox) root.lookup("#sideNavMenu-body");
         body.getChildren().clear();
 
-        switch (role) {
+        switch (HelloApplication.app.role) {
             case GUEST -> {
                 FXDropdownBox test = new FXDropdownBox(new FXIconNavigator(GlyphsDude.createIcon(FontAwesomeIcon.BOOKMARK), "Test"));
 
@@ -44,6 +45,10 @@ public class SideNavMenuController extends FXController {
                 FXNavigator passwordSetting = new FXNavigator("PasswordSetting");
                 passwordSetting.getRoot().setOnMouseClicked(mouseEvent -> FXComponentLoader.set("passwordSetting", FXComponentLoader.RootLayout.CENTER));
                 test.add(passwordSetting.getRoot());
+
+                FXNavigator coTeamRegisterFormEdit = new FXNavigator("CoTeamRegisterFormEdit");
+                coTeamRegisterFormEdit.getRoot().setOnMouseClicked(mouseEvent -> FXComponentLoader.set("coTeamRegisterFormEdit", FXComponentLoader.RootLayout.CENTER));
+                test.add(coTeamRegisterFormEdit.getRoot());
 
                 body.getChildren().add(test.getRoot());
             }

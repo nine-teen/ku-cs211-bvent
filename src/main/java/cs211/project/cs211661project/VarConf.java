@@ -2,7 +2,7 @@ package cs211.project.cs211661project;
 
 import javafx.scene.text.Text;
 
-public class ApplicationVariableConfig {
+public class VarConf {
     public enum Role { GUEST, USER, ADMIN }
 
     public final String NAME;
@@ -10,7 +10,7 @@ public class ApplicationVariableConfig {
 
     public Role role;
 
-    public ApplicationVariableConfig(String name, Text icon) {
+    public VarConf(String name, Text icon) {
         this.NAME = name;
         this.LOGO = icon;
 

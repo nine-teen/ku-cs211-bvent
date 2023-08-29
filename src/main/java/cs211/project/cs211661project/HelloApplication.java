@@ -16,7 +16,7 @@ public class HelloApplication extends Application {
     private static final String NAME = "BVent";
     private static final Text ICON = GlyphsDude.createIcon(FontAwesomeIcon.BOOK);
 
-    public static final ApplicationVariableConfig app = new ApplicationVariableConfig(NAME, ICON);
+    public static final VarConf app = new VarConf(NAME, ICON);
 
     @Override
     public void start(Stage stage) throws IOException {
@@ -37,7 +37,7 @@ public class HelloApplication extends Application {
         FXComponentLoader.StylesheetLoader.load("fx-card");
 
         FXComponentLoader.set("sideNavMenu", FXComponentLoader.RootLayout.LEFT);
-        FXComponentLoader.set("accountSetting", FXComponentLoader.RootLayout.CENTER);
+        FXComponentLoader.set("coTeamRegisterFormEdit", FXComponentLoader.RootLayout.CENTER);
         FXComponentLoader.load();
     }
 
@@ -64,6 +64,7 @@ public class HelloApplication extends Application {
         FXComponentLoader.StylesheetLoader.add("account-setting", STYLESHEET_PATH+"account-setting.css");
         FXComponentLoader.StylesheetLoader.add("password-setting", STYLESHEET_PATH+"password-setting.css");
         FXComponentLoader.StylesheetLoader.add("event", STYLESHEET_PATH+"event.css");
+        FXComponentLoader.StylesheetLoader.add("co-team-register-form-edit", STYLESHEET_PATH+"co-team-register-form-edit.css");
 
         FXComponentLoader.add("sideNavMenu", VIEW_PATH+"SideNavMenu", CONTROLLER_PATH+"SideNavMenuController", new ArrayList<>() {{ add("side-nav-menu"); }});
         FXComponentLoader.add("accountSetting", VIEW_PATH+"AccountSetting",new ArrayList<>() {{ add("account-setting");}});
@@ -71,6 +72,7 @@ public class HelloApplication extends Application {
         FXComponentLoader.add("register", VIEW_PATH+"Register", new ArrayList<>() {{ add("register"); }});
         FXComponentLoader.add("passwordSetting", VIEW_PATH+"PasswordSetting", new ArrayList<>() {{ add("password-setting");}});
         FXComponentLoader.add("event", VIEW_PATH+"Event", new ArrayList<>() {{ add("event");}});
+        FXComponentLoader.add("coTeamRegisterFormEdit", VIEW_PATH+"CoTeamRegisterFormEdit", CONTROLLER_PATH+"CoTeamRegisterFormEditController", new ArrayList<>() {{ add("co-team-register-form-edit"); }});
 //        FXComponentLoader.add("test", VIEW_PATH+"Test", CONTROLLER_PATH+"TestController");
     }
 

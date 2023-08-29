@@ -1,0 +1,15 @@
+#coTeamRegisterFormEdit {
+    -fx-background-color: -app-bg-color;
+}
+
+#coTeamRegisterFormEdit .grid-pane {
+    -fx-vgap: 10;
+    -fx-hgap: 10;
+}
+
+#coTeamRegisterFormEdit #menu {
+    -fx-min-width: 250px;
+    -fx-pref-width: 250px;
+
+    -fx-background-color: -app-fg-color;
+}
