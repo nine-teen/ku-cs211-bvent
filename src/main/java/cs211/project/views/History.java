@@ -3,9 +3,9 @@ package cs211.project.views;
 import java.util.ArrayList;
 import java.util.List;
 
-import cs211.project.views.control.FXCardGridView;
-import cs211.project.views.control.FXHistoryCard;
-import cs211.project.views.control.FXHistoryCard.State;
+import cs211.project.controls.FXCardGridView;
+import cs211.project.controls.FXHistoryCard;
+import cs211.project.controls.FXHistoryCard.State;
 import javafx.geometry.Insets;
 import javafx.scene.control.Label;
 import javafx.scene.layout.GridPane;

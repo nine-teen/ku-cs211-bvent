@@ -1,6 +1,6 @@
 package cs211.project.views;
 import cs211.project.component.FXView;
-import cs211.project.views.control.FXPasswordField;
+import cs211.project.controls.FXPasswordField;
 import javafx.geometry.HPos;
 import javafx.geometry.Insets;
 import javafx.scene.control.Label;

@@ -3,8 +3,8 @@ package cs211.project.views;
 import java.util.ArrayList;
 import java.util.List;
 
-import cs211.project.views.control.FXCard;
-import cs211.project.views.control.FXCardGridView;
+import cs211.project.controls.FXCard;
+import cs211.project.controls.FXCardGridView;
 import javafx.geometry.Insets;
 import javafx.scene.control.Label;
 import javafx.scene.layout.GridPane;

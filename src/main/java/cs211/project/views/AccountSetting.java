@@ -1,10 +1,10 @@
 package cs211.project.views;
 
 import cs211.project.component.FXView;
-import cs211.project.views.control.FXButton;
+import cs211.project.controls.FXButton;
 import javafx.geometry.HPos;
 import javafx.geometry.Pos;
-import cs211.project.views.control.FXTextField;
+import cs211.project.controls.FXTextField;
 import javafx.geometry.Insets;
 import javafx.geometry.VPos;
 import javafx.scene.control.Label;

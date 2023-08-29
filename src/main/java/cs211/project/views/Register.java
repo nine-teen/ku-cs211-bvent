@@ -1,12 +1,11 @@
 package cs211.project.views;
 
 import cs211.project.component.FXView;
-import cs211.project.views.control.FXButton;
-import cs211.project.views.control.FXPasswordField;
-import cs211.project.views.control.FXTextField;
+import cs211.project.controls.FXButton;
+import cs211.project.controls.FXPasswordField;
+import cs211.project.controls.FXTextField;
 import de.jensd.fx.glyphs.GlyphsDude;
 import de.jensd.fx.glyphs.fontawesome.FontAwesomeIcon;
-import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;

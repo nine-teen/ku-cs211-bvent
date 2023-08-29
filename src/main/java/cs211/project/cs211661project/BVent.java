@@ -12,7 +12,7 @@ import de.jensd.fx.glyphs.fontawesome.FontAwesomeIcon;
 
 import cs211.project.services.FXComponentLoader;
 
-public class HelloApplication extends Application {
+public class BVent extends Application {
     private static final String NAME = "BVent";
     private static final Text ICON = GlyphsDude.createIcon(FontAwesomeIcon.BOOK);
 

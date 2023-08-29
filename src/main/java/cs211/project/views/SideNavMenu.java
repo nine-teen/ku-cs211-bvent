@@ -4,7 +4,7 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 
-import cs211.project.cs211661project.HelloApplication;
+import cs211.project.cs211661project.BVent;
 
 import cs211.project.component.FXView;
 
@@ -22,7 +22,7 @@ public class SideNavMenu extends FXView {
 
         head.getChildren().add(logo);
         logo.getStyleClass().add("logo");
-        logo.getChildren().addAll(HelloApplication.app.LOGO, new Label(HelloApplication.app.NAME));
+        logo.getChildren().addAll(BVent.app.LOGO, new Label(BVent.app.NAME));
 
         root.getChildren().add(body);
         body.setId("sideNavMenu-body");

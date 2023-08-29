@@ -1,6 +1,6 @@
 package cs211.project.controllers;
 
-import cs211.project.cs211661project.HelloApplication;
+import cs211.project.cs211661project.BVent;
 import javafx.scene.layout.VBox;
 
 import de.jensd.fx.glyphs.GlyphsDude;
@@ -8,9 +8,9 @@ import de.jensd.fx.glyphs.fontawesome.FontAwesomeIcon;
 
 import cs211.project.services.FXComponentLoader;
 import cs211.project.component.FXController;
-import cs211.project.views.control.FXNavigator;
-import cs211.project.views.control.FXIconNavigator;
-import cs211.project.views.control.FXDropdownBox;
+import cs211.project.controls.FXNavigator;
+import cs211.project.controls.FXIconNavigator;
+import cs211.project.controls.FXDropdownBox;
 
 public class SideNavMenuController extends FXController {
     @Override
@@ -18,7 +18,7 @@ public class SideNavMenuController extends FXController {
         VBox body = (VBox) root.lookup("#sideNavMenu-body");
         body.getChildren().clear();
 
-        switch (HelloApplication.app.role) {
+        switch (BVent.app.role) {
             case GUEST -> {
                 FXDropdownBox test = new FXDropdownBox(new FXIconNavigator(GlyphsDude.createIcon(FontAwesomeIcon.BOOKMARK), "Test"));
 

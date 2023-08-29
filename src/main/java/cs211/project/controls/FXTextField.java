@@ -1,4 +1,4 @@
-package cs211.project.views.control;
+package cs211.project.controls;
 
 import java.util.regex.Pattern;
 

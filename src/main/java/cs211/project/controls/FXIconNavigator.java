@@ -1,4 +1,4 @@
-package cs211.project.views.control;
+package cs211.project.controls;
 
 import javafx.scene.control.Label;
 import javafx.scene.text.Text;

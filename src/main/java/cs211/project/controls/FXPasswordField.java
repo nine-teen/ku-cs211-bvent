@@ -1,4 +1,4 @@
-package cs211.project.views.control;
+package cs211.project.controls;
 
 import de.jensd.fx.glyphs.GlyphsDude;
 import de.jensd.fx.glyphs.fontawesome.FontAwesomeIcon;

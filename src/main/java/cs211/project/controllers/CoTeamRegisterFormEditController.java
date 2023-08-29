@@ -10,8 +10,8 @@ import de.jensd.fx.glyphs.GlyphsDude;
 import de.jensd.fx.glyphs.fontawesome.FontAwesomeIcon;
 
 import cs211.project.component.FXController;
-import cs211.project.views.control.FXIconNavigator;
-import cs211.project.views.control.FXDropdownBox;
+import cs211.project.controls.FXIconNavigator;
+import cs211.project.controls.FXDropdownBox;
 
 public class CoTeamRegisterFormEditController extends FXController {
     @Override
