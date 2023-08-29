@@ -34,6 +34,23 @@
 
     -app-fxtextfield-bg-color: -background-color;
 
+    /* FXDateCard */
+    -app-fxdatecard-bg-color-default: -primary-color;
+    -app-fxdatecard-bg-color-monday: -yellow;
+    -app-fxdatecard-bg-color-tuesday: -pink;
+    -app-fxdatecard-bg-color-wednesday: -green;
+    -app-fxdatecard-bg-color-thursday: -orange;
+    -app-fxdatecard-bg-color-friday: -blue;
+    -app-fxdatecard-bg-color-saturday: -purple;
+    -app-fxdatecard-bg-color-sunday: -red;
+
+
+    /* FXHistoryCard */
+    -app-fxhistory-bg-color-default: -primary-color;
+    -app-fxhistory-bg-color-done: -green;
+    -app-fxhistory-bg-color-inprocess: -blue;
+    -app-fxhistory-bg-color-notyet: -red;
+
     /* FXDropdownBox */
     -app-fxdropdownbox-text-fill-onfocus: -text-fill;
     -app-fxdropdownbox-bg-color-onfocus: -primary-color;
