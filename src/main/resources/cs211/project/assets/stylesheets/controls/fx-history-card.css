@@ -1,13 +1,13 @@
 .fx-history-card {
-    -fx-background-color:-background-color;
+    -fx-background-color:-bg-color;
     -fx-background-radius: 4;
 }
 .fx-history-card.done  {
-    -fx-background-color: -app-fxhistory-bg-color-done
+    -fx-background-color: -red;
 }
 .fx-history-card.in-progress {
-    -fx-background-color: -app-fxhistory-bg-color-inprocess
+    -fx-background-color: -green;
 }
 .fx-history-card.not-yet{
-    -fx-background-color: -app-fxhistory-bg-color-notyet
+    -fx-background-color: -blue;
 }
