@@ -1,61 +1,42 @@
 .fx-text-field {
-    -fx-spacing: 5px;
+    -fx-background-color: -bg-color;
 }
 
-.fx-text-field .stack-pane {
-    -fx-min-height: 50px;
-    -fx-pref-height: 50px;
-    -fx-max-height: 50px;
+.fx-text-field .text-field-stack {
+    -fx-border-width: 1;
+    -fx-border-radius: 4;
+    -fx-border-color: -light-gray;
 
-    -fx-border-width: 1px;
-    -fx-border-color: -app-fxtextfield-border-color;
-    -fx-border-radius: 4px;
+    -fx-padding: 15 20;
+}
+.fx-text-field.focused .text-field-stack {
+    -fx-border-width: 2;
+    -fx-border-color: -primary;
+}
+.fx-text-field.success .text-field-stack {
+    -fx-border-color: -success !important;
+}
+.fx-text-field.danger .text-field-stack {
+    -fx-border-color: -danger !important;
+}
 
+.fx-text-field .label {
+    -fx-text-fill: -text-fill;
+    -fx-background-color: -bg-color;
+
+    -fx-padding: 0 5;
+}
+
+.fx-text-field .text-field {
     -fx-background-color: transparent;
-    -fx-background-radius: 4px;
 
-    -fx-alignment: center-left;
-
-    -fx-padding: 0 10px;
-}
-.fx-text-field.focus .stack-pane {
-    -fx-border-width: 2px;
-    -fx-border-color: -app-fxtextfield-border-color-onfocus;
-}
-.fx-text-field.success .stack-pane {
-    -fx-border-color: -app-success !important;
-}
-.fx-text-field.danger .stack-pane {
-    -fx-border-color: -app-danger !important;
+    -fx-padding: 0;
 }
 
-.fx-text-field .stack-pane .body {
-    -fx-alignment: center-left;
-}
-
-.fx-text-field .stack-pane .text-field {
-    -fx-background-color: transparent;
-}
-
-.fx-text-field .stack-pane .label {
-    -fx-background-color: -app-fxtextfield-bg-color;
-
-    -fx-padding: 0 5px;
-
-    -fx-cursor: text;
-}
-.fx-text-field.focus .stack-pane .label {
-    -fx-text-fill: -app-fxtextfield-text-fill-onfocus;
-}
-.fx-text-field.success .stack-pane .label {
-    -fx-text-fill: -app-success !important;
-}
-.fx-text-field.danger .stack-pane .label {
-    -fx-text-fill: -app-danger !important;
-}
-
-.fx-text-field .error {
-    -fx-font-size: .7em;
+.fx-text-field .error-label {
+    -fx-font-size: .8em;
     -fx-font-weight: bold;
-    -fx-text-fill: -app-danger;
+    -fx-text-fill: -red;
+
+    -fx-padding: 0 5;
 }
