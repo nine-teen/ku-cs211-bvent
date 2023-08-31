@@ -42,10 +42,10 @@ public class Login extends FXView {
         //textField
 
         FXTextField usernameField = new FXTextField("Username");
-        usernameField.getRoot().setId("usernameField");
+        usernameField.setId("usernameField");
 
         FXPasswordField passwordField = new FXPasswordField("Password");
-        passwordField.getRoot().setId("passwordField");
+        passwordField.setId("passwordField");
 
 
         //label
@@ -87,8 +87,8 @@ public class Login extends FXView {
         checkBox.setId("checkBox");
 
 
-        textFieldBar.getChildren().add(usernameField.getRoot());
-        textFieldBar.getChildren().add(passwordField.getRoot());
+        textFieldBar.getChildren().add(usernameField);
+        textFieldBar.getChildren().add(passwordField);
 
         checkBar.getChildren().add(checkBox);
         checkBar.getChildren().add(agreeText);

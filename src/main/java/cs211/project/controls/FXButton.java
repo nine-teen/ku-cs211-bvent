@@ -4,10 +4,10 @@ import javafx.scene.Node;
 import javafx.scene.control.Button;
 
 public class FXButton extends Button implements StateTransformable {
-    private State state;
+    private State state = State.DEFAULT;
 
     {
-        this.getStyleClass().add("fx-button");
+        getStyleClass().add("fx-button");
     }
 
     public FXButton() {
@@ -38,13 +38,10 @@ public class FXButton extends Button implements StateTransformable {
 
     @Override
     public void setState(State state) {
-        this.state = state;
+        getStyleClass().remove(this.state.getStyleClass());
+        getStyleClass().add(state.getStyleClass());
 
-        switch (state) {
-            case SUCCESS -> this.getStyleClass().add("success");
-            case WARNING -> this.getStyleClass().add("warning");
-            case DANGER -> this.getStyleClass().add("danger");
-        }
+        this.state = state;
     }
 
     @Override
