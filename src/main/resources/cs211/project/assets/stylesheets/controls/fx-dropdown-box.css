@@ -2,11 +2,11 @@
     -fx-background-color: transparent;
 }
 .dropdown-box.focus > .head {
-    -fx-background-color: -app-fxdropdownbox-bg-color-onfocus !important;
+    -fx-background-color: -primary !important;
 }
 .dropdown-box.focus > .head * {
-    -fx-fill: -app-fxdropdownbox-text-fill-onfocus !important;
-    -fx-text-fill: -app-fxdropdownbox-text-fill-onfocus !important;
+    -fx-fill: -white !important;
+    -fx-text-fill: -white !important;
     -fx-font-weight: bold;
 }
 

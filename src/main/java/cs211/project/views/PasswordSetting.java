@@ -80,8 +80,8 @@ public class PasswordSetting extends FXView {
         );
 
         FXPasswordField passwordField = new FXPasswordField(labelText);
-        passwordField.getRoot().getStyleClass().add("textFieldPane");
-        passwordGrid.add(passwordField.getRoot(), 0, 0);
+        passwordField.getStyleClass().add("textFieldPane");
+        passwordGrid.add(passwordField, 0, 0);
 
         return passwordGrid;
     }

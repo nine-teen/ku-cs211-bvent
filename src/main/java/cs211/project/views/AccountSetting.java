@@ -2,6 +2,7 @@ package cs211.project.views;
 
 import cs211.project.component.FXView;
 import cs211.project.controls.FXButton;
+import cs211.project.controls.StateTransformable;
 import javafx.geometry.HPos;
 import javafx.geometry.Pos;
 import cs211.project.controls.FXTextField;
@@ -50,15 +51,15 @@ public class AccountSetting extends FXView {
 
     private HBox createSaveHBox() {
         HBox saveHbox = new HBox();
-        FXButton saveButton = new FXButton("SAVE", FXButton.State.DEFAULT);
-        saveHbox.getChildren().add(saveButton.getRoot());
+        FXButton saveButton = new FXButton("SAVE");
+        saveHbox.getChildren().add(saveButton);
         return saveHbox;
     }
 
     private HBox createAccountDeleteHBox() {
         HBox accoutDeleteHbox = new HBox();
-        FXButton accoutDeleteButton = new FXButton("ACCOUNT DELETE", FXButton.State.DANGER);
-        accoutDeleteHbox.getChildren().add(accoutDeleteButton.getRoot());
+        FXButton accoutDeleteButton = new FXButton("ACCOUNT DELETE", StateTransformable.State.DANGER);
+        accoutDeleteHbox.getChildren().add(accoutDeleteButton);
         accoutDeleteHbox.setPadding(new Insets(10, 0, 0, 0));
         accoutDeleteHbox.setAlignment(Pos.TOP_RIGHT);
         return accoutDeleteHbox;
@@ -94,10 +95,10 @@ public class AccountSetting extends FXView {
         accountInfoGrid.getColumnConstraints().addAll(colAccountInfo1, colAccountInfo2, colAccountInfo3);
 
         FXTextField displayNameField = new FXTextField("Display Name");
-        displayNameField.getRoot().setId("displayNameTextField");
+        displayNameField.setId("displayNameTextField");
 
-        FXButton editButton = new FXButton("EDIT", FXButton.State.DEFAULT);
-        editButton.getRoot().setId("editButton");
+        FXButton editButton = new FXButton("EDIT");
+        editButton.setId("editButton");
 
         Pane iconPane = new Pane();
         iconPane.setPrefSize(110,110);
@@ -105,9 +106,9 @@ public class AccountSetting extends FXView {
         iconPane.setMaxSize(Region.USE_PREF_SIZE,Region.USE_PREF_SIZE);
         iconPane.setId("icon");
 
-        accountInfoGrid.add(displayNameField.getRoot(), 0, 0);
-        GridPane.setValignment(displayNameField.getRoot(), VPos.CENTER);
-        accountInfoGrid.add(editButton.getRoot(), 1, 0);
+        accountInfoGrid.add(displayNameField, 0, 0);
+        GridPane.setValignment(displayNameField, VPos.CENTER);
+        accountInfoGrid.add(editButton, 1, 0);
         accountInfoGrid.add(iconPane, 2, 0);
 
         return accountInfoGrid;
@@ -132,18 +133,18 @@ public class AccountSetting extends FXView {
         personalGrid.getColumnConstraints().addAll(personalCol1, personalCol2);
 
         FXTextField firstNameField = new FXTextField("First Name","\\w+","Alphabet Only");
-        firstNameField.getRoot().getStyleClass().add("textFieldPane");
+        firstNameField.getStyleClass().add("textFieldPane");
         FXTextField lastNameField = new FXTextField("Last Name","\\w+","Alphabet Only");
-        lastNameField.getRoot().getStyleClass().add("textFieldPane");
+        lastNameField.getStyleClass().add("textFieldPane");
         FXTextField ageField = new FXTextField("Age","0\\d{2}","Number Only");
-        ageField.getRoot().getStyleClass().add("textFieldPane");
+        ageField.getStyleClass().add("textFieldPane");
         FXTextField phoneNumberField = new FXTextField("Phone Number","0\\d{9}","Number Only");
-        phoneNumberField.getRoot().getStyleClass().add("textFieldPane");
+        phoneNumberField.getStyleClass().add("textFieldPane");
 
-        personalGrid.add(firstNameField.getRoot(), 0, 0);
-        personalGrid.add(lastNameField.getRoot(), 1, 0);
-        personalGrid.add(ageField.getRoot(), 0, 1);
-        personalGrid.add(phoneNumberField.getRoot(), 1, 1);
+        personalGrid.add(firstNameField, 0, 0);
+        personalGrid.add(lastNameField, 1, 0);
+        personalGrid.add(ageField, 0, 1);
+        personalGrid.add(phoneNumberField, 1, 1);
 
         return personalGrid;
     }

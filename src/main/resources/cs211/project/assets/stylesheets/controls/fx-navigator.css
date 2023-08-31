@@ -4,9 +4,8 @@
     -fx-padding: 15px 20px;
 }
 .fx-navigator:hover {
-    -fx-background-color: -app-fxnavigator-bg-color-onhover !important;
 }
 .fx-navigator:hover > * {
-    -fx-text-fill: -app-fxnavigator-text-fill-onhover !important;
+    -fx-text-fill: -primary !important;
     -fx-font-weight: bold;
 }

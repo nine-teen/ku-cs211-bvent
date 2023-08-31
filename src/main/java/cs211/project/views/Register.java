@@ -49,41 +49,41 @@ public class Register extends FXView {
         //textField
 
         FXTextField firstNameTextField = new FXTextField("First name");
-        firstNameTextField.getRoot().setId("firstNameTextField");
+        firstNameTextField.setId("firstNameTextField");
 
 
         FXTextField lastNameTextField = new FXTextField("Last name");
-        lastNameTextField.getRoot().setId("lastNameTextField");
+        lastNameTextField.setId("lastNameTextField");
 
         FXTextField usernameTextField = new FXTextField("Username");
-        usernameTextField.getRoot().setId("usernameTextField");
+        usernameTextField.setId("usernameTextField");
 
         FXPasswordField passwordField = new FXPasswordField("password");
-        passwordField.getRoot().setId("passwordField");
+        passwordField.setId("passwordField");
 
         FXPasswordField passwordConfirmField = new FXPasswordField("Confirm password");
-        passwordConfirmField.getRoot().setId("passwordConfirmField");
+        passwordConfirmField.setId("passwordConfirmField");
 
 
         //Button
 
         FXButton registerButton = new FXButton("Register", FXButton.State.DEFAULT);
-        registerButton.getRoot().setId("registerButton");
+        registerButton.setId("registerButton");
 
         //add to nameBar
 
-        nameBar.getChildren().add(firstNameTextField.getRoot());
-        nameBar.getChildren().add(lastNameTextField.getRoot());
+        nameBar.getChildren().add(firstNameTextField);
+        nameBar.getChildren().add(lastNameTextField);
 
         //add to textFieldBar
 
         textFieldBar.getChildren().add(registerText);
         textFieldBar.getChildren().add(announceText);
         textFieldBar.getChildren().add(nameBar);
-        textFieldBar.getChildren().add(usernameTextField.getRoot());
-        textFieldBar.getChildren().add(passwordField.getRoot());
-        textFieldBar.getChildren().add(passwordConfirmField.getRoot());
-        textFieldBar.getChildren().add(registerButton.getRoot());
+        textFieldBar.getChildren().add(usernameTextField);
+        textFieldBar.getChildren().add(passwordField);
+        textFieldBar.getChildren().add(passwordConfirmField);
+        textFieldBar.getChildren().add(registerButton);
 
         //add to leftBar
         leftBar.getChildren().add(textFieldBar);

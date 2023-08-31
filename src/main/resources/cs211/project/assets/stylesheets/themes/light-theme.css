@@ -1,8 +1,7 @@
-* {
-    -primary-color: #00ADB5;
+.root {
+    -primary:       -blue;
 
-    -text-fill: #393E46;
-    -background-color: #ffffff;
-    -foreground-color: #f1f1f1;
-    -background-color-onhover: #deefef;
+    -text-fill:     -black;
+    -bg-color:      -white;
+    -fg-color:      -light-gray;
 }

@@ -1,4 +1,4 @@
 .fx-card {
-    -fx-background-color:-background-color;
+    -fx-background-color:-bg-color;
     -fx-background-radius: 4;
 }

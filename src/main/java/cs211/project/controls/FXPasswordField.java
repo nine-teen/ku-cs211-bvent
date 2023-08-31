@@ -2,75 +2,80 @@ package cs211.project.controls;
 
 import de.jensd.fx.glyphs.GlyphsDude;
 import de.jensd.fx.glyphs.fontawesome.FontAwesomeIcon;
-import javafx.scene.control.PasswordField;
-import javafx.scene.layout.HBox;
-import javafx.scene.layout.Priority;
+
+import javafx.geometry.HPos;
+
 import javafx.scene.text.Text;
+import javafx.scene.control.PasswordField;
+import javafx.scene.layout.GridPane;
 
 public final class FXPasswordField extends FXTextField {
-    public enum State { SHOW, HIDE }
+    private final Text EYE = GlyphsDude.createIcon(FontAwesomeIcon.EYE);
+    private final Text EYE_SLASH = GlyphsDude.createIcon(FontAwesomeIcon.EYE_SLASH);
 
-    private final Text eye = GlyphsDude.createIcon(FontAwesomeIcon.EYE);
-    private final Text eyeSlash = GlyphsDude.createIcon(FontAwesomeIcon.EYE_SLASH);
-
-    private final HBox icon = new HBox();
+    private boolean showed = false;
     private final PasswordField passwordField = new PasswordField();
 
-    private State state = State.SHOW;
+    {
+        getStyleClass().add("fx-password-field");
+
+        GridPane.setHalignment(EYE, HPos.CENTER);
+        GridPane.setHalignment(EYE_SLASH, HPos.CENTER);
+
+        FXTextField.sync(textField, passwordField);
+
+        passwordField.focusedProperty().addListener(textFieldFocusPropListener);
+        passwordField.textProperty().addListener(textFieldTextPropListener);
+
+        EYE.setOnMouseClicked(mouseEvent -> hide());
+        EYE_SLASH.setOnMouseClicked(mouseEvent -> show());
+    }
 
     public FXPasswordField() {
         this("");
     }
 
-    public FXPasswordField(String text) {
-        this(text, FXPasswordField.State.HIDE);
+    public FXPasswordField(String label) {
+        this(label, false);
     }
 
-    public FXPasswordField(String text, State state) {
-        super(text);
-        FXTextField.sync(textField, passwordField);
-
-        root.getStyleClass().add("fx-password-field");
-
-        passwordField.focusedProperty().addListener(((observableValue, aBoolean, t1) -> {
-            if (t1) setState(FXTextField.State.FOCUSED);
-            else setState(FXTextField.State.UNFOCUSED);
-        }));
-
-        body.getChildren().add(icon);
-        HBox.setHgrow(passwordField, Priority.SOMETIMES);
-        icon.getStyleClass().add("icon");
-        icon.getChildren().add(eye);
-
-        eye.setOnMouseClicked(mouseEvent -> setState(State.HIDE));
-        eyeSlash.setOnMouseClicked(mouseEvent -> setState(State.SHOW));
-
-        setState(state);
+    public FXPasswordField(String label, boolean showed) {
+        super(label);
+        setShowed(showed);
     }
 
-    public void setState(State state) {
-        if (this.state != state) {
-            this.state = state;
+    public void show() {
+        setShowed(true);
+    }
 
-            icon.getChildren().clear();
-            switch (state) {
-                case SHOW -> {
-                    body.getChildren().remove(passwordField);
-                    body.getChildren().add(0, textField);
-                    icon.getChildren().add(eye);
+    public void hide() {
+        setShowed(false);
+    }
 
-                    textField.requestFocus();
-                    label.setOnMouseClicked(mouseEvent -> textField.requestFocus());
-                }
-                case HIDE -> {
-                    body.getChildren().remove(textField);
-                    body.getChildren().add(0, passwordField);
-                    icon.getChildren().add(eyeSlash);
+    @Override
+    public void requestFocus() {
+        if (showed) textField.requestFocus();
+        else passwordField.requestFocus();
+    }
 
-                    passwordField.requestFocus();
-                    label.setOnMouseClicked(mouseEvent -> passwordField.requestFocus());
-                }
-            }
+    private void setShowed(boolean showed) {
+        this.showed = showed;
+
+        textFieldGrid.getChildren().clear();
+        if (showed) {
+            textFieldGrid.add(textField, 0, 0);
+            textFieldGrid.add(EYE, 1, 0);
+        } else {
+            textFieldGrid.add(passwordField, 0, 0);
+            textFieldGrid.add(EYE_SLASH, 1, 0);
         }
+    }
+
+    public boolean isShowed() {
+        return showed;
+    }
+
+    public PasswordField getPasswordField() {
+        return passwordField;
     }
 }

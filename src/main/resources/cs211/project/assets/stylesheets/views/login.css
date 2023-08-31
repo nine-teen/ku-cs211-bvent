@@ -1,9 +1,9 @@
 #login{
-    -fx-background-color: linear-gradient(-app-bg-color,-app-cons-bg-color-fade);
+    -fx-background-color: linear-gradient(-bg-color,-primary);
 }
 
 #login #leftBar{
-    -fx-background-color: -app-cons-bg-color;
+    -fx-background-color: -bg-color;
     -fx-pref-width: 500px;
     -fx-min-width: 500px;
     -fx-max-width: 500px;
@@ -21,19 +21,19 @@
 #login #appName{
     -fx-font-size: 2.6em;
     -fx-font-weight: bold;
-    -fx-text-fill: -app-text-fill-header;
+    -fx-text-fill: -primary;
 
 }
 
 #login #welcomeText{
     -fx-font-size: 2em;
-    -fx-text-fill: -app-text-fill-login;
+    -fx-text-fill: -text-fill;
 }
 
 #login #signInText{
     -fx-font-size: 1.5em;
     -fx-padding:  0px 0px 20px 0px;
-    -fx-text-fill: -app-text-fill-login;
+    -fx-text-fill: -text-fill;
 }
 
 #login #signInButton{
@@ -60,15 +60,15 @@
 }
 
 #login #signUpText{
-    -fx-text-fill: -app-text-fill-login;
+    -fx-text-fill: -text-fill;
 }
 
 #login #agreeText{
-    -fx-text-fill: -app-text-fill-login;
+    -fx-text-fill: -text-fill;
 }
 
-#login #signInButton .button{
-    -fx-background-color: linear-gradient(to left ,-app-bg-color,-app-cons-bg-color-fade);
+#login #signInButton {
+    -fx-background-color: linear-gradient(to left ,-bg-color,-primary);
 
     -fx-pref-width: 250px;
     -fx-min-width: 250px;
@@ -77,7 +77,7 @@
 }
 
 #login #signUp{
-    -fx-text-fill: -app-text-fill-header;
+    -fx-text-fill: -primary;
 }
 
 #login #signUpBar{
@@ -90,7 +90,7 @@
 }
 
 #login #logoBox *{
-    -fx-fill: -app-text-fill;
+    -fx-fill: -text-fill;
     -fx-font-size: 3em;
     -fx-font-weight: bold;
 

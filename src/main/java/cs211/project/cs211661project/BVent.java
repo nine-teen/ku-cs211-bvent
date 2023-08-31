@@ -39,7 +39,7 @@ public class BVent extends Application {
         FXComponentLoader.StylesheetLoader.load("fx-history-card");
 
         FXComponentLoader.set("sideNavMenu", FXComponentLoader.RootLayout.LEFT);
-        FXComponentLoader.set("coTeamRegisterFormEdit", FXComponentLoader.RootLayout.CENTER);
+        FXComponentLoader.set("test", FXComponentLoader.RootLayout.CENTER);
         FXComponentLoader.load();
     }
 
@@ -53,23 +53,23 @@ public class BVent extends Application {
 //        FXComponentLoader.StylesheetLoader.add("dark-theme", STYLESHEET_PATH+"themes/dark-theme.css");
         FXComponentLoader.StylesheetLoader.add("light-theme", STYLESHEET_PATH+"themes/light-theme.css");
         FXComponentLoader.StylesheetLoader.add("app-var-conf", STYLESHEET_PATH+"app-var-conf.css");
-        FXComponentLoader.StylesheetLoader.add("fx-button", STYLESHEET_PATH+"control/fx-button.css");
-        FXComponentLoader.StylesheetLoader.add("fx-text-field", STYLESHEET_PATH+"control/fx-text-field.css");
-        FXComponentLoader.StylesheetLoader.add("fx-password-field", STYLESHEET_PATH+"control/fx-password-field.css");
-        FXComponentLoader.StylesheetLoader.add("fx-navigator", STYLESHEET_PATH+"control/fx-navigator.css");
-        FXComponentLoader.StylesheetLoader.add("fx-icon-navigator", STYLESHEET_PATH+"control/fx-icon-navigator.css");
-        FXComponentLoader.StylesheetLoader.add("fx-dropdown-box", STYLESHEET_PATH+"control/fx-dropdown-box.css");
-        FXComponentLoader.StylesheetLoader.add("fx-card", STYLESHEET_PATH+"control/fx-card.css");
-        FXComponentLoader.StylesheetLoader.add("fx-date-card", STYLESHEET_PATH+"control/fx-date-card.css");
-        FXComponentLoader.StylesheetLoader.add("fx-history-card", STYLESHEET_PATH+"control/fx-history-card.css");
-        FXComponentLoader.StylesheetLoader.add("side-nav-menu", STYLESHEET_PATH+"side-nav-menu.css");
-        FXComponentLoader.StylesheetLoader.add("login", STYLESHEET_PATH+"login.css");
-        FXComponentLoader.StylesheetLoader.add("register", STYLESHEET_PATH+"register.css");
-        FXComponentLoader.StylesheetLoader.add("account-setting", STYLESHEET_PATH+"account-setting.css");
-        FXComponentLoader.StylesheetLoader.add("password-setting", STYLESHEET_PATH+"password-setting.css");
-        FXComponentLoader.StylesheetLoader.add("event", STYLESHEET_PATH+"event.css");
-        FXComponentLoader.StylesheetLoader.add("co-team-register-form-edit", STYLESHEET_PATH+"co-team-register-form-edit.css");
-        FXComponentLoader.StylesheetLoader.add("history", STYLESHEET_PATH+"history.css");
+        FXComponentLoader.StylesheetLoader.add("fx-button", STYLESHEET_PATH+"controls/fx-button.css");
+        FXComponentLoader.StylesheetLoader.add("fx-text-field", STYLESHEET_PATH+"controls/fx-text-field.css");
+        FXComponentLoader.StylesheetLoader.add("fx-password-field", STYLESHEET_PATH+"controls/fx-password-field.css");
+        FXComponentLoader.StylesheetLoader.add("fx-navigator", STYLESHEET_PATH+"controls/fx-navigator.css");
+        FXComponentLoader.StylesheetLoader.add("fx-icon-navigator", STYLESHEET_PATH+"controls/fx-icon-navigator.css");
+        FXComponentLoader.StylesheetLoader.add("fx-dropdown-box", STYLESHEET_PATH+"controls/fx-dropdown-box.css");
+        FXComponentLoader.StylesheetLoader.add("fx-card", STYLESHEET_PATH+"controls/fx-card.css");
+        FXComponentLoader.StylesheetLoader.add("fx-date-card", STYLESHEET_PATH+"controls/fx-date-card.css");
+        FXComponentLoader.StylesheetLoader.add("fx-history-card", STYLESHEET_PATH+"controls/fx-history-card.css");
+        FXComponentLoader.StylesheetLoader.add("side-nav-menu", STYLESHEET_PATH+"views/side-nav-menu.css");
+        FXComponentLoader.StylesheetLoader.add("login", STYLESHEET_PATH+"views/login.css");
+        FXComponentLoader.StylesheetLoader.add("register", STYLESHEET_PATH+"views/register.css");
+        FXComponentLoader.StylesheetLoader.add("account-setting", STYLESHEET_PATH+"views/account-setting.css");
+        FXComponentLoader.StylesheetLoader.add("password-setting", STYLESHEET_PATH+"views/password-setting.css");
+        FXComponentLoader.StylesheetLoader.add("event", STYLESHEET_PATH+"views/event.css");
+        FXComponentLoader.StylesheetLoader.add("co-team-register-form-edit", STYLESHEET_PATH+"views/co-team-register-form-edit.css");
+        FXComponentLoader.StylesheetLoader.add("history", STYLESHEET_PATH+"views/history.css");
 
         FXComponentLoader.add("sideNavMenu", VIEW_PATH+"SideNavMenu", CONTROLLER_PATH+"SideNavMenuController", new ArrayList<>() {{ add("side-nav-menu"); }});
         FXComponentLoader.add("accountSetting", VIEW_PATH+"AccountSetting",new ArrayList<>() {{ add("account-setting");}});
@@ -79,6 +79,8 @@ public class BVent extends Application {
         FXComponentLoader.add("event", VIEW_PATH+"Event", new ArrayList<>() {{ add("event");}});
         FXComponentLoader.add("coTeamRegisterFormEdit", VIEW_PATH+"CoTeamRegisterFormEdit", CONTROLLER_PATH+"CoTeamRegisterFormEditController", new ArrayList<>() {{ add("co-team-register-form-edit"); }});
         FXComponentLoader.add("history", VIEW_PATH+"History", new ArrayList<>() {{ add("history");}});
+
+        FXComponentLoader.add("test", VIEW_PATH+"Test");
     }
 
     public static void main(String[] args) {
