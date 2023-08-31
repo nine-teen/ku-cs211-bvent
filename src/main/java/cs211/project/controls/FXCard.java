@@ -18,6 +18,8 @@ public class FXCard extends FXView {
     protected VBox body = new VBox();
     protected final Timeline scaleDownTimeline = new Timeline();
     protected final Timeline scaleUpTimeline = new Timeline();
+
+    public FXCard() {}
     
     public FXCard(VBox body) {
         this(body,false);
@@ -86,6 +88,13 @@ public class FXCard extends FXView {
 
         root.addEventFilter(MouseEvent.MOUSE_PRESSED, mousePressedHandler);
         root.addEventFilter(MouseEvent.MOUSE_RELEASED, mouseReleasedHandler);
+    }
+
+    public void setBody(VBox vbox){
+        this.body = vbox;
+        vbox.getStyleClass().add("body");
+        stackPane.getChildren().clear();
+        stackPane.getChildren().add(vbox);
     }
 
 }
