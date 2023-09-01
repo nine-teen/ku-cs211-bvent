@@ -21,7 +21,7 @@ public class FXCard extends FXView {
     protected Pane body;
     public FXCard() {}
     
-    public FXCard(VBox body) {
+    public FXCard(Pane body) {
         this(body,false);
     }
 
