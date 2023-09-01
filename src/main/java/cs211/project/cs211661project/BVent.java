@@ -39,7 +39,7 @@ public class BVent extends Application {
         FXComponentLoader.StylesheetLoader.load("fx-history-card");
 
         FXComponentLoader.set("sideNavMenu", FXComponentLoader.RootLayout.LEFT);
-        FXComponentLoader.set("test", FXComponentLoader.RootLayout.CENTER);
+        FXComponentLoader.set("eventManager", FXComponentLoader.RootLayout.CENTER);
         FXComponentLoader.load();
     }
 
@@ -70,6 +70,7 @@ public class BVent extends Application {
         FXComponentLoader.StylesheetLoader.add("event", STYLESHEET_PATH+"views/event.css");
         FXComponentLoader.StylesheetLoader.add("co-team-register-form-edit", STYLESHEET_PATH+"views/co-team-register-form-edit.css");
         FXComponentLoader.StylesheetLoader.add("history", STYLESHEET_PATH+"views/history.css");
+        FXComponentLoader.StylesheetLoader.add("event-manager", STYLESHEET_PATH+"views/event-manager.css");
 
         FXComponentLoader.add("sideNavMenu", VIEW_PATH+"SideNavMenu", CONTROLLER_PATH+"SideNavMenuController", new ArrayList<>() {{ add("side-nav-menu"); }});
         FXComponentLoader.add("accountSetting", VIEW_PATH+"AccountSetting",new ArrayList<>() {{ add("account-setting");}});
@@ -79,7 +80,7 @@ public class BVent extends Application {
         FXComponentLoader.add("event", VIEW_PATH+"Event", new ArrayList<>() {{ add("event");}});
         FXComponentLoader.add("coTeamRegisterFormEdit", VIEW_PATH+"CoTeamRegisterFormEdit", CONTROLLER_PATH+"CoTeamRegisterFormEditController", new ArrayList<>() {{ add("co-team-register-form-edit"); }});
         FXComponentLoader.add("history", VIEW_PATH+"History", new ArrayList<>() {{ add("history");}});
-
+        FXComponentLoader.add("eventManager", VIEW_PATH+"EventManager", CONTROLLER_PATH+"EventManagerController", new ArrayList<>() {{ add("event-manager"); }});
         FXComponentLoader.add("test", VIEW_PATH+"Test");
     }
 

@@ -71,17 +71,17 @@ public class EventManager extends FXView {
         //Button
 
         FXButton addButton = new FXButton("Add", FXButton.State.DEFAULT);
-        addButton.getRoot().setId("add-button");
+        addButton.setId("add-button");
 
 
 
         //TextField
 
         FXTextField actNameTextField = new FXTextField("Activity name");
-        actNameTextField.getRoot().setId("act-name-text-field");
+        actNameTextField.setId("act-name-text-field");
 
-        addBar.getChildren().add(actNameTextField.getRoot());
-        addBar.getChildren().add(addButton.getRoot());
+        addBar.getChildren().add(actNameTextField);
+        addBar.getChildren().add(addButton);
 
         actDragBar.getChildren().add(scrollPane_actDrag);
         actDragBar.getChildren().add(addBar);
@@ -153,16 +153,16 @@ public class EventManager extends FXView {
 
         //add
 
-        editEventNameBar.getChildren().add(eventNameTextField.getRoot());
-        editEventNameBar.getChildren().add(editEventNameButton.getRoot());
+        editEventNameBar.getChildren().add(eventNameTextField);
+        editEventNameBar.getChildren().add(editEventNameButton);
 
         editEventDateBar.getChildren().add(dateIcon);
-        editEventDateBar.getChildren().add(eventDateTextField.getRoot());
-        editEventDateBar.getChildren().add(editDateButton.getRoot());
+        editEventDateBar.getChildren().add(eventDateTextField);
+        editEventDateBar.getChildren().add(editDateButton);
 
         editEventLocationBar.getChildren().add(locationIcon);
-        editEventLocationBar.getChildren().add(eventLocationTextField.getRoot());
-        editEventLocationBar.getChildren().add(editLocationButton.getRoot());
+        editEventLocationBar.getChildren().add(eventLocationTextField);
+        editEventLocationBar.getChildren().add(editLocationButton);
 
 
         editNameEventVBox.getChildren().add(headEditName);
