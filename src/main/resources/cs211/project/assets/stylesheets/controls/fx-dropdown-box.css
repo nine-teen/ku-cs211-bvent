@@ -1,0 +1,18 @@
+.dropdown-box {
+    -fx-background-color: transparent;
+}
+.dropdown-box.focus > .head {
+    -fx-background-color: -primary !important;
+}
+.dropdown-box.focus > .head * {
+    -fx-fill: -white !important;
+    -fx-text-fill: -white !important;
+    -fx-font-weight: bold;
+}
+
+.dropdown-box .body {
+    -fx-padding: 0 0 0 40px;
+}
+.dropdown-box .body > * {
+    -fx-font-size: .9em;
+}

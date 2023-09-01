@@ -1,0 +1,185 @@
+#event-manager{
+    -fx-spacing: 100px;
+}
+
+
+#event-manager #target.receive {
+    -fx-background-color: -app-target-drag-over;
+}
+
+#event-manager #target.receive .label {
+    -fx-alignment: center;
+}
+
+#event-manager #target.exited {
+    -fx-background-color: white;
+}
+
+#event-manager #source{
+    -fx-spacing: 5px;
+    -fx-alignment: top-center;
+    -fx-pref-width: 260px;
+    -fx-max-width: 260px;
+    -fx-min-height: 239px;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+    -fx-background-color: -app-cons-bg-color;
+}
+
+#event-manager #actDragBar{
+    -fx-spacing: 5px;
+    -fx-alignment: top-center;
+    -fx-pref-width: 260px;
+    -fx-max-width: 260px;
+    -fx-min-height: 280px;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+    -fx-background-color: -app-bg-color;
+}
+
+
+#event-manager #actDragBar #head{
+    -fx-font-size: 1.5em;
+    -fx-font-weight: bold;
+
+}
+
+#event-manager #target{
+    -fx-spacing: 5px;
+    -fx-alignment: top-center;
+    -fx-pref-width: 260px;
+    -fx-max-width: 260px;
+    -fx-min-height: 269px;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+    -fx-background-color: -app-cons-bg-color;
+}
+
+#event-manager #source #head{
+    -fx-font-size: 1.5em;
+    -fx-font-weight: bold;
+}
+
+#event-manager #actDropBar #head_target{
+    -fx-font-size: 1.5em;
+    -fx-font-weight: bold;
+}
+
+#event-manager #actDropBar{
+    -fx-spacing: 5px;
+    -fx-alignment: top-center;
+    -fx-pref-width: 260px;
+    -fx-max-width: 260px;
+    -fx-min-height: 280px;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+    -fx-background-color: -app-bg-color;
+
+
+}
+
+#event-manager .buttonID{
+    -fx-alignment: top-center;
+}
+
+#event-manager #activity-manage-bar{
+    -fx-padding: 20px;
+
+    -fx-pref-width: 600px;
+    -fx-min-width: 600px;
+    -fx-max-width: 600px;
+
+    -fx-pref-height: 400px;
+    -fx-min-height: 400px;
+    -fx-max-height: 400px;
+
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+
+    -fx-background-color:-app-manage-act-bar;
+    -fx-spacing: 50px;
+    -fx-alignment: center;
+}
+
+#event-manager #scrollPaneActDrop{
+    -fx-background-color: -app-bg-color;
+    -fx-padding: 10px;
+
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+    -fx-min-height: 290px;
+    -fx-pref-height: 290px;
+    -fx-max-height: 290px;
+}
+
+#event-manager #scrollPaneActDrag{
+    -fx-background-color: -app-bg-color;
+    -fx-padding: 10px;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+    -fx-min-height: 260px;
+    -fx-pref-height: 260px;
+    -fx-max-height: 260px;
+
+}
+
+#event-manager #actDrag{
+    -fx-pref-height: 200px;
+    -fx-min-height: 200px;
+    -fx-max-height: 200px;
+    -fx-padding: 4px;
+}
+
+
+#event-manager #actName .stack-pane{
+    -fx-pref-width: 100px;
+    -fx-min-width: 100px;
+    -fx-max-width: 100px;
+}
+
+#event-manager #addBar{
+    -fx-spacing: 5px;
+}
+
+#event-manager .act-card.detected{
+    -fx-background-color: #676767;
+
+}
+
+#event-manager .act-card.drag-done{
+    -fx-background-color: white;
+}
+
+#event-manager .act-card.detected-deleted{
+    -fx-background-color: red;
+}
+
+
+
+#event-manager #add-button .button{
+    -fx-pref-height: 50px;
+    -fx-min-height: 50px;
+    -fx-max-height: 50px;
+    -fx-padding: 7px;
+}
+
+#event-manager #act-name-text-field{
+    -fx-pref-width: 200px;
+    -fx-min-width: 200px;
+    -fx-max-width: 200px;
+
+
+}
+
+#event-manager #add-button .button .text{
+    -fx-font-size: 0.7em;
+}
+
+
+
+
+
+
+
+
+

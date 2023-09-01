@@ -1,6 +1,7 @@
-* {
-    -app-text-fill: -contrast-background-color;
-    -app-bg-color: -primary-background-color;
+.root {
+    /* State Transformable */
 
-    -app-line-color: -contrast-background-color;
+    -success:   -green;
+    -warning:   -orange;
+    -danger:    -red;
 }

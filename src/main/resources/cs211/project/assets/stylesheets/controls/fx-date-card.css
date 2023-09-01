@@ -1,0 +1,25 @@
+.fx-date-card {
+    -fx-background-color:-bg-color;
+    -fx-background-radius: 4;
+}
+.fx-date-card.monday {
+    -fx-background-color:-yellow;
+}
+.fx-date-card.tuesday {
+    -fx-background-color:-pink;
+}
+.fx-date-card.wednesday {
+    -fx-background-color:-green;
+}
+.fx-date-card.thursday {
+    -fx-background-color:-orange;
+}
+.fx-date-card.friday {
+    -fx-background-color:-blue;
+}
+.fx-date-card.saturday {
+    -fx-background-color:-purple;
+}
+.fx-date-card.sunday{
+    -fx-background-color:-red;
+}

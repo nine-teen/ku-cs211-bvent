@@ -1,0 +1,31 @@
+.fx-button {
+    -fx-text-fill: -white;
+    -fx-background-color: derive(-primary, 25%);
+    -fx-background-radius: 4px;
+
+    -fx-padding: 12px;
+}
+.fx-button:hover {
+    -fx-background-color: -primary;
+}
+
+.fx-button.success {
+    -fx-background-color: derive(-success, 25%);
+}
+.fx-button.success:hover {
+    -fx-background-color: -success !important;
+}
+
+.fx-button.warning {
+    -fx-background-color: derive(-warning, 25%);
+}
+.fx-button.warning:hover {
+    -fx-background-color: -warning !important;
+}
+
+.fx-button.danger {
+    -fx-background-color: derive(-danger, 25%);
+}
+.fx-button.danger:hover {
+    -fx-background-color: -danger !important;
+}

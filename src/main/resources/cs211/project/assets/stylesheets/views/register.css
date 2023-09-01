@@ -1,0 +1,86 @@
+#register{
+    -fx-background-color: linear-gradient(-bg-color,-primary);
+}
+
+#register #leftBar{
+    -fx-background-color: -bg-color;
+    -fx-pref-width: 500px;
+    -fx-min-width: 500px;
+    -fx-max-width: 500px;
+    -fx-padding:  40px 100px 70px 70px;
+    -fx-alignment: center;
+}
+
+#register #leftBar{
+    -fx-spacing: 30px;
+}
+
+#register #registerText{
+    -fx-font-size: 2.6em;
+    -fx-font-weight: bold;
+    -fx-text-fill: -primary;
+    -fx-padding: 0px 0px 0px 100px;
+}
+
+#register #announceText{
+    -fx-text-fill: -text-fill;
+    -fx-font-size: 1em;
+    -fx-padding: 0px 0px 0px 70px;
+    -fx-font-weight: bold;
+
+}
+
+#register #firstNameTextField .stack-pane{
+    -fx-min-width: 160px ;
+    -fx-max-width: 160px ;
+    -fx-pref-width: 160px ;
+
+
+}
+
+#register #lastNameTextField .stack-pane{
+    -fx-min-width: 160px ;
+    -fx-max-width: 160px ;
+    -fx-pref-width: 160px ;
+
+
+}
+
+#register #passwordConfirmField .stack-pane{
+    -fx-pref-width: 330px;
+    -fx-min-width: 330px;
+    -fx-max-width: 330px;
+}
+
+#register #passwordField .stack-pane{
+    -fx-pref-width: 330px;
+    -fx-min-width: 330px;
+    -fx-max-width: 330px;
+}
+
+#register #usernameTextField .stack-pane{
+    -fx-pref-width: 330px;
+    -fx-min-width: 330px;
+    -fx-max-width: 330px;
+
+}
+
+#register #registerButton {
+    -fx-background-color: linear-gradient(to left ,-bg-color,-primary);
+
+    -fx-pref-width: 330px;
+    -fx-min-width: 330px;
+    -fx-max-width: 330px;
+}
+
+#register #logoBox * {
+    -fx-fill: -text-fill;
+    -fx-font-size: 3em;
+    -fx-font-weight: bold;
+}
+#register #logoBox{
+    -fx-spacing: 10px;
+    -fx-padding: 250px 350px 250px 370px;
+}
+
+

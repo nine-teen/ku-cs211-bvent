@@ -1,0 +1,10 @@
+.fx-icon-navigator {
+    -fx-spacing: 15px;
+}
+
+.fx-icon-navigator .icon-box {
+    -fx-alignment: center;
+}
+.fx-icon-navigator:hover .icon-box > * {
+    -fx-fill: -primary !important;
+}

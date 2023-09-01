@@ -1,0 +1,98 @@
+#login{
+    -fx-background-color: linear-gradient(-bg-color,-primary);
+}
+
+#login #leftBar{
+    -fx-background-color: -bg-color;
+    -fx-pref-width: 500px;
+    -fx-min-width: 500px;
+    -fx-max-width: 500px;
+    -fx-padding:  60px 100px 70px 100px;
+}
+
+#login #leftBar{
+    -fx-spacing: 20px;
+}
+
+#login #textFieldBar {
+
+}
+
+#login #appName{
+    -fx-font-size: 2.6em;
+    -fx-font-weight: bold;
+    -fx-text-fill: -primary;
+
+}
+
+#login #welcomeText{
+    -fx-font-size: 2em;
+    -fx-text-fill: -text-fill;
+}
+
+#login #signInText{
+    -fx-font-size: 1.5em;
+    -fx-padding:  0px 0px 20px 0px;
+    -fx-text-fill: -text-fill;
+}
+
+#login #signInButton{
+
+}
+
+#login #usernameField .stack-pane {
+    -fx-pref-width: 250px;
+    -fx-min-width: 250px;
+    -fx-max-width: 250px;
+
+}
+
+#login #passwordField .stack-pane {
+    -fx-pref-width: 250px;
+    -fx-min-width: 250px;
+    -fx-max-width: 250px;
+
+}
+
+#login #checkBar {
+    -fx-spacing: 10px;
+    -fx-padding: 0px  0px 50px 0px;
+}
+
+#login #signUpText{
+    -fx-text-fill: -text-fill;
+}
+
+#login #agreeText{
+    -fx-text-fill: -text-fill;
+}
+
+#login #signInButton {
+    -fx-background-color: linear-gradient(to left ,-bg-color,-primary);
+
+    -fx-pref-width: 250px;
+    -fx-min-width: 250px;
+    -fx-max-width: 250px;
+
+}
+
+#login #signUp{
+    -fx-text-fill: -primary;
+}
+
+#login #signUpBar{
+    -fx-spacing: 5px;
+}
+
+#login #logoBox{
+    -fx-spacing: 10px;
+    -fx-padding: 250px 350px 250px 370px;
+}
+
+#login #logoBox *{
+    -fx-fill: -text-fill;
+    -fx-font-size: 3em;
+    -fx-font-weight: bold;
+
+
+}

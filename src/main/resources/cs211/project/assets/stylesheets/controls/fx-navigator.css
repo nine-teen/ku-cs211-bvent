@@ -1,0 +1,11 @@
+.fx-navigator {
+    -fx-alignment: center-left;
+
+    -fx-padding: 15px 20px;
+}
+.fx-navigator:hover {
+}
+.fx-navigator:hover > * {
+    -fx-text-fill: -primary !important;
+    -fx-font-weight: bold;
+}

@@ -1,7 +1,11 @@
 * {
     -primary-color: #00ADB5;
 
+    -text-fill: #ffffff;
     -primary-background-color: #1C2329;
     -secondary-background-color: #393E46;
+
+    -contrast-text-fill: #000000;
     -contrast-background-color: #ffffff;
+    -contrast-background-color-onhover: #deefef;
 }

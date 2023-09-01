@@ -1,5 +1,8 @@
 package cs211.project.services;
 
+import javafx.scene.layout.Pane;
+import javafx.scene.layout.Region;
+import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 import javafx.scene.Scene;
 import javafx.scene.layout.BorderPane;
@@ -18,7 +21,8 @@ public class FXComponentLoader {
     private static final Double WINDOW_WIDTH = 1366D;
     private static final Double WINDOW_HEIGHT = 768D;
     private static final BorderPane rootPane = new BorderPane();
-    private static final Scene scene = new Scene(rootPane);
+    private static final StackPane stackPane = new StackPane(rootPane);
+    private static final Scene scene = new Scene(stackPane);
     private static final AbstractMap<String, Node> fxComponentMap = new HashMap<>();
     private static final AbstractMap<RootLayout, Node> rootLayoutComponentMap = new HashMap<>();
 
@@ -29,7 +33,9 @@ public class FXComponentLoader {
     private static Stage stage;
     private static Object ref;
 
-    public FXComponentLoader() { }
+    public FXComponentLoader() {
+        stackPane.setId("stackPane");
+    }
 
     public static void bind(Object ref, Stage stage) {
         bind(ref, stage, ROOT_DIRECTORY, WINDOW_TITLE, WINDOW_WIDTH, WINDOW_HEIGHT);
@@ -99,18 +105,30 @@ public class FXComponentLoader {
 
         StylesheetLoader.load(node.styleLabels, true);
 
+        node.controller.setRoot(node.view.getRoot());
+        node.controller.initialize();
+
+        scene.getStylesheets().clear();
+        StylesheetLoader.stylesheets.values().forEach(n -> scene.getStylesheets().add(n.style));
+
         rootLayoutComponentMap.put(layout, node);
     }
 
-    public static void load() {
-        for (Node node : rootLayoutComponentMap.values()) {
-            node.controller.setRoot(node.view.getRoot());
-            node.controller.initialize();
+    public static void push(Region region) {
+        Pane filter = new Pane();
+        filter.getStyleClass().add("filter");
+
+        stackPane.getChildren().addAll(filter, region);
+    }
+
+    public static void pop() {
+        if (stackPane.getChildren().size() > 1) {
+            stackPane.getChildren().remove(stackPane.getChildren().size()-1);
+            stackPane.getChildren().remove(stackPane.getChildren().size()-1);
         }
+    }
 
-        scene.getStylesheets().clear();
-        StylesheetLoader.stylesheets.values().forEach(node -> scene.getStylesheets().add(node.style));
-
+    public static void load() {
         stage.setScene(scene);
         stage.setTitle(windowTitle);
         stage.setWidth(windowWidth);
