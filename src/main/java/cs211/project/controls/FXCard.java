@@ -7,6 +7,7 @@ import javafx.event.EventHandler;
 import javafx.geometry.Insets;
 import javafx.scene.input.MouseButton;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.Pane;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
@@ -15,17 +16,16 @@ import javafx.util.Duration;
 public class FXCard extends FXView {
 
     protected final StackPane stackPane = new StackPane();
-    protected VBox body = new VBox();
     protected final Timeline scaleDownTimeline = new Timeline();
     protected final Timeline scaleUpTimeline = new Timeline();
-
+    protected Pane body;
     public FXCard() {}
     
     public FXCard(VBox body) {
         this(body,false);
     }
 
-    public FXCard(VBox body,Boolean clickAnimation) {
+    public FXCard(Pane body,Boolean clickAnimation) {
         this.body = body;
         root.setPadding(new Insets(10));
         root.getStyleClass().add("fx-card");
@@ -90,11 +90,11 @@ public class FXCard extends FXView {
         root.addEventFilter(MouseEvent.MOUSE_RELEASED, mouseReleasedHandler);
     }
 
-    public void setBody(VBox vbox){
-        this.body = vbox;
-        vbox.getStyleClass().add("body");
+    public void setBody(Pane body){
+        this.body = body;
+        body.getStyleClass().add("body");
         stackPane.getChildren().clear();
-        stackPane.getChildren().add(vbox);
+        stackPane.getChildren().add(body);
     }
 
 }
