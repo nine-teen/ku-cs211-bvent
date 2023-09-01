@@ -54,6 +54,10 @@ public class SideNavMenuController extends FXController {
                 coTeamRegisterFormEdit.getRoot().setOnMouseClicked(mouseEvent -> FXComponentLoader.set("coTeamRegisterFormEdit", FXComponentLoader.RootLayout.CENTER));
                 test.add(coTeamRegisterFormEdit.getRoot());
 
+                FXNavigator testView = new FXNavigator("Test");
+                testView.getRoot().setOnMouseClicked(mouseEvent -> FXComponentLoader.set("test", FXComponentLoader.RootLayout.CENTER));
+                test.add(testView.getRoot());
+
                 body.getChildren().add(test.getRoot());
             }
         }
