@@ -1,27 +1,50 @@
 .fx-text-field {
-    -fx-background-color: -bg-color;
+    -fx-background-color: transparent;
+
+    -fx-padding: 15 0 0 0;
+}
+
+.fx-text-field .root-grid {
+    -fx-vgap: 5;
 }
 
 .fx-text-field .text-field-stack {
+    -fx-background-radius: 4;
+    -fx-background-color: -bg-color;
+
     -fx-border-width: 1;
     -fx-border-radius: 4;
     -fx-border-color: -light-gray;
 
-    -fx-padding: 15 20;
+    -fx-padding: 10 20;
 }
+
 .fx-text-field.focused .text-field-stack {
     -fx-border-width: 2;
     -fx-border-color: -primary;
 }
+.fx-text-field.focused .label {
+    -fx-text-fill: -primary;
+    -fx-font-weight: bold;
+}
+
 .fx-text-field.success .text-field-stack {
     -fx-border-color: -success !important;
 }
+.fx-text-field.success .label {
+    -fx-text-fill: -success !important;
+}
+
 .fx-text-field.danger .text-field-stack {
     -fx-border-color: -danger !important;
+}
+.fx-text-field.danger .label {
+    -fx-text-fill: -danger !important;
 }
 
 .fx-text-field .label {
     -fx-text-fill: -text-fill;
+    -fx-background-radius: 4;
     -fx-background-color: -bg-color;
 
     -fx-padding: 0 5;
@@ -33,10 +56,22 @@
     -fx-padding: 0;
 }
 
+.fx-text-field .error-grid {
+    -fx-background-radius: 4;
+    -fx-background-color: -bg-color;
+
+    -fx-padding: 3 7;
+    -fx-hgap: 7;
+}
+
+.fx-text-field .exclamation {
+    -fx-fill: -red;
+}
+
 .fx-text-field .error-label {
-    -fx-font-size: .8em;
+    -fx-font-size: .7em;
     -fx-font-weight: bold;
     -fx-text-fill: -red;
 
-    -fx-padding: 0 5;
+    -fx-padding: 0;
 }

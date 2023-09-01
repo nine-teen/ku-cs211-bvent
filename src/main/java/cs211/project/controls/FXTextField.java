@@ -1,5 +1,8 @@
 package cs211.project.controls;
 
+import de.jensd.fx.glyphs.GlyphsDude;
+import de.jensd.fx.glyphs.fontawesome.FontAwesomeIcon;
+
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -11,6 +14,7 @@ import javafx.geometry.Pos;
 import javafx.geometry.HPos;
 import javafx.beans.value.ChangeListener;
 
+import javafx.scene.text.Text;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.GridPane;
@@ -19,10 +23,12 @@ import javafx.scene.layout.StackPane;
 import cs211.project.services.FXAnimation;
 
 public class FXTextField extends StackPane implements StateTransformable {
-    protected static final double WIDTH = 200;
+    protected static final double WIDTH = 180;
     protected static final double HEIGHT = 55;
     protected static final double MIN_HEIGHT = 50;
     protected static final String REG_EX = ".*";
+
+    protected final Text EXCLAMATION = GlyphsDude.createIcon(FontAwesomeIcon.EXCLAMATION, "13");
 
     protected boolean opened = false;
     protected Pattern pattern = Pattern.compile(REG_EX);
@@ -33,6 +39,7 @@ public class FXTextField extends StackPane implements StateTransformable {
     protected final TextField textField = new TextField();
     protected final GridPane textFieldGrid = new GridPane();
     protected final GridPane rootGrid = new GridPane();
+    protected final GridPane errorGrid = new GridPane();
     protected final StackPane textFieldStack = new StackPane();
     protected final FXAnimation anim = new FXAnimation();
 
@@ -44,11 +51,11 @@ public class FXTextField extends StackPane implements StateTransformable {
         getChildren().addAll(rootGrid);
         setMaxSize(USE_PREF_SIZE, USE_PREF_SIZE);
 
-        rootGrid.add(textFieldStack, 0, 0);
-        GridPane.setHalignment(errorLabel, HPos.RIGHT);
+        rootGrid.getStyleClass().add("root-grid");
 
-        textFieldStack.setMaxSize(USE_PREF_SIZE, USE_PREF_SIZE);
+        rootGrid.add(textFieldStack, 0, 0);
         textFieldStack.getStyleClass().add("text-field-stack");
+        textFieldStack.setMaxSize(USE_PREF_SIZE, USE_PREF_SIZE);
         textFieldStack.setAlignment(Pos.CENTER_LEFT);
 
         textFieldStack.getChildren().addAll(textFieldGrid, label);
@@ -56,6 +63,14 @@ public class FXTextField extends StackPane implements StateTransformable {
         textFieldGrid.add(textField, 0, 0);
         textFieldGrid.setAlignment(Pos.CENTER);
 
+        errorGrid.getStyleClass().add("error-grid");
+        errorGrid.setMaxSize(USE_PREF_SIZE, USE_PREF_SIZE);
+        GridPane.setHalignment(errorGrid, HPos.RIGHT);
+
+        errorGrid.add(EXCLAMATION, 0, 0);
+        EXCLAMATION.getStyleClass().add("exclamation");
+
+        errorGrid.add(errorLabel, 1, 0);
         errorLabel.getStyleClass().add("error-label");
 
         setBoxSize(WIDTH, HEIGHT);
@@ -89,7 +104,7 @@ public class FXTextField extends StackPane implements StateTransformable {
     }
 
     public FXTextField() {
-        this("");
+        this(State.DEFAULT);
     }
 
     public FXTextField(String label) {
@@ -100,35 +115,8 @@ public class FXTextField extends StackPane implements StateTransformable {
         this("", state);
     }
 
-    public FXTextField(String label, String text) {
-        this(label, text, State.DEFAULT);
-    }
-
     public FXTextField(String label, State state) {
-        this(label, "", state);
-    }
-
-    public FXTextField(String label, String regex, String errorMessage) {
-        this(label, "", regex, errorMessage);
-    }
-
-    public FXTextField(String label, String text, State state) {
-        this(label, text, REG_EX, "", state);
-    }
-
-    public FXTextField(String label, String regex, String errorMessage, State state) {
-        this(label, "", regex, errorMessage, state);
-    }
-
-    public FXTextField(String label, String text, String regex, String errorMessage) {
-        this(label, text, regex, errorMessage, State.DEFAULT);
-    }
-
-    public FXTextField(String label, String text, String regex, String errorMessage, State state) {
         setLabel(label);
-        setText(text);
-        setRegex(regex);
-        setErrorLabel(errorMessage);
         setState(state);
     }
 
@@ -161,11 +149,8 @@ public class FXTextField extends StackPane implements StateTransformable {
         open();
     }
 
-    public void setRegex(String regex) {
+    public void setRegex(String regex, String errorMessage) {
         pattern = Pattern.compile(regex);
-    }
-
-    public void setErrorLabel(String errorMessage) {
         errorLabel.setText(errorMessage);
     }
 
@@ -206,8 +191,8 @@ public class FXTextField extends StackPane implements StateTransformable {
 
             this.state = state;
 
-            if (state == State.DANGER) rootGrid.add(errorLabel, 0, 1);
-            else rootGrid.getChildren().remove(errorLabel);
+            if (state == State.DANGER) rootGrid.add(errorGrid, 0, 1);
+            else rootGrid.getChildren().remove(errorGrid);
         }
     }
 

@@ -132,13 +132,17 @@ public class AccountSetting extends FXView {
 
         personalGrid.getColumnConstraints().addAll(personalCol1, personalCol2);
 
-        FXTextField firstNameField = new FXTextField("First Name","\\w+","Alphabet Only");
+        FXTextField firstNameField = new FXTextField("First Name");
+        firstNameField.setRegex("\\w+","Alphabet Only");
         firstNameField.getStyleClass().add("textFieldPane");
-        FXTextField lastNameField = new FXTextField("Last Name","\\w+","Alphabet Only");
+        FXTextField lastNameField = new FXTextField("Last Name");
+        lastNameField.setRegex("\\w+","Alphabet Only");
         lastNameField.getStyleClass().add("textFieldPane");
-        FXTextField ageField = new FXTextField("Age","0\\d{2}","Number Only");
+        FXTextField ageField = new FXTextField("Age");
+        ageField.setRegex("0\\d{2}","Number Only");
         ageField.getStyleClass().add("textFieldPane");
-        FXTextField phoneNumberField = new FXTextField("Phone Number","0\\d{9}","Number Only");
+        FXTextField phoneNumberField = new FXTextField("Phone Number");
+        phoneNumberField.setRegex("0\\d{9}","Number Only");
         phoneNumberField.getStyleClass().add("textFieldPane");
 
         personalGrid.add(firstNameField, 0, 0);
