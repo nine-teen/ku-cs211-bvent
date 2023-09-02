@@ -20,10 +20,10 @@ import javafx.scene.control.TextField;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
 
+import cs211.project.services.FXUtil;
 import cs211.project.services.FXAnimation;
 
 public class FXTextField extends StackPane implements StateTransformable {
-    protected static final double WIDTH = 180;
     protected static final double HEIGHT = 55;
     protected static final double MIN_HEIGHT = 50;
     protected static final String REG_EX = ".*";
@@ -49,18 +49,18 @@ public class FXTextField extends StackPane implements StateTransformable {
     {
         getStyleClass().add("fx-text-field");
         getChildren().addAll(rootGrid);
-        setMaxSize(USE_PREF_SIZE, USE_PREF_SIZE);
 
         rootGrid.getStyleClass().add("root-grid");
+        rootGrid.getColumnConstraints().add(FXUtil.filledColumnConstraints);
 
         rootGrid.add(textFieldStack, 0, 0);
         textFieldStack.getStyleClass().add("text-field-stack");
-        textFieldStack.setMaxSize(USE_PREF_SIZE, USE_PREF_SIZE);
         textFieldStack.setAlignment(Pos.CENTER_LEFT);
 
         textFieldStack.getChildren().addAll(textFieldGrid, label);
 
         textFieldGrid.add(textField, 0, 0);
+        textFieldGrid.getColumnConstraints().add(FXUtil.filledColumnConstraints);
         textFieldGrid.setAlignment(Pos.CENTER);
 
         errorGrid.getStyleClass().add("error-grid");
@@ -73,7 +73,7 @@ public class FXTextField extends StackPane implements StateTransformable {
         errorGrid.add(errorLabel, 1, 0);
         errorLabel.getStyleClass().add("error-label");
 
-        setBoxSize(WIDTH, HEIGHT);
+        setBoxHeight(HEIGHT);
 
         setOnMouseClicked(mouseEvent -> requestFocus());
 
@@ -169,12 +169,14 @@ public class FXTextField extends StackPane implements StateTransformable {
     }
 
     public void setBoxWidth(double width) {
+        setMaxWidth(USE_PREF_SIZE);
         setPrefWidth(width);
     }
 
     public void setBoxHeight(double height) {
         height = Math.max(height, MIN_HEIGHT);
         textFieldStack.setPrefHeight(height);
+        textFieldStack.setMaxHeight(USE_PREF_SIZE);
 
         anim.addKeyFrame(new KeyFrame(
                 Duration.millis(50),
