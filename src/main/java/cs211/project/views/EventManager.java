@@ -5,6 +5,7 @@ import cs211.project.controls.FXButton;
 import cs211.project.controls.FXTextField;
 
 
+import cs211.project.controls.Status;
 import de.jensd.fx.glyphs.GlyphIcon;
 import de.jensd.fx.glyphs.GlyphsDude;
 import de.jensd.fx.glyphs.fontawesome.FontAwesomeIcon;
@@ -70,7 +71,7 @@ public class EventManager extends FXView {
 
         //Button
 
-        FXButton addButton = new FXButton("Add", FXButton.State.DEFAULT);
+        FXButton addButton = new FXButton("Add", Status.DEFAULT);
         addButton.setId("add-button");
 
 
@@ -134,10 +135,10 @@ public class EventManager extends FXView {
 
         //button
 
-        FXButton editEventNameButton = new FXButton("Event name", FXButton.State.DEFAULT);
-        FXButton editDateButton = new FXButton("Date", FXButton.State.DEFAULT);
-        FXButton editLocationButton = new FXButton("Location", FXButton.State.DEFAULT);
-        FXButton saveButton = new FXButton("Done", FXButton.State.DANGER);
+        FXButton editEventNameButton = new FXButton("Event name", Status.DEFAULT);
+        FXButton editDateButton = new FXButton("Date", Status.DEFAULT);
+        FXButton editLocationButton = new FXButton("Location", Status.DEFAULT);
+        FXButton saveButton = new FXButton("Done", Status.DANGER);
 
 
         //textField

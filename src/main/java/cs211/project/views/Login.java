@@ -4,6 +4,7 @@ import cs211.project.component.FXView;
 import cs211.project.controls.FXButton;
 import cs211.project.controls.FXPasswordField;
 import cs211.project.controls.FXTextField;
+import cs211.project.controls.Status;
 import de.jensd.fx.glyphs.GlyphsDude;
 import de.jensd.fx.glyphs.fontawesome.FontAwesomeIcon;
 import javafx.scene.control.CheckBox;
@@ -75,10 +76,10 @@ public class Login extends FXView {
         signUp.setId("signUp");
 
         //Button
-        FXButton signInButton = new FXButton("Sign in", FXButton.State.DEFAULT);
+        FXButton signInButton = new FXButton("Sign in", Status.DEFAULT);
         signInButton.setId("signInButton");
 
-        FXButton signUpButton = new FXButton("Sign up", FXButton.State.DEFAULT);
+        FXButton signUpButton = new FXButton("Sign up", Status.DEFAULT);
         signUpButton.setId("signUpButton");
 
         //checkBox

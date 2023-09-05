@@ -4,6 +4,7 @@ import cs211.project.component.FXView;
 import cs211.project.controls.FXButton;
 import cs211.project.controls.FXPasswordField;
 import cs211.project.controls.FXTextField;
+import cs211.project.controls.Status;
 import de.jensd.fx.glyphs.GlyphsDude;
 import de.jensd.fx.glyphs.fontawesome.FontAwesomeIcon;
 import javafx.scene.control.Label;
@@ -67,7 +68,7 @@ public class Register extends FXView {
 
         //Button
 
-        FXButton registerButton = new FXButton("Register", FXButton.State.DEFAULT);
+        FXButton registerButton = new FXButton("Register", Status.DEFAULT);
         registerButton.setId("registerButton");
 
         //add to nameBar

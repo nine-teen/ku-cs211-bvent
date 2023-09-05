@@ -23,7 +23,7 @@ import javafx.scene.layout.StackPane;
 import cs211.project.services.FXUtil;
 import cs211.project.services.FXAnimation;
 
-public class FXTextField extends StackPane implements StateTransformable {
+public class FXTextField extends StackPane {
     protected static final double HEIGHT = 55;
     protected static final double MIN_HEIGHT = 50;
     protected static final String REG_EX = ".*";
@@ -32,7 +32,7 @@ public class FXTextField extends StackPane implements StateTransformable {
 
     protected boolean opened = false;
     protected Pattern pattern = Pattern.compile(REG_EX);
-    protected State state = State.DEFAULT;
+    protected Status status = Status.DEFAULT;
 
     protected final Label label = new Label();
     protected final Label errorLabel = new Label();
@@ -89,8 +89,8 @@ public class FXTextField extends StackPane implements StateTransformable {
         textFieldTextPropListener = (observableValue, s, t1) -> {
             Matcher matcher = pattern.matcher(t1);
 
-            if (matcher.matches()) setState(State.SUCCESS);
-            else setState(State.DANGER);
+            if (matcher.matches()) setStatus(Status.SUCCESS);
+            else setStatus(Status.DANGER);
         };
 
         anim.addKeyFrame(new KeyFrame(
@@ -104,20 +104,20 @@ public class FXTextField extends StackPane implements StateTransformable {
     }
 
     public FXTextField() {
-        this(State.DEFAULT);
+        this(Status.DEFAULT);
     }
 
     public FXTextField(String label) {
-        this(label, State.DEFAULT);
+        this(label, Status.DEFAULT);
     }
 
-    public FXTextField(State state) {
-        this("", state);
+    public FXTextField(Status status) {
+        this("", status);
     }
 
-    public FXTextField(String label, State state) {
+    public FXTextField(String label, Status status) {
         setLabel(label);
-        setState(state);
+        setStatus(status);
     }
 
     public void open() {
@@ -185,15 +185,14 @@ public class FXTextField extends StackPane implements StateTransformable {
         ));
     }
 
-    @Override
-    public void setState(State state) {
-        if (this.state != state) {
-            getStyleClass().remove(this.state.getStyleClass());
-            getStyleClass().add(state.getStyleClass());
+    public void setStatus(Status status) {
+        if (this.status != status) {
+            getStyleClass().remove(this.status.getStyleClass());
+            getStyleClass().add(status.getStyleClass());
 
-            this.state = state;
+            this.status = status;
 
-            if (state == State.DANGER) rootGrid.add(errorGrid, 0, 1);
+            if (status == Status.DANGER) rootGrid.add(errorGrid, 0, 1);
             else rootGrid.getChildren().remove(errorGrid);
         }
     }
@@ -210,8 +209,7 @@ public class FXTextField extends StackPane implements StateTransformable {
         return textField;
     }
 
-    @Override
-    public State getState() {
-        return state;
+    public Status getStatus() {
+        return status;
     }
 }

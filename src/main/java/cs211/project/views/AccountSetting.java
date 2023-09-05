@@ -2,7 +2,7 @@ package cs211.project.views;
 
 import cs211.project.component.FXView;
 import cs211.project.controls.FXButton;
-import cs211.project.controls.StateTransformable;
+import cs211.project.controls.Status;
 import javafx.geometry.HPos;
 import javafx.geometry.Pos;
 import cs211.project.controls.FXTextField;
@@ -58,7 +58,7 @@ public class AccountSetting extends FXView {
 
     private HBox createAccountDeleteHBox() {
         HBox accoutDeleteHbox = new HBox();
-        FXButton accoutDeleteButton = new FXButton("ACCOUNT DELETE", StateTransformable.State.DANGER);
+        FXButton accoutDeleteButton = new FXButton("ACCOUNT DELETE", Status.DANGER);
         accoutDeleteHbox.getChildren().add(accoutDeleteButton);
         accoutDeleteHbox.setPadding(new Insets(10, 0, 0, 0));
         accoutDeleteHbox.setAlignment(Pos.TOP_RIGHT);
