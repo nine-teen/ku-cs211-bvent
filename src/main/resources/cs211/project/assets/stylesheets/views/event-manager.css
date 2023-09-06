@@ -34,7 +34,7 @@
     -fx-min-height: 280px;
     -fx-border-radius: 5px;
     -fx-background-radius: 5px;
-    -fx-background-color: -app-bg-color;
+    -fx-background-color: -background;
 }
 
 
@@ -73,7 +73,7 @@
     -fx-min-height: 280px;
     -fx-border-radius: 5px;
     -fx-background-radius: 5px;
-    -fx-background-color: -app-bg-color;
+    -fx-background-color: -background;
 
 
 }
@@ -102,7 +102,7 @@
 }
 
 #event-manager #scrollPaneActDrop{
-    -fx-background-color: -app-bg-color;
+    -fx-background-color: -background;
     -fx-padding: 10px;
 
     -fx-border-radius: 5px;
@@ -113,7 +113,7 @@
 }
 
 #event-manager #scrollPaneActDrag{
-    -fx-background-color: -app-bg-color;
+    -fx-background-color: -background;
     -fx-padding: 10px;
     -fx-border-radius: 5px;
     -fx-background-radius: 5px;
@@ -147,7 +147,7 @@
 }
 
 #event-manager .act-card.drag-done{
-    -fx-background-color: white;
+    -fx-background-color: -background;
 }
 
 #event-manager .act-card.detected-deleted{

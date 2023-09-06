@@ -1,5 +1,5 @@
 #coTeamRegisterFormEdit {
-    -fx-background-color: -bg-color;
+    -fx-background-color: -background;
 }
 
 #coTeamRegisterFormEdit .grid-pane {
@@ -11,5 +11,5 @@
     -fx-min-width: 250px;
     -fx-pref-width: 250px;
 
-    -fx-background-color: -fg-color;
+    -fx-background-color: -foreground;
 }

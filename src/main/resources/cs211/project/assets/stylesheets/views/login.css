@@ -1,9 +1,9 @@
 #login{
-    -fx-background-color: linear-gradient(-bg-color,-primary);
+    -fx-background-color: linear-gradient(-background,-primary);
 }
 
 #login #leftBar{
-    -fx-background-color: -bg-color;
+    -fx-background-color: -background;
     -fx-pref-width: 500px;
     -fx-min-width: 500px;
     -fx-max-width: 500px;
@@ -68,7 +68,7 @@
 }
 
 #login #signInButton {
-    -fx-background-color: linear-gradient(to left ,-bg-color,-primary);
+    -fx-background-color: linear-gradient(to left ,-background,-primary);
 
     -fx-pref-width: 250px;
     -fx-min-width: 250px;
