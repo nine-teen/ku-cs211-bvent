@@ -31,6 +31,8 @@ public class BVent extends Application {
         FXComponentLoader.StylesheetLoader.load("fx-button");
         FXComponentLoader.StylesheetLoader.load("fx-text-field");
         FXComponentLoader.StylesheetLoader.load("fx-password-field");
+        FXComponentLoader.StylesheetLoader.load("fx-titled-pane");
+        FXComponentLoader.StylesheetLoader.load("fx-icon-titled-pane");
         FXComponentLoader.StylesheetLoader.load("fx-navigator");
         FXComponentLoader.StylesheetLoader.load("fx-icon-navigator");
         FXComponentLoader.StylesheetLoader.load("fx-dropdown-box");
@@ -39,7 +41,7 @@ public class BVent extends Application {
         FXComponentLoader.StylesheetLoader.load("fx-history-card");
 
         FXComponentLoader.set("sideNavMenu", FXComponentLoader.RootLayout.LEFT);
-        FXComponentLoader.set("eventManager", FXComponentLoader.RootLayout.CENTER);
+        FXComponentLoader.set("test", FXComponentLoader.RootLayout.CENTER);
         FXComponentLoader.load();
     }
 
@@ -56,6 +58,8 @@ public class BVent extends Application {
         FXComponentLoader.StylesheetLoader.add("fx-button", STYLESHEET_PATH+"controls/fx-button.css");
         FXComponentLoader.StylesheetLoader.add("fx-text-field", STYLESHEET_PATH+"controls/fx-text-field.css");
         FXComponentLoader.StylesheetLoader.add("fx-password-field", STYLESHEET_PATH+"controls/fx-password-field.css");
+        FXComponentLoader.StylesheetLoader.add("fx-titled-pane", STYLESHEET_PATH+"controls/fx-titled-pane.css");
+        FXComponentLoader.StylesheetLoader.add("fx-icon-titled-pane", STYLESHEET_PATH+"controls/fx-icon-titled-pane.css");
         FXComponentLoader.StylesheetLoader.add("fx-navigator", STYLESHEET_PATH+"controls/fx-navigator.css");
         FXComponentLoader.StylesheetLoader.add("fx-icon-navigator", STYLESHEET_PATH+"controls/fx-icon-navigator.css");
         FXComponentLoader.StylesheetLoader.add("fx-dropdown-box", STYLESHEET_PATH+"controls/fx-dropdown-box.css");

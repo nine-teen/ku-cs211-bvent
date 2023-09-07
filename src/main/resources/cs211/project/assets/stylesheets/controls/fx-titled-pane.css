@@ -1,0 +1,47 @@
+.fx-titled-pane {
+    -fx-text-fill: -text-fill;
+
+    -fx-border-width: 0 3 0 0;
+    -fx-border-color: -background;
+
+    -fx-content-display: right;
+
+    -fx-graphic-text-gap: 15;
+}
+.fx-titled-pane:expanded {
+    -fx-text-fill: -primary;
+
+    -fx-border-color: -primary;
+}
+
+.fx-titled-pane > .title {
+    -fx-background-color: -background;
+
+    -fx-alignment: center-right;
+
+    -fx-padding: 15 25;
+}
+.fx-titled-pane:expanded > .title {
+    -fx-font-weight: bold;
+}
+
+.fx-titled-pane > .title > .arrow-button > .arrow {
+    -fx-shape: "M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z";
+    -fx-min-width: 12px;
+    -fx-min-height: 12px;
+
+    -fx-effect: none;
+}
+.fx-titled-pane:expanded > .title > .arrow-button > .arrow {
+    -fx-shape: "M5 13v-2h14v2Z";
+    -fx-min-height: 2px;
+    -fx-max-height: 2px;
+
+    -fx-background-color: -primary;
+}
+
+.fx-titled-pane > .content {
+    -fx-background-color: -background;
+
+    -fx-border-width: 0;
+}
