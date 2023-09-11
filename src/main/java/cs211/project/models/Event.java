@@ -82,6 +82,15 @@ public class Event {
         }
     }
 
+    public boolean isId(String id){
+        return this.id.equals(id);
+    }
+
+    public boolean isName(String name){
+        return this.name.equals(name);
+    }
+
+
     public String getId() {
         return id;
     }
@@ -155,13 +164,12 @@ public class Event {
     public EventStatus getStatus() {
         return status;
     }
-    public boolean isId(String id){
-        return this.id.equals(id);
+
+    public ActivityList getActivityList() {
+        return activityList;
     }
 
-    public boolean isName(String name){
-        return this.name.equals(name);
+    public NumMemberStatus getNumMemberStatus() {
+        return numMemberStatus;
     }
-
-
 }

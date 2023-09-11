@@ -25,6 +25,14 @@ public class Activity implements Serializable {
         this.description = description;
     }
 
+    public boolean isId(String id){
+        return this.id.equals(id);
+    }
+
+    public boolean isName(String name){
+        return this.name.equals(name);
+    }
+
     public void setDescription(String description) {
         this.description = description;
     }
@@ -41,15 +49,12 @@ public class Activity implements Serializable {
         return id;
     }
 
+    public String getEventId() {
+        return eventId;
+    }
+
     public String getDescription() {
         return description;
     }
 
-   public boolean isId(String id){
-        return this.id.equals(id);
-   }
-
-   public boolean isName(String name){
-        return this.name.equals(name);
-   }
 }

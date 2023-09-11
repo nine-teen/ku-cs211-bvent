@@ -24,7 +24,6 @@ public class ActivityList {
         }
     }
 
-
     public void addActivity(ArrayList<Activity> activityList){
         this.activityList.addAll(activityList);
     }
@@ -36,6 +35,19 @@ public class ActivityList {
             }
         }
         return null;
+    }
+
+    public ArrayList<Activity> findByEventId(String eventId){
+        ArrayList<Activity> target = new ArrayList<>();
+        for(Activity activity:activityList){
+            if(activity.getEventId().equals(eventId)){
+                target.add(activity);
+            }
+        }
+        if(target.isEmpty()){
+            return null;
+        }
+        return target;
     }
 
     public void removeActivity(String id){
