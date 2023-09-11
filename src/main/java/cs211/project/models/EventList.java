@@ -1,13 +1,16 @@
 package cs211.project.models;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 
 public class EventList {
 
-    private final ArrayList<Event> events = new ArrayList<>();
+    private final ArrayList<Event> events;
 
-
+    public EventList(){
+        events = new ArrayList<Event>();
+    }
     public Event findById(String id){
         for (Event event:events){
             if(event.isId(id)){
@@ -30,12 +33,16 @@ public class EventList {
         return target;
     }
 
-    public void addEvent(String id, String name, String description, LocalDate start, LocalDate end){
+    public void addEvent(String id, String organizerName, String name, String description, String location, LocalDateTime start, LocalDateTime end, int maxMember){
         id = id.trim();
+        organizerName = organizerName.trim();
         name = name.trim();
         description = description.trim();
-        Event event = findById(id);
+        location = location.trim();
+        name = name.trim();
+        description = description.trim();
         if(findById(id) == null){
+            Event event = new Event(id, organizerName,  name,  description,location, start,  end, maxMember);
             events.add(event);
         }
     }
@@ -49,7 +56,6 @@ public class EventList {
     public void addEvent(ArrayList<Event> eventArrayList){
         this.events.addAll(eventArrayList);
     }
-
 
     public ArrayList<Event> findByOrganizerName(String organizerName){
         ArrayList<Event> target = new ArrayList<>();
@@ -75,7 +81,6 @@ public class EventList {
             events.remove(event);
         }
     }
-
     public ArrayList<Event> getEvents() {
         return events;
     }

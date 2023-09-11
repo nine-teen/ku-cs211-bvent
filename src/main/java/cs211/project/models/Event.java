@@ -1,13 +1,17 @@
 package cs211.project.models;
 
+import cs211.project.services.FXUtil;
+
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 
 public class Event {
     private final String id;
     private String name;
     private String description;
+    private String location;
     private LocalDateTime start;
     private LocalDateTime end;
     private String organizerName;
@@ -20,17 +24,22 @@ public class Event {
     private CoTeamList coTeams;
     private ActivityList activityList;
 
+    public static DateTimeFormatter formatter = FXUtil.formatter;
 
-
-
-    public Event(String organizerName,String id, String name, String description, LocalDateTime start, LocalDateTime end, int maxMember) {
-        this.organizerName = organizerName;
+    public Event(String id,String organizerName, String name, String description,String location, String start, String end, int maxMember){
+        this(id,organizerName, name, description,location, LocalDateTime.parse(start.trim(),formatter),LocalDateTime.parse(end.trim(),formatter),maxMember);
+    }
+    public Event(String id,String organizerName, String name, String description,String location, LocalDateTime start, LocalDateTime end, int maxMember) {
         this.id = id;
+        this.organizerName = organizerName;
         this.name = name;
         this.description = description;
+        this.location = location;
         this.start = start;
         this.end = end;
         this.maxMember = maxMember;
+
+        members = new UserList();
 
     }
 
@@ -51,21 +60,18 @@ public class Event {
         }
     }
 
-
     public void addMember(User user){
         if(numMemberStatus == NumMemberStatus.NOT_FULL){
             members.addUser(user);
         }
 
     }
-
     public void removeMember(User user){
         if(members.getSize() != 0){
             members.removeUser(user);
         }
 
     }
-
     public void addCoTeam(CoTeam coTeam){
         coTeams.addCoTeam(coTeam);
     }
@@ -75,7 +81,6 @@ public class Event {
             coTeams.removeCoTeam(coTeam);
         }
     }
-
 
     public String getId() {
         return id;
@@ -87,6 +92,10 @@ public class Event {
 
     public String getDescription() {
         return description;
+    }
+
+    public String getLocation() {
+        return location;
     }
 
     public LocalDateTime getEnd() {
@@ -109,6 +118,10 @@ public class Event {
         this.description = description;
     }
 
+    public void setLocation(String location) {
+        this.location = location;
+    }
+
     public void setStart(LocalDateTime start) {
         this.start = start;
     }
@@ -123,9 +136,6 @@ public class Event {
     public void setMaxMember(int maxMember) {
         this.maxMember = maxMember;
     }
-
-
-
     public void setStatus(EventStatus status) {
         this.status = status;
     }
@@ -145,9 +155,6 @@ public class Event {
     public EventStatus getStatus() {
         return status;
     }
-
-
-
     public boolean isId(String id){
         return this.id.equals(id);
     }
