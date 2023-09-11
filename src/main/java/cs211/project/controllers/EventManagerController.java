@@ -35,7 +35,7 @@ public class EventManagerController extends FXController {
             activityArrayList.add(act3);
 
             for(Activity el:activityArrayList){
-                FXCard activityCard = new FXCard(new VBox(new Label(el.getActName())));
+                FXCard activityCard = new FXCard(new VBox(new Label(el.getName())));
                 activityCard.getRoot().getStyleClass().add("act-card");
                 source.getChildren().add(activityCard.getRoot());
 
@@ -120,7 +120,7 @@ public class EventManagerController extends FXController {
                 public void handle(DragEvent dragEvent) {
                     Dragboard dragboard = dragEvent.getDragboard();
                     Activity activity = (Activity) dragboard.getContent(Activity.FORMAT);
-                    FXCard actCard = new FXCard(new VBox(new Label(activity.getActName())));
+                    FXCard actCard = new FXCard(new VBox(new Label(activity.getName())));
                     actCard.getRoot().getStyleClass().add("act-card");
                     target.getChildren().add(actCard.getRoot());
 

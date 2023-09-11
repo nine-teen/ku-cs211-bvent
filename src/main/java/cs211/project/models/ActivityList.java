@@ -1,0 +1,61 @@
+package cs211.project.models;
+
+import java.util.ArrayList;
+
+
+public class ActivityList {
+
+    private ArrayList<Activity> activityList = new ArrayList<>();
+
+
+    public void addActivity(String id, String activityName, String description, String eventId){
+        id = id.trim();
+        activityName = activityName.trim();
+        Activity activity = new Activity(id, activityName, description, eventId);
+
+       if(activity.isId(id)) {
+           activityList.add(activity);
+       }
+    }
+
+    public void addActivity(Activity activity){
+        if(findById(activity.getId()) == null){
+            activityList.add(activity);
+        }
+    }
+
+
+    public void addActivity(ArrayList<Activity> activityList){
+        this.activityList.addAll(activityList);
+    }
+
+    public Activity findById(String id){
+        for(Activity activity:activityList){
+            if(activity.isId(id)){
+                return activity;
+            }
+        }
+        return null;
+    }
+
+    public void removeActivity(String id){
+        if(findById(id) != null){
+            activityList.remove(findById(id));
+        }
+    }
+
+    public void removeActivity(Activity activity){
+        if(findById(activity.getId()) != null){
+            activityList.remove(activity);
+        }
+    }
+
+    public int getSize(){
+        return activityList.size();
+    }
+
+
+    public ArrayList<Activity> getActivityList() {
+        return activityList;
+    }
+}
