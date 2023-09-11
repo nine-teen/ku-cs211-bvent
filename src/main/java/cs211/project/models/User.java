@@ -15,7 +15,7 @@ public class User {
     private final VarConf.Role role;
     private boolean status = true;
     private LocalDateTime latestLogin = LocalDateTime.now();
-    private ArrayList<CoTeam> coTeamList;
+    private CoTeamList coTeamList;
 
     public User(String username, String password ,String firstName, String lastName){
         this.username = username;
@@ -73,36 +73,11 @@ public class User {
         this.latestLogin = latestLogin;
     }
 
-    public CoTeam findCoTeamById(String id){
-        for(CoTeam coTeam: coTeamList){
-            if(coTeam.getId().equals(id)){
-                return coTeam;
-            }
-        }
-        return null;
+    public CoTeamList getCoTeamList() {
+        return coTeamList;
     }
 
-    public void addCoTeam(String id){
-        if(findCoTeamById(id) == null){
-            coTeamList.add(findCoTeamById(id));
-        }
-    }
-
-    public void addCoTeam(CoTeam coTeam){
-        if(findCoTeamById(coTeam.getId()) == null){
-            coTeamList.add(coTeam);
-        }
-    }
-
-    public void removeCoTeam(String id){
-        if(findCoTeamById(id) != null){
-            coTeamList.remove(findCoTeamById(id));
-        }
-    }
-
-    public void removeCoTeam(CoTeam coTeam){
-        if(findCoTeamById(coTeam.getId()) != null){
-            coTeamList.remove(coTeam);
-        }
+    public LocalDateTime getLatestLogin() {
+        return latestLogin;
     }
 }
