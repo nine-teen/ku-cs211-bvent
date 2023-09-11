@@ -48,7 +48,7 @@ public class CoTeam {
         return id;
     }
 
-    public ArrayList<User> getCoTeamUser() {
+    public UserList getCoTeamUser() {
         return coTeamUser;
     }
 
