@@ -3,14 +3,17 @@ package cs211.project.controls;
 import cs211.project.component.FXView;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
+import javafx.beans.value.ObservableValue;
 import javafx.event.EventHandler;
 import javafx.geometry.Insets;
+import javafx.scene.effect.DropShadow;
 import javafx.scene.input.MouseButton;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
+import javafx.scene.paint.Color;
 import javafx.util.Duration;
 
 public class FXCard extends FXView {
@@ -29,7 +32,6 @@ public class FXCard extends FXView {
 
     public FXCard(Pane body,Boolean clickAnimation) {
         this.body = body;
-        root.setPadding(new Insets(10));
         root.getStyleClass().add("fx-card");
         root.getChildren().add(stackPane);
         VBox.setVgrow(body, Priority.SOMETIMES);
@@ -93,6 +95,17 @@ public class FXCard extends FXView {
             }
         };
 
+        DropShadow dropShadow = new DropShadow();
+        dropShadow.setRadius(20);
+        dropShadow.setSpread(0.03);
+        dropShadow.setColor(Color.web("#bcbcbc"));
+        root.hoverProperty().addListener((ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean show) -> {
+            if (show) {
+                root.setEffect(dropShadow);
+            } else {
+                root.setEffect(null);
+            }
+        });
         root.addEventFilter(MouseEvent.MOUSE_PRESSED, mousePressedHandler);
         root.addEventFilter(MouseEvent.MOUSE_RELEASED, mouseReleasedHandler);
     }

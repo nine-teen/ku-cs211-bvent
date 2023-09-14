@@ -1,5 +1,7 @@
 package cs211.project.services;
 
+import javafx.animation.FadeTransition;
+import javafx.animation.ScaleTransition;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
@@ -11,6 +13,7 @@ import java.util.*;
 import java.lang.reflect.InvocationTargetException;
 
 import cs211.project.component.*;
+import javafx.util.Duration;
 
 public class FXComponentLoader {
     public enum RootLayout { TOP, LEFT, CENTER, RIGHT, BOTTOM }
@@ -88,7 +91,6 @@ public class FXComponentLoader {
             throw new RuntimeException(e);
         }
     }
-
     public static void set(String label, RootLayout layout) {
         Node node = fxComponentMap.get(label);
 
@@ -117,14 +119,46 @@ public class FXComponentLoader {
     public static void push(Region region) {
         Pane filter = new Pane();
         filter.getStyleClass().add("filter");
+        filter.setOpacity(0);
+        region.setScaleX(0.75);
+        region.setScaleY(0.75);
+
+        ScaleTransition scaleUp = new ScaleTransition(Duration.seconds(0.25), region);
+        scaleUp.setToX(1);
+        scaleUp.setToY(1);
+        scaleUp.play();
 
         stackPane.getChildren().addAll(filter, region);
+        FadeTransition fadeTransition = new FadeTransition(Duration.seconds(0.25), filter);
+        fadeTransition.setToValue(1);
+        fadeTransition.play();
+
+        filter.setOnMouseClicked(event -> {
+            boolean isCompleted = (boolean) region.getProperties().get("completed");
+            if (isCompleted) {
+                pop();
+                filter.setOnMouseClicked(null);
+            }
+        });
     }
 
     public static void pop() {
         if (stackPane.getChildren().size() > 1) {
-            stackPane.getChildren().remove(stackPane.getChildren().size()-1);
-            stackPane.getChildren().remove(stackPane.getChildren().size()-1);
+            Region regionToRemove = (Region) stackPane.getChildren().get(stackPane.getChildren().size() - 1);
+
+            ScaleTransition scaleDown = new ScaleTransition(Duration.seconds(0.25), regionToRemove);
+            scaleDown.setToX(0.75);
+            scaleDown.setToY(0.75);
+
+            FadeTransition fadeTransition = new FadeTransition(Duration.seconds(0.25), stackPane.getChildren().get(stackPane.getChildren().size() - 2));
+            fadeTransition.setToValue(0);
+            fadeTransition.setOnFinished(event -> {
+                stackPane.getChildren().remove(stackPane.getChildren().size() - 1);
+                stackPane.getChildren().remove(stackPane.getChildren().size() - 1);
+            });
+
+            scaleDown.play();
+            fadeTransition.play();
         }
     }
 
