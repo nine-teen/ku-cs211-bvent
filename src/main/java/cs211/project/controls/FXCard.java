@@ -15,6 +15,8 @@ import javafx.util.Duration;
 
 public class FXCard extends FXView {
 
+    protected String fxCardId;
+    protected EventHandler<MouseEvent> onCardClicked;
     protected final StackPane stackPane = new StackPane();
     protected final Timeline scaleDownTimeline = new Timeline();
     protected final Timeline scaleUpTimeline = new Timeline();
@@ -39,7 +41,12 @@ public class FXCard extends FXView {
         if(clickAnimation) {
             setupBehavior();
         }
-    
+
+        root.setOnMouseClicked(event -> {
+            if (onCardClicked != null) {
+                onCardClicked.handle(event);
+            }
+        });
     }
 
     protected void setupBehavior() {
@@ -97,4 +104,14 @@ public class FXCard extends FXView {
         stackPane.getChildren().add(body);
     }
 
+    public void setFxCardId(String fxCardId) {
+        this.fxCardId = fxCardId;
+    }
+
+    public String getFxCardId() {
+        return fxCardId;
+    }
+    public void setOnCardClicked(EventHandler<MouseEvent> handler) {
+        this.onCardClicked = handler;
+    }
 }

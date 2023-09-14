@@ -41,7 +41,8 @@ public class BVent extends Application {
         FXComponentLoader.StylesheetLoader.load("fx-history-card");
 
         FXComponentLoader.set("sideNavMenu", FXComponentLoader.RootLayout.LEFT);
-        FXComponentLoader.set("eventManager", FXComponentLoader.RootLayout.CENTER);
+//        FXComponentLoader.set("test", FXComponentLoader.RootLayout.CENTER);
+        FXComponentLoader.set("event", FXComponentLoader.RootLayout.CENTER);
         FXComponentLoader.load();
     }
 
@@ -81,7 +82,7 @@ public class BVent extends Application {
         FXComponentLoader.add("login", VIEW_PATH+"Login", new ArrayList<>() {{ add("login"); }});
         FXComponentLoader.add("register", VIEW_PATH+"Register", new ArrayList<>() {{ add("register"); }});
         FXComponentLoader.add("passwordSetting", VIEW_PATH+"PasswordSetting", new ArrayList<>() {{ add("password-setting");}});
-        FXComponentLoader.add("event", VIEW_PATH+"Event", new ArrayList<>() {{ add("event");}});
+        FXComponentLoader.add("event", VIEW_PATH+"Event", CONTROLLER_PATH+"EventListController", new ArrayList<>() {{ add("event");}});
         FXComponentLoader.add("coTeamRegisterFormEdit", VIEW_PATH+"CoTeamRegisterFormEdit", CONTROLLER_PATH+"CoTeamRegisterFormEditController", new ArrayList<>() {{ add("co-team-register-form-edit"); }});
         FXComponentLoader.add("history", VIEW_PATH+"History", new ArrayList<>() {{ add("history");}});
         FXComponentLoader.add("eventManager", VIEW_PATH+"EventManager", CONTROLLER_PATH+"EventManagerController", new ArrayList<>() {{ add("event-manager"); }});

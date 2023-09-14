@@ -15,13 +15,17 @@ public class History extends FXCardGridView {
 
     @Override
     public void initialize() {
-        VBox main = createMainVBox();
+        root.setId("HistoryView");
+        main = createMainVBox();
+        main.setId("MainView");
+        textField.setId("TextFieldSearch");
         root.getChildren().add(main);
     }
 
     @Override
     protected GridPane createGridPane() {
-        GridPane grid = new GridPane();
+        grid = new GridPane();
+        grid.setId("GridCard");
         grid.setPadding(new Insets(0, 10, 0, 0));
         grid.getColumnConstraints().addAll(createColumnConstraints());
         grid.setHgap(30);
