@@ -2,9 +2,13 @@ package cs211.project.views;
 
 
 import cs211.project.controls.FXCardGridView;
+import javafx.beans.value.ObservableValue;
 import javafx.geometry.Insets;
+import javafx.scene.control.Button;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
+import javafx.scene.paint.Color;
+import javafx.scene.shape.Rectangle;
 
 public class Event extends FXCardGridView {
         @Override
@@ -13,13 +17,14 @@ public class Event extends FXCardGridView {
             main = createMainVBox();
             main.setId("MainView");
             textField.setId("TextFieldSearch");
+
             root.getChildren().add(main);
         }
         @Override
         protected GridPane createGridPane() {
             grid = new GridPane();
             grid.setId("GridCard");
-            grid.setPadding(new Insets(0, 10, 0, 0));
+            grid.setPadding(new Insets(20));
             grid.getColumnConstraints().addAll(createColumnConstraints());
             grid.setHgap(30);
             grid.setVgap(30);

@@ -11,12 +11,7 @@ import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextField;
-import javafx.scene.layout.ColumnConstraints;
-import javafx.scene.layout.GridPane;
-import javafx.scene.layout.HBox;
-import javafx.scene.layout.Priority;
-import javafx.scene.layout.Region;
-import javafx.scene.layout.VBox;
+import javafx.scene.layout.*;
 
 public abstract class FXCardGridView extends FXView{
     protected VBox main;
@@ -29,7 +24,6 @@ public abstract class FXCardGridView extends FXView{
         main.setPadding(new Insets(30));
 
         hbox = createSearchHBox();
-
         scrollPane = createScrollPane();
 
         main.getChildren().addAll(hbox, scrollPane);
@@ -61,7 +55,7 @@ public abstract class FXCardGridView extends FXView{
 
     protected ScrollPane createScrollPane() {
         scrollPane = new ScrollPane();
-        scrollPane.setPadding(new Insets(10));
+        scrollPane.setPadding(new Insets(20));
         scrollPane.setFitToWidth(true);
         grid = createGridPane();
         scrollPane.setContent(grid);
