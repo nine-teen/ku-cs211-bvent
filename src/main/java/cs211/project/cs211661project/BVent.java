@@ -41,7 +41,7 @@ public class BVent extends Application {
         FXComponentLoader.StylesheetLoader.load("fx-history-card");
 
         FXComponentLoader.set("sideNavMenu", FXComponentLoader.RootLayout.LEFT);
-        FXComponentLoader.set("test", FXComponentLoader.RootLayout.CENTER);
+        FXComponentLoader.set("eventManager", FXComponentLoader.RootLayout.CENTER);
         FXComponentLoader.load();
     }
 

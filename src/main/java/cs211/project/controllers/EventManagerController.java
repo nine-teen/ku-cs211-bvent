@@ -1,17 +1,22 @@
 package cs211.project.controllers;
 
 import cs211.project.component.FXController;
+import cs211.project.controls.FXButton;
 import cs211.project.controls.FXCard;
+import cs211.project.controls.FXTextField;
+import cs211.project.controls.Status;
 import cs211.project.models.Activity;
 import javafx.application.Platform;
 import javafx.event.EventHandler;
 import javafx.scene.control.Button;
+import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.input.*;
 import javafx.scene.layout.VBox;
 
 import java.util.ArrayList;
+import java.util.Objects;
 
 public class EventManagerController extends FXController {
 
@@ -21,7 +26,15 @@ public class EventManagerController extends FXController {
             VBox source = (VBox) root.lookup("#source");
             VBox target = (VBox) root.lookup("#target");
             Button addButton = (Button) root.lookup("#add-button").lookup(".button");
+            Button saveButton = (Button) root.lookup("#save-button").lookup(".button");
             TextField actName = (TextField) root.lookup("#act-name-text-field").lookup(".text-field");
+            FXButton doneButton = (FXButton) root.lookup("#done-button");
+            FXTextField eventName = (FXTextField) root.lookup("#event-name") ;
+            FXTextField location = (FXTextField) root.lookup("#location");
+            DatePicker start = (DatePicker) root.lookup("#start-time");
+            DatePicker end = (DatePicker) root.lookup("#end-time");
+
+
 
             ArrayList<Activity> activityArrayList = new ArrayList<Activity>();
             ArrayList<Activity> dataDrop = new ArrayList<Activity>();
@@ -47,7 +60,8 @@ public class EventManagerController extends FXController {
                         activityCard.getRoot().getStyleClass().add("detected");
 
                         content.put(Activity.FORMAT,el);
-                        dragboard.setContent(content);
+                        content.putString(el.getId());
+;                       dragboard.setContent(content);
 
                         mouseEvent.consume();
                     }
@@ -56,41 +70,60 @@ public class EventManagerController extends FXController {
                 activityCard.getRoot().setOnDragDone(new EventHandler<DragEvent>() {
                     @Override
                     public void handle(DragEvent dragEvent) {
+                        source.getChildren().remove(activityCard.getRoot());
                         activityCard.getRoot().getStyleClass().add("drag-done");
                     }
                 });
             }
 
+            doneButton.setOnMouseClicked(mouseEvent -> {
+                if(eventName.getTextField().getText().isEmpty() || location.getTextField().getText().isEmpty() || start.getValue().isAfter(end.getValue())){
+                    doneButton.setStatus(Status.DANGER);
+                }else{
+                    doneButton.setStatus(Status.SUCCESS);
 
+                }
+
+            });
 
             addButton.setOnMouseClicked(mouseEvent -> {
-                Activity actTemp = new Activity("0",actName.getText());
+                if(!Objects.equals(actName.getText(), "")){
 
-                FXCard activityCard = new FXCard(new VBox(new Label(actName.getText())));
-                activityCard.getRoot().getStyleClass().add("act-card");
+                    String actNameString = actName.getText().trim();
 
-                source.getChildren().add(activityCard.getRoot());
 
-                activityCard.getRoot().setOnDragDetected(new EventHandler<MouseEvent>() {
-                    @Override
-                    public void handle(MouseEvent mouseEvent) {
-                        Dragboard dragboard = activityCard.getRoot().startDragAndDrop(TransferMode.MOVE);
-                        activityCard.getRoot().getStyleClass().add("detected");
-                        ClipboardContent content = new ClipboardContent();
+                    Activity actTemp = new Activity("0",actNameString);
 
-                        content.put(Activity.FORMAT,actTemp);
-                        dragboard.setContent(content);
+                    FXCard activityCard = new FXCard(new VBox(new Label(actNameString)));
+                    activityCard.getRoot().getStyleClass().add("act-card");
 
-                        mouseEvent.consume();
-                    }
-                });
+                    source.getChildren().add(activityCard.getRoot());
 
-                activityCard.getRoot().setOnDragDone(new EventHandler<DragEvent>() {
-                    @Override
-                    public void handle(DragEvent dragEvent) {
-                        activityCard.getRoot().getStyleClass().add("drag-done");
-                    }
-                });
+                    activityCard.getRoot().setOnDragDetected(new EventHandler<MouseEvent>() {
+                        @Override
+                        public void handle(MouseEvent mouseEvent) {
+                            Dragboard dragboard = activityCard.getRoot().startDragAndDrop(TransferMode.MOVE);
+                            activityCard.getRoot().getStyleClass().add("detected");
+                            ClipboardContent content = new ClipboardContent();
+
+                            content.put(Activity.FORMAT,actTemp);
+                            dragboard.setContent(content);
+
+                            mouseEvent.consume();
+                        }
+                    });
+
+                    activityCard.getRoot().setOnDragDone(new EventHandler<DragEvent>() {
+                        @Override
+                        public void handle(DragEvent dragEvent) {
+                            source.getChildren().remove(activityCard.getRoot());
+                            activityCard.getRoot().getStyleClass().add("drag-done");
+                        }
+                    });
+
+                }
+
+
             });
 
             target.setOnDragOver(new EventHandler<DragEvent>() {
@@ -120,9 +153,11 @@ public class EventManagerController extends FXController {
                 public void handle(DragEvent dragEvent) {
                     Dragboard dragboard = dragEvent.getDragboard();
                     Activity activity = (Activity) dragboard.getContent(Activity.FORMAT);
+                    String id = (String) dragboard.getString();
                     FXCard actCard = new FXCard(new VBox(new Label(activity.getName())));
                     actCard.getRoot().getStyleClass().add("act-card");
                     target.getChildren().add(actCard.getRoot());
+                    target.getChildren().add(new Label(id));
 
                     actCard.getRoot().setOnDragDetected(new EventHandler<MouseEvent>() {
                         @Override

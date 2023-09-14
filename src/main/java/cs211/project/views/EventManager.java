@@ -6,14 +6,19 @@ import cs211.project.controls.FXTextField;
 
 
 import cs211.project.controls.Status;
+import cs211.project.services.FXComponentLoader;
 import de.jensd.fx.glyphs.GlyphIcon;
 import de.jensd.fx.glyphs.GlyphsDude;
 import de.jensd.fx.glyphs.fontawesome.FontAwesomeIcon;
+import javafx.geometry.Pos;
+import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
+import javafx.scene.shape.Circle;
 import javafx.scene.text.Text;
 
 
@@ -24,6 +29,9 @@ public class EventManager extends FXView {
 
         root = new HBox();
         root.setId("event-manager");
+
+        //test
+        DatePicker eventStart = new DatePicker();
 
         //eventManageDragAndDropBarPart
 
@@ -44,6 +52,9 @@ public class EventManager extends FXView {
 
         HBox addBar = new HBox();
         addBar.setId("addBar");
+
+
+        addBar.setMinWidth(Region.USE_COMPUTED_SIZE);
 
         //scrollPane
 
@@ -74,12 +85,19 @@ public class EventManager extends FXView {
         FXButton addButton = new FXButton("Add", Status.DEFAULT);
         addButton.setId("add-button");
 
+        FXButton saveButton = new FXButton("Save");
+        saveButton.setId("save-button");
+
+
+
 
 
         //TextField
 
         FXTextField actNameTextField = new FXTextField("Activity name");
         actNameTextField.setId("act-name-text-field");
+        actNameTextField.setBoxWidth(50);
+
 
         addBar.getChildren().add(actNameTextField);
         addBar.getChildren().add(addButton);
@@ -89,98 +107,87 @@ public class EventManager extends FXView {
 
         actDropBar.getChildren().add(head_target);
         actDropBar.getChildren().add(scrollPane_actDrop);
+        actDropBar.getChildren().add(saveButton);
 
         activityManageBar.getChildren().add(actDragBar);
         activityManageBar.getChildren().add(actDropBar);
 
-        VBox test = new VBox();
-        test.getChildren().add(new Label("test"));
 
         //Label
         Label headEditName = new Label("Edit name");
-        Label headEditDate = new Label("Date");
+        Label headEditStartDate = new Label("Start Date");
+        Label headEditEndDate = new Label("End Date");
         Label headEditLocation = new Label("Location");
 
 
 
         //editInformationEventPart
 
-        VBox manageEventInformation = new VBox();
-        manageEventInformation.setId("manage-event-information");
-        manageEventInformation.setSpacing(10);
+        VBox manageEventBar = new VBox();
+        manageEventBar.setId("manage-event-bar");
 
-        HBox editEventNameBar = new HBox();
-        editEventNameBar.setId("edit-event-name-bar");
-        editEventNameBar.setSpacing(5);
 
-        HBox editEventDateBar = new HBox();
-        editEventDateBar.setId("edit-event-date-bar");
-        editEventDateBar.setSpacing(5);
+        VBox editNameBar = new VBox();
+        editNameBar.setSpacing(1);
+        VBox editStartTimeBar = new VBox();
+        editStartTimeBar.setSpacing(1);
+        VBox editEndTimeBar = new VBox();
+        editEndTimeBar.setSpacing(1);
+        VBox editLocationBar = new VBox();
+        editLocationBar.setSpacing(1);
 
-        HBox editEventLocationBar = new HBox();
-        editEventLocationBar.setId("edit-event-location-bar");
-        editEventLocationBar.setSpacing(5);
+        HBox profileEdit = new HBox();
 
-        VBox editNameEventVBox = new VBox();
-        editNameEventVBox.setId("edit-name-event-vbox");
-        editNameEventVBox.setSpacing(8);
+        Circle photo = new Circle(20);
 
-        VBox editDateVBox = new VBox();
-        editDateVBox.setId("edit-date-vbox");
-        editDateVBox.setSpacing(8);
+        //testFiled
+        FXTextField eventName = new FXTextField("Event name");
+        eventName.setRegex("\\w+","Not allow special characters");
+        eventName.setId("event-name");
+        FXTextField location = new FXTextField("Location");
+        location.setId("location");
+        location.setRegex("\\w+","Not allow special characters");
+        DatePicker startTime = new DatePicker();
+        startTime.setId("start-time");
+        DatePicker endTime = new DatePicker();
+        endTime.setId("end-time");
 
-        VBox editLocationVBox = new VBox();
-        editLocationVBox.setId("edit-location-vbox");
-        editDateVBox.setSpacing(8);
+        eventName.setBoxHeight(10);
+        location.setBoxHeight(10);
 
         //button
-
-        FXButton editEventNameButton = new FXButton("Event name", Status.DEFAULT);
-        FXButton editDateButton = new FXButton("Date", Status.DEFAULT);
-        FXButton editLocationButton = new FXButton("Location", Status.DEFAULT);
-        FXButton saveButton = new FXButton("Done", Status.DANGER);
+        FXButton doneButton = new FXButton("Done");
+        doneButton.setId("done-button");
+        manageEventBar.setAlignment(Pos.TOP_CENTER);
 
 
-        //textField
+        editNameBar.getChildren().add(headEditName);
+        editNameBar.getChildren().add(eventName);
 
-        FXTextField eventNameTextField = new FXTextField("Event name");
-        FXTextField eventDateTextField = new FXTextField("Date");
-        FXTextField eventLocationTextField = new FXTextField("Location");
+        editStartTimeBar.getChildren().add(headEditStartDate);
+        editStartTimeBar.getChildren().add(startTime);
 
-        //text
+        editEndTimeBar.getChildren().add(headEditEndDate);
+        editEndTimeBar.getChildren().add(endTime);
 
-        Text dateIcon = GlyphsDude.createIcon(FontAwesomeIcon.CALENDAR);
-        Text locationIcon = GlyphsDude.createIcon(FontAwesomeIcon.LOCATION_ARROW);
-
-        //add
-
-        editEventNameBar.getChildren().add(eventNameTextField);
-        editEventNameBar.getChildren().add(editEventNameButton);
-
-        editEventDateBar.getChildren().add(dateIcon);
-        editEventDateBar.getChildren().add(eventDateTextField);
-        editEventDateBar.getChildren().add(editDateButton);
-
-        editEventLocationBar.getChildren().add(locationIcon);
-        editEventLocationBar.getChildren().add(eventLocationTextField);
-        editEventLocationBar.getChildren().add(editLocationButton);
+        editLocationBar.getChildren().add(headEditLocation);
+        editLocationBar.getChildren().add(location);
 
 
-        editNameEventVBox.getChildren().add(headEditName);
-        editNameEventVBox.getChildren().add(editEventNameBar);
+        profileEdit.getChildren().add(photo);
+        profileEdit.getChildren().add(editNameBar);
 
-        editDateVBox.getChildren().add(headEditDate);
-        editDateVBox.getChildren().add(editEventDateBar);
-
-        editLocationVBox.getChildren().add(headEditLocation);
-        editLocationVBox.getChildren().add(editEventLocationBar);
-
-        manageEventInformation.getChildren().add(editNameEventVBox);
-        manageEventInformation.getChildren().add(editDateVBox);
-        manageEventInformation.getChildren().add(editLocationVBox);
+        manageEventBar.getChildren().add(profileEdit);
+        manageEventBar.getChildren().add(editStartTimeBar);
+        manageEventBar.getChildren().add(editEndTimeBar);
+        manageEventBar.getChildren().add(editLocationBar);
+        manageEventBar.getChildren().add(doneButton);
+        manageEventBar.setSpacing(20);
 
 
 
+
+        root.getChildren().add(manageEventBar);
         root.getChildren().add(activityManageBar);
 
     }
