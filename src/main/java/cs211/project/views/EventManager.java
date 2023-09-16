@@ -15,6 +15,7 @@ import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 
+import javafx.scene.control.TextArea;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
@@ -53,6 +54,28 @@ public class EventManager extends FXView {
         HBox addBar = new HBox();
         addBar.setId("addBar");
 
+        VBox rightBar = new VBox();
+        rightBar.setId("right-bar");
+        rightBar.setSpacing(20);
+
+        VBox leftBar = new VBox();
+        leftBar.setId("left-bar");
+        leftBar.setAlignment(Pos.TOP_CENTER);
+        leftBar.setSpacing(20);
+
+        VBox descriptionBox = new VBox();
+        descriptionBox.setId("description-box");
+
+        VBox descriptionHeadBox = new VBox();
+        descriptionHeadBox.setAlignment(Pos.BASELINE_LEFT);
+
+        VBox saveDescriptionVBox = new VBox();
+        saveDescriptionVBox.setAlignment(Pos.BASELINE_RIGHT);
+
+        VBox coTeamButtonVBOx = new VBox();
+        coTeamButtonVBOx.setAlignment(Pos.CENTER);
+
+
 
         addBar.setMinWidth(Region.USE_COMPUTED_SIZE);
 
@@ -80,15 +103,26 @@ public class EventManager extends FXView {
         actDrop.getChildren().add(head_target);
         head_target.setId("head_target");
 
+        Label headDescription = new Label("Description");
+        headDescription.setId("head-description");
+        descriptionHeadBox.getChildren().add(headDescription);
+        descriptionBox.getChildren().add(descriptionHeadBox);
+
         //Button
 
         FXButton addButton = new FXButton("Add", Status.DEFAULT);
         addButton.setId("add-button");
 
         FXButton saveButton = new FXButton("Save");
-        saveButton.setId("save-button");
+        saveButton.setId("save");
 
 
+        FXButton coTeamButton = new FXButton("Manage co-team");
+        coTeamButton.setId("co-team-button");
+
+
+
+        saveDescriptionVBox.getChildren().add(saveButton);
 
 
 
@@ -97,6 +131,13 @@ public class EventManager extends FXView {
         FXTextField actNameTextField = new FXTextField("Activity name");
         actNameTextField.setId("act-name-text-field");
         actNameTextField.setBoxWidth(50);
+
+        TextArea descriptionTextField = new TextArea();
+        descriptionTextField.setId("description-text-field");
+
+        descriptionBox.getChildren().add(descriptionTextField);
+        descriptionBox.getChildren().add(saveDescriptionVBox);
+        descriptionBox.setSpacing(10);
 
 
         addBar.getChildren().add(actNameTextField);
@@ -107,17 +148,24 @@ public class EventManager extends FXView {
 
         actDropBar.getChildren().add(head_target);
         actDropBar.getChildren().add(scrollPane_actDrop);
-        actDropBar.getChildren().add(saveButton);
 
         activityManageBar.getChildren().add(actDragBar);
         activityManageBar.getChildren().add(actDropBar);
 
 
+
+        rightBar.getChildren().add(activityManageBar);
+        rightBar.getChildren().add(descriptionBox);
+        VBox editDescription = new VBox();
+
+        editDescription.setId("edit-description");
+
+
+
         //Label
-        Label headEditName = new Label("Edit name");
         Label headEditStartDate = new Label("Start Date");
         Label headEditEndDate = new Label("End Date");
-        Label headEditLocation = new Label("Location");
+
 
 
 
@@ -135,34 +183,35 @@ public class EventManager extends FXView {
         editEndTimeBar.setSpacing(1);
         VBox editLocationBar = new VBox();
         editLocationBar.setSpacing(1);
+        VBox photo = new VBox();
+        photo.setId("photo");
+        VBox editMaxMemberBar = new VBox();
+        editMaxMemberBar.setId("edit-max-member-bar");
 
-        HBox profileEdit = new HBox();
 
-        Circle photo = new Circle(20);
 
         //testFiled
-        FXTextField eventName = new FXTextField("Event name");
-        eventName.setRegex("\\w+","Not allow special characters");
-        eventName.setId("event-name");
-        FXTextField location = new FXTextField("Location");
-        location.setId("location");
-        location.setRegex("\\w+","Not allow special characters");
+        FXTextField eventNameTextField = new FXTextField("Event name");
+        eventNameTextField.setRegex("\\w+","Not allow special characters");
+        eventNameTextField.setId("event-name");
+        FXTextField maxMemberTextField = new FXTextField("Max member");
+        maxMemberTextField.setId("max-member");
+        FXTextField locationTextField = new FXTextField("Location");
+        locationTextField.setId("location");
+        locationTextField.setRegex("\\w+","Not allow special characters");
         DatePicker startTime = new DatePicker();
         startTime.setId("start-time");
         DatePicker endTime = new DatePicker();
         endTime.setId("end-time");
 
-        eventName.setBoxHeight(10);
-        location.setBoxHeight(10);
+        eventNameTextField.setBoxHeight(10);
+        locationTextField.setBoxHeight(10);
 
         //button
-        FXButton doneButton = new FXButton("Done");
-        doneButton.setId("done-button");
         manageEventBar.setAlignment(Pos.TOP_CENTER);
 
 
-        editNameBar.getChildren().add(headEditName);
-        editNameBar.getChildren().add(eventName);
+        editNameBar.getChildren().add(eventNameTextField);
 
         editStartTimeBar.getChildren().add(headEditStartDate);
         editStartTimeBar.getChildren().add(startTime);
@@ -170,25 +219,26 @@ public class EventManager extends FXView {
         editEndTimeBar.getChildren().add(headEditEndDate);
         editEndTimeBar.getChildren().add(endTime);
 
-        editLocationBar.getChildren().add(headEditLocation);
-        editLocationBar.getChildren().add(location);
+        editLocationBar.getChildren().add(locationTextField);
+
+        editMaxMemberBar.getChildren().add(maxMemberTextField);
 
 
-        profileEdit.getChildren().add(photo);
-        profileEdit.getChildren().add(editNameBar);
-
-        manageEventBar.getChildren().add(profileEdit);
+        manageEventBar.getChildren().add(photo);
+        manageEventBar.getChildren().add(editNameBar);
         manageEventBar.getChildren().add(editStartTimeBar);
         manageEventBar.getChildren().add(editEndTimeBar);
         manageEventBar.getChildren().add(editLocationBar);
-        manageEventBar.getChildren().add(doneButton);
-        manageEventBar.setSpacing(20);
+        manageEventBar.getChildren().add(editMaxMemberBar);
+        manageEventBar.getChildren().add(coTeamButton);
+        manageEventBar.setSpacing(10);
+        leftBar.getChildren().add(manageEventBar);
 
 
 
 
-        root.getChildren().add(manageEventBar);
-        root.getChildren().add(activityManageBar);
+        root.getChildren().add(leftBar);
+        root.getChildren().add(rightBar);
 
     }
 }

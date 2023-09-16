@@ -26,9 +26,8 @@ public class EventManagerController extends FXController {
             VBox source = (VBox) root.lookup("#source");
             VBox target = (VBox) root.lookup("#target");
             Button addButton = (Button) root.lookup("#add-button").lookup(".button");
-            Button saveButton = (Button) root.lookup("#save-button").lookup(".button");
             TextField actName = (TextField) root.lookup("#act-name-text-field").lookup(".text-field");
-            FXButton doneButton = (FXButton) root.lookup("#done-button");
+            FXButton saveButton = (FXButton) root.lookup("#save");
             FXTextField eventName = (FXTextField) root.lookup("#event-name") ;
             FXTextField location = (FXTextField) root.lookup("#location");
             DatePicker start = (DatePicker) root.lookup("#start-time");
@@ -76,11 +75,11 @@ public class EventManagerController extends FXController {
                 });
             }
 
-            doneButton.setOnMouseClicked(mouseEvent -> {
+            saveButton.setOnMouseClicked(mouseEvent -> {
                 if(eventName.getTextField().getText().isEmpty() || location.getTextField().getText().isEmpty() || start.getValue().isAfter(end.getValue())){
-                    doneButton.setStatus(Status.DANGER);
+                    saveButton.setStatus(Status.DANGER);
                 }else{
-                    doneButton.setStatus(Status.SUCCESS);
+                    saveButton.setStatus(Status.SUCCESS);
 
                 }
 

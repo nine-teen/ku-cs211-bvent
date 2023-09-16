@@ -21,7 +21,7 @@
     -fx-alignment: top-center;
     -fx-pref-width: 260px;
     -fx-max-width: 260px;
-    -fx-min-height: 239px;
+    -fx-min-height: 220px;
     -fx-border-radius: 5px;
     -fx-background-radius: 5px;
 }
@@ -31,7 +31,9 @@
     -fx-alignment: top-center;
     -fx-pref-width: 260px;
     -fx-max-width: 260px;
-    -fx-min-height: 400px;
+    -fx-min-height: 350px;
+    -fx-pref-height: 350px;
+    -fx-max-height: 350px;
     -fx-border-radius: 5px;
     -fx-background-radius: 5px;
     -fx-background-color: -background;
@@ -49,7 +51,7 @@
     -fx-alignment: top-center;
     -fx-pref-width: 260px;
     -fx-max-width: 260px;
-    -fx-min-height: 239px;
+    -fx-min-height: 270px;
     -fx-border-radius: 5px;
     -fx-background-radius: 5px;
 
@@ -70,7 +72,9 @@
     -fx-alignment: top-center;
     -fx-pref-width: 260px;
     -fx-max-width: 260px;
-    -fx-min-height: 400px;
+    -fx-min-height: 350px;
+    -fx-pref-height: 350px;
+    -fx-max-height: 350px;
     -fx-border-radius: 5px;
     -fx-background-radius: 5px;
     -fx-background-color: -background;
@@ -81,20 +85,15 @@
 }
 
 #event-manager #activity-manage-bar{
-    -fx-padding: 20px;
     -fx-pref-width: 600px;
     -fx-min-width: 600px;
     -fx-max-width: 600px;
-
-    -fx-pref-height: 400px;
-    -fx-min-height: 400px;
-    -fx-max-height: 400px;
 
     -fx-border-radius: 10px;
     -fx-background-radius: 10px;
 
     -fx-spacing: 50px;
-    -fx-alignment: center;
+    -fx-alignment: top-center;
 }
 
 #event-manager #scrollPaneActDrop{
@@ -114,9 +113,9 @@
 
     -fx-border-radius: 5px;
     -fx-background-radius: 5px;
-    -fx-min-height: 290px;
-    -fx-pref-height: 290px;
-    -fx-max-height: 290px;
+    -fx-min-height: 240px;
+    -fx-pref-height: 240px;
+    -fx-max-height: 240px;
 
 }
 
@@ -168,18 +167,37 @@
 
 #event-manager #manage-event-bar{
     -fx-background-color: -background;
-    -fx-min-height: 480px;
-    -fx-pref-height: 480px;
-    -fx-max-height: 480px;
 
-    -fx-border-radius: 10;
-    -fx-background-radius: 10;
+    -fx-pref-width: 270px;
+    -fx-min-width: 270px;
+    -fx-max-width: 270px;
 
+    -fx-min-height: 570px;
+    -fx-pref-height: 570px;
+    -fx-max-height: 570px;
 
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
 
-    -fx-padding: 20;
+    -fx-padding: 10px;
 }
 
+#event-manager #photo{
+    -fx-background-color: gray;
+    -fx-min-height: 125px;
+    -fx-pref-height: 125px;
+    -fx-max-height: 125px;
+}
+
+#event-manager #description-text-field{
+    -fx-pref-width: 590px;
+    -fx-min-width: 590px;
+    -fx-max-width: 590px;
+
+    -fx-pref-height: 170px;
+    -fx-min-height: 170px;
+    -fx-max-height: 170px;
+}
 
 
 
