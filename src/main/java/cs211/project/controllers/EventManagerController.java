@@ -22,16 +22,17 @@ public class EventManagerController extends FXController {
 
     @Override
     public void initialize() {
+        super.initialize();
         Platform.runLater(() -> {
-            VBox source = (VBox) root.lookup("#source");
-            VBox target = (VBox) root.lookup("#target");
-            Button addButton = (Button) root.lookup("#add-button").lookup(".button");
-            TextField actName = (TextField) root.lookup("#act-name-text-field").lookup(".text-field");
-            FXButton saveButton = (FXButton) root.lookup("#save");
-            FXTextField eventName = (FXTextField) root.lookup("#event-name") ;
-            FXTextField location = (FXTextField) root.lookup("#location");
-            DatePicker start = (DatePicker) root.lookup("#start-time");
-            DatePicker end = (DatePicker) root.lookup("#end-time");
+            VBox source = (VBox) getRoot().lookup("#source");
+            VBox target = (VBox) getRoot().lookup("#target");
+            Button addButton = (Button) getRoot().lookup("#add-button").lookup(".button");
+            TextField actName = (TextField) getRoot().lookup("#act-name-text-field").lookup(".text-field");
+            FXButton saveButton = (FXButton) getRoot().lookup("#save");
+            FXTextField eventName = (FXTextField) getRoot().lookup("#event-name") ;
+            FXTextField location = (FXTextField) getRoot().lookup("#location");
+            DatePicker start = (DatePicker) getRoot().lookup("#start-time");
+            DatePicker end = (DatePicker) getRoot().lookup("#end-time");
 
 
 

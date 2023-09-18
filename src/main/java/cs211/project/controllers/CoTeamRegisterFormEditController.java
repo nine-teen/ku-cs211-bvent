@@ -16,9 +16,10 @@ import cs211.project.controls.FXDropdownBox;
 public class CoTeamRegisterFormEditController extends FXController {
     @Override
     public void initialize() {
+        super.initialize();
         Platform.runLater(() -> {
-            VBox menu = (VBox) root.lookup("#menu");
-            VBox form = (VBox) root.lookup("#form");
+            VBox menu = (VBox) getRoot().lookup("#menu");
+            VBox form = (VBox) getRoot().lookup("#form");
 
             FXDropdownBox control = new FXDropdownBox(new FXIconNavigator(GlyphsDude.createIcon(FontAwesomeIcon.BARS, "20px"), "Control"), FXDropdownBox.State.OPEN);
             menu.getChildren().clear();

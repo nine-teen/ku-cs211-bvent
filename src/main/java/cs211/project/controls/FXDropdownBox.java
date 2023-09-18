@@ -34,7 +34,7 @@ public class FXDropdownBox extends FXView {
     public FXDropdownBox(FXIconNavigator head, State state) {
         this.head = head;
 
-        root.getStyleClass().add("dropdown-box");
+        getRoot().getStyleClass().add("dropdown-box");
 
         final KeyFrame start = new KeyFrame(
                 Duration.ZERO,
@@ -46,7 +46,7 @@ public class FXDropdownBox extends FXView {
         );
         timeline.getKeyFrames().addAll(start, end);
 
-        root.getChildren().add(head.getRoot());
+        getRoot().getChildren().add(head.getRoot());
         head.getRoot().getStyleClass().add("head");
         head.getRoot().setOnMouseClicked(mouseEvent -> {
             switch (this.state) {
@@ -82,13 +82,13 @@ public class FXDropdownBox extends FXView {
 
             switch (state) {
                 case OPEN -> {
-                    root.getChildren().add(body);
-                    root.getStyleClass().add("focus");
+                    getRoot().getChildren().add(body);
+                    getRoot().getStyleClass().add("focus");
                     timeline.setRate(1);
                 }
                 case CLOSE -> {
-                    root.getChildren().remove(body);
-                    root.getStyleClass().remove("focus");
+                    getRoot().getChildren().remove(body);
+                    getRoot().getStyleClass().remove("focus");
                     timeline.setRate(-1);
                 }
             }

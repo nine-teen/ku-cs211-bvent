@@ -6,10 +6,6 @@ import cs211.project.controls.FXTextField;
 
 
 import cs211.project.controls.Status;
-import cs211.project.services.FXComponentLoader;
-import de.jensd.fx.glyphs.GlyphIcon;
-import de.jensd.fx.glyphs.GlyphsDude;
-import de.jensd.fx.glyphs.fontawesome.FontAwesomeIcon;
 import javafx.geometry.Pos;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
@@ -19,17 +15,16 @@ import javafx.scene.control.TextArea;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
-import javafx.scene.shape.Circle;
-import javafx.scene.text.Text;
 
 
 public class EventManager extends FXView {
 
     @Override
     public void initialize() {
+        super.initialize();
 
-        root = new HBox();
-        root.setId("event-manager");
+        setRoot(new HBox());
+        getRoot().setId("event-manager");
 
         //test
         DatePicker eventStart = new DatePicker();
@@ -237,8 +232,8 @@ public class EventManager extends FXView {
 
 
 
-        root.getChildren().add(leftBar);
-        root.getChildren().add(rightBar);
+        getRoot().getChildren().add(leftBar);
+        getRoot().getChildren().add(rightBar);
 
     }
 }

@@ -15,8 +15,9 @@ import javafx.scene.text.Text;
 public class Register extends FXView {
     @Override
     public void initialize() {
-        root = new HBox();
-        root.setId("register");
+        super.initialize();
+        setRoot(new HBox());
+        getRoot().setId("register");
 
         //Box
         VBox leftBar = new VBox();
@@ -95,8 +96,8 @@ public class Register extends FXView {
 
 
 
-        root.getChildren().add(leftBar);
-        root.getChildren().add(logoBox);
+        getRoot().getChildren().add(leftBar);
+        getRoot().getChildren().add(logoBox);
 
 
 

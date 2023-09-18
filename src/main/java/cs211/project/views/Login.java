@@ -18,8 +18,9 @@ public class Login extends FXView {
 
     @Override
     public void initialize() {
-        root = new HBox();
-        root.setId("login");
+        super.initialize();
+        setRoot(new HBox());
+        getRoot().setId("login");
 
         //Box
 
@@ -109,8 +110,8 @@ public class Login extends FXView {
         leftBar.getChildren().add(signInButton);
         leftBar.getChildren().add(signUpBar);
 
-        root.getChildren().add(leftBar);
-        root.getChildren().add(logoBox);
+        getRoot().getChildren().add(leftBar);
+        getRoot().getChildren().add(logoBox);
 
     }
 }

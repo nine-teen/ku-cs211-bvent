@@ -15,16 +15,17 @@ public class SideNavMenu extends FXView {
 
     @Override
     public void initialize() {
-        root.setId("sideNavMenu");
+        super.initialize();
+        getRoot().setId("sideNavMenu");
 
-        root.getChildren().add(head);
+        getRoot().getChildren().add(head);
         head.getStyleClass().add("head");
 
         head.getChildren().add(logo);
         logo.getStyleClass().add("logo");
         logo.getChildren().addAll(BVent.app.LOGO, new Label(BVent.app.NAME));
 
-        root.getChildren().add(body);
+        getRoot().getChildren().add(body);
         body.setId("sideNavMenu-body");
     }
 }
