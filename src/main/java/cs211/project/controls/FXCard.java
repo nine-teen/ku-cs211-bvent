@@ -1,11 +1,9 @@
 package cs211.project.controls;
 
-import cs211.project.component.FXView;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.beans.value.ObservableValue;
 import javafx.event.EventHandler;
-import javafx.geometry.Insets;
 import javafx.scene.effect.DropShadow;
 import javafx.scene.input.MouseButton;
 import javafx.scene.input.MouseEvent;
@@ -16,7 +14,7 @@ import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.util.Duration;
 
-public class FXCard extends FXView {
+public class FXCard extends StackPane {
 
     protected String fxCardId;
     protected EventHandler<MouseEvent> onCardClicked;
@@ -24,27 +22,29 @@ public class FXCard extends FXView {
     protected final Timeline scaleDownTimeline = new Timeline();
     protected final Timeline scaleUpTimeline = new Timeline();
     protected Pane body;
-    public FXCard() {}
-    
-    public FXCard(Pane body) {
-        this(body,false);
+
+    public FXCard() {
     }
 
-    public FXCard(Pane body,Boolean clickAnimation) {
+    public FXCard(Pane body) {
+        this(body, false);
+    }
+
+    public FXCard(Pane body, Boolean clickAnimation) {
         this.body = body;
-        getRoot().getStyleClass().add("fx-card");
-        getRoot().getChildren().add(stackPane);
+        getStyleClass().add("fx-card");
+        getChildren().add(stackPane);
         VBox.setVgrow(body, Priority.SOMETIMES);
         stackPane.getStyleClass().add("stack-pane");
 
         body.getStyleClass().add("body");
         stackPane.getChildren().add(body);
 
-        if(clickAnimation) {
+        if (clickAnimation) {
             setupBehavior();
         }
 
-        getRoot().setOnMouseClicked(event -> {
+        setOnMouseClicked(event -> {
             if (onCardClicked != null) {
                 onCardClicked.handle(event);
             }
@@ -53,22 +53,22 @@ public class FXCard extends FXView {
 
     protected void setupBehavior() {
         KeyFrame scaleDownFrame = new KeyFrame(Duration.millis(3), event -> {
-            double currentScaleX = getRoot().getScaleX();
-            double currentScaleY = getRoot().getScaleY();
+            double currentScaleX = getScaleX();
+            double currentScaleY = getScaleY();
             if (currentScaleX > 0.95 && currentScaleY > 0.95) {
-                getRoot().setScaleX(currentScaleX - 0.001);
-                getRoot().setScaleY(currentScaleY - 0.001);
+                setScaleX(currentScaleX - 0.001);
+                setScaleY(currentScaleY - 0.001);
             } else {
                 scaleDownTimeline.stop();
             }
         });
 
         KeyFrame scaleUpFrame = new KeyFrame(Duration.millis(3), event -> {
-            double currentScaleX = getRoot().getScaleX();
-            double currentScaleY = getRoot().getScaleY();
+            double currentScaleX = getScaleX();
+            double currentScaleY = getScaleY();
             if (currentScaleX < 1.0 && currentScaleY < 1.0) {
-                getRoot().setScaleX(currentScaleX + 0.001);
-                getRoot().setScaleY(currentScaleY + 0.001);
+                setScaleX(currentScaleX + 0.001);
+                setScaleY(currentScaleY + 0.001);
             } else {
                 scaleUpTimeline.stop();
             }
@@ -95,22 +95,25 @@ public class FXCard extends FXView {
             }
         };
 
+        addEventFilter(MouseEvent.MOUSE_PRESSED, mousePressedHandler);
+        addEventFilter(MouseEvent.MOUSE_RELEASED, mouseReleasedHandler);
+    }
+
+    public void setDropShadow() {
         DropShadow dropShadow = new DropShadow();
         dropShadow.setRadius(20);
         dropShadow.setSpread(0.03);
         dropShadow.setColor(Color.web("#bcbcbc"));
-        getRoot().hoverProperty().addListener((ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean show) -> {
+        hoverProperty().addListener((ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean show) -> {
             if (show) {
-                getRoot().setEffect(dropShadow);
+                setEffect(dropShadow);
             } else {
-                getRoot().setEffect(null);
+                setEffect(null);
             }
         });
-        getRoot().addEventFilter(MouseEvent.MOUSE_PRESSED, mousePressedHandler);
-        getRoot().addEventFilter(MouseEvent.MOUSE_RELEASED, mouseReleasedHandler);
     }
 
-    public void setBody(Pane body){
+    public void setBody(Pane body) {
         this.body = body;
         body.getStyleClass().add("body");
         stackPane.getChildren().clear();
@@ -124,6 +127,7 @@ public class FXCard extends FXView {
     public String getFxCardId() {
         return fxCardId;
     }
+
     public void setOnCardClicked(EventHandler<MouseEvent> handler) {
         this.onCardClicked = handler;
     }

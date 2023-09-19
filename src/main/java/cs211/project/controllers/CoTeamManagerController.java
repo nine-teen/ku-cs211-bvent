@@ -6,7 +6,6 @@ import cs211.project.controls.FXCard;
 import cs211.project.controls.FXTextField;
 import cs211.project.controls.Status;
 import cs211.project.models.CoTeam;
-import cs211.project.models.CoTeamList;
 import cs211.project.models.Event;
 import cs211.project.services.FXComponentRouter;
 import javafx.application.Platform;
@@ -17,7 +16,6 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 
-import java.util.ArrayList;
 import java.util.UUID;
 
 public class CoTeamManagerController extends FXController {
@@ -41,8 +39,8 @@ public class CoTeamManagerController extends FXController {
         baseCard.getChildren().add(nameCoTeamBox);
         baseCard.getChildren().add(maxNumAndEditBox);
 
-        card.getRoot().getChildren().add(baseCard);
-        card.getRoot().getStyleClass().add("team-card");
+        card.getChildren().add(baseCard);
+        card.getStyleClass().add("team-card");
 
         return  card;
 
@@ -75,8 +73,8 @@ public class CoTeamManagerController extends FXController {
         baseCard.getChildren().add(maxNumAndEditBox);
         baseCard.getChildren().add(deleted);
 
-        card.getRoot().getChildren().add(baseCard);
-        card.getRoot().getStyleClass().add("team-card");
+        card.getChildren().add(baseCard);
+        card.getStyleClass().add("team-card");
 
 
 
@@ -133,7 +131,7 @@ public class CoTeamManagerController extends FXController {
             });
 
             yesButton.setOnMouseClicked(mouseEvent1 -> {
-                showTeam.getChildren().remove(card.getRoot());
+                showTeam.getChildren().remove(card);
                 event.getCoTeams().removeCoTeam(coTeam);
                 FXComponentRouter.pop();
 
@@ -176,7 +174,7 @@ public class CoTeamManagerController extends FXController {
 
             for(CoTeam coTeam:event.getCoTeams().getCoTeams()){
                 FXCard tempCard = createFXCard(coTeam,event);
-                showTeam.getChildren().add(tempCard.getRoot());
+                showTeam.getChildren().add(tempCard);
             }
 
 
@@ -192,7 +190,7 @@ public class CoTeamManagerController extends FXController {
                     int tempNum = event.getCoTeams().getSize();
                     event.addCoTeam(coTeam);
                     if(tempNum != event.getCoTeams().getSize()){
-                        showTeam.getChildren().add(card.getRoot());
+                        showTeam.getChildren().add(card);
                     }
 
                 }
@@ -205,7 +203,7 @@ public class CoTeamManagerController extends FXController {
                 if(state){
                     for(CoTeam coTeam:event.getCoTeams().getCoTeams()){
                         FXCard card = createFXCardEditVer(coTeam,event,showTeam);
-                        showTeam.getChildren().add(card.getRoot());
+                        showTeam.getChildren().add(card);
                         editButton.setStatus(Status.DANGER);
                     }
 
@@ -213,7 +211,7 @@ public class CoTeamManagerController extends FXController {
                 }else{
                     for(CoTeam coTeam:event.getCoTeams().getCoTeams()){
                         FXCard tempCard = createFXCard(coTeam,event);
-                        showTeam.getChildren().add(tempCard.getRoot());
+                        showTeam.getChildren().add(tempCard);
                         editButton.setStatus(Status.DEFAULT);
                     }
 

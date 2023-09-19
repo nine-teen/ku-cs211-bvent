@@ -37,15 +37,15 @@ public class FXDateCard extends FXCard {
 
     public FXDateCard(Pane body, Boolean clickAnimation, State dateState) {
         super(body, clickAnimation);
-        getRoot().getStyleClass().remove("fx-card");
-        getRoot().getStyleClass().add("fx-date-card");
+        getStyleClass().remove("fx-card");
+        getStyleClass().add("fx-date-card");
         setDateState(dateState);
     }
 
     public void setDateState(State dateState) {
-        getRoot().getStyleClass().remove(this.dateState.getStyleClass());
+        getStyleClass().remove(this.dateState.getStyleClass());
         this.dateState = dateState;
-        getRoot().getStyleClass().add(dateState.getStyleClass());
+        getStyleClass().add(dateState.getStyleClass());
     }
 
     public State getDateState() {
