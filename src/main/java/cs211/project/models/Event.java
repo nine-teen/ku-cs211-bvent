@@ -22,7 +22,7 @@ public class Event {
     private CoTeamList coTeams;
     private ActivityList activityList;
 
-    public static DateTimeFormatter formatter = FXUtils.dateTimeFormatter;
+    public static DateTimeFormatter formatter = FXUtils.getDateTimeFormatter();
 
     public Event(String id,String organizerName, String name, String description,String location, String start, String end, int maxMember){
         this(id,organizerName, name, description,location, LocalDateTime.parse(start.trim(),formatter),LocalDateTime.parse(end.trim(),formatter),maxMember);

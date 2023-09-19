@@ -2,6 +2,7 @@ package cs211.project.component;
 
 import javafx.beans.property.BooleanProperty;
 import javafx.beans.property.SimpleBooleanProperty;
+
 import javafx.scene.layout.StackPane;
 
 public class FXView extends FXComponent {

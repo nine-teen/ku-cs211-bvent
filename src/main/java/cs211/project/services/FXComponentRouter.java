@@ -56,7 +56,6 @@ public class FXComponentRouter {
 
     private static Stage stage;
     private static Application application;
-    private static Object data;
 
     static {
         setTitle(WINDOW_TITLE);
@@ -117,7 +116,6 @@ public class FXComponentRouter {
                     Bindings.bindBidirectional(view.rootProperty(), controller.rootProperty());
 
                     view.initialize();
-                    Platform.runLater(controller::initialize);
 
                     labelComponentMap.put(FXUtils.textNormalize(label, tokenizer, FXUtils.TextFormat.LOWER_CAMEL_CASE), new Component(view, controller, FXUtils.textNormalize(label, tokenizer, FXUtils.TextFormat.KEBAB_CASE)));
                 } catch (InstantiationException | IllegalAccessException | InvocationTargetException | NoSuchMethodException e) {
@@ -130,7 +128,16 @@ public class FXComponentRouter {
     }
 
     public static void set(String label, Layout layout) {
-        layoutComponentMap.put(layout, labelComponentMap.get(label));
+        set(label, layout, null);
+    }
+
+    public static void set(String label, Layout layout, Object data) {
+        Component component = labelComponentMap.get(label);
+
+        component.controller.setData(data);
+        component.controller.initialize();
+
+        layoutComponentMap.put(layout, component);
 
         CSSManager.get().forEach(path -> scene.getStylesheets().add(path));
     }
