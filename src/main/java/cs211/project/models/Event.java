@@ -12,8 +12,8 @@ public class Event {
     private String name;
     private String description;
     private String location;
-    private LocalDateTime start;
-    private LocalDateTime end;
+    private LocalDate start;
+    private LocalDate end;
     private String organizerName;
     public enum EventStatus { COMING , IN_PROGRESS , ENDED}
     private EventStatus status = EventStatus.COMING;
@@ -21,15 +21,15 @@ public class Event {
     private NumMemberStatus numMemberStatus =  NumMemberStatus.NOT_FULL;
     private int maxMember;
     private UserList members;
-    private CoTeamList coTeams;
-    private ActivityList activityList;
+    private CoTeamList coTeams = new CoTeamList();
+    private ActivityList activityList = new ActivityList();
 
     public static DateTimeFormatter formatter = FXUtil.formatter;
 
     public Event(String id,String organizerName, String name, String description,String location, String start, String end, int maxMember){
-        this(id,organizerName, name, description,location, LocalDateTime.parse(start.trim(),formatter),LocalDateTime.parse(end.trim(),formatter),maxMember);
+        this(id,organizerName, name, description,location, LocalDate.parse(start.trim(),formatter),LocalDate.parse(end.trim(),formatter),maxMember);
     }
-    public Event(String id,String organizerName, String name, String description,String location, LocalDateTime start, LocalDateTime end, int maxMember) {
+    public Event(String id,String organizerName, String name, String description,String location, LocalDate start, LocalDate end, int maxMember) {
         this.id = id;
         this.organizerName = organizerName;
         this.name = name;
@@ -43,8 +43,20 @@ public class Event {
 
     }
 
+    public Event(String id,String organizerName, String name, String description,String location,int maxMember) {
+        this.id = id;
+        this.organizerName = organizerName;
+        this.name = name;
+        this.description = description;
+        this.location = location;
+        this.maxMember = maxMember;
+
+        members = new UserList();
+
+    }
+
     public void updateStatus(){
-        LocalDateTime now = LocalDateTime.now();
+        LocalDate now = LocalDate.now();
         if(now.isBefore(start)){
             setStatus(EventStatus.COMING);
         }else if(now.isAfter(end)){
@@ -107,17 +119,18 @@ public class Event {
         return location;
     }
 
-    public LocalDateTime getEnd() {
+    public LocalDate getEnd() {
         return end;
     }
 
-    public LocalDateTime getStart() {
+    public LocalDate getStart() {
         return start;
     }
 
     public String getOrganizerName() {
         return organizerName;
     }
+
 
     public void setName(String name) {
         this.name = name;
@@ -131,11 +144,11 @@ public class Event {
         this.location = location;
     }
 
-    public void setStart(LocalDateTime start) {
+    public void setStart(LocalDate start) {
         this.start = start;
     }
 
-    public void setEnd(LocalDateTime end) {
+    public void setEnd(LocalDate end) {
         this.end = end;
     }
     public void setOrganizerName(String organizerName) {
@@ -167,6 +180,10 @@ public class Event {
 
     public ActivityList getActivityList() {
         return activityList;
+    }
+    public void addActivity(Activity activity) {
+        activityList.addActivity(activity);
+
     }
 
     public NumMemberStatus getNumMemberStatus() {

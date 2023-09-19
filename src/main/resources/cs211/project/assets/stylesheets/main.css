@@ -13,3 +13,9 @@
 #stackPane {
     -fx-alignment: center;
 }
+
+.scroll-bar:vertical .thumb {
+    -fx-background-color: -primary;
+    -fx-background-radius: 5em;
+
+}

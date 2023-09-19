@@ -19,9 +19,6 @@
 #event-manager #source{
     -fx-spacing: 5px;
     -fx-alignment: top-center;
-    -fx-pref-width: 260px;
-    -fx-max-width: 260px;
-    -fx-min-height: 220px;
     -fx-border-radius: 5px;
     -fx-background-radius: 5px;
 }
@@ -49,10 +46,7 @@
 #event-manager #target{
     -fx-spacing: 5px;
     -fx-alignment: top-center;
-    -fx-pref-width: 260px;
-    -fx-max-width: 260px;
-    -fx-min-height: 270px;
-    -fx-border-radius: 5px;
+
     -fx-background-radius: 5px;
 
 }
@@ -144,7 +138,20 @@
     -fx-background-color: red;
 }
 
+#event-manager .act-card .label{
+    -fx-font-size: 1.2em;
+   -fx-alignment: center;
 
+}
+
+#event-manager .act-card{
+    -fx-font-weight: bold;
+    -fx-alignment: center;
+
+    -fx-min-height: 50px;
+    -fx-pref-height: 50px;
+    -fx-max-height: 50px;
+}
 
 #event-manager #add-button .button{
     -fx-pref-height: 50px;

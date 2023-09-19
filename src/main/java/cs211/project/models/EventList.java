@@ -33,7 +33,7 @@ public class EventList {
         return target;
     }
 
-    public void addEvent(String id, String organizerName, String name, String description, String location, LocalDateTime start, LocalDateTime end, int maxMember){
+    public void addEvent(String id, String organizerName, String name, String description, String location, LocalDate start, LocalDate end, int maxMember){
         id = id.trim();
         organizerName = organizerName.trim();
         name = name.trim();

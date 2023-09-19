@@ -10,7 +10,15 @@ public class CoTeamList {
         for(CoTeam coTeam: coTeams){
             if(coTeam.getId().equals(id)){
                 return coTeam;
+            }
+        }
+        return null;
+    }
 
+    public CoTeam findByName(String name){
+        for(CoTeam coTeam: coTeams){
+            if(coTeam.getName().equals(name)){
+                return coTeam;
             }
         }
         return null;
@@ -34,6 +42,7 @@ public class CoTeamList {
             coTeams.add(new CoTeam(leaderName, name, id, eventId, maxMember));
         }
     }
+
 
     public void addCoTeam(CoTeam coTeam){
         if(findById(coTeam.getId()) == null){

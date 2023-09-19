@@ -6,6 +6,7 @@ import com.opencsv.CSVWriter;
 import cs211.project.models.EventList;
 import cs211.project.models.Event;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.io.*;
@@ -49,8 +50,8 @@ public class EventListFileDatasource implements Datasource<EventList> {
                 String eventEnd = line[6].trim();
                 int maxmembers = Integer.parseInt(line[7].trim());
 
-                LocalDateTime startDateTime = LocalDateTime.parse(eventStart, formatter);
-                LocalDateTime endDateTime = LocalDateTime.parse(eventEnd, formatter);
+                LocalDate startDateTime = LocalDate.parse(eventStart, formatter);
+                LocalDate endDateTime = LocalDate.parse(eventEnd, formatter);
 
                 eventList.addEvent(eventId, organnizerName, eventName, eventDescription, eventLocation, startDateTime, endDateTime, maxmembers);
             }

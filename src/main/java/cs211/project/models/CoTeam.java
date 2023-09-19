@@ -7,7 +7,7 @@ public class CoTeam {
     private String name;
     private final String id;
     private final String eventId;
-    private UserList coTeamUser;
+    private UserList coTeamUser = new UserList();
     public enum TeamStatus  {NOT_FULL, FULL}
     private TeamStatus teamStatus = TeamStatus.NOT_FULL;
     private int maxMember;
@@ -15,6 +15,13 @@ public class CoTeam {
 
     public CoTeam(String leaderName, String name, String id, String eventId, int maxMember) {
         this.leaderName = leaderName;
+        this.name = name;
+        this.id = id;
+        this.eventId = eventId;
+        this.maxMember = maxMember;
+    }
+
+    public CoTeam(String name, String id, String eventId, int maxMember) {
         this.name = name;
         this.id = id;
         this.eventId = eventId;
@@ -71,4 +78,7 @@ public class CoTeam {
     public TeamStatus getTeamStatus() {
         return teamStatus;
     }
+
+
+
 }

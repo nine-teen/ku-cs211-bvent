@@ -84,12 +84,18 @@ public class EventManager extends FXView {
         ScrollPane scrollPane_actDrag = new ScrollPane();
         scrollPane_actDrag.setId("scrollPaneActDrag");
         scrollPane_actDrag.setContent(actDrag);
+        scrollPane_actDrag.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+        scrollPane_actDrag.setVbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
         scrollPane_actDrag.setFitToWidth(true);
+        scrollPane_actDrag.setFitToHeight(true);
 
         ScrollPane scrollPane_actDrop = new ScrollPane();
         scrollPane_actDrop.setId("scrollPaneActDrop");
         scrollPane_actDrop.setContent(actDrop);
+        scrollPane_actDrop.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+        scrollPane_actDrop.setVbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
         scrollPane_actDrop.setFitToWidth(true);
+        scrollPane_actDrop.setFitToHeight(true);
 
         //headLabel
 
