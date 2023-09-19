@@ -59,7 +59,7 @@ public class EventListController extends FXController  {
                 vbox.getChildren().addAll(icon,vbox2);
 
                 FXCard card = new FXCard(vbox,true);
-                card.getRoot().setPrefHeight(380);
+                card.setPrefHeight(380);
                 card.setFxCardId(model.getId());
 
                 card.setOnCardClicked(event -> {
@@ -89,7 +89,7 @@ public class EventListController extends FXController  {
                     row++;
                 }
 
-                grid.add(card.getRoot(), col++, row);
+                grid.add(card, col++, row);
             }
         });
 

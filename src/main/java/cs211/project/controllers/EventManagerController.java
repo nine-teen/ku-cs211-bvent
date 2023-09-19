@@ -66,8 +66,8 @@ public class EventManagerController extends FXController {
 
             for(Activity activity:event.getActivityList().getActivityList()){
                 FXCard actCard = crateActCard(activity,event);
-                actCard.getRoot().getStyleClass().add("act-card");
-                target.getChildren().add(actCard.getRoot());
+                actCard.getStyleClass().add("act-card");
+                target.getChildren().add(actCard);
 
             }
 
@@ -75,14 +75,14 @@ public class EventManagerController extends FXController {
 
             for(Activity activity:event.getActivityList().getActivityList()){
                 FXCard actCard = crateActCard(activity,event);
-                actCard.getRoot().getStyleClass().add("act-card");
-                source.getChildren().add(actCard.getRoot());
+                actCard.getStyleClass().add("act-card");
+                source.getChildren().add(actCard);
 
-                actCard.getRoot().setOnDragDetected(new EventHandler<MouseEvent>() {
+                actCard.setOnDragDetected(new EventHandler<MouseEvent>() {
                     @Override
                     public void handle(MouseEvent mouseEvent) {
-                        Dragboard dragboard = actCard.getRoot().startDragAndDrop(TransferMode.MOVE);
-                        actCard.getRoot().getStyleClass().add("detected");
+                        Dragboard dragboard = actCard.startDragAndDrop(TransferMode.MOVE);
+                        actCard.getStyleClass().add("detected");
                         ClipboardContent content = new ClipboardContent();
                         content.put(Activity.FORMAT,activity);
                         content.putString(event.getId());
@@ -92,10 +92,10 @@ public class EventManagerController extends FXController {
                     }
                 });
 
-                actCard.getRoot().setOnDragDone(new EventHandler<DragEvent>() {
+                actCard.setOnDragDone(new EventHandler<DragEvent>() {
                     @Override
                     public void handle(DragEvent dragEvent) {
-                        actCard.getRoot().getStyleClass().add("drag-done");
+                        actCard.getStyleClass().add("drag-done");
                     }
                 });
 
@@ -105,17 +105,17 @@ public class EventManagerController extends FXController {
                 UUID id = UUID.randomUUID();
                 Activity activity1 = new Activity(id.toString(),actName.getText());
                 FXCard actCard1 = crateActCard(activity1,event);
-                actCard1.getRoot().getStyleClass().add("act-card");
+                actCard1.getStyleClass().add("act-card");
                 int numAct = event.getActivityList().getSize();
                 event.addActivity(activity1);
                 if(numAct != event.getActivityList().getSize()){
-                    source.getChildren().add(actCard1.getRoot());
+                    source.getChildren().add(actCard1);
                 }
-                actCard1.getRoot().setOnDragDetected(new EventHandler<MouseEvent>() {
+                actCard1.setOnDragDetected(new EventHandler<MouseEvent>() {
                     @Override
                     public void handle(MouseEvent mouseEvent) {
-                        Dragboard dragboard = actCard1.getRoot().startDragAndDrop(TransferMode.MOVE);
-                        actCard1.getRoot().getStyleClass().add("detected");
+                        Dragboard dragboard = actCard1.startDragAndDrop(TransferMode.MOVE);
+                        actCard1.getStyleClass().add("detected");
                         ClipboardContent content = new ClipboardContent();
                         content.put(Activity.FORMAT,activity1);
                         content.putString(event.getId());
@@ -125,10 +125,10 @@ public class EventManagerController extends FXController {
                     }
                 });
 
-                actCard1.getRoot().setOnDragDone(new EventHandler<DragEvent>() {
+                actCard1.setOnDragDone(new EventHandler<DragEvent>() {
                     @Override
                     public void handle(DragEvent dragEvent) {
-                        actCard1.getRoot().getStyleClass().add("drag-done");
+                        actCard1.getStyleClass().add("drag-done");
                     }
                 });
 
@@ -162,8 +162,8 @@ public class EventManagerController extends FXController {
                     Activity activity = (Activity) dragboard.getContent(Activity.FORMAT);
                     String id = (String) dragboard.getString();
                     FXCard card = crateActCard(activity,event);
-                    card.getRoot().getStyleClass().add("act-card");
-                    target.getChildren().add(card.getRoot());
+                    card.getStyleClass().add("act-card");
+                    target.getChildren().add(card);
 
 
                 }
