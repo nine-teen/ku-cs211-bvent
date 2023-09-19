@@ -8,7 +8,7 @@ import cs211.project.controls.Status;
 import cs211.project.models.Activity;
 import cs211.project.models.ActivityList;
 import cs211.project.models.Event;
-import cs211.project.services.FXComponentLoader;
+import cs211.project.services.FXComponentRouter;
 import javafx.application.Platform;
 import javafx.event.EventHandler;
 import javafx.geometry.Pos;
@@ -37,19 +37,20 @@ public class EventManagerController extends FXController {
 
     @Override
     public void initialize() {
+        super.initialize();
         Platform.runLater(() -> {
-            VBox source = (VBox) root.lookup("#source");
+            VBox source = (VBox) getRoot().lookup("#source");
             source.getChildren().clear();
-            VBox target = (VBox) root.lookup("#target");
+            VBox target = (VBox) getRoot().lookup("#target");
             target.getChildren().clear();
-            Button addButton = (Button) root.lookup("#add-button").lookup(".button");
-            TextField actName = (TextField) root.lookup("#act-name-text-field").lookup(".text-field");
-            FXButton saveButton = (FXButton) root.lookup("#save");
-            FXButton goToCoTeam = (FXButton) root.lookup("#co-team-button") ;
-            FXTextField eventName = (FXTextField) root.lookup("#event-name") ;
-            FXTextField location = (FXTextField) root.lookup("#location");
-            DatePicker start = (DatePicker) root.lookup("#start-time");
-            DatePicker end = (DatePicker) root.lookup("#end-time");
+            Button addButton = (Button) getRoot().lookup("#add-button").lookup(".button");
+            TextField actName = (TextField) getRoot().lookup("#act-name-text-field").lookup(".text-field");
+            FXButton saveButton = (FXButton) getRoot().lookup("#save");
+            FXButton goToCoTeam = (FXButton) getRoot().lookup("#co-team-button") ;
+            FXTextField eventName = (FXTextField) getRoot().lookup("#event-name") ;
+            FXTextField location = (FXTextField) getRoot().lookup("#location");
+            DatePicker start = (DatePicker) getRoot().lookup("#start-time");
+            DatePicker end = (DatePicker) getRoot().lookup("#end-time");
 
             Activity act1 = new Activity("1","play");
             Activity act2 = new Activity("2","sleep");
@@ -180,7 +181,7 @@ public class EventManagerController extends FXController {
 
 
             goToCoTeam.setOnMouseClicked(mouseEvent -> {
-                FXComponentLoader.set("coTeamManager", FXComponentLoader.RootLayout.CENTER);
+                FXComponentRouter.set("coTeamManager", FXComponentRouter.Layout.CENTER);
             });
 
 

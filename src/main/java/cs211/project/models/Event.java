@@ -1,11 +1,9 @@
 package cs211.project.models;
 
-import cs211.project.services.FXUtil;
+import cs211.project.services.FXUtils;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
-import java.util.ArrayList;
 
 public class Event {
     private final String id;
@@ -24,7 +22,7 @@ public class Event {
     private CoTeamList coTeams = new CoTeamList();
     private ActivityList activityList = new ActivityList();
 
-    public static DateTimeFormatter formatter = FXUtil.formatter;
+    public static DateTimeFormatter formatter = FXUtils.getDateTimeFormatter();
 
     public Event(String id,String organizerName, String name, String description,String location, String start, String end, int maxMember){
         this(id,organizerName, name, description,location, LocalDate.parse(start.trim(),formatter),LocalDate.parse(end.trim(),formatter),maxMember);

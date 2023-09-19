@@ -14,11 +14,12 @@ public class CoTeamRegisterFormEdit extends FXView {
 
     @Override
     public void initialize() {
-        root = new StackPane();
-        root.setId("coTeamRegisterFormEdit");
-        root.setPrefSize(Region.USE_COMPUTED_SIZE, Region.USE_COMPUTED_SIZE);
+        super.initialize();
+        setRoot(new StackPane());
+        getRoot().setId("coTeamRegisterFormEdit");
+        getRoot().setPrefSize(Region.USE_COMPUTED_SIZE, Region.USE_COMPUTED_SIZE);
 
-        root.getChildren().add(gridPane);
+        getRoot().getChildren().add(gridPane);
         gridPane.getStyleClass().add("grid-pane");
 
         RowConstraints rowConstraints = new RowConstraints();

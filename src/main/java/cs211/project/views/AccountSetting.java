@@ -16,10 +16,11 @@ public class AccountSetting extends FXView {
     private Label idLabel = new Label();
     @Override
     public void initialize() {
-        root = new StackPane();
-        root.setId("accountSettings");
-        root.setPrefSize(Region.USE_COMPUTED_SIZE, Region.USE_COMPUTED_SIZE);
-        root.setPadding(new Insets(30,60,30,60));
+        super.initialize();
+        setRoot(new StackPane());
+        getRoot().setId("accountSettings");
+        getRoot().setPrefSize(Region.USE_COMPUTED_SIZE, Region.USE_COMPUTED_SIZE);
+        getRoot().setPadding(new Insets(30,60,30,60));
 
         idLabel.setId("idLabel");
         idLabel.setText("Test");
@@ -39,7 +40,7 @@ public class AccountSetting extends FXView {
                 accoutDeleteHbox
         );
 
-        root.getChildren().add(main);
+        getRoot().getChildren().add(main);
     }
 
     private VBox createMainVBox() {

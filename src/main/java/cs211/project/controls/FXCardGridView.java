@@ -13,7 +13,7 @@ import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.*;
 
-public abstract class FXCardGridView extends FXView{
+public abstract class FXCardGridView {
     protected VBox main;
     protected GridPane grid;
     protected ScrollPane scrollPane;

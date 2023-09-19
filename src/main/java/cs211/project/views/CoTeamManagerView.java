@@ -14,9 +14,10 @@ import javafx.scene.layout.VBox;
 public class CoTeamManagerView extends FXView {
     @Override
     public void initialize() {
-        root = new VBox();
+        VBox root = new VBox();
         root.setId("co-team-manager");
 
+        setRoot(root);
 
         //box
 

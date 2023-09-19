@@ -1,18 +1,24 @@
 package cs211.project.component;
 
-import javafx.scene.layout.VBox;
+import javafx.beans.property.ObjectProperty;
+import javafx.beans.property.SimpleObjectProperty;
+
 import javafx.scene.layout.Pane;
 
-public class FXComponent {
-    protected Pane root = new VBox();
+public abstract class FXComponent {
+    private final ObjectProperty<Pane> root = new SimpleObjectProperty<>();
 
-    public void initialize() { }
+    public abstract void initialize();
 
-    public void setRoot(Pane root) {
-        this.root = root;
+    protected void setRoot(Pane root) {
+        this.root.set(root);
     }
 
     public Pane getRoot() {
+        return root.get();
+    }
+
+    public ObjectProperty<Pane> rootProperty() {
         return root;
     }
 }

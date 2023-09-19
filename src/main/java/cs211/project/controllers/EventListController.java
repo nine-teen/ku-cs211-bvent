@@ -6,7 +6,7 @@ import cs211.project.models.Event;
 import cs211.project.models.EventList;
 import cs211.project.services.Datasource;
 import cs211.project.services.EventListFileDatasource;
-import cs211.project.services.FXComponentLoader;
+import cs211.project.services.FXComponentRouter;
 import javafx.application.Platform;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -23,12 +23,13 @@ public class EventListController extends FXController  {
     private Datasource<EventList> datasource;
     @Override
     public void initialize(){
+        super.initialize();
         datasource =  new EventListFileDatasource("data","EventList.csv");
         modelList = datasource.readData();
 
         Platform.runLater(() -> {
 
-            grid = (GridPane) root.lookup("#GridCard");
+            grid = (GridPane) getRoot().lookup("#GridCard");
 
             int col = 0;
             int row = 0;
@@ -77,10 +78,10 @@ public class EventListController extends FXController  {
                     test.getChildren().add(button);
 
                     button.setOnAction(e -> {
-                        FXComponentLoader.pop();
+                        FXComponentRouter.pop();
                     });
 
-                    FXComponentLoader.push(scrollPane);
+                    FXComponentRouter.push(scrollPane);
                 });
 
                 if (col == 3) {

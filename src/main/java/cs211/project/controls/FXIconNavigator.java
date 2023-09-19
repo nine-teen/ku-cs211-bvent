@@ -16,9 +16,9 @@ public class FXIconNavigator extends FXNavigator {
 
     public FXIconNavigator(Text icon, Region region) {
         super(region);
-        root.getStyleClass().add("fx-icon-navigator");
+        getRoot().getStyleClass().add("fx-icon-navigator");
 
-        root.getChildren().add(0, iconBox);
+        getRoot().getChildren().add(0, iconBox);
         iconBox.getStyleClass().add("icon-box");
 
         setIcon(icon);

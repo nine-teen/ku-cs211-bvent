@@ -33,15 +33,15 @@ public class FXHistoryCard extends FXCard {
 
     public FXHistoryCard(Pane body, Boolean clickAnimation, State historyState) {
         super(body, clickAnimation);
-        root.getStyleClass().remove("fx-card");
-        root.getStyleClass().add("fx-history-card");
+        getRoot().getStyleClass().remove("fx-card");
+        getRoot().getStyleClass().add("fx-history-card");
         setHistoryState(historyState);
     }
 
     public void setHistoryState(State historyState) {
-        root.getStyleClass().remove(this.histortyState.getStyleClass());
+        getRoot().getStyleClass().remove(this.histortyState.getStyleClass());
         this.histortyState = historyState;
-        root.getStyleClass().add(historyState.getStyleClass());
+        getRoot().getStyleClass().add(historyState.getStyleClass());
     }
 
     public State getHistoryState() {

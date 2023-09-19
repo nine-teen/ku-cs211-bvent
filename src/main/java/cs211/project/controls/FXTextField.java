@@ -8,6 +8,8 @@ import java.util.regex.Pattern;
 
 import javafx.animation.KeyValue;
 import javafx.animation.KeyFrame;
+import javafx.scene.layout.ColumnConstraints;
+import javafx.scene.layout.Priority;
 import javafx.util.Duration;
 
 import javafx.geometry.Pos;
@@ -20,7 +22,7 @@ import javafx.scene.control.TextField;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
 
-import cs211.project.services.FXUtil;
+import cs211.project.services.FXUtils;
 import cs211.project.services.FXAnimation;
 
 public class FXTextField extends StackPane {
@@ -47,11 +49,14 @@ public class FXTextField extends StackPane {
     protected final ChangeListener<String> textFieldTextPropListener;
 
     {
+        ColumnConstraints filledColumnConstraints = new ColumnConstraints();
+        filledColumnConstraints.setHgrow(Priority.ALWAYS);
+
         getStyleClass().add("fx-text-field");
         getChildren().addAll(rootGrid);
 
         rootGrid.getStyleClass().add("root-grid");
-        rootGrid.getColumnConstraints().add(FXUtil.filledColumnConstraints);
+        rootGrid.getColumnConstraints().add(filledColumnConstraints);
 
         rootGrid.add(textFieldStack, 0, 0);
         textFieldStack.getStyleClass().add("text-field-stack");
@@ -60,7 +65,7 @@ public class FXTextField extends StackPane {
         textFieldStack.getChildren().addAll(textFieldGrid, label);
 
         textFieldGrid.add(textField, 0, 0);
-        textFieldGrid.getColumnConstraints().add(FXUtil.filledColumnConstraints);
+        textFieldGrid.getColumnConstraints().add(filledColumnConstraints);
         textFieldGrid.setAlignment(Pos.CENTER);
 
         errorGrid.getStyleClass().add("error-grid");
@@ -93,7 +98,7 @@ public class FXTextField extends StackPane {
             else setStatus(Status.DANGER);
         };
 
-        anim.addKeyFrame(new KeyFrame(
+        anim.add(new KeyFrame(
                 Duration.ZERO,
                 new KeyValue(label.translateYProperty(), 0),
                 new KeyValue(label.styleProperty(), "-fx-font-size: 1em;")
@@ -178,7 +183,7 @@ public class FXTextField extends StackPane {
         textFieldStack.setPrefHeight(height);
         textFieldStack.setMaxHeight(USE_PREF_SIZE);
 
-        anim.addKeyFrame(new KeyFrame(
+        anim.add(new KeyFrame(
                 Duration.millis(50),
                 new KeyValue(label.translateYProperty(), -textFieldStack.getPrefHeight() / 2 - 1.5),
                 new KeyValue(label.styleProperty(), "-fx-font-size: .8em;")

@@ -14,7 +14,7 @@ import java.io.*;
 public class EventListFileDatasource implements Datasource<EventList> {
     private String directoryName;
     private String fileName;
-    private DateTimeFormatter formatter = FXUtil.formatter;
+    private DateTimeFormatter formatter = FXUtils.getDateTimeFormatter();
     public EventListFileDatasource(String directoryName, String fileName) {
         this.directoryName = directoryName;
         this.fileName = fileName;

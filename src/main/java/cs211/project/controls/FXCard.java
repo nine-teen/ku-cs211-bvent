@@ -32,8 +32,8 @@ public class FXCard extends FXView {
 
     public FXCard(Pane body,Boolean clickAnimation) {
         this.body = body;
-        root.getStyleClass().add("fx-card");
-        root.getChildren().add(stackPane);
+        getRoot().getStyleClass().add("fx-card");
+        getRoot().getChildren().add(stackPane);
         VBox.setVgrow(body, Priority.SOMETIMES);
         stackPane.getStyleClass().add("stack-pane");
 
@@ -44,7 +44,7 @@ public class FXCard extends FXView {
             setupBehavior();
         }
 
-        root.setOnMouseClicked(event -> {
+        getRoot().setOnMouseClicked(event -> {
             if (onCardClicked != null) {
                 onCardClicked.handle(event);
             }
@@ -53,22 +53,22 @@ public class FXCard extends FXView {
 
     protected void setupBehavior() {
         KeyFrame scaleDownFrame = new KeyFrame(Duration.millis(3), event -> {
-            double currentScaleX = root.getScaleX();
-            double currentScaleY = root.getScaleY();
+            double currentScaleX = getRoot().getScaleX();
+            double currentScaleY = getRoot().getScaleY();
             if (currentScaleX > 0.95 && currentScaleY > 0.95) {
-                root.setScaleX(currentScaleX - 0.001);
-                root.setScaleY(currentScaleY - 0.001);
+                getRoot().setScaleX(currentScaleX - 0.001);
+                getRoot().setScaleY(currentScaleY - 0.001);
             } else {
                 scaleDownTimeline.stop();
             }
         });
 
         KeyFrame scaleUpFrame = new KeyFrame(Duration.millis(3), event -> {
-            double currentScaleX = root.getScaleX();
-            double currentScaleY = root.getScaleY();
+            double currentScaleX = getRoot().getScaleX();
+            double currentScaleY = getRoot().getScaleY();
             if (currentScaleX < 1.0 && currentScaleY < 1.0) {
-                root.setScaleX(currentScaleX + 0.001);
-                root.setScaleY(currentScaleY + 0.001);
+                getRoot().setScaleX(currentScaleX + 0.001);
+                getRoot().setScaleY(currentScaleY + 0.001);
             } else {
                 scaleUpTimeline.stop();
             }
@@ -99,15 +99,15 @@ public class FXCard extends FXView {
         dropShadow.setRadius(20);
         dropShadow.setSpread(0.03);
         dropShadow.setColor(Color.web("#bcbcbc"));
-        root.hoverProperty().addListener((ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean show) -> {
+        getRoot().hoverProperty().addListener((ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean show) -> {
             if (show) {
-                root.setEffect(dropShadow);
+                getRoot().setEffect(dropShadow);
             } else {
-                root.setEffect(null);
+                getRoot().setEffect(null);
             }
         });
-        root.addEventFilter(MouseEvent.MOUSE_PRESSED, mousePressedHandler);
-        root.addEventFilter(MouseEvent.MOUSE_RELEASED, mouseReleasedHandler);
+        getRoot().addEventFilter(MouseEvent.MOUSE_PRESSED, mousePressedHandler);
+        getRoot().addEventFilter(MouseEvent.MOUSE_RELEASED, mouseReleasedHandler);
     }
 
     public void setBody(Pane body){

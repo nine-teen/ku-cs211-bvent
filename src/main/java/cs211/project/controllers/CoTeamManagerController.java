@@ -8,7 +8,7 @@ import cs211.project.controls.Status;
 import cs211.project.models.CoTeam;
 import cs211.project.models.CoTeamList;
 import cs211.project.models.Event;
-import cs211.project.services.FXComponentLoader;
+import cs211.project.services.FXComponentRouter;
 import javafx.application.Platform;
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
@@ -129,21 +129,21 @@ public class CoTeamManagerController extends FXController {
             warning.getChildren().add(warningBox);
 
             exitButton.setOnMouseClicked(mouseEvent1 -> {
-                FXComponentLoader.pop();
+                FXComponentRouter.pop();
             });
 
             yesButton.setOnMouseClicked(mouseEvent1 -> {
                 showTeam.getChildren().remove(card.getRoot());
                 event.getCoTeams().removeCoTeam(coTeam);
-                FXComponentLoader.pop();
+                FXComponentRouter.pop();
 
             });
 
             noButton.setOnMouseClicked(mouseEvent1 -> {
-                FXComponentLoader.pop();
+                FXComponentRouter.pop();
             });
 
-            FXComponentLoader.push(warning);
+            FXComponentRouter.push(warning);
 
 
         });
@@ -158,16 +158,16 @@ public class CoTeamManagerController extends FXController {
     @Override
     public void initialize() {
         Platform.runLater(() -> {
-            VBox showTeam = (VBox) root.lookup("#show-team");
+            VBox showTeam = (VBox) getRoot().lookup("#show-team");
             showTeam.getChildren().clear();
 
-            FXTextField nameTextField = (FXTextField) root.lookup("#team-name-text-field");
-            FXTextField maxMemberTextField = (FXTextField) root.lookup("#max-member-text-field");
+            FXTextField nameTextField = (FXTextField) getRoot().lookup("#team-name-text-field");
+            FXTextField maxMemberTextField = (FXTextField) getRoot().lookup("#max-member-text-field");
 
-            FXButton done = (FXButton) root.lookup("#done-button");
-            FXButton editButton = (FXButton) root.lookup("#edit-button");
+            FXButton done = (FXButton) getRoot().lookup("#done-button");
+            FXButton editButton = (FXButton) getRoot().lookup("#edit-button");
 
-            FXButton backToEventManager = (FXButton) root.lookup("#back-to-event-manager");
+            FXButton backToEventManager = (FXButton) getRoot().lookup("#back-to-event-manager");
 
                     Event event = new Event("101","Somchai","Event","Swimmng","Pool",5);
             event.addCoTeam(new CoTeam("popo","010",event.getId(),5));
@@ -224,7 +224,7 @@ public class CoTeamManagerController extends FXController {
             });
 
             backToEventManager.setOnMouseClicked(mouseEvent -> {
-                FXComponentLoader.set("eventManager", FXComponentLoader.RootLayout.CENTER);
+                FXComponentRouter.set("eventManager", FXComponentRouter.Layout.CENTER);
             });
 
 

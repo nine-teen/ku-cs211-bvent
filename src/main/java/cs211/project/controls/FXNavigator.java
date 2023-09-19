@@ -12,9 +12,9 @@ public class FXNavigator extends FXView {
     }
 
     public FXNavigator(Region region) {
-        root = new HBox();
-        root.getStyleClass().add("fx-navigator");
+        setRoot(new HBox());
+        getRoot().getStyleClass().add("fx-navigator");
 
-        root.getChildren().add(region);
+        getRoot().getChildren().add(region);
     }
 }
