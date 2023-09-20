@@ -52,7 +52,6 @@ public class EventListFileDatasource implements Datasource<EventList> {
 
                 LocalDate startDateTime = LocalDate.parse(eventStart, formatter);
                 LocalDate endDateTime = LocalDate.parse(eventEnd, formatter);
-
                 eventList.addEvent(eventId, organnizerName, eventName, eventDescription, eventLocation, startDateTime, endDateTime, maxmembers);
             }
         } catch (IOException e) {

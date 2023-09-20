@@ -24,8 +24,11 @@ public class FXCard extends StackPane {
     protected Pane body;
 
     public FXCard() {
+        this(false);
     }
-
+    public FXCard(boolean clickAnimation) {
+        this(new Pane(),clickAnimation);
+    }
     public FXCard(Pane body) {
         this(body, false);
     }
@@ -52,7 +55,7 @@ public class FXCard extends StackPane {
     }
 
     protected void setupBehavior() {
-        KeyFrame scaleDownFrame = new KeyFrame(Duration.millis(3), event -> {
+        KeyFrame scaleDownFrame = new KeyFrame(Duration.millis(1.5), event -> {
             double currentScaleX = getScaleX();
             double currentScaleY = getScaleY();
             if (currentScaleX > 0.95 && currentScaleY > 0.95) {
@@ -63,7 +66,7 @@ public class FXCard extends StackPane {
             }
         });
 
-        KeyFrame scaleUpFrame = new KeyFrame(Duration.millis(3), event -> {
+        KeyFrame scaleUpFrame = new KeyFrame(Duration.millis(1.5), event -> {
             double currentScaleX = getScaleX();
             double currentScaleY = getScaleY();
             if (currentScaleX < 1.0 && currentScaleY < 1.0) {
