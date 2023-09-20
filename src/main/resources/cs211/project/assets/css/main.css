@@ -14,8 +14,53 @@
     -fx-alignment: center;
 }
 
-.scroll-bar:vertical .thumb {
+
+
+.scroll-bar:vertical .thumb,
+.scroll-bar:horizontal .thumb {
     -fx-background-color: -primary;
     -fx-background-radius: 5em;
+}
 
+.scroll-bar:vertical {
+    -fx-background-color: -background;
+    -fx-pref-width: 0.6em;
+}
+.scroll-bar:horizontal {
+    -fx-background-color: -background;
+    -fx-pref-height: 0.6em;
+}
+
+/* Remove arrow button */
+.scroll-pane  .scroll-bar:horizontal  .increment-button,
+.scroll-pane  .scroll-bar:horizontal  .decrement-button {
+    -fx-padding: 0 0 0 0;
+}
+.scroll-pane  .scroll-bar:vertical  .increment-button,
+.scroll-pane  .scroll-bar:vertical  .decrement-button {
+    -fx-padding: 0 0 0 0;
+}
+.scroll-bar  .increment-button,
+.scroll-bar  .decrement-button {
+    -fx-padding: 0 0 0 0;
+}
+.scroll-bar:horizontal  .increment-button,
+.scroll-bar:horizontal  .decrement-button {
+    -fx-background-insets: 0 0 0 0, 0 0 0 0, 0 0 0 0, 0 0 0 0 0;
+}
+.scroll-bar:vertical  .increment-button,
+.scroll-bar:vertical  .decrement-button {
+    -fx-background-insets: 0 0 0 0, 0 0 0 0, 0 0 0 0;
+}
+.scroll-bar:horizontal  .decrement-button  .decrement-arrow {
+    -fx-padding: 0 0 0 0;
+}
+.scroll-bar:horizontal  .increment-button  .increment-arrow {
+    -fx-padding: 0 0 0 0;
+}
+.scroll-bar:vertical  .decrement-button  .decrement-arrow {
+    -fx-padding: 0 0 0 0;
+}
+.scroll-bar:vertical  .increment-button  .increment-arrow {
+    -fx-padding: 0 0 0 0;
 }
