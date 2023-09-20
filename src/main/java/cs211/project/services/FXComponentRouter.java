@@ -197,11 +197,8 @@ public class FXComponentRouter {
                     )
             );
             
-            animation.getTimeline().setOnFinished(event -> {
-                root.getChildren().remove(root.getChildren().size() - 1);
-                root.getChildren().remove(root.getChildren().size() - 1);
-            });
-            
+            animation.getTimeline().setOnFinished(event -> root.getChildren().removeAll(filter, content));
+
             animation.start();
         }
     }
