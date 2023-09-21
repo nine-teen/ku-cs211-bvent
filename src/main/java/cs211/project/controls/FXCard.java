@@ -4,6 +4,7 @@ import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.beans.value.ObservableValue;
 import javafx.event.EventHandler;
+import javafx.scene.Node;
 import javafx.scene.effect.DropShadow;
 import javafx.scene.input.MouseButton;
 import javafx.scene.input.MouseEvent;
@@ -18,30 +19,27 @@ public class FXCard extends StackPane {
 
     protected String fxCardId;
     protected EventHandler<MouseEvent> onCardClicked;
-    protected final StackPane stackPane = new StackPane();
     protected final Timeline scaleDownTimeline = new Timeline();
     protected final Timeline scaleUpTimeline = new Timeline();
-    protected Pane body;
+    protected Node body;
 
     public FXCard() {
         this(false);
     }
     public FXCard(boolean clickAnimation) {
-        this(new Pane(),clickAnimation);
+        this(null,clickAnimation);
     }
-    public FXCard(Pane body) {
+    public FXCard(Node body) {
         this(body, false);
     }
 
-    public FXCard(Pane body, Boolean clickAnimation) {
+    public FXCard(Node body, Boolean clickAnimation) {
         this.body = body;
         getStyleClass().add("fx-card");
-        getChildren().add(stackPane);
         VBox.setVgrow(body, Priority.SOMETIMES);
-        stackPane.getStyleClass().add("stack-pane");
 
         body.getStyleClass().add("body");
-        stackPane.getChildren().add(body);
+        getChildren().add(body);
 
         if (clickAnimation) {
             setupBehavior();
@@ -116,11 +114,11 @@ public class FXCard extends StackPane {
         });
     }
 
-    public void setBody(Pane body) {
+    public void setBody(Node body) {
         this.body = body;
         body.getStyleClass().add("body");
-        stackPane.getChildren().clear();
-        stackPane.getChildren().add(body);
+        getChildren().clear();
+        getChildren().add(body);
     }
 
     public void setFxCardId(String fxCardId) {
