@@ -6,6 +6,8 @@ import cs211.project.controls.FXTextField;
 
 
 import cs211.project.controls.Status;
+import de.jensd.fx.glyphs.GlyphsDude;
+import de.jensd.fx.glyphs.fontawesome.FontAwesomeIcon;
 import javafx.geometry.Pos;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
@@ -15,6 +17,7 @@ import javafx.scene.control.TextArea;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
+import javafx.scene.text.Text;
 
 
 public class EventManager extends FXView {
@@ -109,21 +112,24 @@ public class EventManager extends FXView {
         descriptionHeadBox.getChildren().add(headDescription);
         descriptionBox.getChildren().add(descriptionHeadBox);
 
+        //icon
+
+        Text iconAdd = GlyphsDude.createIcon(FontAwesomeIcon.PLUS, "1em");
+
         //Button
 
-        FXButton addButton = new FXButton("Add", Status.DEFAULT);
+        FXButton addButton = new FXButton("", iconAdd,Status.DEFAULT);
         addButton.setId("add-button");
 
         FXButton saveButton = new FXButton("Save");
         saveButton.setId("save");
 
-
         FXButton coTeamButton = new FXButton("Manage co-team");
         coTeamButton.setId("co-team-button");
 
-
-
         saveDescriptionVBox.getChildren().add(saveButton);
+
+
 
 
 
@@ -209,6 +215,8 @@ public class EventManager extends FXView {
         locationTextField.setBoxHeight(10);
 
         //button
+
+
         manageEventBar.setAlignment(Pos.TOP_CENTER);
 
 

@@ -12,9 +12,7 @@
     -fx-alignment: center;
 }
 
-#event-manager #target.exited {
-    -fx-background-color: white;
-}
+
 
 #event-manager #source{
     -fx-spacing: 5px;
@@ -28,9 +26,9 @@
     -fx-alignment: top-center;
     -fx-pref-width: 260px;
     -fx-max-width: 260px;
-    -fx-min-height: 350px;
-    -fx-pref-height: 350px;
-    -fx-max-height: 350px;
+    -fx-min-height: 360px;
+    -fx-pref-height: 360px;
+    -fx-max-height: 360px;
     -fx-border-radius: 5px;
     -fx-background-radius: 5px;
     -fx-background-color: -background;
@@ -66,9 +64,9 @@
     -fx-alignment: top-center;
     -fx-pref-width: 260px;
     -fx-max-width: 260px;
-    -fx-min-height: 350px;
-    -fx-pref-height: 350px;
-    -fx-max-height: 350px;
+    -fx-min-height: 360px;
+    -fx-pref-height: 360px;
+    -fx-max-height: 360px;
     -fx-border-radius: 5px;
     -fx-background-radius: 5px;
     -fx-background-color: -background;
@@ -121,7 +119,7 @@
 }
 
 #event-manager #addBar{
-    -fx-padding: 0;
+    -fx-padding: 10 20 20 20;
     -fx-spacing: 5px;
 }
 
@@ -145,12 +143,18 @@
 }
 
 #event-manager .act-card{
+    -fx-padding: 10;
+
     -fx-font-weight: bold;
     -fx-alignment: center;
 
     -fx-min-height: 50px;
     -fx-pref-height: 50px;
     -fx-max-height: 50px;
+}
+
+#event-manager #add-button *{
+    -fx-fill: white;
 }
 
 #event-manager #add-button .button{
@@ -204,6 +208,21 @@
     -fx-pref-height: 170px;
     -fx-min-height: 170px;
     -fx-max-height: 170px;
+}
+
+#event-manager .deleted-button-card{
+    -fx-padding: 0;
+    -fx-pref-width: 30px;
+    -fx-min-width: 30px;
+    -fx-max-width: 30px;
+
+    -fx-pref-height: 30px;
+    -fx-min-height: 30px;
+    -fx-max-height: 30px;
+}
+
+#event-manager .deleted-button-card *{
+    -fx-fill: white;
 }
 
 

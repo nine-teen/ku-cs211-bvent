@@ -9,6 +9,8 @@ import cs211.project.models.Activity;
 import cs211.project.models.ActivityList;
 import cs211.project.models.Event;
 import cs211.project.services.FXComponentRouter;
+import de.jensd.fx.glyphs.GlyphsDude;
+import de.jensd.fx.glyphs.fontawesome.FontAwesomeIcon;
 import javafx.application.Platform;
 import javafx.event.EventHandler;
 import javafx.geometry.Pos;
@@ -18,7 +20,9 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.input.*;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
+import javafx.scene.text.Text;
 
 import java.util.ArrayList;
 import java.util.Objects;
@@ -26,11 +30,61 @@ import java.util.UUID;
 
 public class EventManagerController extends FXController {
 
-    public FXCard crateActCard(Activity activity,Event event){
+
+    public void setOnDrag(FXCard card,Activity activity, VBox box,TransferMode mode,Event event){
+        card.setOnDragDetected(new EventHandler<MouseEvent>() {
+            @Override
+            public void handle(MouseEvent mouseEvent) {
+                Dragboard dragboard = card.startDragAndDrop(mode);
+                card.getStyleClass().add("detected");
+                ClipboardContent content = new ClipboardContent();
+                content.put(Activity.FORMAT,activity);
+                content.putString(card.getId());
+                dragboard.setContent(content);
+
+                mouseEvent.consume();
+            }
+        });
+
+        card.setOnDragDone(new EventHandler<DragEvent>() {
+            @Override
+            public void handle(DragEvent dragEvent) {
+                if(dragEvent.getTransferMode() == TransferMode.MOVE){
+                        box.getChildren().remove(card);
+                        event.getActivityList().removeActivity(activity);
+                        event.getActivityList().addActivity(activity);
+
+                }
+
+                card.getStyleClass().add("drag-done");
+            }
+        });
+
+    }
+
+
+    public FXCard crateActCard(Activity activity,Event event,VBox box){
         HBox base = new HBox();
-        base.getChildren().add(new Label(activity.getName()));
+
+        Text iconDeleted = GlyphsDude.createIcon(FontAwesomeIcon.TRASH, "1em");
+
+        HBox nameBase = new HBox();
+        HBox.setHgrow(nameBase, Priority.ALWAYS);
+        FXButton deletedButton = new FXButton("",iconDeleted,Status.DANGER);
+        deletedButton.getStyleClass().add("deleted-button-card");
+        nameBase.getChildren().add(new Label(activity.getName()));
+        base.getChildren().add(nameBase);
+
+
+
+        base.getChildren().add(deletedButton);
         base.setAlignment(Pos.CENTER);
         FXCard card = new FXCard(base);
+
+        deletedButton.setOnMouseClicked(mouseEvent -> {
+            box.getChildren().remove(card);
+            event.getActivityList().removeActivity(activity);
+        });
         return card;
     }
 
@@ -43,14 +97,20 @@ public class EventManagerController extends FXController {
             source.getChildren().clear();
             VBox target = (VBox) getRoot().lookup("#target");
             target.getChildren().clear();
+
+
             Button addButton = (Button) getRoot().lookup("#add-button").lookup(".button");
-            TextField actName = (TextField) getRoot().lookup("#act-name-text-field").lookup(".text-field");
             FXButton saveButton = (FXButton) getRoot().lookup("#save");
             FXButton goToCoTeam = (FXButton) getRoot().lookup("#co-team-button") ;
+
+
+            TextField actName = (TextField) getRoot().lookup("#act-name-text-field").lookup(".text-field");
             FXTextField eventName = (FXTextField) getRoot().lookup("#event-name") ;
             FXTextField location = (FXTextField) getRoot().lookup("#location");
+
             DatePicker start = (DatePicker) getRoot().lookup("#start-time");
             DatePicker end = (DatePicker) getRoot().lookup("#end-time");
+
 
             Activity act1 = new Activity("1","play");
             Activity act2 = new Activity("2","sleep");
@@ -65,72 +125,38 @@ public class EventManagerController extends FXController {
             event.addActivity(act3);
 
             for(Activity activity:event.getActivityList().getActivityList()){
-                FXCard actCard = crateActCard(activity,event);
+                FXCard actCard = crateActCard(activity,event,target);
                 actCard.getStyleClass().add("act-card");
                 target.getChildren().add(actCard);
+
+                setOnDrag(actCard,activity,target,TransferMode.MOVE,event);
+
+
 
             }
 
 
 
             for(Activity activity:event.getActivityList().getActivityList()){
-                FXCard actCard = crateActCard(activity,event);
+                FXCard actCard = crateActCard(activity,event,source);
                 actCard.getStyleClass().add("act-card");
                 source.getChildren().add(actCard);
 
-                actCard.setOnDragDetected(new EventHandler<MouseEvent>() {
-                    @Override
-                    public void handle(MouseEvent mouseEvent) {
-                        Dragboard dragboard = actCard.startDragAndDrop(TransferMode.MOVE);
-                        actCard.getStyleClass().add("detected");
-                        ClipboardContent content = new ClipboardContent();
-                        content.put(Activity.FORMAT,activity);
-                        content.putString(event.getId());
-                        dragboard.setContent(content);
-
-                        mouseEvent.consume();
-                    }
-                });
-
-                actCard.setOnDragDone(new EventHandler<DragEvent>() {
-                    @Override
-                    public void handle(DragEvent dragEvent) {
-                        actCard.getStyleClass().add("drag-done");
-                    }
-                });
-
+               setOnDrag(actCard,activity,source,TransferMode.MOVE,event);
             }
 
             addButton.setOnMouseClicked(mouseEvent -> {
                 UUID id = UUID.randomUUID();
                 Activity activity1 = new Activity(id.toString(),actName.getText());
-                FXCard actCard1 = crateActCard(activity1,event);
+                FXCard actCard1 = crateActCard(activity1,event,source);
                 actCard1.getStyleClass().add("act-card");
                 int numAct = event.getActivityList().getSize();
                 event.addActivity(activity1);
                 if(numAct != event.getActivityList().getSize()){
                     source.getChildren().add(actCard1);
+                    setOnDrag(actCard1,activity1,source,TransferMode.MOVE,event);
                 }
-                actCard1.setOnDragDetected(new EventHandler<MouseEvent>() {
-                    @Override
-                    public void handle(MouseEvent mouseEvent) {
-                        Dragboard dragboard = actCard1.startDragAndDrop(TransferMode.MOVE);
-                        actCard1.getStyleClass().add("detected");
-                        ClipboardContent content = new ClipboardContent();
-                        content.put(Activity.FORMAT,activity1);
-                        content.putString(event.getId());
-                        dragboard.setContent(content);
 
-                        mouseEvent.consume();
-                    }
-                });
-
-                actCard1.setOnDragDone(new EventHandler<DragEvent>() {
-                    @Override
-                    public void handle(DragEvent dragEvent) {
-                        actCard1.getStyleClass().add("drag-done");
-                    }
-                });
 
             });
 
@@ -160,14 +186,23 @@ public class EventManagerController extends FXController {
                 public void handle(DragEvent dragEvent) {
                     Dragboard dragboard = dragEvent.getDragboard();
                     Activity activity = (Activity) dragboard.getContent(Activity.FORMAT);
+                    boolean success = false;
                     String id = (String) dragboard.getString();
-                    FXCard card = crateActCard(activity,event);
+                    FXCard card = crateActCard(activity,event,target);
                     card.getStyleClass().add("act-card");
                     target.getChildren().add(card);
 
+                    setOnDrag(card,activity,target,TransferMode.MOVE,event);
 
+                    success = true;
+                    dragEvent.setDropCompleted(success);
+
+                    dragEvent.consume();
                 }
+
+
             });
+
             saveButton.setOnMouseClicked(mouseEvent -> {
                         if (eventName.getTextField().getText().isEmpty() || location.getTextField().getText().isEmpty() || start.getValue().isAfter(end.getValue())) {
                             saveButton.setStatus(Status.DANGER);
@@ -183,11 +218,6 @@ public class EventManagerController extends FXController {
             goToCoTeam.setOnMouseClicked(mouseEvent -> {
                 FXComponentRouter.set("coTeamManager", FXComponentRouter.Layout.CENTER);
             });
-
-
-
-
-
 
         });
 
