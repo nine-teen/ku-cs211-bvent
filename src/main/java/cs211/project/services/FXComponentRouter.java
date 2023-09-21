@@ -78,7 +78,6 @@ public class FXComponentRouter {
                 change.getValueAdded().view().setLoaded(true);
                 borderPaneLayoutPropertyMap.get(change.getKey()).set(change.getValueAdded().view().getRoot());
 
-                Platform.runLater(change.getValueAdded().controller()::initialize);
 
                 CSSManager.load(change.getValueAdded().cssLabel());
             }
@@ -135,8 +134,8 @@ public class FXComponentRouter {
         Component component = labelComponentMap.get(label);
 
         component.controller.setData(data);
-        component.controller.initialize();
-
+        Platform.runLater(component.controller()::initialize);
+        
         layoutComponentMap.put(layout, component);
 
         CSSManager.get().forEach(path -> scene.getStylesheets().add(path));
@@ -144,35 +143,45 @@ public class FXComponentRouter {
 
     public static void push(Node content) {
         final Node filter = new Pane();
-        final FXAnimation animation = new FXAnimation();
-
+        
         filter.getStyleClass().add("filter");
-
+        
+        FXAnimation animation = new FXAnimation();
+        
         animation.add(
                 new KeyFrame(
                         Duration.ZERO,
-                        new KeyValue(content.scaleXProperty(), .75),
-                        new KeyValue(content.scaleYProperty(), .75),
+                        new KeyValue(content.scaleXProperty(), 0.75),
+                        new KeyValue(content.scaleYProperty(), 0.75),
                         new KeyValue(filter.opacityProperty(), 0)
                 ),
                 new KeyFrame(
-                        Duration.millis(25),
+                        Duration.seconds(0.22),
                         new KeyValue(content.scaleXProperty(), 1),
                         new KeyValue(content.scaleYProperty(), 1),
                         new KeyValue(filter.opacityProperty(), 1)
                 )
         );
-
+        
         root.getChildren().addAll(filter, content);
+        
         animation.start();
+        
+        filter.setOnMouseClicked(event -> {
+            boolean isCompleted = (boolean) content.getProperties().get("completed");
+            if (isCompleted) {
+                pop();
+                filter.setOnMouseClicked(null);
+            }
+        });
     }
-
+    
     public static void pop() {
         if (root.getChildren().size() > 2) {
             final Node content = root.getChildren().get(root.getChildren().size() - 1);
             final Node filter = root.getChildren().get(root.getChildren().size() - 2);
             final FXAnimation animation = new FXAnimation();
-
+            
             animation.add(
                     new KeyFrame(
                             Duration.ZERO,
@@ -181,14 +190,15 @@ public class FXComponentRouter {
                             new KeyValue(filter.opacityProperty(), 1)
                     ),
                     new KeyFrame(
-                            Duration.millis(25),
-                            new KeyValue(content.scaleXProperty(), .5),
-                            new KeyValue(content.scaleYProperty(), .5),
+                            Duration.seconds(0.10),
+                            new KeyValue(content.scaleXProperty(), 0.75),
+                            new KeyValue(content.scaleYProperty(), 0.75),
                             new KeyValue(filter.opacityProperty(), 0)
                     )
             );
+            
+            animation.getTimeline().setOnFinished(event -> root.getChildren().removeAll(filter, content));
 
-            root.getChildren().removeAll(filter, content);
             animation.start();
         }
     }

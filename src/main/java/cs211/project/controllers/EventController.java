@@ -7,7 +7,6 @@ import cs211.project.models.EventList;
 import cs211.project.services.Datasource;
 import cs211.project.services.EventListFileDatasource;
 import cs211.project.services.FXComponentRouter;
-import javafx.application.Platform;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
@@ -17,7 +16,7 @@ import javafx.scene.layout.*;
 import javafx.scene.text.Text;
 import javafx.scene.text.TextFlow;
 
-public class EventListController extends FXController  {
+public class EventController extends FXController  {
     private EventList modelList;
     private GridPane grid;
     private Datasource<EventList> datasource;
@@ -27,9 +26,8 @@ public class EventListController extends FXController  {
         datasource =  new EventListFileDatasource("data","EventList.csv");
         modelList = datasource.readData();
 
-        Platform.runLater(() -> {
 
-            grid = (GridPane) getRoot().lookup("#GridCard");
+            grid = (GridPane) getRoot().lookup("#gridCard");
 
             int col = 0;
             int row = 0;
@@ -59,28 +57,28 @@ public class EventListController extends FXController  {
                 vbox.getChildren().addAll(icon,vbox2);
 
                 FXCard card = new FXCard(vbox,true);
+                card.setDropShadow();
                 card.setPrefHeight(380);
                 card.setFxCardId(model.getId());
 
                 card.setOnCardClicked(event -> {
-                    System.out.println("Event ID: " + card.getFxCardId());
                     ScrollPane scrollPane = new ScrollPane();
-
-                    VBox test = new VBox();
+                    scrollPane.setFitToWidth(true);
+                    scrollPane.setFitToHeight(true);
                     scrollPane.getProperties().put("completed", true);
-
-                    Button button = new Button("X");
+                    scrollPane.setId("detailScrollpane");
                     StackPane.setMargin(scrollPane, new Insets(50, 180, 50, 180));
-                    scrollPane.setPrefSize(500, 500);
-                    scrollPane.setStyle("-fx-background-color: #FFFFFF");
-                    scrollPane.setContent(test);
+                    
+                    VBox details = new VBox();
+                    details.setId("details");
+                    scrollPane.setContent(details);
 
-                    test.getChildren().add(button);
-
-                    button.setOnAction(e -> {
-                        FXComponentRouter.pop();
-                    });
-
+                    Pane iconDatail = new Pane();
+                    details.getChildren().add(iconDatail);
+                    iconDatail.setPrefHeight(230);
+                    iconDatail.setStyle("-fx-background-color: #555453;" +
+                            "-fx-background-radius: 8 8 0 0");
+                    
                     FXComponentRouter.push(scrollPane);
                 });
 
@@ -91,8 +89,8 @@ public class EventListController extends FXController  {
 
                 grid.add(card, col++, row);
             }
-        });
 
         datasource.writeData(modelList);
     }
+    
 }

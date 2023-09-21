@@ -1,4 +1,20 @@
+#event {
+    -fx-background-color: -background;
+}
+
+
 #eventLabel {
     -fx-font-size: 1.5em;
     -fx-font-weight: bold;
+}
+#detailScrollpane #details {
+    -fx-background-color: -background;
+    -fx-background-radius: 12 12 8 8;
+}
+#detailScrollpane {
+    -fx-background-color: transparent;
+}
+
+#detailScrollpane .viewport {
+    -fx-background-color: transparent;
 }
