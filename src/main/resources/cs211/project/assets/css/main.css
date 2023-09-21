@@ -23,11 +23,12 @@
 }
 
 .scroll-bar:vertical {
-    -fx-background-color: -background;
+    -fx-background-color: transparent;
     -fx-pref-width: 0.6em;
+    -fx-translate-x: -10;
 }
 .scroll-bar:horizontal {
-    -fx-background-color: -background;
+    -fx-background-color: transparent;
     -fx-pref-height: 0.6em;
 }
 
