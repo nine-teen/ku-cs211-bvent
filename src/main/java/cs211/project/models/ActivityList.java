@@ -7,6 +7,15 @@ public class ActivityList {
 
     private ArrayList<Activity> activityList = new ArrayList<>();
 
+    public Activity findById(String id){
+        for(Activity activity:activityList){
+            if(activity.isId(id)){
+                return activity;
+            }
+        }
+        return null;
+    }
+
 
     public void addActivity(String id, String activityName, String description, String eventId){
         id = id.trim();
@@ -28,14 +37,7 @@ public class ActivityList {
         this.activityList.addAll(activityList);
     }
 
-    public Activity findById(String id){
-        for(Activity activity:activityList){
-            if(activity.isId(id)){
-                return activity;
-            }
-        }
-        return null;
-    }
+
 
     public ArrayList<Activity> findByEventId(String eventId){
         ArrayList<Activity> target = new ArrayList<>();

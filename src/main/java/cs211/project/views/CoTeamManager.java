@@ -23,6 +23,8 @@ public class CoTeamManager extends FXView {
         HBox editTeamBar = new HBox();
         editTeamBar.setId("edit-team-bar");
         editTeamBar.setSpacing(10);
+        editTeamBar.setAlignment(Pos.BASELINE_RIGHT);
+        HBox.setHgrow(editTeamBar,Priority.ALWAYS);
 
         VBox showTeamBox = new VBox();
         showTeamBox.setId("show-team-box");
@@ -36,10 +38,10 @@ public class CoTeamManager extends FXView {
         showTeam.setId("show-team");
 
         HBox editButtonBar = new HBox();
-        editButtonBar.setAlignment(Pos.BASELINE_RIGHT);
+        editButtonBar.setAlignment(Pos.BASELINE_LEFT);
         editButtonBar.setId("edit-button-bar");
-        editButtonBar.setSpacing(10);
         HBox.setHgrow(editButtonBar,Priority.ALWAYS);
+        editButtonBar.setSpacing(10);
 
         VBox backButtonBar = new VBox();
         backButtonBar.setId("back-button-bar");
@@ -61,6 +63,8 @@ public class CoTeamManager extends FXView {
         FXButton doneButton = new FXButton("Done");
         doneButton.setId("done-button");
         backButtonBar.getChildren().add(backButton);
+
+        //textField
 
         FXTextField teamNameTextField = new FXTextField("Name");
         teamNameTextField.setId("team-name-text-field");

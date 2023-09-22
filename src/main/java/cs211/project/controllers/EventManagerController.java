@@ -39,7 +39,7 @@ public class EventManagerController extends FXController {
                 card.getStyleClass().add("detected");
                 ClipboardContent content = new ClipboardContent();
                 content.put(Activity.FORMAT,activity);
-                content.putString(card.getId());
+                content.putString(activity.getId());
                 dragboard.setContent(content);
 
                 mouseEvent.consume();
@@ -76,9 +76,7 @@ public class EventManagerController extends FXController {
         base.getChildren().add(nameBase);
 
 
-
         base.getChildren().add(deletedButton);
-        base.setAlignment(Pos.CENTER);
         FXCard card = new FXCard(base);
 
         deletedButton.setOnMouseClicked(mouseEvent -> {
@@ -150,13 +148,8 @@ public class EventManagerController extends FXController {
                 Activity activity1 = new Activity(id.toString(),actName.getText());
                 FXCard actCard1 = crateActCard(activity1,event,source);
                 actCard1.getStyleClass().add("act-card");
-                int numAct = event.getActivityList().getSize();
-                event.addActivity(activity1);
-                if(numAct != event.getActivityList().getSize()){
-                    source.getChildren().add(actCard1);
-                    setOnDrag(actCard1,activity1,source,TransferMode.MOVE,event);
-                }
-
+                source.getChildren().add(actCard1);
+                setOnDrag(actCard1,activity1,source,TransferMode.MOVE,event);
 
             });
 

@@ -92,6 +92,11 @@ public class Event {
         }
     }
 
+    public void addActivity(Activity activity) {
+        activityList.addActivity(activity);
+
+    }
+
     public boolean isId(String id){
         return this.id.equals(id);
     }
@@ -178,10 +183,6 @@ public class Event {
 
     public ActivityList getActivityList() {
         return activityList;
-    }
-    public void addActivity(Activity activity) {
-        activityList.addActivity(activity);
-
     }
 
     public NumMemberStatus getNumMemberStatus() {

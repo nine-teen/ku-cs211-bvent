@@ -8,6 +8,8 @@ import cs211.project.controls.Status;
 import cs211.project.models.CoTeam;
 import cs211.project.models.Event;
 import cs211.project.services.FXComponentRouter;
+import de.jensd.fx.glyphs.GlyphsDude;
+import de.jensd.fx.glyphs.fontawesome.FontAwesomeIcon;
 import javafx.application.Platform;
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
@@ -15,6 +17,7 @@ import javafx.scene.control.TextField;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
+import javafx.scene.text.Text;
 
 import java.util.UUID;
 
@@ -52,9 +55,11 @@ public class CoTeamManagerController extends FXController {
         HBox baseCard = new HBox();
         HBox nameCoTeamBox = new HBox();
         HBox maxNumAndEditBox = new HBox();
+        Text iconDeleted = GlyphsDude.createIcon(FontAwesomeIcon.TRASH, "1em");
 
         FXButton saveButton = new FXButton("Save");
-        FXButton deleted = new FXButton(".",Status.DANGER);
+        FXButton deleted = new FXButton("",iconDeleted,Status.DANGER);
+        deleted.setId("deleted-button");
         maxNumAndEditBox.setAlignment(Pos.BASELINE_RIGHT);
         HBox.setHgrow(maxNumAndEditBox,Priority.ALWAYS);
         TextField textFieldName = new TextField();
@@ -79,7 +84,7 @@ public class CoTeamManagerController extends FXController {
 
 
         saveButton.setOnMouseClicked(mouseEvent -> {
-            event.getCoTeams().findByName(coTeam.getName()).setName(textFieldName.getText());
+            coTeam.setName(textFieldName.getText());
             saveButton.setStatus(Status.SUCCESS);
         });
 
@@ -167,7 +172,7 @@ public class CoTeamManagerController extends FXController {
 
             FXButton backToEventManager = (FXButton) getRoot().lookup("#back-to-event-manager");
 
-                    Event event = new Event("101","Somchai","Event","Swimmng","Pool",5);
+            Event event = new Event("101","Somchai","Event","Swimmng","Pool",5);
             event.addCoTeam(new CoTeam("popo","010",event.getId(),5));
             event.addCoTeam(new CoTeam("pope","011",event.getId(),5));
             event.addCoTeam(new CoTeam("popu","111",event.getId(),10));

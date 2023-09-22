@@ -82,7 +82,7 @@
     -fx-background-radius: 10;
 
     -fx-padding: 10;
-    -fx-background-color: #676767;
+    -fx-background-color: white;
 
     -fx-pref-width: 580px;
     -fx-min-width: 580px;
@@ -178,6 +178,25 @@
 
 }
 
+#co-team-manager #deleted-button{
+
+    -fx-pref-width: 40px;
+    -fx-min-width: 40px;
+    -fx-max-width: 40px;
+
+    -fx-pref-height: 40px;
+    -fx-min-height: 40px;
+    -fx-max-height: 40px;
+}
+
+#co-team-manager #deleted-button .fx-button{
+
+    -fx-padding: 0;
+}
+
+#co-team-manager #deleted-button *{
+    -fx-fill: white;
+}
 
 
 

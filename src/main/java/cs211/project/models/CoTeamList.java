@@ -15,15 +15,6 @@ public class CoTeamList {
         return null;
     }
 
-    public CoTeam findByName(String name){
-        for(CoTeam coTeam: coTeams){
-            if(coTeam.getName().equals(name)){
-                return coTeam;
-            }
-        }
-        return null;
-    }
-
     public CoTeam findByLeader(String leaderName){
         for(CoTeam coTeam: coTeams){
             if(coTeam.getLeaderName().equals(leaderName)){

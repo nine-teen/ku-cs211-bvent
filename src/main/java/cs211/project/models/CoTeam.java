@@ -11,7 +11,6 @@ public class CoTeam {
     public enum TeamStatus  {NOT_FULL, FULL}
     private TeamStatus teamStatus = TeamStatus.NOT_FULL;
     private int maxMember;
-    private int numMember;
 
     public CoTeam(String leaderName, String name, String id, String eventId, int maxMember) {
         this.leaderName = leaderName;
@@ -28,6 +27,12 @@ public class CoTeam {
         this.maxMember = maxMember;
     }
 
+    public void updateStatus(){
+        if(this.coTeamUser.getSize() >= maxMember){
+            teamStatus = TeamStatus.FULL;
+        }
+    }
+
     public void setName(String name) {
         this.name = name;
     }
@@ -41,11 +46,7 @@ public class CoTeam {
         this.maxMember = maxMember;
     }
 
-    public void updateStatus(){
-        if(this.numMember >= maxMember){
-            teamStatus = TeamStatus.FULL;
-        }
-    }
+
 
     public String getName() {
         return name;
@@ -71,9 +72,6 @@ public class CoTeam {
         return maxMember;
     }
 
-    public int getNumMember() {
-        return numMember;
-    }
 
     public TeamStatus getTeamStatus() {
         return teamStatus;
