@@ -2,7 +2,7 @@ package cs211.project.views;
 
 import cs211.project.component.FXView;
 import cs211.project.controls.FXButton;
-import cs211.project.controls.StateTransformable;
+import cs211.project.controls.Status;
 import javafx.geometry.HPos;
 import javafx.geometry.Pos;
 import cs211.project.controls.FXTextField;
@@ -16,10 +16,11 @@ public class AccountSetting extends FXView {
     private Label idLabel = new Label();
     @Override
     public void initialize() {
-        root = new StackPane();
-        root.setId("accountSettings");
-        root.setPrefSize(Region.USE_COMPUTED_SIZE, Region.USE_COMPUTED_SIZE);
-        root.setPadding(new Insets(30,60,30,60));
+        super.initialize();
+        setRoot(new StackPane());
+        getRoot().setId("accountSettings");
+        getRoot().setPrefSize(Region.USE_COMPUTED_SIZE, Region.USE_COMPUTED_SIZE);
+        getRoot().setPadding(new Insets(30,60,30,60));
 
         idLabel.setId("idLabel");
         idLabel.setText("Test");
@@ -39,7 +40,7 @@ public class AccountSetting extends FXView {
                 accoutDeleteHbox
         );
 
-        root.getChildren().add(main);
+        getRoot().getChildren().add(main);
     }
 
     private VBox createMainVBox() {
@@ -58,7 +59,7 @@ public class AccountSetting extends FXView {
 
     private HBox createAccountDeleteHBox() {
         HBox accoutDeleteHbox = new HBox();
-        FXButton accoutDeleteButton = new FXButton("ACCOUNT DELETE", StateTransformable.State.DANGER);
+        FXButton accoutDeleteButton = new FXButton("ACCOUNT DELETE", Status.DANGER);
         accoutDeleteHbox.getChildren().add(accoutDeleteButton);
         accoutDeleteHbox.setPadding(new Insets(10, 0, 0, 0));
         accoutDeleteHbox.setAlignment(Pos.TOP_RIGHT);

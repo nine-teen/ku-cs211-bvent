@@ -10,7 +10,7 @@
 
 .fx-text-field .text-field-stack {
     -fx-background-radius: 4;
-    -fx-background-color: -bg-color;
+    -fx-background-color: -background;
 
     -fx-border-width: 1;
     -fx-border-radius: 4;
@@ -45,7 +45,7 @@
 .fx-text-field .label {
     -fx-text-fill: -text-fill;
     -fx-background-radius: 4;
-    -fx-background-color: -bg-color;
+    -fx-background-color: -background;
 
     -fx-padding: 0 5;
 }
@@ -58,7 +58,7 @@
 
 .fx-text-field .error-grid {
     -fx-background-radius: 4;
-    -fx-background-color: -bg-color;
+    -fx-background-color: -background;
 
     -fx-padding: 3 7;
     -fx-hgap: 7;

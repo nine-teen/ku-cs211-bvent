@@ -1,0 +1,7 @@
+.fx-icon-titled-pane .glyph-icon {
+    -fx-font-size: 1.5em !important;
+    -fx-fill: -text-fill;
+}
+.fx-icon-titled-pane:expanded .glyph-icon {
+    -fx-fill: -primary;
+}

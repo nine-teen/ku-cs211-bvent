@@ -1,58 +1,59 @@
 package cs211.project.views;
 
-import java.util.ArrayList;
-import java.util.List;
 
+import cs211.project.component.FXView;
 import cs211.project.controls.FXCard;
-import cs211.project.controls.FXCardGridView;
+import javafx.geometry.HPos;
 import javafx.geometry.Insets;
-import javafx.scene.control.Label;
+import javafx.scene.control.ScrollPane;
+import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 
-public class Event extends FXCardGridView {
+import java.util.Arrays;
+import java.util.List;
 
-        @Override
-        public void initialize() {
-            VBox main = createMainVBox();
-            root.getChildren().add(main);
-        }
+public class Event extends FXView {
+    @Override
+    public void initialize() {
+        super.initialize();
+        getRoot().setId("event");
+        
+        VBox main = new VBox();
+        main.setId("main");
+        
+        
+        ScrollPane scrollPane = new ScrollPane();
+        main.getChildren().add(scrollPane);
+        scrollPane.setId("scrollPane");
+        scrollPane.setFitToWidth(true);
+        scrollPane.setPadding(new Insets(20));
 
-        @Override
-        protected GridPane createGridPane() {
-            GridPane grid = new GridPane();
-            grid.setPadding(new Insets(0, 10, 0, 0));
-            grid.getColumnConstraints().addAll(createColumnConstraints());
-            grid.setHgap(30);
-            grid.setVgap(30);
-
-            List<FXCard> cards = createFXCards();
-            int col = 0;
-            int row = 0;
-
-            for (FXCard card : cards) {
-                if (col == 3) {
-                    col = 0;
-                    row++;
-                }
-                grid.add(card.getRoot(), col++, row);
-            }
-
-            VBox.setMargin(grid, new Insets(30, 0, 0, 0));
-            return grid;
-        }
-
-        private List<FXCard> createFXCards() {
-            List<FXCard> cards = new ArrayList<>();
-            for (int i = 0; i < 100; i++) {
-                VBox vbox = new VBox();
-                Label label = new Label("Event " + (i + 1));
-                vbox.setPrefSize(100, 100);
-                vbox.getChildren().add(label);
-                FXCard card = new FXCard(vbox, true);
-                cards.add(card);
-            }
-            return cards;
-        }
-    
+        GridPane gp = new GridPane();
+        scrollPane.setContent(gp);
+        gp.setId("gridCard");
+        gp.setPadding(new Insets(20));
+        gp.setVgap(30);
+        gp.setHgap(30);
+        gp.getColumnConstraints().addAll(createColumnConstraints());
+        
+        
+        getRoot().getChildren().add(main);
+    }
+    protected List<ColumnConstraints> createColumnConstraints() {
+        ColumnConstraints col1 = new ColumnConstraints();
+        ColumnConstraints col2 = new ColumnConstraints();
+        ColumnConstraints col3 = new ColumnConstraints();
+        
+        col1.setHgrow(Priority.SOMETIMES);
+        col2.setHgrow(Priority.SOMETIMES);
+        col3.setHgrow(Priority.SOMETIMES);
+        
+        col1.setHalignment(HPos.CENTER);
+        col2.setHalignment(HPos.CENTER);
+        col3.setHalignment(HPos.CENTER);
+        
+        return Arrays.asList(col1, col2, col3);
+    }
 }

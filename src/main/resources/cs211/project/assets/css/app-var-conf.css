@@ -1,6 +1,4 @@
 .root {
-    /* State Transformable */
-
     -success:   -green;
     -warning:   -orange;
     -danger:    -red;

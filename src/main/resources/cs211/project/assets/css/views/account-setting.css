@@ -1,5 +1,5 @@
 #accountSettings #main{
-    -fx-background-color: -bg-color;
+    -fx-background-color: -background;
 }
 #accountSettings .idLabel{
     -fx-text-fill: -text-fill;
@@ -47,7 +47,7 @@
     -fx-text-fill: -text-fill;
 }
 #accountSettings #icon{
-    -fx-background-color: -fg-color;
+    -fx-background-color: -foreground;
 }
 
 #accountSettings #editButton  {

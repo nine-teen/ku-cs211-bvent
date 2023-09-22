@@ -1,29 +1,24 @@
 #event-manager{
-    -fx-spacing: 100px;
+    -fx-spacing: 60px;
+    -fx-padding: 40px;
 }
 
 
 #event-manager #target.receive {
-    -fx-background-color: -app-target-drag-over;
+    -fx-background-color: -foreground;
 }
 
 #event-manager #target.receive .label {
     -fx-alignment: center;
 }
 
-#event-manager #target.exited {
-    -fx-background-color: white;
-}
+
 
 #event-manager #source{
     -fx-spacing: 5px;
     -fx-alignment: top-center;
-    -fx-pref-width: 260px;
-    -fx-max-width: 260px;
-    -fx-min-height: 239px;
     -fx-border-radius: 5px;
     -fx-background-radius: 5px;
-    -fx-background-color: -app-cons-bg-color;
 }
 
 #event-manager #actDragBar{
@@ -31,10 +26,12 @@
     -fx-alignment: top-center;
     -fx-pref-width: 260px;
     -fx-max-width: 260px;
-    -fx-min-height: 280px;
+    -fx-min-height: 360px;
+    -fx-pref-height: 360px;
+    -fx-max-height: 360px;
     -fx-border-radius: 5px;
     -fx-background-radius: 5px;
-    -fx-background-color: -app-bg-color;
+    -fx-background-color: -background;
 }
 
 
@@ -47,12 +44,9 @@
 #event-manager #target{
     -fx-spacing: 5px;
     -fx-alignment: top-center;
-    -fx-pref-width: 260px;
-    -fx-max-width: 260px;
-    -fx-min-height: 269px;
-    -fx-border-radius: 5px;
+
     -fx-background-radius: 5px;
-    -fx-background-color: -app-cons-bg-color;
+
 }
 
 #event-manager #source #head{
@@ -70,12 +64,12 @@
     -fx-alignment: top-center;
     -fx-pref-width: 260px;
     -fx-max-width: 260px;
-    -fx-min-height: 280px;
+    -fx-min-height: 360px;
+    -fx-pref-height: 360px;
+    -fx-max-height: 360px;
     -fx-border-radius: 5px;
     -fx-background-radius: 5px;
-    -fx-background-color: -app-bg-color;
-
-
+    -fx-background-color: -background;
 }
 
 #event-manager .buttonID{
@@ -83,26 +77,19 @@
 }
 
 #event-manager #activity-manage-bar{
-    -fx-padding: 20px;
-
     -fx-pref-width: 600px;
     -fx-min-width: 600px;
     -fx-max-width: 600px;
 
-    -fx-pref-height: 400px;
-    -fx-min-height: 400px;
-    -fx-max-height: 400px;
-
     -fx-border-radius: 10px;
     -fx-background-radius: 10px;
 
-    -fx-background-color:-app-manage-act-bar;
     -fx-spacing: 50px;
-    -fx-alignment: center;
+    -fx-alignment: top-center;
 }
 
 #event-manager #scrollPaneActDrop{
-    -fx-background-color: -app-bg-color;
+    -fx-background-color: -background;
     -fx-padding: 10px;
 
     -fx-border-radius: 5px;
@@ -113,21 +100,15 @@
 }
 
 #event-manager #scrollPaneActDrag{
-    -fx-background-color: -app-bg-color;
+    -fx-background-color: -background;
     -fx-padding: 10px;
+
     -fx-border-radius: 5px;
     -fx-background-radius: 5px;
-    -fx-min-height: 260px;
-    -fx-pref-height: 260px;
-    -fx-max-height: 260px;
+    -fx-min-height: 240px;
+    -fx-pref-height: 240px;
+    -fx-max-height: 240px;
 
-}
-
-#event-manager #actDrag{
-    -fx-pref-height: 200px;
-    -fx-min-height: 200px;
-    -fx-max-height: 200px;
-    -fx-padding: 4px;
 }
 
 
@@ -138,6 +119,7 @@
 }
 
 #event-manager #addBar{
+    -fx-padding: 10 20 20 20;
     -fx-spacing: 5px;
 }
 
@@ -147,14 +129,33 @@
 }
 
 #event-manager .act-card.drag-done{
-    -fx-background-color: white;
+    -fx-background-color: -background;
 }
 
 #event-manager .act-card.detected-deleted{
     -fx-background-color: red;
 }
 
+#event-manager .act-card .label{
+    -fx-font-size: 1.2em;
+   -fx-alignment: center;
 
+}
+
+#event-manager .act-card{
+    -fx-padding: 10;
+
+    -fx-font-weight: bold;
+    -fx-alignment: center;
+
+    -fx-min-height: 50px;
+    -fx-pref-height: 50px;
+    -fx-max-height: 50px;
+}
+
+#event-manager #add-button *{
+    -fx-fill: white;
+}
 
 #event-manager #add-button .button{
     -fx-pref-height: 50px;
@@ -164,15 +165,64 @@
 }
 
 #event-manager #act-name-text-field{
-    -fx-pref-width: 200px;
-    -fx-min-width: 200px;
-    -fx-max-width: 200px;
+    -fx-pref-width: 175px;
+    -fx-min-width: 175px;
+    -fx-max-width: 175px;
 
 
 }
 
 #event-manager #add-button .button .text{
     -fx-font-size: 0.7em;
+}
+
+#event-manager #manage-event-bar{
+    -fx-background-color: -background;
+
+    -fx-pref-width: 270px;
+    -fx-min-width: 270px;
+    -fx-max-width: 270px;
+
+    -fx-min-height: 570px;
+    -fx-pref-height: 570px;
+    -fx-max-height: 570px;
+
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+
+    -fx-padding: 10px;
+}
+
+#event-manager #photo{
+    -fx-background-color: gray;
+    -fx-min-height: 125px;
+    -fx-pref-height: 125px;
+    -fx-max-height: 125px;
+}
+
+#event-manager #description-text-field{
+    -fx-pref-width: 590px;
+    -fx-min-width: 590px;
+    -fx-max-width: 590px;
+
+    -fx-pref-height: 170px;
+    -fx-min-height: 170px;
+    -fx-max-height: 170px;
+}
+
+#event-manager .deleted-button-card{
+    -fx-padding: 0;
+    -fx-pref-width: 30px;
+    -fx-min-width: 30px;
+    -fx-max-width: 30px;
+
+    -fx-pref-height: 30px;
+    -fx-min-height: 30px;
+    -fx-max-height: 30px;
+}
+
+#event-manager .deleted-button-card *{
+    -fx-fill: white;
 }
 
 

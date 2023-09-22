@@ -1,7 +1,7 @@
 package cs211.project.controls;
 
-import javafx.scene.layout.VBox;
-
+import javafx.scene.Node;
+import javafx.scene.layout.Pane;
 
 public class FXHistoryCard extends FXCard {
 
@@ -23,26 +23,26 @@ public class FXHistoryCard extends FXCard {
     }
 
     protected State histortyState = State.DEFAULT;
-
-    public FXHistoryCard(VBox body) {
+    
+    public FXHistoryCard(Node body) {
         this(body, false, State.DEFAULT);
     }
 
-    public FXHistoryCard(VBox body, Boolean clickAnimation) {
+    public FXHistoryCard(Node body, Boolean clickAnimation) {
         this(body, clickAnimation, State.DEFAULT);
     }
 
-    public FXHistoryCard(VBox body, Boolean clickAnimation, State historyState) {
+    public FXHistoryCard(Node body, Boolean clickAnimation, State historyState) {
         super(body, clickAnimation);
-        root.getStyleClass().remove("fx-card");
-        root.getStyleClass().add("fx-history-card");
+        getStyleClass().remove("fx-card");
+        getStyleClass().add("fx-history-card");
         setHistoryState(historyState);
     }
 
     public void setHistoryState(State historyState) {
-        root.getStyleClass().remove(this.histortyState.getStyleClass());
+        getStyleClass().remove(this.histortyState.getStyleClass());
         this.histortyState = historyState;
-        root.getStyleClass().add(historyState.getStyleClass());
+        getStyleClass().add(historyState.getStyleClass());
     }
 
     public State getHistoryState() {

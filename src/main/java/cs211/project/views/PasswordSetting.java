@@ -15,9 +15,10 @@ public class PasswordSetting extends FXView {
 
     @Override
     public void initialize() {
-        root = new StackPane();
-        root.setId("passwordSetting");
-        root.setPrefSize(Region.USE_COMPUTED_SIZE, Region.USE_COMPUTED_SIZE);
+        super.initialize();
+        setRoot(new StackPane());
+        getRoot().setId("passwordSetting");
+        getRoot().setPrefSize(Region.USE_COMPUTED_SIZE, Region.USE_COMPUTED_SIZE);
 
         VBox mainVBox = new VBox(30);
         mainVBox.setId("main");
@@ -51,7 +52,7 @@ public class PasswordSetting extends FXView {
                 retypePasswordGrid
         );
 
-        root.getChildren().add(mainVBox);
+        getRoot().getChildren().add(mainVBox);
     }
 
     private GridPane createPasswordGrid(String labelText) {

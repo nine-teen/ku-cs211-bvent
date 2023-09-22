@@ -8,6 +8,8 @@ import java.util.regex.Pattern;
 
 import javafx.animation.KeyValue;
 import javafx.animation.KeyFrame;
+import javafx.scene.layout.ColumnConstraints;
+import javafx.scene.layout.Priority;
 import javafx.util.Duration;
 
 import javafx.geometry.Pos;
@@ -20,10 +22,10 @@ import javafx.scene.control.TextField;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
 
+import cs211.project.services.FXUtils;
 import cs211.project.services.FXAnimation;
 
-public class FXTextField extends StackPane implements StateTransformable {
-    protected static final double WIDTH = 180;
+public class FXTextField extends StackPane {
     protected static final double HEIGHT = 55;
     protected static final double MIN_HEIGHT = 50;
     protected static final String REG_EX = ".*";
@@ -32,7 +34,7 @@ public class FXTextField extends StackPane implements StateTransformable {
 
     protected boolean opened = false;
     protected Pattern pattern = Pattern.compile(REG_EX);
-    protected State state = State.DEFAULT;
+    protected Status status = Status.DEFAULT;
 
     protected final Label label = new Label();
     protected final Label errorLabel = new Label();
@@ -47,20 +49,23 @@ public class FXTextField extends StackPane implements StateTransformable {
     protected final ChangeListener<String> textFieldTextPropListener;
 
     {
+        ColumnConstraints filledColumnConstraints = new ColumnConstraints();
+        filledColumnConstraints.setHgrow(Priority.ALWAYS);
+
         getStyleClass().add("fx-text-field");
         getChildren().addAll(rootGrid);
-        setMaxSize(USE_PREF_SIZE, USE_PREF_SIZE);
 
         rootGrid.getStyleClass().add("root-grid");
+        rootGrid.getColumnConstraints().add(filledColumnConstraints);
 
         rootGrid.add(textFieldStack, 0, 0);
         textFieldStack.getStyleClass().add("text-field-stack");
-        textFieldStack.setMaxSize(USE_PREF_SIZE, USE_PREF_SIZE);
         textFieldStack.setAlignment(Pos.CENTER_LEFT);
 
         textFieldStack.getChildren().addAll(textFieldGrid, label);
 
         textFieldGrid.add(textField, 0, 0);
+        textFieldGrid.getColumnConstraints().add(filledColumnConstraints);
         textFieldGrid.setAlignment(Pos.CENTER);
 
         errorGrid.getStyleClass().add("error-grid");
@@ -73,7 +78,7 @@ public class FXTextField extends StackPane implements StateTransformable {
         errorGrid.add(errorLabel, 1, 0);
         errorLabel.getStyleClass().add("error-label");
 
-        setBoxSize(WIDTH, HEIGHT);
+        setBoxHeight(HEIGHT);
 
         setOnMouseClicked(mouseEvent -> requestFocus());
 
@@ -89,11 +94,11 @@ public class FXTextField extends StackPane implements StateTransformable {
         textFieldTextPropListener = (observableValue, s, t1) -> {
             Matcher matcher = pattern.matcher(t1);
 
-            if (matcher.matches()) setState(State.SUCCESS);
-            else setState(State.DANGER);
+            if (matcher.matches()) setStatus(Status.SUCCESS);
+            else setStatus(Status.DANGER);
         };
 
-        anim.addKeyFrame(new KeyFrame(
+        anim.add(new KeyFrame(
                 Duration.ZERO,
                 new KeyValue(label.translateYProperty(), 0),
                 new KeyValue(label.styleProperty(), "-fx-font-size: 1em;")
@@ -104,20 +109,20 @@ public class FXTextField extends StackPane implements StateTransformable {
     }
 
     public FXTextField() {
-        this(State.DEFAULT);
+        this(Status.DEFAULT);
     }
 
     public FXTextField(String label) {
-        this(label, State.DEFAULT);
+        this(label, Status.DEFAULT);
     }
 
-    public FXTextField(State state) {
-        this("", state);
+    public FXTextField(Status status) {
+        this("", status);
     }
 
-    public FXTextField(String label, State state) {
+    public FXTextField(String label, Status status) {
         setLabel(label);
-        setState(state);
+        setStatus(status);
     }
 
     public void open() {
@@ -169,29 +174,30 @@ public class FXTextField extends StackPane implements StateTransformable {
     }
 
     public void setBoxWidth(double width) {
+        setMaxWidth(USE_PREF_SIZE);
         setPrefWidth(width);
     }
 
     public void setBoxHeight(double height) {
         height = Math.max(height, MIN_HEIGHT);
         textFieldStack.setPrefHeight(height);
+        textFieldStack.setMaxHeight(USE_PREF_SIZE);
 
-        anim.addKeyFrame(new KeyFrame(
+        anim.add(new KeyFrame(
                 Duration.millis(50),
                 new KeyValue(label.translateYProperty(), -textFieldStack.getPrefHeight() / 2 - 1.5),
                 new KeyValue(label.styleProperty(), "-fx-font-size: .8em;")
         ));
     }
 
-    @Override
-    public void setState(State state) {
-        if (this.state != state) {
-            getStyleClass().remove(this.state.getStyleClass());
-            getStyleClass().add(state.getStyleClass());
+    public void setStatus(Status status) {
+        if (this.status != status) {
+            getStyleClass().remove(this.status.getStyleClass());
+            getStyleClass().add(status.getStyleClass());
 
-            this.state = state;
+            this.status = status;
 
-            if (state == State.DANGER) rootGrid.add(errorGrid, 0, 1);
+            if (status == Status.DANGER) rootGrid.add(errorGrid, 0, 1);
             else rootGrid.getChildren().remove(errorGrid);
         }
     }
@@ -208,8 +214,7 @@ public class FXTextField extends StackPane implements StateTransformable {
         return textField;
     }
 
-    @Override
-    public State getState() {
-        return state;
+    public Status getStatus() {
+        return status;
     }
 }

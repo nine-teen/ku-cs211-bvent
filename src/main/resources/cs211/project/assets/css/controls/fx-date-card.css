@@ -1,5 +1,5 @@
 .fx-date-card {
-    -fx-background-color:-bg-color;
+    -fx-background-color:-background;
     -fx-background-radius: 4;
 }
 .fx-date-card.monday {

@@ -1,6 +1,7 @@
 package cs211.project.controls;
 
-import javafx.scene.layout.VBox;
+import javafx.scene.Node;
+import javafx.scene.layout.Pane;
 
 public class FXDateCard extends FXCard {
 
@@ -27,25 +28,25 @@ public class FXDateCard extends FXCard {
 
     protected State dateState = State.DEFAULT;
 
-    public FXDateCard(VBox body) {
+    public FXDateCard(Node body) {
         this(body, false, State.DEFAULT);
     }
 
-    public FXDateCard(VBox body, Boolean clickAnimation) {
+    public FXDateCard(Node body, Boolean clickAnimation) {
         this(body, clickAnimation, State.DEFAULT);
     }
 
-    public FXDateCard(VBox body, Boolean clickAnimation, State dateState) {
+    public FXDateCard(Node body, Boolean clickAnimation, State dateState) {
         super(body, clickAnimation);
-        root.getStyleClass().remove("fx-card");
-        root.getStyleClass().add("fx-date-card");
+        getStyleClass().remove("fx-card");
+        getStyleClass().add("fx-date-card");
         setDateState(dateState);
     }
 
     public void setDateState(State dateState) {
-        root.getStyleClass().remove(this.dateState.getStyleClass());
+        getStyleClass().remove(this.dateState.getStyleClass());
         this.dateState = dateState;
-        root.getStyleClass().add(dateState.getStyleClass());
+        getStyleClass().add(dateState.getStyleClass());
     }
 
     public State getDateState() {

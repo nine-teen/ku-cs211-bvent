@@ -4,6 +4,7 @@ import cs211.project.component.FXView;
 import cs211.project.controls.FXButton;
 import cs211.project.controls.FXPasswordField;
 import cs211.project.controls.FXTextField;
+import cs211.project.controls.Status;
 import de.jensd.fx.glyphs.GlyphsDude;
 import de.jensd.fx.glyphs.fontawesome.FontAwesomeIcon;
 import javafx.scene.control.CheckBox;
@@ -17,8 +18,9 @@ public class Login extends FXView {
 
     @Override
     public void initialize() {
-        root = new HBox();
-        root.setId("login");
+        super.initialize();
+        setRoot(new HBox());
+        getRoot().setId("login");
 
         //Box
 
@@ -75,10 +77,10 @@ public class Login extends FXView {
         signUp.setId("signUp");
 
         //Button
-        FXButton signInButton = new FXButton("Sign in", FXButton.State.DEFAULT);
+        FXButton signInButton = new FXButton("Sign in", Status.DEFAULT);
         signInButton.setId("signInButton");
 
-        FXButton signUpButton = new FXButton("Sign up", FXButton.State.DEFAULT);
+        FXButton signUpButton = new FXButton("Sign up", Status.DEFAULT);
         signUpButton.setId("signUpButton");
 
         //checkBox
@@ -108,8 +110,8 @@ public class Login extends FXView {
         leftBar.getChildren().add(signInButton);
         leftBar.getChildren().add(signUpBar);
 
-        root.getChildren().add(leftBar);
-        root.getChildren().add(logoBox);
+        getRoot().getChildren().add(leftBar);
+        getRoot().getChildren().add(logoBox);
 
     }
 }

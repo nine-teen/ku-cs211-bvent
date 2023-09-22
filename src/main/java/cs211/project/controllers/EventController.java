@@ -1,0 +1,213 @@
+package cs211.project.controllers;
+
+import cs211.project.component.FXController;
+import cs211.project.controls.FXButton;
+import cs211.project.controls.FXCard;
+import cs211.project.models.Event;
+import cs211.project.models.EventList;
+import cs211.project.services.Datasource;
+import cs211.project.services.EventListFileDatasource;
+import cs211.project.services.FXComponentRouter;
+import javafx.animation.Animation;
+import javafx.animation.FillTransition;
+import javafx.beans.value.ObservableValue;
+import javafx.css.PseudoClass;
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.ScrollPane;
+import javafx.scene.control.Separator;
+import javafx.scene.layout.*;
+import javafx.scene.paint.Color;
+import javafx.scene.paint.Paint;
+import javafx.scene.shape.SVGPath;
+import javafx.scene.shape.Shape;
+import javafx.scene.text.Text;
+import javafx.scene.text.TextFlow;
+import javafx.util.Duration;
+
+public class EventController extends FXController  {
+    private EventList modelList;
+    private GridPane grid;
+    private Datasource<EventList> datasource;
+    @Override
+    public void initialize(){
+        super.initialize();
+        datasource =  new EventListFileDatasource("data","EventList.csv");
+        modelList = datasource.readData();
+
+
+            grid = (GridPane) getRoot().lookup("#gridCard");
+
+            int col = 0;
+            int row = 0;
+            
+            for(Event model : modelList.getEvents()){
+                Pane icon = new Pane();
+                icon.setPrefHeight(150);
+                icon.setStyle("-fx-background-color: #555453;" +
+                        "-fx-background-radius: 8 8 0 0");
+
+                VBox pane = new VBox(5);
+                VBox vbox = new VBox(5);
+                vbox.setPadding(new Insets(15));
+                Text nameText = new Text(model.getName());
+                nameText.getStyleClass().add("nameText");
+                Text organizerText = new Text(model.getOrganizerName());
+                organizerText.getStyleClass().add("organizerText");
+                TextFlow nameFlow = new TextFlow(nameText);
+                TextFlow organizerFlow = new TextFlow(organizerText);
+
+                Label startDate = new Label(model.getStart().format(Event.formatter));
+                startDate.getStyleClass().add("startDate");
+                Label location = new Label(model.getLocation());
+                location.getStyleClass().add("location");
+                
+                
+                VBox infoCard = new VBox();
+                VBox.setMargin(infoCard,new Insets(10,0,0,0));
+                Label memberCurr = new Label(model.getMembers().getSize() + " / " + model.getMaxMember());
+                infoCard.getChildren().addAll(organizerFlow,memberCurr);
+
+                vbox.getChildren().addAll(nameFlow,startDate,location, infoCard);
+                pane.getChildren().addAll(icon,vbox);
+
+                FXCard card = new FXCard(pane,true);
+                card.setDropShadow();
+                card.setPrefHeight(380);
+                card.setFxCardId(model.getId());
+
+                card.setOnCardClicked(event -> {
+                    System.out.println(model.getId());
+                    ScrollPane scrollPane = new ScrollPane();
+                    scrollPane.setFitToWidth(true);
+                    scrollPane.getProperties().put("completed", true);
+                    scrollPane.getStyleClass().add("detailScrollpane");
+                    StackPane.setMargin(scrollPane, new Insets(50, 180, 50, 180));
+                    
+                    StackPane scIcon = new StackPane();
+                    scIcon.setAlignment(Pos.TOP_RIGHT);
+                    
+                    VBox content = new VBox();
+                    content.getChildren().add(scIcon);
+                    content.getStyleClass().add("content");
+                    scrollPane.setContent(content);
+                    
+                    Pane closeBt = new Pane();
+                    
+                    closeBt.setMaxSize(Region.USE_PREF_SIZE,Region.USE_PREF_SIZE);
+                    SVGPath closeSvg = new SVGPath();
+                    StackPane.setMargin(closeBt,new Insets(15,20,20,20));
+                    closeSvg.getStyleClass().add("close-svg");
+                    closeBt.getChildren().add(closeSvg);
+                    closeSvg.setContent("M7.314 5.9l3.535-3.536A1 1 0 1 0 9.435.95L5.899 4.485 2.364.95A1 1 0 1 0 .95 2.364l3.535 3.535L.95 9.435a1 1 0 1 0 1.414 1.414l3.535-3.535 3.536 3.535a1 1 0 1 0 1.414-1.414L7.314 5.899z");
+                    
+                    FillTransition fillTransition = new FillTransition(Duration.seconds(0.3), closeSvg);
+                    
+                    fillTransition.setFromValue(Color.rgb(57, 62, 70,1));
+                    fillTransition.setToValue(Color.rgb(249,249,249,1));
+                    
+                    closeBt.setOnMouseEntered(e -> {
+                        fillTransition.setRate(1.0);
+                        fillTransition.play();
+                    });
+                    
+                    closeBt.setOnMouseExited(e -> {
+                        fillTransition.setRate(-1.0);
+                        fillTransition.play();
+                    });
+                    
+                    closeBt.setOnMouseClicked(e ->{
+                        FXComponentRouter.pop();
+                        scrollPane.getProperties().put("completed", false);
+                    });
+                    
+                    VBox iconDatail = new VBox();
+                    scIcon.getChildren().add(iconDatail);
+                    scIcon.getChildren().add(closeBt);
+                    iconDatail.setPrefHeight(250);
+                    iconDatail.setStyle("-fx-background-color: #555453;" +
+                            "-fx-background-radius: 8 8 0 0");
+                    
+                    
+                    VBox deatils = new VBox(15);
+                    deatils.getStyleClass().add("details");
+                    content.getChildren().add(deatils);
+                    
+           
+                    
+                    
+                    Text nameDetailText = new Text(model.getName());
+                    nameDetailText.getStyleClass().add("nameDetail");
+                    Text organizerDetailText = new Text("By " + model.getOrganizerName());
+                    organizerDetailText.getStyleClass().add("organizerDetail");
+                    Text aboutEvent = new Text(model.getDescription());
+                    aboutEvent.getStyleClass().add("aboutEvent");
+                    
+                    
+                    TextFlow nameDetailFlow = new TextFlow(nameDetailText);
+                    
+                    VBox contactBox = new VBox();
+                    Label lblcontact = new Label("Contact and Organizer Details");
+                    lblcontact.getStyleClass().add("lblcontact");
+                    TextFlow organizerDetailFlow = new TextFlow(organizerDetailText);
+                    contactBox.getChildren().addAll(lblcontact,organizerDetailFlow);
+                    
+                    
+                    
+                    VBox aboutBox = new VBox();
+                    Label lblabout = new Label("About this event");
+                    lblabout.getStyleClass().add("lblabout");
+                    TextFlow aboutEventFlow = new TextFlow(aboutEvent);
+                    aboutBox.getChildren().addAll(lblabout,aboutEventFlow);
+                    
+                    VBox dateBox = new VBox();
+                    Label lbldate = new Label("Date");
+                    lbldate.getStyleClass().add("lbldate");
+                    Label startDateDeatil = new Label(model.getStart().format(Event.formatter));
+                    startDateDeatil.getStyleClass().add("startDateDetail");
+                    dateBox.getChildren().addAll(lbldate,startDateDeatil);
+                    
+                    VBox locationBox = new VBox();
+                    Label lbllocation = new Label("Location");
+                    lbllocation.getStyleClass().add("lbllocation");
+                    Label locationDeatil = new Label(model.getLocation());
+                    locationBox.getChildren().addAll(lbllocation,locationDeatil);
+                    
+                    HBox buttonBar = new HBox(20);
+                    FXButton joinEvent = new FXButton("Join Event");
+                    FXButton joinCoTeam = new FXButton("Join Co-Team");
+                    
+                    buttonBar.getChildren().addAll(joinEvent,joinCoTeam);
+                    
+                    
+                    
+                    deatils.getChildren().addAll(nameDetailFlow,dateBox,locationBox,aboutBox,contactBox,buttonBar);
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    FXComponentRouter.push(scrollPane);
+                });
+
+                if (col == 3) {
+                    col = 0;
+                    row++;
+                }
+
+                grid.add(card, col++, row);
+            }
+
+        datasource.writeData(modelList);
+    }
+    
+}

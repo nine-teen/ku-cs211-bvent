@@ -11,27 +11,24 @@ import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextField;
-import javafx.scene.layout.ColumnConstraints;
-import javafx.scene.layout.GridPane;
-import javafx.scene.layout.HBox;
-import javafx.scene.layout.Priority;
-import javafx.scene.layout.Region;
-import javafx.scene.layout.VBox;
+import javafx.scene.layout.*;
 
-public abstract class FXCardGridView extends FXView{
-        
+public abstract class FXCardGridView {
+    protected VBox main;
+    protected GridPane grid;
+    protected ScrollPane scrollPane;
+    protected TextField textField;
+    protected HBox hbox;
     protected VBox createMainVBox() {
-        VBox main = new VBox(30);
+        main = new VBox(30);
         main.setPadding(new Insets(30));
 
-        HBox hbox = createSearchHBox();
-
-        ScrollPane scrollPane = createScrollPane();
+        hbox = createSearchHBox();
+        scrollPane = createScrollPane();
 
         main.getChildren().addAll(hbox, scrollPane);
         return main;
     }
-
     protected HBox createSearchHBox() {
         HBox hbox = new HBox();
         hbox.setAlignment(Pos.CENTER_RIGHT);
@@ -41,7 +38,7 @@ public abstract class FXCardGridView extends FXView{
         searchHBox.setAlignment(Pos.CENTER);
         searchHBox.setPrefSize(200, 30);
         searchHBox.setMaxSize(Region.USE_PREF_SIZE, Region.USE_PREF_SIZE);
-        TextField textField = createSearchTextField();
+        textField = createSearchTextField();
         searchHBox.getChildren().addAll(GlyphsDude.createIcon(FontAwesomeIcon.EYE), textField);
         hbox.getChildren().add(searchHBox);
 
@@ -53,21 +50,18 @@ public abstract class FXCardGridView extends FXView{
         textField.setPromptText("Search");
         textField.setStyle("-fx-background-color: transparent;" +
                 "-fx-font-size: .8em");
-
         return textField;
     }
 
     protected ScrollPane createScrollPane() {
-        ScrollPane scrollPane = new ScrollPane();
-        scrollPane.setPadding(new Insets(10));
+        scrollPane = new ScrollPane();
+        scrollPane.setPadding(new Insets(20));
         scrollPane.setFitToWidth(true);
-        GridPane grid = createGridPane();
+        grid = createGridPane();
         scrollPane.setContent(grid);
         return scrollPane;
     }
-
     protected abstract GridPane createGridPane();
-
     protected List<ColumnConstraints> createColumnConstraints() {
         ColumnConstraints col1 = new ColumnConstraints();
         ColumnConstraints col2 = new ColumnConstraints();

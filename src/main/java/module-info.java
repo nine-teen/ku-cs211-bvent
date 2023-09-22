@@ -2,6 +2,9 @@ module cs211.project.cs211661project {
     requires javafx.controls;
     requires javafx.fxml;
     requires fontawesomefx;
+    requires org.apache.commons.io;
+    requires opencsv;
+    requires org.reflections;
 
 
     opens cs211.project.cs211661project to javafx.fxml;

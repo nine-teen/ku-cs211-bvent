@@ -8,6 +8,9 @@
 .fx-button:hover {
     -fx-background-color: -primary;
 }
+.fx-button:focused {
+    -fx-font-weight: bold !important;
+}
 
 .fx-button.success {
     -fx-background-color: derive(-success, 25%);

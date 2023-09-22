@@ -1,9 +1,9 @@
 #register{
-    -fx-background-color: linear-gradient(-bg-color,-primary);
+    -fx-background-color: linear-gradient(-background,-primary);
 }
 
 #register #leftBar{
-    -fx-background-color: -bg-color;
+    -fx-background-color: -background;
     -fx-pref-width: 500px;
     -fx-min-width: 500px;
     -fx-max-width: 500px;
@@ -66,7 +66,7 @@
 }
 
 #register #registerButton {
-    -fx-background-color: linear-gradient(to left ,-bg-color,-primary);
+    -fx-background-color: linear-gradient(to left ,-background,-primary);
 
     -fx-pref-width: 330px;
     -fx-min-width: 330px;
