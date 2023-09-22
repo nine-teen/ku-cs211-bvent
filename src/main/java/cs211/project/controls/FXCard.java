@@ -27,7 +27,7 @@ public class FXCard extends StackPane {
         this(false);
     }
     public FXCard(boolean clickAnimation) {
-        this(null,clickAnimation);
+        this(new Pane(),clickAnimation);
     }
     public FXCard(Node body) {
         this(body, false);
