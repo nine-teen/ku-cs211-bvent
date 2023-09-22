@@ -2,19 +2,49 @@
     -fx-background-color: -background;
 }
 
-
 #eventLabel {
     -fx-font-size: 1.5em;
     -fx-font-weight: bold;
 }
-#detailScrollpane #details {
+.detailScrollpane .content {
     -fx-background-color: -background;
     -fx-background-radius: 12 12 8 8;
 }
-#detailScrollpane {
+.detailScrollpane {
     -fx-background-color: transparent;
+    -fx-background-radius: 12 12 8 8;
 }
 
-#detailScrollpane .viewport {
+.detailScrollpane .viewport {
     -fx-background-color: transparent;
+    -fx-background-radius: 12 12 8 8;
+}
+.close-svg {
+    -fx-fill: -black;
+}
+
+.details {
+    -fx-padding: 10 20 20 20;
+}
+
+.nameText {
+    -fx-font-weight: bold;
+    -fx-font-size: 1.2em;
+}
+
+.location {
+    -fx-text-fill: -primary;
+}
+
+.nameDetail {
+    -fx-font-size: 2em;
+    -fx-translate-x: -2;
+}
+
+.organizerDetail {
+}
+
+.lbldate , .lblabout, .lblcontact, .lbllocation{
+    -fx-font-weight: bold;
+    -fx-font-size: 1.2em;
 }

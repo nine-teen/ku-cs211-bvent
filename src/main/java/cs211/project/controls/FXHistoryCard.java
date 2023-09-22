@@ -1,5 +1,6 @@
 package cs211.project.controls;
 
+import javafx.scene.Node;
 import javafx.scene.layout.Pane;
 
 public class FXHistoryCard extends FXCard {
@@ -22,16 +23,16 @@ public class FXHistoryCard extends FXCard {
     }
 
     protected State histortyState = State.DEFAULT;
-
-    public FXHistoryCard(Pane body) {
+    
+    public FXHistoryCard(Node body) {
         this(body, false, State.DEFAULT);
     }
 
-    public FXHistoryCard(Pane body, Boolean clickAnimation) {
+    public FXHistoryCard(Node body, Boolean clickAnimation) {
         this(body, clickAnimation, State.DEFAULT);
     }
 
-    public FXHistoryCard(Pane body, Boolean clickAnimation, State historyState) {
+    public FXHistoryCard(Node body, Boolean clickAnimation, State historyState) {
         super(body, clickAnimation);
         getStyleClass().remove("fx-card");
         getStyleClass().add("fx-history-card");
