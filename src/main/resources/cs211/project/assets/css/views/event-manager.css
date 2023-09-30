@@ -155,12 +155,18 @@
 
 #event-manager #add-button *{
     -fx-fill: white;
+    -fx-font-size: 2em;
 }
 
-#event-manager #add-button .button{
-    -fx-pref-height: 50px;
-    -fx-min-height: 50px;
-    -fx-max-height: 50px;
+#event-manager #add-button{
+    -fx-min-height: 40px;
+    -fx-pref-height: 40px;
+    -fx-max-height: 40px;
+
+    -fx-pref-width: 220px;
+    -fx-min-width: 220px;
+    -fx-max-width: 220px;
+
     -fx-padding: 7px;
 }
 
@@ -199,6 +205,83 @@
     -fx-pref-height: 125px;
     -fx-max-height: 125px;
 }
+#add-pop{
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+
+    -fx-background-color:  #EEEEEE;
+
+    -fx-pref-width: 650px;
+    -fx-min-width: 650px;
+    -fx-max-width: 650px;
+
+    -fx-min-height: 500px;
+    -fx-pref-height: 500px;
+    -fx-max-height: 500px;
+
+}
+
+#description-area {
+
+    -fx-pref-width: 590px;
+    -fx-min-width: 590px;
+    -fx-max-width: 590px;
+
+    -fx-pref-height: 170px;
+    -fx-min-height: 170px;
+    -fx-max-height: 170px;
+}
+
+.exit-bar{
+    -fx-border-radius: 7 7 0 0;
+    -fx-background-radius: 7 7 0 0;
+    -fx-background-color: #676767;
+}
+
+.exit-button{
+    -fx-padding: 8;
+
+
+    -fx-min-height: 35px;
+    -fx-pref-height: 35px;
+    -fx-max-height: 35px;
+
+
+    -fx-background-color:  #676767;
+    -fx-font-size: 0.8em;
+    -fx-font-weight: bold;
+}
+
+.exit-button:hover{
+    -fx-padding: 8;
+
+
+    -fx-min-height: 35px;
+    -fx-pref-height: 35px;
+    -fx-max-height: 35px;
+
+    -fx-fill: black;
+
+    -fx-background-color:  #676767;
+    -fx-font-size: 0.8em;
+    -fx-font-weight: bold;
+}
+
+#end-date{
+    -fx-pref-width: 100px;
+    -fx-min-width: 100px;
+    -fx-max-width: 100px;
+
+}
+
+#start-date{
+    -fx-pref-width: 100px;
+    -fx-min-width: 100px;
+    -fx-max-width: 100px;
+
+}
+
+
 
 #event-manager #description-text-field{
     -fx-pref-width: 590px;
@@ -223,6 +306,22 @@
 
 #event-manager .deleted-button-card *{
     -fx-fill: white;
+}
+
+#edit-activity-pop{
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+
+    -fx-background-color:  #EEEEEE;
+
+    -fx-pref-width: 650px;
+    -fx-min-width: 650px;
+    -fx-max-width: 650px;
+
+    -fx-min-height: 500px;
+    -fx-pref-height: 500px;
+    -fx-max-height: 500px;
+
 }
 
 

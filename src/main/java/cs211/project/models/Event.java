@@ -3,6 +3,7 @@ package cs211.project.models;
 import cs211.project.services.FXUtils;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
 public class Event {
@@ -10,8 +11,8 @@ public class Event {
     private String name;
     private String description;
     private String location;
-    private LocalDate start;
-    private LocalDate end;
+    private LocalDateTime start;
+    private LocalDateTime end;
     private String organizerName;
     public enum EventStatus { COMING , IN_PROGRESS , ENDED}
     private EventStatus status = EventStatus.COMING;
@@ -25,9 +26,9 @@ public class Event {
     public static DateTimeFormatter formatter = FXUtils.getDateTimeFormatter();
 
     public Event(String id,String organizerName, String name, String description,String location, String start, String end, int maxMember){
-        this(id,organizerName, name, description,location, LocalDate.parse(start.trim(),formatter),LocalDate.parse(end.trim(),formatter),maxMember);
+        this(id,organizerName, name, description,location, LocalDateTime.parse(start.trim(),formatter),LocalDateTime.parse(end.trim(),formatter),maxMember);
     }
-    public Event(String id,String organizerName, String name, String description,String location, LocalDate start, LocalDate end, int maxMember) {
+    public Event(String id,String organizerName, String name, String description,String location, LocalDateTime start, LocalDateTime end, int maxMember) {
         this.id = id;
         this.organizerName = organizerName;
         this.name = name;
@@ -54,7 +55,7 @@ public class Event {
     }
 
     public void updateStatus(){
-        LocalDate now = LocalDate.now();
+        LocalDateTime now = LocalDateTime.now();
         if(now.isBefore(start)){
             setStatus(EventStatus.COMING);
         }else if(now.isAfter(end)){
@@ -122,11 +123,11 @@ public class Event {
         return location;
     }
 
-    public LocalDate getEnd() {
+    public LocalDateTime getEnd() {
         return end;
     }
 
-    public LocalDate getStart() {
+    public LocalDateTime getStart() {
         return start;
     }
 
@@ -147,11 +148,11 @@ public class Event {
         this.location = location;
     }
 
-    public void setStart(LocalDate start) {
+    public void setStart(LocalDateTime start) {
         this.start = start;
     }
 
-    public void setEnd(LocalDate end) {
+    public void setEnd(LocalDateTime end) {
         this.end = end;
     }
     public void setOrganizerName(String organizerName) {

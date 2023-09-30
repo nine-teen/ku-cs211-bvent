@@ -1,5 +1,9 @@
 package cs211.project.models;
 
+import javafx.beans.binding.StringExpression;
+
+import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.util.ArrayList;
 
 
@@ -17,10 +21,10 @@ public class ActivityList {
     }
 
 
-    public void addActivity(String id, String activityName, String description, String eventId){
+    public void addActivity(String id, String activityName, String description, String eventId, LocalDateTime start, LocalDateTime end){
         id = id.trim();
         activityName = activityName.trim();
-        Activity activity = new Activity(id, activityName, description, eventId);
+        Activity activity = new Activity(id, activityName, description, eventId,start,end);
 
        if(activity.isId(id)) {
            activityList.add(activity);
@@ -63,6 +67,8 @@ public class ActivityList {
             activityList.remove(activity);
         }
     }
+
+
 
     public int getSize(){
         return activityList.size();
