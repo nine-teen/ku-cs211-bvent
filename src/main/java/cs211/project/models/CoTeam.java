@@ -1,5 +1,6 @@
 package cs211.project.models;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 
 public class CoTeam {
@@ -11,13 +12,16 @@ public class CoTeam {
     public enum TeamStatus  {NOT_FULL, FULL}
     private TeamStatus teamStatus = TeamStatus.NOT_FULL;
     private int maxMember;
+    LocalDateTime startDateTime;
+    LocalDateTime endDateTime;
 
-    public CoTeam(String leaderName, String name, String id, String eventId, int maxMember) {
-        this.leaderName = leaderName;
+    public CoTeam(String name, String id, String eventId,LocalDateTime startDateTime, LocalDateTime endDateTime, int maxMember) {
         this.name = name;
         this.id = id;
         this.eventId = eventId;
         this.maxMember = maxMember;
+        this.startDateTime = startDateTime;
+        this.endDateTime = endDateTime;
     }
 
     public CoTeam(String name, String id, String eventId, int maxMember) {
@@ -72,6 +76,13 @@ public class CoTeam {
         return maxMember;
     }
 
+    public LocalDateTime getEndDateTime() {
+        return endDateTime;
+    }
+
+    public LocalDateTime getStartDateTime() {
+        return startDateTime;
+    }
 
     public TeamStatus getTeamStatus() {
         return teamStatus;

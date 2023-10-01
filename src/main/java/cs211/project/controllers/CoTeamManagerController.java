@@ -12,6 +12,7 @@ import de.jensd.fx.glyphs.GlyphsDude;
 import de.jensd.fx.glyphs.fontawesome.FontAwesomeIcon;
 import javafx.application.Platform;
 import javafx.geometry.Pos;
+import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.HBox;
@@ -19,15 +20,28 @@ import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
 
+import java.time.LocalDateTime;
+import java.time.Month;
+import java.time.format.DateTimeFormatter;
 import java.util.UUID;
 
 public class CoTeamManagerController extends FXController {
     private boolean state = true;
+
+    private DateTimeFormatter format = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
+    private DateTimeFormatter timeFormat = DateTimeFormatter.ofPattern("HH:mm");
+
+    public LocalDateTime tranToLocalDateTime(String date,String time){
+        return LocalDateTime.parse(date + " "+ time,format);
+    }
     public FXCard createFXCard(CoTeam coTeam, Event event){
         FXCard card = new FXCard();
         HBox baseCard = new HBox();
         HBox nameCoTeamBox = new HBox();
         HBox maxNumAndEditBox = new HBox();
+        HBox dateAndTimeBox = new HBox();
+        HBox.setHgrow(dateAndTimeBox,Priority.ALWAYS);
+        dateAndTimeBox.setAlignment(Pos.BASELINE_RIGHT);
         maxNumAndEditBox.setAlignment(Pos.BASELINE_RIGHT);
         HBox.setHgrow(maxNumAndEditBox,Priority.ALWAYS);
         Label nameCoTeam = new Label(coTeam.getName());
@@ -36,10 +50,13 @@ public class CoTeamManagerController extends FXController {
         String maxNumString = maxNum.toString();
         String currentMemberString = currentMember.toString();
         Label maxNumAndEdit = new Label(currentMemberString + "/" + maxNumString);
+        Label dateAndTimeLabel = new Label(coTeam.getStartDateTime().format(format)+ " - " +coTeam.getEndDateTime().format(format));
+        dateAndTimeBox.getChildren().add(dateAndTimeLabel);
 
         nameCoTeamBox.getChildren().add(nameCoTeam);
         maxNumAndEditBox.getChildren().add(maxNumAndEdit);
         baseCard.getChildren().add(nameCoTeamBox);
+        baseCard.getChildren().add(dateAndTimeBox);
         baseCard.getChildren().add(maxNumAndEditBox);
 
         card.getChildren().add(baseCard);
@@ -148,8 +165,15 @@ public class CoTeamManagerController extends FXController {
 
             FXComponentRouter.push(warning);
 
+//            card.setOnMouseClicked(mouseEvent1 -> {
+//
+//                VBox coTeamInformation
+//
+//            });
+
 
         });
+
 
 
 
@@ -164,39 +188,150 @@ public class CoTeamManagerController extends FXController {
             VBox showTeam = (VBox) getRoot().lookup("#show-team");
             showTeam.getChildren().clear();
 
-            FXTextField nameTextField = (FXTextField) getRoot().lookup("#team-name-text-field");
-            FXTextField maxMemberTextField = (FXTextField) getRoot().lookup("#max-member-text-field");
-
             FXButton done = (FXButton) getRoot().lookup("#done-button");
             FXButton editButton = (FXButton) getRoot().lookup("#edit-button");
 
             FXButton backToEventManager = (FXButton) getRoot().lookup("#back-to-event-manager");
 
-            Event event = new Event("101","Somchai","Event","Swimmng","Pool",5);
-            event.addCoTeam(new CoTeam("popo","010",event.getId(),5));
-            event.addCoTeam(new CoTeam("pope","011",event.getId(),5));
-            event.addCoTeam(new CoTeam("popu","111",event.getId(),10));
+            LocalDateTime x = LocalDateTime.of(2023, Month.OCTOBER, 8, 12, 30);
+            LocalDateTime y = LocalDateTime.of(2023,Month.OCTOBER,10,12,40);
+
+            LocalDateTime z = LocalDateTime.of(2023, Month.OCTOBER, 11, 12, 30);
+            LocalDateTime a = LocalDateTime.of(2023,Month.OCTOBER,13,12,40);
+
+            Event event = new Event("101","Somchai","Event","Swimmng","Pool",z,a,5);
+            event.addCoTeam(new CoTeam("asd","010",event.getId(),x,y,5));
+            event.addCoTeam(new CoTeam("sdf","011",event.getId(),x,y,5));
+            event.addCoTeam(new CoTeam("dfd","111",event.getId(),x,y,10));
 
             for(CoTeam coTeam:event.getCoTeams().getCoTeams()){
                 FXCard tempCard = createFXCard(coTeam,event);
                 showTeam.getChildren().add(tempCard);
             }
 
-
-
-
             done.setOnMouseClicked(mouseEvent -> {
                 if (state) {
-                    Integer maxMem = Integer.parseInt(maxMemberTextField.getTextField().getText());
-                    UUID id = UUID.randomUUID();
+                    VBox coTeamManagePop = new VBox();
+                    coTeamManagePop.setId("co-team-manage-pop");
+                    coTeamManagePop.setAlignment(Pos.TOP_CENTER);
+                    coTeamManagePop.setSpacing(20);
 
-                    CoTeam coTeam = new CoTeam(nameTextField.getTextField().getText(),id.toString(), event.getId(), maxMem);
-                    FXCard card = createFXCard(coTeam,event);
-                    int tempNum = event.getCoTeams().getSize();
-                    event.addCoTeam(coTeam);
-                    if(tempNum != event.getCoTeams().getSize()){
-                        showTeam.getChildren().add(card);
-                    }
+                    coTeamManagePop.getProperties().put("completed", true);
+
+
+
+                    HBox exitBar = new HBox();
+                    exitBar.getStyleClass().add("exit-bar");
+                    HBox.setHgrow(exitBar,Priority.ALWAYS);
+
+                    FXButton exitButton = new FXButton("x");
+                    exitButton.getStyleClass().add("exit-button");
+                    exitBar.setAlignment(Pos.BASELINE_RIGHT);
+
+                    FXButton doneButtonInPop = new FXButton("Done");
+
+                    HBox dateTimePickerBox = new HBox();
+                    dateTimePickerBox.setAlignment(Pos.CENTER);
+
+                    HBox textFieldBar = new HBox();
+                    textFieldBar.setId("text-field-bar-in-pop");
+                    textFieldBar.setAlignment(Pos.CENTER);
+                    textFieldBar.setSpacing(10);
+
+                    HBox textFieldBar2 = new HBox();
+                    HBox.setHgrow(textFieldBar2,Priority.ALWAYS);
+                    textFieldBar2.setAlignment(Pos.CENTER);
+                    textFieldBar2.setSpacing(10);
+
+                    VBox startTimeVBox = new VBox();
+
+                    VBox endTimeVBox = new VBox();
+
+                    Label startTimeLabel = new Label("Start date");
+                    Label endTimeLabel = new Label("End date");
+
+                    DatePicker startdatePicker = new DatePicker();
+                    startdatePicker.setId("start-date-time-picker");
+                    DatePicker endDatePicker = new DatePicker();
+                    endDatePicker.setId("end-date-time-picker");
+
+                    startTimeVBox.getChildren().add(startTimeLabel);
+                    startTimeVBox.getChildren().add(startdatePicker);
+                    endTimeVBox.getChildren().add(endTimeLabel);
+                    endTimeVBox.getChildren().add(endDatePicker);
+
+
+
+                    exitBar.getChildren().add(exitButton);
+
+
+                    FXTextField teamNameTextField = new FXTextField("Name");
+                    teamNameTextField.setId("team-name-text-field");
+                    FXTextField maxMemberTextField = new FXTextField("Max member");
+                    maxMemberTextField.setId("max-member-text-field");
+
+                    FXTextField startTimeTextField = new FXTextField("Start");
+                    startTimeTextField.setRegex("\\d{1,2}:\\d{1,2}","not allow this format");
+                    startTimeTextField.setId("start-time-text-field");
+                    startTimeTextField.setBoxWidth(90);
+
+                    FXTextField endTimeTextField = new FXTextField("End");
+                    endTimeTextField.setRegex("\\d{1,2}:\\d{1,2}","not allow this format");
+                    endTimeTextField.setId("end-time-text-field");
+                    endTimeTextField.setBoxWidth(90);
+
+                    textFieldBar2.getChildren().add(startTimeVBox);
+                    textFieldBar2.getChildren().add(endTimeVBox);
+                    textFieldBar2.getChildren().add(startTimeTextField);
+                    textFieldBar2.getChildren().add(endTimeTextField);
+
+                    textFieldBar.getChildren().add(teamNameTextField);
+                    textFieldBar.getChildren().add(maxMemberTextField);
+
+                    coTeamManagePop.getChildren().add(exitBar);
+                    coTeamManagePop.getChildren().add(textFieldBar);
+                    coTeamManagePop.getChildren().add(textFieldBar2);
+                    coTeamManagePop.getChildren().add(doneButtonInPop);
+
+                    exitButton.setOnMouseClicked(mouseEvent1 -> {
+                        FXComponentRouter.pop();
+                    });
+
+                    doneButtonInPop.setOnMouseClicked(mouseEvent1 -> {
+
+                        if(teamNameTextField.getTextField().getText().isEmpty() || startTimeTextField.getTextField().getText().isEmpty() || endTimeTextField.getTextField().getText().isEmpty() || maxMemberTextField.getTextField().getText().isEmpty() || startdatePicker.getValue().toString().isEmpty() || endDatePicker.getValue().toString().isEmpty()){
+                            doneButtonInPop.setStatus(Status.DANGER);
+
+                        }else{
+                            LocalDateTime startDateTime = tranToLocalDateTime(startdatePicker.getValue().toString(),startTimeTextField.getTextField().getText());
+                            LocalDateTime endDateTime = tranToLocalDateTime(endDatePicker.getValue().toString(),endTimeTextField.getTextField().getText());
+                            System.out.println(startDateTime);
+
+                            if(startDateTime.isAfter(event.getStart())  || endDateTime.isAfter(event.getEnd()) || endDateTime.isAfter(event.getStart())){
+                                doneButtonInPop.setStatus(Status.DANGER);
+                            }else{
+                                Integer maxMem = Integer.parseInt(maxMemberTextField.getTextField().getText());
+                                UUID id = UUID.randomUUID();
+
+                                CoTeam coTeam = new CoTeam(teamNameTextField.getTextField().getText(),id.toString(),event.getId(),startDateTime,endDateTime, maxMem);
+                                FXCard card = createFXCard(coTeam,event);
+                                 int tempNum = event.getCoTeams().getSize();
+                                event.addCoTeam(coTeam);
+                                if(tempNum != event.getCoTeams().getSize()){
+                                    showTeam.getChildren().add(card);
+                                }
+
+                                FXComponentRouter.pop();
+
+                            }
+
+
+                        }
+
+                    });
+
+
+                    FXComponentRouter.push(coTeamManagePop);
 
                 }
 

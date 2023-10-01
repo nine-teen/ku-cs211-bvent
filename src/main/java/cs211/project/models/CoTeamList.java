@@ -1,6 +1,7 @@
 package cs211.project.models;
 
 import java.security.cert.CertPath;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 
 public class CoTeamList {
@@ -24,13 +25,12 @@ public class CoTeamList {
         return null;
     }
 
-    public void addCoTeam(String leaderName, String name, String id, String eventId, int maxMember){
-        leaderName = leaderName.trim();
+    public void addCoTeam(String name, String id, String eventId, LocalDateTime start,LocalDateTime end, int maxMember){
         name = name.trim();
         id = id.trim();
         eventId = eventId.trim();
         if(findById(id) == null){
-            coTeams.add(new CoTeam(leaderName, name, id, eventId, maxMember));
+            coTeams.add(new CoTeam(name, id, eventId,start,end, maxMember));
         }
     }
 
