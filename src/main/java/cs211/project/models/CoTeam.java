@@ -1,9 +1,10 @@
 package cs211.project.models;
 
-import javafx.beans.property.StringProperty;
-import javafx.beans.property.IntegerProperty;
-import javafx.beans.property.SimpleStringProperty;
-import javafx.beans.property.SimpleIntegerProperty;
+import java.time.LocalDateTime;
+
+import java.util.Objects;
+
+import javafx.beans.property.*;
 
 import cs211.project.models.collection.UserCollection;
 import cs211.project.models.collection.ActivityCollection;
@@ -14,16 +15,19 @@ public class CoTeam implements Identifiable<String> {
     private final StringProperty name = new SimpleStringProperty(this, "name");
     private final IntegerProperty maxMember = new SimpleIntegerProperty(this, "maxMember");
 
+    private final ObjectProperty<Interval<LocalDateTime>> time = new SimpleObjectProperty<>(this, "time");
+
     private final ActivityCollection activities = new ActivityCollection();
     private final UserCollection members = new UserCollection();
 
     public CoTeam() { }
 
-    public CoTeam(String id, String name, int maxMember) {
+    public CoTeam(String id, String name, int maxMember, Interval<LocalDateTime> time) {
         this.id.set(id);
 
         setName(name);
         setMaxMember(maxMember);
+        setTime(time);
     }
 
     public void setName(String name) {
@@ -32,6 +36,10 @@ public class CoTeam implements Identifiable<String> {
 
     public void setMaxMember(int maxMember) {
         this.maxMember.set(maxMember);
+    }
+
+    public void setTime(Interval<LocalDateTime> time) {
+        this.time.set(time);
     }
 
     @Override
@@ -45,6 +53,10 @@ public class CoTeam implements Identifiable<String> {
 
     public int getMaxMember() {
         return maxMember.get();
+    }
+
+    public Interval<LocalDateTime> getTime() {
+        return time.get();
     }
 
     public ActivityCollection getActivities() {
@@ -65,5 +77,22 @@ public class CoTeam implements Identifiable<String> {
 
     public IntegerProperty maxMemberProperty() {
         return maxMember;
+    }
+
+    public ObjectProperty<Interval<LocalDateTime>> timeProperty() {
+        return time;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        CoTeam coTeam = (CoTeam) o;
+        return Objects.equals(id, coTeam.id);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(id);
     }
 }

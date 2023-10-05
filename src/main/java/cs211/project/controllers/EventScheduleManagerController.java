@@ -4,6 +4,7 @@ import cs211.project.component.FXController;
 import cs211.project.controls.*;
 import cs211.project.models.Activity;
 import cs211.project.models.Event;
+import cs211.project.models.Interval;
 import cs211.project.models.User;
 import cs211.project.services.FXComponentRouter;
 import de.jensd.fx.glyphs.GlyphsDude;
@@ -114,7 +115,7 @@ public class EventScheduleManagerController extends FXController {
 
             yesButton.setOnMouseClicked(mouseEvent1 -> {
                 box.getChildren().remove(card);
-                event.getMembers().removeUser(user);
+                event.getMembers().getModels().remove(user);
                 FXComponentRouter.pop();
 
             });
@@ -148,14 +149,14 @@ public class EventScheduleManagerController extends FXController {
         nameBase.getChildren().add(new Label(activity.getName()));
         base.getChildren().add(nameBase);
 
-        System.out.println(activity.getStart());
+//        System.out.println(activity.getStart());
 
-        LocalDateTime startTime = activity.getStart();
-        LocalDateTime endTime = activity.getEnd();
+        LocalDateTime startTime = activity.getTime().getStart();
+        LocalDateTime endTime = activity.getTime().getEnd();
 
         DateTimeFormatter timeFormatter = DateTimeFormatter.ofPattern("HH:mm");
 
-        System.out.println(startTime.truncatedTo(ChronoUnit.MINUTES));
+//        System.out.println(startTime.truncatedTo(ChronoUnit.MINUTES));
 
         Label startAndEndTime = new Label(startTime.format(timeFormatter)+ " - " + endTime.format(timeFormatter));
 
@@ -166,25 +167,25 @@ public class EventScheduleManagerController extends FXController {
 
         card.getStyleClass().add("date-card");
 
-        if(activity.getStart().getDayOfWeek().toString() == "SUNDAY"){
+        if(activity.getTime().getStart().getDayOfWeek().toString() == "SUNDAY"){
             card.setDateState(FXDateCard.State.SUNDAY);
-        }else if(activity.getStart().getDayOfWeek().toString() == "MONDAY"){
+        }else if(activity.getTime().getStart().getDayOfWeek().toString() == "MONDAY"){
             card.setDateState(FXDateCard.State.MONDAY);
-        }else if(activity.getStart().getDayOfWeek().toString() == "TUESDAY"){
+        }else if(activity.getTime().getStart().getDayOfWeek().toString() == "TUESDAY"){
             card.setDateState(FXDateCard.State.TUESDAY);
-        }else if(activity.getStart().getDayOfWeek().toString() == "WEDNESDAY"){
+        }else if(activity.getTime().getStart().getDayOfWeek().toString() == "WEDNESDAY"){
             card.setDateState(FXDateCard.State.WEDNESDAY);
-        }else if(activity.getStart().getDayOfWeek().toString() == "THURSDAY"){
+        }else if(activity.getTime().getStart().getDayOfWeek().toString() == "THURSDAY"){
             card.setDateState(FXDateCard.State.THURSDAY);
-        }else if(activity.getStart().getDayOfWeek().toString() == "FRIDAY"){
+        }else if(activity.getTime().getStart().getDayOfWeek().toString() == "FRIDAY"){
             card.setDateState(FXDateCard.State.FRIDAY);
-        }else if(activity.getStart().getDayOfWeek().toString() == "SATURDAY"){
+        }else if(activity.getTime().getStart().getDayOfWeek().toString() == "SATURDAY"){
             card.setDateState(FXDateCard.State.SATURDAY);
         }
 
         deletedButton.setOnMouseClicked(mouseEvent -> {
             box.getChildren().remove(card);
-            event.getActivityList().removeActivity(activity);
+            event.getActivities().getModels().remove(activity);
         });
 
         card.setOnMouseClicked(mouseEvent -> {
@@ -256,22 +257,22 @@ public class EventScheduleManagerController extends FXController {
             LocalDateTime x4 = LocalDateTime.of(2000, Month.JANUARY, 8, 12, 30);
 
 
-            Activity act1 = new Activity("1","play","asdf","123",x,y);
-            Activity act2 = new Activity("2","sleep","asdf","123",x2,y);
-            Activity act3 = new Activity("3","eat","asdf","123",x3,y);
-            Activity act4 = new Activity("4","dance","asdf","123",x4,y);
+            Activity act1 = new Activity("1","play","asdf",new Interval<>(x,y));
+            Activity act2 = new Activity("2","sleep","asdf",new Interval<>(x2,y));
+            Activity act3 = new Activity("3","eat","asdf",new Interval<>(x3,y));
+            Activity act4 = new Activity("4","dance","asdf",new Interval<>(x4,y));
 
 
-            Event event = new Event("101","Somchai","Event","Swiming","Pool",x,y,5);
-            event.addActivity(act1);
-            event.addActivity(act2);
-            event.addActivity(act3);
-            event.addActivity(act4);
+            Event event = new Event("101","Somchai","Event","Swiming",5,new Interval<>(x,y));
+            event.getActivities().getModels().add(act1);
+        event.getActivities().getModels().add(act2);
+        event.getActivities().getModels().add(act3);
+        event.getActivities().getModels().add(act4);
 
-            event.getMembers().addUser("1234555","pass","somsark","pornchai");
-            event.getMembers().addUser("1234666","pass","somsuk","pornchai");
-            event.getMembers().addUser("1234777","pass","somsok","pornchai");
-            event.getMembers().addUser("1234778","pass","somsik","pornchai");
+            event.getMembers().getModels().add(new User("somsark","pornchai","1234555","pass"));
+        event.getMembers().getModels().add(new User("somsark","pornchai","1234556","pass"));
+        event.getMembers().getModels().add(new User("somsark","pornchai","1234557","pass"));
+        event.getMembers().getModels().add(new User("somsark","pornchai","1234558","pass"));
 
 
             LocalDateTime temp = x;
@@ -309,8 +310,8 @@ public class EventScheduleManagerController extends FXController {
 
                 showSchedule.getChildren().add(mainVBox);
                 showSchedule.getChildren().add(vbox);
-                for(Activity act: event.getActivityList().getActivityList()){
-                    LocalDate localDateAct = LocalDate.parse(act.getStart().format(format));
+                for(Activity act: event.getActivities().getModels()){
+                    LocalDate localDateAct = LocalDate.parse(act.getTime().getStart().format(format));
                     LocalDate localDateTemp = LocalDate.parse(temp.format(format));
                     if(localDateAct.equals(localDateTemp)){
                         FXDateCard dateCard = crateActCard(act,event,scheduleBox);
@@ -391,12 +392,12 @@ public class EventScheduleManagerController extends FXController {
                             if(start.isAfter(end)){
                                 saveButton.setStatus(Status.DANGER);
                             }else{
-                                Activity activity = new Activity(id.toString(),actNameTextField.getTextField().getText(),description.getText(), event.getId(), tranToLocalDateTime(finalTemp.format(format),startTimeTextField.getTextField().getText()),tranToLocalDateTime(event.getEnd().format(dateFormatter),endTimeTextField.getTextField().getText()));
-                                event.getActivityList().addActivity(activity);
-                                FXDateCard card = crateActCard(activity,event,scheduleBox);
-                                scheduleBox.getChildren().add(card);
-                                saveButton.setStatus(Status.SUCCESS);
-                                FXComponentRouter.pop();
+//                                Activity activity = new Activity(id.toString(),actNameTextField.getTextField().getText(),description.getText(), event.getId(), tranToLocalDateTime(finalTemp.format(format),startTimeTextField.getTextField().getText()),tranToLocalDateTime(event.getTime().getEnd().format(dateFormatter),endTimeTextField.getTextField().getText()));
+//                                event.getActivities().getModels().add(activity);
+//                                FXDateCard card = crateActCard(activity,event,scheduleBox);
+//                                scheduleBox.getChildren().add(card);
+//                                saveButton.setStatus(Status.SUCCESS);
+//                                FXComponentRouter.pop();
                             }
 
 
@@ -419,7 +420,7 @@ public class EventScheduleManagerController extends FXController {
             mainMemberVbox.setId("main-member-vbox");
 
 
-            for(User user:event.getMembers().getUsers()){
+            for(User user:event.getMembers().getModels()){
                 FXCard userCard = createUserCard(user,showMember,event);
                 showMember.getChildren().add(userCard);
             }

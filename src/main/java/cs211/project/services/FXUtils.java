@@ -12,6 +12,7 @@ import java.util.function.Function;
 import javafx.util.StringConverter;
 
 import cs211.project.models.Event;
+import cs211.project.models.Interval;
 
 public class FXUtils {
     public enum TextFormat { SNAKE_CASE, LOWER_CAMEL_CASE, UPPER_CAMEL_CASE, KEBAB_CASE, SCREAMING_SNAKE_CASE }
@@ -50,31 +51,83 @@ public class FXUtils {
     }
 
     public static DateTimeFormatter dateTimeFormatter() {
-        return DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
+        return DateTimeFormatter.ofPattern("yyyy MM dd HH:mm");
     }
 
     public static class CSVFieldConverter {
-        private final StringConverter<FXLocalDateTimeInterval> fxLocalDateTimeIntervalStringConverter = new StringConverter<>() {
+        private final StringConverter<String> stringStringConverter = new StringConverter<>() {
             @Override
-            public String toString(FXLocalDateTimeInterval timeInterval) {
+            public String toString(String s) {
+                return s;
+            }
+
+            @Override
+            public String fromString(String s) {
+                return s;
+            }
+        };
+
+        private final StringConverter<Number> numberStringConverter = new StringConverter<>() {
+            @Override
+            public String toString(Number number) {
+                return number.toString();
+            }
+
+            @Override
+            public Number fromString(String s) {
+                return new Number() {
+                    @Override
+                    public int intValue() {
+                        return (int) Double.parseDouble(s);
+                    }
+
+                    @Override
+                    public long longValue() {
+                        return (long) Double.parseDouble(s);
+                    }
+
+                    @Override
+                    public float floatValue() {
+                        return (float) Double.parseDouble(s);
+                    }
+
+                    @Override
+                    public double doubleValue() {
+                        return Double.parseDouble(s);
+                    }
+                };
+            }
+        };
+
+        private final StringConverter<Interval<LocalDateTime>> LocalDateTimeIntervalStringConverter = new StringConverter<>() {
+            @Override
+            public String toString(Interval<LocalDateTime> timeInterval) {
                 return timeInterval.getStart().toString() + "-" + timeInterval.getEnd().toString();
             }
 
             @Override
-            public FXLocalDateTimeInterval fromString(String s) {
+            public Interval<LocalDateTime> fromString(String s) {
                 String[] values = s.split("-");
 
                 if (values.length != 2)
                     return null;
 
-                return new FXLocalDateTimeInterval(LocalDateTime.parse(values[0]), LocalDateTime.parse(values[1]));
+                return new Interval<>(LocalDateTime.parse(values[0]), LocalDateTime.parse(values[1]));
             }
         };
 
         private CSVFieldConverter() { }
 
-        public StringConverter<FXLocalDateTimeInterval> getFxLocalDateTimeIntervalStringConverter() {
-            return fxLocalDateTimeIntervalStringConverter;
+        public StringConverter<String> getStringStringConverter() {
+            return stringStringConverter;
+        }
+
+        public StringConverter<Number> getNumberStringConverter() {
+            return numberStringConverter;
+        }
+
+        public StringConverter<Interval<LocalDateTime>> getLocalDateTimeIntervalStringConverter() {
+            return LocalDateTimeIntervalStringConverter;
         }
     }
 
@@ -84,39 +137,38 @@ public class FXUtils {
         {
             eventCSVFields.add(new CSVField<Event, String>() {
                 {
+                    setConverter(FXUtils.getDefaultCsvFieldConverter().getStringStringConverter());
                     setValueFactory(eventStringValueDataFeatures -> eventStringValueDataFeatures.model().idProperty());
                 }
             });
             eventCSVFields.add(new CSVField<Event, String>() {
                 {
+                    setConverter(FXUtils.getDefaultCsvFieldConverter().getStringStringConverter());
                     setValueFactory(eventStringValueDataFeatures -> eventStringValueDataFeatures.model().nameProperty());
                 }
             });
             eventCSVFields.add(new CSVField<Event, String>() {
                 {
+                    setConverter(FXUtils.getDefaultCsvFieldConverter().getStringStringConverter());
                     setValueFactory(eventStringValueDataFeatures -> eventStringValueDataFeatures.model().descriptionProperty());
                 }
             });
             eventCSVFields.add(new CSVField<Event, String>() {
                 {
+                    setConverter(FXUtils.getDefaultCsvFieldConverter().getStringStringConverter());
                     setValueFactory(eventStringValueDataFeatures -> eventStringValueDataFeatures.model().locationProperty());
                 }
             });
             eventCSVFields.add(new CSVField<Event, Number>() {
                 {
+                    setConverter(FXUtils.getDefaultCsvFieldConverter().getNumberStringConverter());
                     setValueFactory(eventNumberValueDataFeatures -> eventNumberValueDataFeatures.model().maxMemberProperty());
                 }
             });
-            eventCSVFields.add(new CSVField<Event, FXLocalDateTimeInterval>() {
+            eventCSVFields.add(new CSVField<Event, Interval<LocalDateTime>>() {
                 {
-                    setConverter(FXUtils.getDefaultCsvFieldConverter().getFxLocalDateTimeIntervalStringConverter());
-                    setValueFactory(eventFXLocalDateTimeIntervalValueDataFeatures -> eventFXLocalDateTimeIntervalValueDataFeatures.model().registrationTimeProperty());
-                }
-            });
-            eventCSVFields.add(new CSVField<Event, FXLocalDateTimeInterval>() {
-                {
-                    setConverter(FXUtils.getDefaultCsvFieldConverter().getFxLocalDateTimeIntervalStringConverter());
-                    setValueFactory(eventFXLocalDateTimeIntervalValueDataFeatures -> eventFXLocalDateTimeIntervalValueDataFeatures.model().eventTimeProperty());
+                    setConverter(FXUtils.getDefaultCsvFieldConverter().getLocalDateTimeIntervalStringConverter());
+                    setValueFactory(eventIntervalValueDataFeatures -> eventIntervalValueDataFeatures.model().timeProperty());
                 }
             });
         }

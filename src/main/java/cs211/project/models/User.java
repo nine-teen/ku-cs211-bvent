@@ -2,6 +2,8 @@ package cs211.project.models;
 
 import java.time.LocalDateTime;
 
+import java.util.Objects;
+
 import javafx.beans.property.StringProperty;
 import javafx.beans.property.ObjectProperty;
 import javafx.beans.property.SimpleStringProperty;
@@ -79,5 +81,18 @@ public class User extends Person implements Identifiable<String> {
     @Override
     public String getId() {
         return getUsername();
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        User user = (User) o;
+        return Objects.equals(username, user.username);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(username);
     }
 }

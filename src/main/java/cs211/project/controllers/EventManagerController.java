@@ -7,6 +7,7 @@ import cs211.project.controls.FXTextField;
 import cs211.project.controls.Status;
 import cs211.project.models.Activity;
 import cs211.project.models.Event;
+import cs211.project.models.Interval;
 import cs211.project.services.FXComponentRouter;
 import de.jensd.fx.glyphs.GlyphsDude;
 import de.jensd.fx.glyphs.fontawesome.FontAwesomeIcon;
@@ -49,7 +50,7 @@ public class EventManagerController extends FXController {
         LocalDateTime x = LocalDateTime.of(1986, Month.APRIL, 8, 12, 30);
         LocalDateTime y = LocalDateTime.of(1999,Month.JANUARY,5,12,40);
 
-        Event event = new Event("101","Somchai","Event","Swiming","Pool",x,y,5);
+        Event event = new Event("101","Somchai","Event","Swiming",5,new Interval<>(x, y));
 
 
 
@@ -65,8 +66,8 @@ public class EventManagerController extends FXController {
                 if(startDateTime.isAfter(endDateTime) || endDateTime.isBefore(startDateTime)){
                     saveButton.setStatus(Status.DANGER);
                 }else{
-                    event.setStart(startDateTime);
-                    event.setEnd(endDateTime);
+//                    event.setStart(startDateTime);
+//                    event.setEnd(endDateTime);
                     saveButton.setStatus(Status.SUCCESS);
                 }
             }

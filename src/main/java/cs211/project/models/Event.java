@@ -1,12 +1,14 @@
 package cs211.project.models;
 
+import java.time.LocalDateTime;
+
+import java.util.Objects;
+
 import javafx.beans.property.*;
 
 import cs211.project.models.collection.UserCollection;
 import cs211.project.models.collection.CoTeamCollection;
 import cs211.project.models.collection.ActivityCollection;
-
-import cs211.project.services.FXLocalDateTimeInterval;
 
 public class Event implements Identifiable<String> {
     public enum Status { UPCOMING, ONGOING, COMPLETED, CANCELLED }
@@ -18,8 +20,7 @@ public class Event implements Identifiable<String> {
     private final StringProperty location = new SimpleStringProperty(this, "location");
     private final IntegerProperty maxMember = new SimpleIntegerProperty(this, "maxMember");
 
-    private final ObjectProperty<FXLocalDateTimeInterval> registrationTime = new SimpleObjectProperty<>(this, "registrationTime");
-    private final ObjectProperty<FXLocalDateTimeInterval> eventTime = new SimpleObjectProperty<>(this, "eventTime");
+    private final ObjectProperty<Interval<LocalDateTime>> time = new SimpleObjectProperty<>(this, "time");
     private final ObjectProperty<Status> status = new SimpleObjectProperty<>(this, "status");
 
     private final ActivityCollection activities = new ActivityCollection();
@@ -28,15 +29,14 @@ public class Event implements Identifiable<String> {
 
     public Event() { }
 
-    public Event(String id, String name, String description, String location, int maxMember, FXLocalDateTimeInterval registrationTime, FXLocalDateTimeInterval eventTime) {
+    public Event(String id, String name, String description, String location, int maxMember, Interval<LocalDateTime> time) {
         this.id.set(id);
 
         setName(name);
         setDescription(description);
         setLocation(location);
         setMaxMember(maxMember);
-        setRegistrationTime(registrationTime);
-        setEventTime(eventTime);
+        setTime(time);
     }
 
     public void setName(String name) {
@@ -55,12 +55,8 @@ public class Event implements Identifiable<String> {
         this.maxMember.set(maxMember);
     }
 
-    public void setRegistrationTime(FXLocalDateTimeInterval registrationTime) {
-        this.registrationTime.set(registrationTime);
-    }
-
-    public void setEventTime(FXLocalDateTimeInterval eventTime) {
-        this.eventTime.set(eventTime);
+    public void setTime(Interval<LocalDateTime> time) {
+        this.time.set(time);
     }
 
     public void setStatus(Status status) {
@@ -88,12 +84,8 @@ public class Event implements Identifiable<String> {
         return maxMember.get();
     }
 
-    public FXLocalDateTimeInterval getRegistrationTime() {
-        return registrationTime.get();
-    }
-
-    public FXLocalDateTimeInterval getEventTime() {
-        return eventTime.get();
+    public Interval<LocalDateTime> getTime() {
+        return time.get();
     }
 
     public Status getStatus() {
@@ -132,15 +124,24 @@ public class Event implements Identifiable<String> {
         return maxMember;
     }
 
-    public ObjectProperty<FXLocalDateTimeInterval> registrationTimeProperty() {
-        return registrationTime;
-    }
-
-    public ObjectProperty<FXLocalDateTimeInterval> eventTimeProperty() {
-        return eventTime;
+    public ObjectProperty<Interval<LocalDateTime>> timeProperty() {
+        return time;
     }
 
     public ObjectProperty<Status> statusProperty() {
         return status;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Event event = (Event) o;
+        return Objects.equals(id, event.id);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(id);
     }
 }

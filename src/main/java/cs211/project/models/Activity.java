@@ -1,11 +1,13 @@
 package cs211.project.models;
 
+import java.time.LocalDateTime;
+
+import java.util.Objects;
+
 import javafx.beans.property.StringProperty;
 import javafx.beans.property.ObjectProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.SimpleObjectProperty;
-
-import cs211.project.services.FXLocalDateTimeInterval;
 
 public class Activity implements Identifiable<String> {
     private final StringProperty id = new SimpleStringProperty(this, "id");
@@ -13,11 +15,11 @@ public class Activity implements Identifiable<String> {
     private final StringProperty name = new SimpleStringProperty(this, "name");
     private final StringProperty description = new SimpleStringProperty(this, "description");
 
-    private final ObjectProperty<FXLocalDateTimeInterval> time = new SimpleObjectProperty<>(this, "time");
+    private final ObjectProperty<Interval<LocalDateTime>> time = new SimpleObjectProperty<>(this, "time");
 
     public Activity() { }
 
-    public Activity(String id, String name, String description, FXLocalDateTimeInterval time) {
+    public Activity(String id, String name, String description, Interval<LocalDateTime> time) {
         this.id.set(id);
 
         setName(name);
@@ -33,7 +35,7 @@ public class Activity implements Identifiable<String> {
         this.description.set(description);
     }
 
-    public void setTime(FXLocalDateTimeInterval time) {
+    public void setTime(Interval<LocalDateTime> time) {
         this.time.set(time);
     }
 
@@ -50,7 +52,7 @@ public class Activity implements Identifiable<String> {
         return description.get();
     }
 
-    public FXLocalDateTimeInterval getTime() {
+    public Interval<LocalDateTime> getTime() {
         return time.get();
     }
 
@@ -66,7 +68,20 @@ public class Activity implements Identifiable<String> {
         return description;
     }
 
-    public ObjectProperty<FXLocalDateTimeInterval> timeProperty() {
+    public ObjectProperty<Interval<LocalDateTime>> timeProperty() {
         return time;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Activity activity = (Activity) o;
+        return Objects.equals(id, activity.id);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(id);
     }
 }
