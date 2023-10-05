@@ -8,6 +8,7 @@ import cs211.project.controls.Status;
 import cs211.project.models.CoTeam;
 import cs211.project.models.Event;
 import cs211.project.services.FXComponentRouter;
+import cs211.project.services.FXLocalDateTimeInterval;
 import de.jensd.fx.glyphs.GlyphsDude;
 import de.jensd.fx.glyphs.fontawesome.FontAwesomeIcon;
 import javafx.application.Platform;
@@ -19,6 +20,7 @@ import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
 
+import java.time.LocalDateTime;
 import java.util.UUID;
 
 public class CoTeamManagerController extends FXController {
@@ -32,7 +34,7 @@ public class CoTeamManagerController extends FXController {
         HBox.setHgrow(maxNumAndEditBox,Priority.ALWAYS);
         Label nameCoTeam = new Label(coTeam.getName());
         Integer maxNum = coTeam.getMaxMember();
-        Integer currentMember = coTeam.getCoTeamUser().getSize();
+        Integer currentMember = coTeam.getMembers().getModels().size();
         String maxNumString = maxNum.toString();
         String currentMemberString = currentMember.toString();
         Label maxNumAndEdit = new Label(currentMemberString + "/" + maxNumString);
@@ -65,7 +67,7 @@ public class CoTeamManagerController extends FXController {
         TextField textFieldName = new TextField();
         textFieldName.setText(coTeam.getName());
         Integer maxNum = coTeam.getMaxMember();
-        Integer currentMember = coTeam.getCoTeamUser().getSize();
+        Integer currentMember = coTeam.getMembers().getModels().size();
         String maxNumString = maxNum.toString();
         String currentMemberString = currentMember.toString();
         Label maxNumAndEdit = new Label(currentMemberString + "/" + maxNumString);
@@ -137,7 +139,7 @@ public class CoTeamManagerController extends FXController {
 
             yesButton.setOnMouseClicked(mouseEvent1 -> {
                 showTeam.getChildren().remove(card);
-                event.getCoTeams().removeCoTeam(coTeam);
+                event.getCoTeams().getModels().remove(coTeam);
                 FXComponentRouter.pop();
 
             });
@@ -172,12 +174,12 @@ public class CoTeamManagerController extends FXController {
 
             FXButton backToEventManager = (FXButton) getRoot().lookup("#back-to-event-manager");
 
-            Event event = new Event("101","Somchai","Event","Swimmng","Pool",5);
-            event.addCoTeam(new CoTeam("popo","010",event.getId(),5));
-            event.addCoTeam(new CoTeam("pope","011",event.getId(),5));
-            event.addCoTeam(new CoTeam("popu","111",event.getId(),10));
+            Event event = new Event("101", "Somchai", "Event", "location", 5, new FXLocalDateTimeInterval(LocalDateTime.now(), LocalDateTime.now()), new FXLocalDateTimeInterval(LocalDateTime.now(), LocalDateTime.now()));
+            event.getCoTeams().getModels().add(new CoTeam("010", "popo", 5));
+            event.getCoTeams().getModels().add(new CoTeam("011", "pope", 5));
+            event.getCoTeams().getModels().add(new CoTeam("111", "popu", 5));
 
-            for(CoTeam coTeam:event.getCoTeams().getCoTeams()){
+            for(CoTeam coTeam:event.getCoTeams().getModels()){
                 FXCard tempCard = createFXCard(coTeam,event);
                 showTeam.getChildren().add(tempCard);
             }
@@ -190,11 +192,11 @@ public class CoTeamManagerController extends FXController {
                     Integer maxMem = Integer.parseInt(maxMemberTextField.getTextField().getText());
                     UUID id = UUID.randomUUID();
 
-                    CoTeam coTeam = new CoTeam(nameTextField.getTextField().getText(),id.toString(), event.getId(), maxMem);
+                    CoTeam coTeam = new CoTeam(id.toString(), nameTextField.getTextField().getText(), maxMem);
                     FXCard card = createFXCard(coTeam,event);
-                    int tempNum = event.getCoTeams().getSize();
-                    event.addCoTeam(coTeam);
-                    if(tempNum != event.getCoTeams().getSize()){
+                    int tempNum = event.getCoTeams().getModels().size();
+                    event.getCoTeams().getModels().add(coTeam);
+                    if(tempNum != event.getCoTeams().getModels().size()){
                         showTeam.getChildren().add(card);
                     }
 
@@ -206,7 +208,7 @@ public class CoTeamManagerController extends FXController {
                 showTeam.getChildren().clear();
 
                 if(state){
-                    for(CoTeam coTeam:event.getCoTeams().getCoTeams()){
+                    for(CoTeam coTeam:event.getCoTeams().getModels()){
                         FXCard card = createFXCardEditVer(coTeam,event,showTeam);
                         showTeam.getChildren().add(card);
                         editButton.setStatus(Status.DANGER);
@@ -214,7 +216,7 @@ public class CoTeamManagerController extends FXController {
 
                     state = false;
                 }else{
-                    for(CoTeam coTeam:event.getCoTeams().getCoTeams()){
+                    for(CoTeam coTeam:event.getCoTeams().getModels()){
                         FXCard tempCard = createFXCard(coTeam,event);
                         showTeam.getChildren().add(tempCard);
                         editButton.setStatus(Status.DEFAULT);

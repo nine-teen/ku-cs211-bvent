@@ -1,79 +1,72 @@
 package cs211.project.models;
 
-import javafx.scene.control.Label;
-import javafx.scene.input.DataFormat;
+import javafx.beans.property.StringProperty;
+import javafx.beans.property.ObjectProperty;
+import javafx.beans.property.SimpleStringProperty;
+import javafx.beans.property.SimpleObjectProperty;
 
-import java.io.Serializable;
-import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.time.LocalTime;
+import cs211.project.services.FXLocalDateTimeInterval;
 
-public class Activity implements Serializable {
-    private String name;
-    private String description;
-    private String id;
-    private String eventId;
-    private LocalDateTime start;
-    private LocalDateTime end;
+public class Activity implements Identifiable<String> {
+    private final StringProperty id = new SimpleStringProperty(this, "id");
 
+    private final StringProperty name = new SimpleStringProperty(this, "name");
+    private final StringProperty description = new SimpleStringProperty(this, "description");
 
-    public static final DataFormat FORMAT = new DataFormat("cs211.project.models.Activity");
+    private final ObjectProperty<FXLocalDateTimeInterval> time = new SimpleObjectProperty<>(this, "time");
 
-    public Activity(String id, String actName){
-        this.name = actName;
-        this.id = id;
-    }
+    public Activity() { }
 
+    public Activity(String id, String name, String description, FXLocalDateTimeInterval time) {
+        this.id.set(id);
 
-
-    public Activity(String id, String name, String description, String eventId, LocalDateTime start,LocalDateTime end){
-        this.name = name;
-        this.id = id;
-        this.eventId =eventId;
-        this.description = description;
-        this.start = start;
-        this.end = end;
-    }
-
-
-    public boolean isId(String id){
-        return this.id.equals(id);
-    }
-
-    public boolean isName(String name){
-        return this.name.equals(name);
-    }
-
-    public void setDescription(String description) {
-        this.description = description;
+        setName(name);
+        setDescription(description);
+        setTime(time);
     }
 
     public void setName(String name) {
-        this.name = name;
+        this.name.set(name);
+    }
+
+    public void setDescription(String description) {
+        this.description.set(description);
+    }
+
+    public void setTime(FXLocalDateTimeInterval time) {
+        this.time.set(time);
+    }
+
+    @Override
+    public String getId() {
+        return id.get();
     }
 
     public String getName() {
-        return name;
-    }
-
-    public String getId() {
-        return id;
-    }
-
-    public String getEventId() {
-        return eventId;
-    }
-
-    public LocalDateTime getEnd() {
-        return end;
-    }
-
-    public LocalDateTime getStart() {
-        return start;
+        return name.get();
     }
 
     public String getDescription() {
+        return description.get();
+    }
+
+    public FXLocalDateTimeInterval getTime() {
+        return time.get();
+    }
+
+    public StringProperty idProperty() {
+        return id;
+    }
+
+    public StringProperty nameProperty() {
+        return name;
+    }
+
+    public StringProperty descriptionProperty() {
         return description;
     }
 
+    public ObjectProperty<FXLocalDateTimeInterval> timeProperty() {
+        return time;
+    }
 }

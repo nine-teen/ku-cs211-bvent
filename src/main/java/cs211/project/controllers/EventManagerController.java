@@ -6,7 +6,7 @@ import cs211.project.controls.FXCard;
 import cs211.project.controls.FXTextField;
 import cs211.project.controls.Status;
 import cs211.project.models.Activity;
-import cs211.project.models.ActivityList;
+//import cs211.project.models.ActivityList;
 import cs211.project.models.Event;
 import cs211.project.services.FXComponentRouter;
 import de.jensd.fx.glyphs.GlyphsDude;

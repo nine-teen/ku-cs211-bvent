@@ -134,8 +134,8 @@ public class FXComponentRouter {
         Component component = labelComponentMap.get(label);
 
         component.controller.setData(data);
-        Platform.runLater(component.controller()::initialize);
-        
+        Platform.runLater(component.controller::initialize);
+
         layoutComponentMap.put(layout, component);
 
         CSSManager.get().forEach(path -> scene.getStylesheets().add(path));

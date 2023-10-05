@@ -1,192 +1,146 @@
 package cs211.project.models;
 
-import cs211.project.services.FXUtils;
+import javafx.beans.property.*;
 
-import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
+import cs211.project.models.collection.UserCollection;
+import cs211.project.models.collection.CoTeamCollection;
+import cs211.project.models.collection.ActivityCollection;
 
-public class Event {
-    private final String id;
-    private String name;
-    private String description;
-    private String location;
-    private LocalDateTime start;
-    private LocalDateTime end;
-    private String organizerName;
-    public enum EventStatus { COMING , IN_PROGRESS , ENDED}
-    private EventStatus status = EventStatus.COMING;
-    public enum NumMemberStatus  {NOT_FULL, FULL}
-    private NumMemberStatus numMemberStatus =  NumMemberStatus.NOT_FULL;
-    private int maxMember;
-    private UserList members;
-    private CoTeamList coTeams = new CoTeamList();
-    private ActivityList activityList = new ActivityList();
+import cs211.project.services.FXLocalDateTimeInterval;
 
-    public static DateTimeFormatter formatter = FXUtils.getDateTimeFormatter();
+public class Event implements Identifiable<String> {
+    public enum Status { UPCOMING, ONGOING, COMPLETED, CANCELLED }
 
-    public Event(String id,String organizerName, String name, String description,String location, String start, String end, int maxMember){
-        this(id,organizerName, name, description,location, LocalDateTime.parse(start.trim(),formatter),LocalDateTime.parse(end.trim(),formatter),maxMember);
+    private final StringProperty id = new SimpleStringProperty(this, "id");
+
+    private final StringProperty name = new SimpleStringProperty(this, "name");
+    private final StringProperty description = new SimpleStringProperty(this, "description");
+    private final StringProperty location = new SimpleStringProperty(this, "location");
+    private final IntegerProperty maxMember = new SimpleIntegerProperty(this, "maxMember");
+
+    private final ObjectProperty<FXLocalDateTimeInterval> registrationTime = new SimpleObjectProperty<>(this, "registrationTime");
+    private final ObjectProperty<FXLocalDateTimeInterval> eventTime = new SimpleObjectProperty<>(this, "eventTime");
+    private final ObjectProperty<Status> status = new SimpleObjectProperty<>(this, "status");
+
+    private final ActivityCollection activities = new ActivityCollection();
+    private final CoTeamCollection coTeams = new CoTeamCollection();
+    private final UserCollection members = new UserCollection();
+
+    public Event() { }
+
+    public Event(String id, String name, String description, String location, int maxMember, FXLocalDateTimeInterval registrationTime, FXLocalDateTimeInterval eventTime) {
+        this.id.set(id);
+
+        setName(name);
+        setDescription(description);
+        setLocation(location);
+        setMaxMember(maxMember);
+        setRegistrationTime(registrationTime);
+        setEventTime(eventTime);
     }
-    public Event(String id,String organizerName, String name, String description,String location, LocalDateTime start, LocalDateTime end, int maxMember) {
-        this.id = id;
-        this.organizerName = organizerName;
-        this.name = name;
-        this.description = description;
-        this.location = location;
-        this.start = start;
-        this.end = end;
-        this.maxMember = maxMember;
-
-        members = new UserList();
-
-    }
-
-    public Event(String id,String organizerName, String name, String description,String location,int maxMember) {
-        this.id = id;
-        this.organizerName = organizerName;
-        this.name = name;
-        this.description = description;
-        this.location = location;
-        this.maxMember = maxMember;
-
-        members = new UserList();
-
-    }
-
-    public void updateStatus(){
-        LocalDateTime now = LocalDateTime.now();
-        if(now.isBefore(start)){
-            setStatus(EventStatus.COMING);
-        }else if(now.isAfter(end)){
-            setStatus(EventStatus.ENDED);
-        }else{
-            setStatus(EventStatus.IN_PROGRESS);
-        }
-    }
-
-    public void updateNumMemberStatus(){
-        if(members.getSize() >= maxMember){
-            numMemberStatus = NumMemberStatus.FULL;
-        }
-    }
-
-    public void addMember(User user){
-        if(numMemberStatus == NumMemberStatus.NOT_FULL){
-            members.addUser(user);
-        }
-
-    }
-    public void removeMember(User user){
-        if(members.getSize() != 0){
-            members.removeUser(user);
-        }
-
-    }
-    public void addCoTeam(CoTeam coTeam){
-        coTeams.addCoTeam(coTeam);
-    }
-
-    public void removeCoTeam(CoTeam coTeam){
-        if(coTeams.getSize() != 0){
-            coTeams.removeCoTeam(coTeam);
-        }
-    }
-
-    public void addActivity(Activity activity) {
-        activityList.addActivity(activity);
-
-    }
-
-    public boolean isId(String id){
-        return this.id.equals(id);
-    }
-
-    public boolean isName(String name){
-        return this.name.equals(name);
-    }
-
-
-    public String getId() {
-        return id;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public String getDescription() {
-        return description;
-    }
-
-    public String getLocation() {
-        return location;
-    }
-
-    public LocalDateTime getEnd() {
-        return end;
-    }
-
-    public LocalDateTime getStart() {
-        return start;
-    }
-
-    public String getOrganizerName() {
-        return organizerName;
-    }
-
 
     public void setName(String name) {
-        this.name = name;
+        this.name.set(name);
     }
 
     public void setDescription(String description) {
-        this.description = description;
+        this.description.set(description);
     }
 
     public void setLocation(String location) {
-        this.location = location;
-    }
-
-    public void setStart(LocalDateTime start) {
-        this.start = start;
-    }
-
-    public void setEnd(LocalDateTime end) {
-        this.end = end;
-    }
-    public void setOrganizerName(String organizerName) {
-        this.organizerName = organizerName;
+        this.location.set(location);
     }
 
     public void setMaxMember(int maxMember) {
-        this.maxMember = maxMember;
+        this.maxMember.set(maxMember);
     }
-    public void setStatus(EventStatus status) {
-        this.status = status;
+
+    public void setRegistrationTime(FXLocalDateTimeInterval registrationTime) {
+        this.registrationTime.set(registrationTime);
+    }
+
+    public void setEventTime(FXLocalDateTimeInterval eventTime) {
+        this.eventTime.set(eventTime);
+    }
+
+    public void setStatus(Status status) {
+        this.status.set(status);
+    }
+
+    @Override
+    public String getId() {
+        return id.get();
+    }
+
+    public String getName() {
+        return name.get();
+    }
+
+    public String getDescription() {
+        return description.get();
+    }
+
+    public String getLocation() {
+        return location.get();
     }
 
     public int getMaxMember() {
-        return maxMember;
+        return maxMember.get();
     }
 
-    public CoTeamList getCoTeams() {
+    public FXLocalDateTimeInterval getRegistrationTime() {
+        return registrationTime.get();
+    }
+
+    public FXLocalDateTimeInterval getEventTime() {
+        return eventTime.get();
+    }
+
+    public Status getStatus() {
+        return status.get();
+    }
+
+    public ActivityCollection getActivities() {
+        return activities;
+    }
+
+    public CoTeamCollection getCoTeams() {
         return coTeams;
     }
 
-    public UserList getMembers() {
+    public UserCollection getMembers() {
         return members;
     }
 
-    public EventStatus getStatus() {
+    public StringProperty idProperty() {
+        return id;
+    }
+
+    public StringProperty nameProperty() {
+        return name;
+    }
+
+    public StringProperty descriptionProperty() {
+        return description;
+    }
+
+    public StringProperty locationProperty() {
+        return location;
+    }
+
+    public IntegerProperty maxMemberProperty() {
+        return maxMember;
+    }
+
+    public ObjectProperty<FXLocalDateTimeInterval> registrationTimeProperty() {
+        return registrationTime;
+    }
+
+    public ObjectProperty<FXLocalDateTimeInterval> eventTimeProperty() {
+        return eventTime;
+    }
+
+    public ObjectProperty<Status> statusProperty() {
         return status;
-    }
-
-    public ActivityList getActivityList() {
-        return activityList;
-    }
-
-    public NumMemberStatus getNumMemberStatus() {
-        return numMemberStatus;
     }
 }

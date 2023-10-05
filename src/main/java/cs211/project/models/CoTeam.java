@@ -1,82 +1,69 @@
 package cs211.project.models;
 
-import java.util.ArrayList;
+import javafx.beans.property.StringProperty;
+import javafx.beans.property.IntegerProperty;
+import javafx.beans.property.SimpleStringProperty;
+import javafx.beans.property.SimpleIntegerProperty;
 
-public class CoTeam {
-    private String leaderName;
-    private String name;
-    private final String id;
-    private final String eventId;
-    private UserList coTeamUser = new UserList();
-    public enum TeamStatus  {NOT_FULL, FULL}
-    private TeamStatus teamStatus = TeamStatus.NOT_FULL;
-    private int maxMember;
+import cs211.project.models.collection.UserCollection;
+import cs211.project.models.collection.ActivityCollection;
 
-    public CoTeam(String leaderName, String name, String id, String eventId, int maxMember) {
-        this.leaderName = leaderName;
-        this.name = name;
-        this.id = id;
-        this.eventId = eventId;
-        this.maxMember = maxMember;
-    }
+public class CoTeam implements Identifiable<String> {
+    private final StringProperty id = new SimpleStringProperty(this, "id");
 
-    public CoTeam(String name, String id, String eventId, int maxMember) {
-        this.name = name;
-        this.id = id;
-        this.eventId = eventId;
-        this.maxMember = maxMember;
-    }
+    private final StringProperty name = new SimpleStringProperty(this, "name");
+    private final IntegerProperty maxMember = new SimpleIntegerProperty(this, "maxMember");
 
-    public void updateStatus(){
-        if(this.coTeamUser.getSize() >= maxMember){
-            teamStatus = TeamStatus.FULL;
-        }
+    private final ActivityCollection activities = new ActivityCollection();
+    private final UserCollection members = new UserCollection();
+
+    public CoTeam() { }
+
+    public CoTeam(String id, String name, int maxMember) {
+        this.id.set(id);
+
+        setName(name);
+        setMaxMember(maxMember);
     }
 
     public void setName(String name) {
-        this.name = name;
-    }
-
-
-    public void setLeaderName(String leaderName) {
-        this.leaderName = leaderName;
+        this.name.set(name);
     }
 
     public void setMaxMember(int maxMember) {
-        this.maxMember = maxMember;
+        this.maxMember.set(maxMember);
     }
 
-
+    @Override
+    public String getId() {
+        return id.get();
+    }
 
     public String getName() {
-        return name;
-    }
-
-    public String getId() {
-        return id;
-    }
-
-    public UserList getCoTeamUser() {
-        return coTeamUser;
-    }
-
-    public String getEventId() {
-        return eventId;
-    }
-
-    public String getLeaderName() {
-        return leaderName;
+        return name.get();
     }
 
     public int getMaxMember() {
+        return maxMember.get();
+    }
+
+    public ActivityCollection getActivities() {
+        return activities;
+    }
+
+    public UserCollection getMembers() {
+        return members;
+    }
+
+    public StringProperty idProperty() {
+        return id;
+    }
+
+    public StringProperty nameProperty() {
+        return name;
+    }
+
+    public IntegerProperty maxMemberProperty() {
         return maxMember;
     }
-
-
-    public TeamStatus getTeamStatus() {
-        return teamStatus;
-    }
-
-
-
 }

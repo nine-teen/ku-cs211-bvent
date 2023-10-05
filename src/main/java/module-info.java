@@ -5,6 +5,7 @@ module cs211.project.cs211661project {
     requires org.apache.commons.io;
     requires opencsv;
     requires org.reflections;
+    requires bcrypt;
 
 
     opens cs211.project.cs211661project to javafx.fxml;
