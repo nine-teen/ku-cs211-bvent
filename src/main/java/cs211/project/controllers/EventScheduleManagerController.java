@@ -1,0 +1,431 @@
+package cs211.project.controllers;
+
+import cs211.project.component.FXController;
+import cs211.project.controls.*;
+import cs211.project.models.Activity;
+import cs211.project.models.Event;
+import cs211.project.models.User;
+import cs211.project.services.FXComponentRouter;
+import de.jensd.fx.glyphs.GlyphsDude;
+import de.jensd.fx.glyphs.fontawesome.FontAwesomeIcon;
+import javafx.application.Platform;
+import javafx.geometry.Pos;
+import javafx.scene.control.DatePicker;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextArea;
+import javafx.scene.input.DataFormat;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.VBox;
+import javafx.scene.shape.Circle;
+import javafx.scene.text.Text;
+
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
+import java.time.Month;
+import java.time.format.DateTimeFormatter;
+import java.time.temporal.ChronoUnit;
+import java.util.UUID;
+
+public class EventScheduleManagerController extends FXController {
+
+    private DateTimeFormatter format = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
+
+    public FXCard createUserCard(User user, VBox box, Event event){
+
+        HBox base = new HBox();
+        base.setSpacing(10);
+        Circle photo = new Circle(15);
+
+        Text iconBan = GlyphsDude.createIcon(FontAwesomeIcon.BAN, "0.8em");
+        FXButton banButton = new FXButton("",iconBan, Status.DANGER);
+        banButton.getStyleClass().add("deleted-button-card");
+
+        photo.getStyleClass().add("user-photo");
+
+        VBox firstNameBox = new VBox();
+        VBox.setVgrow(firstNameBox,Priority.ALWAYS);
+        firstNameBox.setId("username-box");
+
+
+        Label firstName = new Label(user.getFirstName());
+        firstName.getStyleClass().add("username-label");
+
+        firstName.setAlignment(Pos.BASELINE_LEFT);
+
+        firstNameBox.getChildren().add(firstName);
+
+        base.getChildren().add(photo);
+        base.getChildren().add(firstNameBox);
+        base.getChildren().add(banButton);
+
+        base.setAlignment(Pos.CENTER);
+
+        FXCard card = new FXCard(base);
+        card.getStyleClass().add("user-card");
+
+        banButton.setOnMouseClicked(mouseEvent -> {
+            VBox warning = new VBox();
+            warning.setId("warningPop");
+            HBox exitBar = new HBox();
+            exitBar.setId("exit-bar");
+            VBox warningBox = new VBox();
+            VBox.setVgrow(warningBox,Priority.ALWAYS);
+            warningBox.setSpacing(30);
+            warning.getProperties().put("completed", true);
+
+            warningBox.setAlignment(Pos.CENTER);
+            HBox.setHgrow(exitBar,Priority.ALWAYS);
+            exitBar.setAlignment(Pos.BASELINE_RIGHT);
+
+            HBox confirmButtonBox = new HBox();
+            confirmButtonBox.setSpacing(60);
+
+            confirmButtonBox.setAlignment(Pos.CENTER);
+
+            String nameCoTeam = user.getFirstName();
+
+            Label warningLabel = new Label("Do you want to ban " + nameCoTeam +"?");
+
+            FXButton exitButton = new FXButton("x");
+            exitButton.setId("exit-button");
+
+            FXButton yesButton = new FXButton("Yes",Status.DEFAULT);
+            yesButton.setId("yes-button");
+
+            FXButton noButton = new FXButton("No",Status.DANGER);
+            noButton.setId("no-button");
+
+            confirmButtonBox.getChildren().add(yesButton);
+            confirmButtonBox.getChildren().add(noButton);
+
+            warningBox.getChildren().add(warningLabel);
+
+            warningBox.getChildren().add(confirmButtonBox);
+
+            exitBar.getChildren().add(exitButton);
+            warning.getChildren().add(exitBar);
+            warning.getChildren().add(warningBox);
+
+            exitButton.setOnMouseClicked(mouseEvent1 -> {
+                FXComponentRouter.pop();
+            });
+
+            yesButton.setOnMouseClicked(mouseEvent1 -> {
+                box.getChildren().remove(card);
+                event.getMembers().removeUser(user);
+                FXComponentRouter.pop();
+
+            });
+
+            noButton.setOnMouseClicked(mouseEvent1 -> {
+                FXComponentRouter.pop();
+            });
+
+            FXComponentRouter.push(warning);
+
+    });
+
+        return card;
+    }
+
+    public LocalDateTime tranToLocalDateTime(String date,String time){
+        return LocalDateTime.parse(date + " "+ time,format);
+
+    }
+
+    public FXDateCard crateActCard(Activity activity, Event event, VBox box){
+        HBox base = new HBox();
+
+        Text iconDeleted = GlyphsDude.createIcon(FontAwesomeIcon.TRASH, "0.8em");
+
+        HBox nameBase = new HBox();
+        HBox.setHgrow(nameBase, Priority.ALWAYS);
+        FXButton deletedButton = new FXButton("",iconDeleted, Status.DANGER);
+
+        deletedButton.getStyleClass().add("deleted-button-card");
+        nameBase.getChildren().add(new Label(activity.getName()));
+        base.getChildren().add(nameBase);
+
+        System.out.println(activity.getStart());
+
+        LocalDateTime startTime = activity.getStart();
+        LocalDateTime endTime = activity.getEnd();
+
+        DateTimeFormatter timeFormatter = DateTimeFormatter.ofPattern("HH:mm");
+
+        System.out.println(startTime.truncatedTo(ChronoUnit.MINUTES));
+
+        Label startAndEndTime = new Label(startTime.format(timeFormatter)+ " - " + endTime.format(timeFormatter));
+
+        base.getChildren().add(startAndEndTime);
+
+        base.getChildren().add(deletedButton);
+        FXDateCard card = new FXDateCard(base);
+
+        card.getStyleClass().add("date-card");
+
+        if(activity.getStart().getDayOfWeek().toString() == "SUNDAY"){
+            card.setDateState(FXDateCard.State.SUNDAY);
+        }else if(activity.getStart().getDayOfWeek().toString() == "MONDAY"){
+            card.setDateState(FXDateCard.State.MONDAY);
+        }else if(activity.getStart().getDayOfWeek().toString() == "TUESDAY"){
+            card.setDateState(FXDateCard.State.TUESDAY);
+        }else if(activity.getStart().getDayOfWeek().toString() == "WEDNESDAY"){
+            card.setDateState(FXDateCard.State.WEDNESDAY);
+        }else if(activity.getStart().getDayOfWeek().toString() == "THURSDAY"){
+            card.setDateState(FXDateCard.State.THURSDAY);
+        }else if(activity.getStart().getDayOfWeek().toString() == "FRIDAY"){
+            card.setDateState(FXDateCard.State.FRIDAY);
+        }else if(activity.getStart().getDayOfWeek().toString() == "SATURDAY"){
+            card.setDateState(FXDateCard.State.SATURDAY);
+        }
+
+        deletedButton.setOnMouseClicked(mouseEvent -> {
+            box.getChildren().remove(card);
+            event.getActivityList().removeActivity(activity);
+        });
+
+        card.setOnMouseClicked(mouseEvent -> {
+
+            VBox description = new VBox();
+            description.setId("description-pop");
+            HBox exitBar = new HBox();
+            exitBar.setId("exit-bar");
+            VBox descriptionBox = new VBox();
+            descriptionBox.setId("description-box");
+            VBox.setVgrow(descriptionBox,Priority.ALWAYS);
+            descriptionBox.setSpacing(30);
+            description.getProperties().put("completed", true);
+
+            VBox descriptionBoxLabel = new VBox();
+
+            descriptionBoxLabel.setAlignment(Pos.CENTER);
+            descriptionBoxLabel.setId("description-box-label");
+
+            Label descriptionLabel = new Label(activity.getDescription());
+
+            description.setAlignment(Pos.TOP_CENTER);
+            HBox.setHgrow(exitBar,Priority.ALWAYS);
+            exitBar.setAlignment(Pos.BASELINE_RIGHT);
+
+            FXButton exitButton = new FXButton("x");
+            exitButton.setId("exit-button");
+
+            descriptionBox.getChildren().add(descriptionLabel);
+
+            descriptionBoxLabel.getChildren().add(descriptionBox);
+
+
+            exitBar.getChildren().add(exitButton);
+
+            description.getChildren().add(exitBar);
+            description.getChildren().add(descriptionBoxLabel);
+
+
+
+            FXComponentRouter.push(description);
+
+
+        });
+
+        return card;
+    }
+
+    @Override
+    public void initialize() {
+            VBox showSchedule = (VBox) getRoot().lookup("#show-schedule");
+            showSchedule.getChildren().clear();
+            showSchedule.setSpacing(5);
+
+            Label scheduleLabel = new Label("Schedule");
+            scheduleLabel.setId("schedule-label");
+
+            showSchedule.getChildren().add(scheduleLabel);
+
+
+            VBox showMember = (VBox) getRoot().lookup("#show-member");
+            showMember.getChildren().clear();
+
+
+            LocalDateTime x = LocalDateTime.of(2000, Month.JANUARY, 5, 12, 30);
+            LocalDateTime y = LocalDateTime.of(2000,Month.JANUARY,8,12,40);
+            LocalDateTime x2 = LocalDateTime.of(2000, Month.JANUARY, 6, 12, 30);
+            LocalDateTime x3 = LocalDateTime.of(2000, Month.JANUARY, 7, 12, 30);
+            LocalDateTime x4 = LocalDateTime.of(2000, Month.JANUARY, 8, 12, 30);
+
+
+            Activity act1 = new Activity("1","play","asdf","123",x,y);
+            Activity act2 = new Activity("2","sleep","asdf","123",x2,y);
+            Activity act3 = new Activity("3","eat","asdf","123",x3,y);
+            Activity act4 = new Activity("4","dance","asdf","123",x4,y);
+
+
+            Event event = new Event("101","Somchai","Event","Swiming","Pool",x,y,5);
+            event.addActivity(act1);
+            event.addActivity(act2);
+            event.addActivity(act3);
+            event.addActivity(act4);
+
+            event.getMembers().addUser("1234555","pass","somsark","pornchai");
+            event.getMembers().addUser("1234666","pass","somsuk","pornchai");
+            event.getMembers().addUser("1234777","pass","somsok","pornchai");
+            event.getMembers().addUser("1234778","pass","somsik","pornchai");
+
+
+            LocalDateTime temp = x;
+
+            DateTimeFormatter format = DateTimeFormatter.ISO_DATE;
+
+            while(!(temp.isAfter(y))){
+                VBox mainVBox = new VBox();
+                mainVBox.setId("main-vbox");
+                mainVBox.setAlignment(Pos.CENTER);
+
+                mainVBox.setSpacing(5);
+
+                Label date = new Label(temp.format(format) +" "+ temp.getDayOfWeek());
+
+                VBox vbox = new VBox();
+                vbox.setId("vbox");
+                vbox.setAlignment(Pos.CENTER);
+                vbox.setSpacing(10);
+
+                vbox.getChildren().add(date);
+
+                VBox scheduleBox = new VBox();
+
+                scheduleBox.setId("schedule-box");
+                scheduleBox.setSpacing(10);
+                scheduleBox.setAlignment(Pos.TOP_CENTER);
+
+                vbox.getChildren().add(scheduleBox);
+
+                FXButton addButton = new FXButton("Add");
+                addButton.setId("add-button");
+
+                showSchedule.setAlignment(Pos.CENTER);
+
+                showSchedule.getChildren().add(mainVBox);
+                showSchedule.getChildren().add(vbox);
+                for(Activity act: event.getActivityList().getActivityList()){
+                    LocalDate localDateAct = LocalDate.parse(act.getStart().format(format));
+                    LocalDate localDateTemp = LocalDate.parse(temp.format(format));
+                    if(localDateAct.equals(localDateTemp)){
+                        FXDateCard dateCard = crateActCard(act,event,scheduleBox);
+                        scheduleBox.getChildren().add(dateCard);
+                    }
+                }
+
+                LocalDateTime finalTemp = temp;
+                addButton.setOnMouseClicked(mouseEvent -> {
+                    VBox addActivityPop = new VBox();
+                    addActivityPop.setId("add-activity-pop");
+
+                    addActivityPop.getProperties().put("completed", true);
+
+                    addActivityPop.setAlignment(Pos.TOP_CENTER);
+
+                    HBox exitBar = new HBox();
+                    exitBar.getStyleClass().add("exit-bar");
+                    HBox.setHgrow(exitBar,Priority.ALWAYS);
+
+                    FXButton exitButton = new FXButton("x");
+                    exitButton.getStyleClass().add("exit-button");
+                    exitBar.setAlignment(Pos.BASELINE_RIGHT);
+
+                    FXButton saveButton = new FXButton("Save");
+
+                    FXTextField actNameTextField = new FXTextField("Activity name");
+                    actNameTextField.setId("act-name-text-field");
+
+
+                    FXTextField startTimeTextField = new FXTextField("Start Time");
+                    startTimeTextField.setRegex("\\d{1,2}:\\d{1,2}","not allow this format");
+                    startTimeTextField.setId("start-time-text-field");
+                    startTimeTextField.setBoxWidth(140);
+
+
+                    FXTextField endTimeTextField = new FXTextField("End Time");
+                    endTimeTextField.setRegex("\\d{1,2}:\\d{1,2}","not allow this format");
+                    endTimeTextField.setId("end-time-text-field");
+                    endTimeTextField.setBoxWidth(140);
+
+                    TextArea description = new TextArea();
+                    description.setId("description-area");
+
+                    exitBar.getChildren().add(exitButton);
+
+                    Label descriptionHead = new Label("Description");
+
+                    HBox textFieldBar = new HBox();
+                    textFieldBar.setId("text-field-bar-in-pop");
+                    textFieldBar.setAlignment(Pos.CENTER);
+                    textFieldBar.setSpacing(10);
+
+                    textFieldBar.getChildren().add(actNameTextField);
+                    textFieldBar.getChildren().add(startTimeTextField);
+                    textFieldBar.getChildren().add(endTimeTextField);
+
+                    addActivityPop.getChildren().add(exitBar);
+                    addActivityPop.getChildren().add(textFieldBar);
+                    addActivityPop.getChildren().add(descriptionHead);
+                    addActivityPop.getChildren().add(description);
+                    addActivityPop.getChildren().add(saveButton);
+
+                    exitButton.setOnMouseClicked(mouseEvent1 -> {
+                        FXComponentRouter.pop();
+                    });
+
+                    saveButton.setOnMouseClicked(mouseEvent1 -> {
+                        if(actNameTextField.getTextField().getText().isEmpty() || startTimeTextField.getTextField().getText().isEmpty() || endTimeTextField.getTextField().getText().isEmpty() || description.getText().isEmpty()){
+                            saveButton.setStatus(Status.DANGER);
+                        }else{
+
+                            UUID id = UUID.randomUUID();
+                            DateTimeFormatter dateFormatter = DateTimeFormatter.ISO_DATE;
+                            DateTimeFormatter timeFormatter = DateTimeFormatter.ofPattern("HH:mm");
+                            LocalTime start = LocalTime.parse(startTimeTextField.getTextField().getText(),timeFormatter);
+                            LocalTime end = LocalTime.parse(endTimeTextField.getTextField().getText(),timeFormatter);
+                            if(start.isAfter(end)){
+                                saveButton.setStatus(Status.DANGER);
+                            }else{
+                                Activity activity = new Activity(id.toString(),actNameTextField.getTextField().getText(),description.getText(), event.getId(), tranToLocalDateTime(finalTemp.format(format),startTimeTextField.getTextField().getText()),tranToLocalDateTime(event.getEnd().format(dateFormatter),endTimeTextField.getTextField().getText()));
+                                event.getActivityList().addActivity(activity);
+                                FXDateCard card = crateActCard(activity,event,scheduleBox);
+                                scheduleBox.getChildren().add(card);
+                                saveButton.setStatus(Status.SUCCESS);
+                                FXComponentRouter.pop();
+                            }
+
+
+                        }
+                    });
+
+                    FXComponentRouter.push(addActivityPop);
+
+                });
+
+                vbox.getChildren().add(addButton);
+
+                temp = temp.plusDays(1);
+
+            }
+
+            showMember.setSpacing(5);
+
+            VBox mainMemberVbox = new VBox();
+            mainMemberVbox.setId("main-member-vbox");
+
+
+            for(User user:event.getMembers().getUsers()){
+                FXCard userCard = createUserCard(user,showMember,event);
+                showMember.getChildren().add(userCard);
+            }
+
+    }
+}
+
+
+
