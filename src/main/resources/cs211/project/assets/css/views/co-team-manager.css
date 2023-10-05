@@ -37,7 +37,9 @@
 }
 
 #co-team-manager #edit-button-bar{
-    -fx-padding: 20;
+
+
+    -fx-padding: 0 150 0 0;
 }
 
 #co-team-manager #edit-bar{
@@ -53,9 +55,9 @@
     -fx-padding: 2;
 
 
-    -fx-pref-width: 80px;
-    -fx-min-width: 80px;
-    -fx-max-width: 80px;
+    -fx-pref-width: 350px;
+    -fx-min-width: 350px;
+    -fx-max-width: 350px;
 
     -fx-min-height: 40px;
     -fx-pref-height: 40px;
@@ -197,6 +199,46 @@
 
 #co-team-manager #deleted-button *{
     -fx-fill: white;
+}
+
+#co-team-manage-pop{
+
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+
+    -fx-background-color:  #EEEEEE;
+
+    -fx-pref-width: 600px;
+    -fx-min-width: 600px;
+    -fx-max-width: 600px;
+
+    -fx-min-height: 300px;
+    -fx-pref-height: 300px;
+    -fx-max-height: 300px;
+
+}
+
+#start-date-time-picker{
+    -fx-pref-width: 100px;
+    -fx-min-width: 100px;
+    -fx-max-width: 100px;
+
+}
+
+#end-date-time-picker{
+    -fx-pref-width: 100px;
+    -fx-min-width: 100px;
+    -fx-max-width: 100px;
+}
+
+#co-team-manager #user-card{
+
+    -fx-padding: 10;
+
+    -fx-pref-width: 200px;
+    -fx-min-width: 200px;
+    -fx-max-width: 200px;
+    -fx-background-color: red;
 }
 
 

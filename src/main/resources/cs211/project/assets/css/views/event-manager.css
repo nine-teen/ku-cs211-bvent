@@ -1,334 +1,166 @@
-#event-manager{
-    -fx-spacing: 60px;
-    -fx-padding: 40px;
+#event-manager-demo{
+    -fx-padding: 20;
+    -fx-spacing: 20;
 }
 
+#event-manager-demo #manage-event-information-vbox{
+    -fx-border-radius: 5;
+    -fx-background-radius:5;
 
-#event-manager #target.receive {
-    -fx-background-color: -foreground;
+    -fx-padding: 20;
+
+    -fx-pref-width: 800px;
+    -fx-min-width: 800px;
+    -fx-max-width: 800px;
+
+    -fx-min-height: 250px;
+    -fx-pref-height: 250px;
+    -fx-max-height: 250px;
+
+
+    -fx-background-color: #EEEEEE;
 }
 
-#event-manager #target.receive .label {
-    -fx-alignment: center;
-}
+#event-manager-demo #description-text-field{
+    -fx-pref-width: 400px;
+    -fx-min-width: 400px;
+    -fx-max-width: 400px;
 
-
-
-#event-manager #source{
-    -fx-spacing: 5px;
-    -fx-alignment: top-center;
-    -fx-border-radius: 5px;
-    -fx-background-radius: 5px;
-}
-
-#event-manager #actDragBar{
-    -fx-spacing: 5px;
-    -fx-alignment: top-center;
-    -fx-pref-width: 260px;
-    -fx-max-width: 260px;
-    -fx-min-height: 360px;
-    -fx-pref-height: 360px;
-    -fx-max-height: 360px;
-    -fx-border-radius: 5px;
-    -fx-background-radius: 5px;
-    -fx-background-color: -background;
-}
-
-
-#event-manager #actDragBar #head{
-    -fx-font-size: 1.5em;
-    -fx-font-weight: bold;
-
-}
-
-#event-manager #target{
-    -fx-spacing: 5px;
-    -fx-alignment: top-center;
-
-    -fx-background-radius: 5px;
-
-}
-
-#event-manager #source #head{
-    -fx-font-size: 1.5em;
-    -fx-font-weight: bold;
-}
-
-#event-manager #actDropBar #head_target{
-    -fx-font-size: 1.5em;
-    -fx-font-weight: bold;
-}
-
-#event-manager #actDropBar{
-    -fx-spacing: 5px;
-    -fx-alignment: top-center;
-    -fx-pref-width: 260px;
-    -fx-max-width: 260px;
-    -fx-min-height: 360px;
-    -fx-pref-height: 360px;
-    -fx-max-height: 360px;
-    -fx-border-radius: 5px;
-    -fx-background-radius: 5px;
-    -fx-background-color: -background;
-}
-
-#event-manager .buttonID{
-    -fx-alignment: top-center;
-}
-
-#event-manager #activity-manage-bar{
-    -fx-pref-width: 600px;
-    -fx-min-width: 600px;
-    -fx-max-width: 600px;
-
-    -fx-border-radius: 10px;
-    -fx-background-radius: 10px;
-
-    -fx-spacing: 50px;
-    -fx-alignment: top-center;
-}
-
-#event-manager #scrollPaneActDrop{
-    -fx-background-color: -background;
-    -fx-padding: 10px;
-
-    -fx-border-radius: 5px;
-    -fx-background-radius: 5px;
-    -fx-min-height: 290px;
-    -fx-pref-height: 290px;
-    -fx-max-height: 290px;
-}
-
-#event-manager #scrollPaneActDrag{
-    -fx-background-color: -background;
-    -fx-padding: 10px;
-
-    -fx-border-radius: 5px;
-    -fx-background-radius: 5px;
-    -fx-min-height: 240px;
-    -fx-pref-height: 240px;
-    -fx-max-height: 240px;
+    -fx-min-height: 200px;
+    -fx-pref-height: 200px;
+    -fx-max-height: 200px;
 
 }
 
 
-#event-manager #actName .stack-pane{
-    -fx-pref-width: 100px;
-    -fx-min-width: 100px;
-    -fx-max-width: 100px;
+#event-manager-demo #photo-box{
+
+    -fx-border-radius: 5;
+    -fx-background-radius:5;
+
+    -fx-pref-width: 250px;
+    -fx-min-width: 250px;
+    -fx-max-width: 250px;
+
+
+
+    -fx-background-color: #EEEEEE;
+
 }
 
-#event-manager #addBar{
-    -fx-padding: 10 20 20 20;
-    -fx-spacing: 5px;
+#event-manager-demo #photo{
+
+    -fx-border-radius: 5;
+    -fx-background-radius:5;
+
+    -fx-pref-width: 250px;
+    -fx-min-width: 250px;
+    -fx-max-width: 250px;
+
+    -fx-min-height: 150px;
+    -fx-pref-height: 150px;
+    -fx-max-height: 150px;
+
+
+    -fx-background-color: grey;
+
 }
 
-#event-manager .act-card.detected{
-    -fx-background-color: #676767;
+#event-manager-demo  #manage-bar{
 
 }
 
-#event-manager .act-card.drag-done{
-    -fx-background-color: -background;
+#event-manager-demo #start-date{
+    -fx-pref-width: 135px;
+    -fx-min-width: 135px;
+    -fx-max-width: 135px;
+
 }
 
-#event-manager .act-card.detected-deleted{
-    -fx-background-color: red;
+#event-manager-demo #end-date{
+    -fx-pref-width: 135px;
+    -fx-min-width: 135px;
+    -fx-max-width: 135px;
+
 }
 
-#event-manager .act-card .label{
+#event-manager-demo #go-button-box{
+
+    -fx-pref-width: 250px;
+    -fx-min-width: 250px;
+    -fx-max-width: 250px;
+
+    -fx-min-height: 250px;
+    -fx-pref-height: 250px;
+    -fx-max-height: 250px;
+
+}
+
+#event-manager-demo #go-to-schedule{
+
+    -fx-border-radius: 10 10 0 0 !important;
+    -fx-background-radius: 10 10 0 0 !important;
+
+    -fx-padding: 5 !important;
+
     -fx-font-size: 1.2em;
-   -fx-alignment: center;
-
-}
-
-#event-manager .act-card{
-    -fx-padding: 10;
-
     -fx-font-weight: bold;
-    -fx-alignment: center;
 
-    -fx-min-height: 50px;
-    -fx-pref-height: 50px;
-    -fx-max-height: 50px;
-}
+    -fx-pref-width: 250px;
+    -fx-min-width: 250px;
+    -fx-max-width: 250px;
 
-#event-manager #add-button *{
-    -fx-fill: white;
-    -fx-font-size: 2em;
-}
-
-#event-manager #add-button{
-    -fx-min-height: 40px;
-    -fx-pref-height: 40px;
-    -fx-max-height: 40px;
-
-    -fx-pref-width: 220px;
-    -fx-min-width: 220px;
-    -fx-max-width: 220px;
-
-    -fx-padding: 7px;
-}
-
-#event-manager #act-name-text-field{
-    -fx-pref-width: 175px;
-    -fx-min-width: 175px;
-    -fx-max-width: 175px;
-
+    -fx-min-height: 90px;
+    -fx-pref-height: 90px;
+    -fx-max-height: 90px;
 
 }
 
-#event-manager #add-button .button .text{
-    -fx-font-size: 0.7em;
-}
-
-#event-manager #manage-event-bar{
-    -fx-background-color: -background;
-
-    -fx-pref-width: 270px;
-    -fx-min-width: 270px;
-    -fx-max-width: 270px;
-
-    -fx-min-height: 570px;
-    -fx-pref-height: 570px;
-    -fx-max-height: 570px;
-
-    -fx-border-radius: 10px;
-    -fx-background-radius: 10px;
-
-    -fx-padding: 10px;
-}
-
-#event-manager #photo{
-    -fx-background-color: gray;
-    -fx-min-height: 125px;
-    -fx-pref-height: 125px;
-    -fx-max-height: 125px;
-}
-#add-pop{
-    -fx-border-radius: 10;
-    -fx-background-radius: 10;
-
-    -fx-background-color:  #EEEEEE;
-
-    -fx-pref-width: 650px;
-    -fx-min-width: 650px;
-    -fx-max-width: 650px;
-
-    -fx-min-height: 500px;
-    -fx-pref-height: 500px;
-    -fx-max-height: 500px;
-
-}
-
-#description-area {
-
-    -fx-pref-width: 590px;
-    -fx-min-width: 590px;
-    -fx-max-width: 590px;
-
-    -fx-pref-height: 170px;
-    -fx-min-height: 170px;
-    -fx-max-height: 170px;
-}
-
-.exit-bar{
-    -fx-border-radius: 7 7 0 0;
-    -fx-background-radius: 7 7 0 0;
-    -fx-background-color: #676767;
-}
-
-.exit-button{
-    -fx-padding: 8;
 
 
-    -fx-min-height: 35px;
-    -fx-pref-height: 35px;
-    -fx-max-height: 35px;
+#event-manager-demo #go-to-co-team{
 
+    -fx-border-radius: 0 0 10 10 !important;
+    -fx-background-radius: 0 0 10 10 !important;
 
-    -fx-background-color:  #676767;
-    -fx-font-size: 0.8em;
+    -fx-font-size: 1.2em;
     -fx-font-weight: bold;
-}
-
-.exit-button:hover{
-    -fx-padding: 8;
 
 
-    -fx-min-height: 35px;
-    -fx-pref-height: 35px;
-    -fx-max-height: 35px;
+    -fx-pref-width: 250px;
+    -fx-min-width: 250px;
+    -fx-max-width: 250px;
 
-    -fx-fill: black;
+    -fx-min-height: 90px;
+    -fx-pref-height: 90px;
+    -fx-max-height: 90px;
 
-    -fx-background-color:  #676767;
-    -fx-font-size: 0.8em;
-    -fx-font-weight: bold;
-}
-
-#end-date{
-    -fx-pref-width: 100px;
-    -fx-min-width: 100px;
-    -fx-max-width: 100px;
 
 }
 
-#start-date{
-    -fx-pref-width: 100px;
-    -fx-min-width: 100px;
-    -fx-max-width: 100px;
+#event-manager-demo #bottom-bar{
+    -fx-pref-width: 250px;
+    -fx-min-width: 250px;
+    -fx-max-width: 250px;
+
+    -fx-min-height: 250px;
+    -fx-pref-height: 250px;
+    -fx-max-height: 250px;
 
 }
 
+#event-manager-demo #save-box{
+    -fx-background-color: red;
 
+    -fx-pref-width: 800px;
+    -fx-min-width: 800px;
+    -fx-max-width: 800px;
 
-#event-manager #description-text-field{
-    -fx-pref-width: 590px;
-    -fx-min-width: 590px;
-    -fx-max-width: 590px;
-
-    -fx-pref-height: 170px;
-    -fx-min-height: 170px;
-    -fx-max-height: 170px;
-}
-
-#event-manager .deleted-button-card{
-    -fx-padding: 0;
-    -fx-pref-width: 30px;
-    -fx-min-width: 30px;
-    -fx-max-width: 30px;
-
-    -fx-pref-height: 30px;
-    -fx-min-height: 30px;
-    -fx-max-height: 30px;
-}
-
-#event-manager .deleted-button-card *{
-    -fx-fill: white;
-}
-
-#edit-activity-pop{
-    -fx-border-radius: 10;
-    -fx-background-radius: 10;
-
-    -fx-background-color:  #EEEEEE;
-
-    -fx-pref-width: 650px;
-    -fx-min-width: 650px;
-    -fx-max-width: 650px;
-
-    -fx-min-height: 500px;
-    -fx-pref-height: 500px;
-    -fx-max-height: 500px;
+    -fx-min-height: 250px;
+    -fx-pref-height: 250px;
+    -fx-max-height: 250px;
 
 }
-
-
-
-
-
-
 
 
 

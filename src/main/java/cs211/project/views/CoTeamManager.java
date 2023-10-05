@@ -2,7 +2,9 @@ package cs211.project.views;
 
 import cs211.project.component.FXView;
 import cs211.project.controls.FXButton;
+import cs211.project.controls.FXCardUser;
 import cs211.project.controls.FXTextField;
+import cs211.project.models.User;
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
@@ -38,8 +40,10 @@ public class CoTeamManager extends FXView {
         showTeam.setId("show-team");
 
         HBox editButtonBar = new HBox();
-        editButtonBar.setAlignment(Pos.BASELINE_LEFT);
+        editButtonBar.setAlignment(Pos.CENTER);
         editButtonBar.setId("edit-button-bar");
+        HBox.setHgrow(editButtonBar,Priority.ALWAYS);
+
         HBox.setHgrow(editButtonBar,Priority.ALWAYS);
         editButtonBar.setSpacing(10);
 
@@ -92,14 +96,9 @@ public class CoTeamManager extends FXView {
 
         showTeamBox.getChildren().add(showTeamScrollPane);
 
-        editTeamBar.getChildren().add(teamNameTextField);
-        editTeamBar.getChildren().add(maxMemberTextField);
-
-
         editButtonBar.getChildren().add(doneButton);
         editButtonBar.getChildren().add(editButton);
 
-        editBar.getChildren().add(editTeamBar);
         editBar.getChildren().add(editButtonBar);
 
         showTeamHBox.getChildren().add(showTeamBox);
