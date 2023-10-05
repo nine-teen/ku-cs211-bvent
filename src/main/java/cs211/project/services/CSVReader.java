@@ -1,8 +1,5 @@
 package cs211.project.services;
 
-import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
-
 import java.io.Reader;
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -11,14 +8,17 @@ import java.util.Arrays;
 import java.util.ArrayList;
 import java.util.Iterator;
 
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+
 public class CSVReader<S> extends BufferedReader {
-    private final ObservableList<CSVField<S>> fields = FXCollections.observableList(new ArrayList<>());
+    private final ObservableList<CSVField<S, ?>> fields = FXCollections.observableList(new ArrayList<>());
 
     public CSVReader(Reader in) {
         super(in);
     }
 
-    public boolean exportNext(S target) throws IOException {
+    public boolean exportNext(S model) throws IOException {
         String record = readLine();
 
         if (record == null)
@@ -26,9 +26,9 @@ public class CSVReader<S> extends BufferedReader {
 
         Iterator<String> iterator = Arrays.stream(record.split(",")).iterator();
 
-        for (CSVField<S> field : fields) {
+        for (CSVField<S, ?> field : fields) {
             if (iterator.hasNext())
-                field.getValueFactory().accept(new CSVField.ValueDataFeatures<>(iterator.next().trim(), target, field, this));
+                exportNextHelper(iterator.next().trim(), model, field);
             else
                 break;
         }
@@ -36,7 +36,11 @@ public class CSVReader<S> extends BufferedReader {
         return true;
     }
 
-    public ObservableList<CSVField<S>> getFields() {
+    private <T> void exportNextHelper(String value, S model, CSVField<S, T> field) {
+        field.getValueFactory().call(new CSVField.ValueDataFeatures<>(model, field)).setValue(field.getConverter().fromString(value));
+    }
+
+    public ObservableList<CSVField<S, ?>> getFields() {
         return fields;
     }
 }
