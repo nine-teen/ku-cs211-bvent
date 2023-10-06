@@ -1,0 +1,304 @@
+#co-team-schedule-manager{
+    -fx-padding: 10;
+    -fx-spacing: 50;
+}
+
+#co-team-schedule-manager .date-card .label{
+    -fx-font-size: 1.2em;
+    -fx-alignment: center;
+
+}
+
+#co-team-schedule-manager .date-card{
+    -fx-padding: 10;
+
+    -fx-font-weight: bold;
+    -fx-alignment: center;
+
+    -fx-pref-width: 380px;
+    -fx-min-width: 380px;
+    -fx-max-width: 380px;
+
+    -fx-min-height: 50px;
+    -fx-pref-height: 50px;
+    -fx-max-height: 50px;
+}
+
+#co-team-schedule-manager .deleted-button-card{
+    -fx-padding: 0;
+    -fx-pref-width: 30px;
+    -fx-min-width: 30px;
+    -fx-max-width: 30px;
+
+    -fx-pref-height: 30px;
+    -fx-min-height: 30px;
+    -fx-max-height: 30px;
+}
+
+#co-team-schedule-manager .deleted-button-card *{
+    -fx-fill: white;
+}
+
+#co-team-schedule-manager #schedule-box{
+    -fx-padding: 10;
+
+    -fx-spacing: 10;
+
+    -fx-pref-width: 300px;
+    -fx-min-width: 300px;
+    -fx-max-width: 300px;
+
+    -fx-pref-height: 300px;
+    -fx-min-height: 300px;
+    -fx-max-height: 300px;
+
+    -fx-background-color: #EEEEEE;
+
+}
+
+
+#add-activity-pop{
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+
+    -fx-background-color:  #EEEEEE;
+
+    -fx-pref-width: 650px;
+    -fx-min-width: 650px;
+    -fx-max-width: 650px;
+
+    -fx-min-height: 450px;
+    -fx-pref-height: 450px;
+    -fx-max-height: 450px;
+
+    -fx-spacing: 20;
+
+}
+
+.exit-bar{
+    -fx-border-radius: 7 7 0 0;
+    -fx-background-radius: 7 7 0 0;
+    -fx-background-color: #676767;
+}
+
+.exit-button{
+    -fx-padding: 8;
+
+
+    -fx-min-height: 35px;
+    -fx-pref-height: 35px;
+    -fx-max-height: 35px;
+
+
+    -fx-background-color:  #676767;
+    -fx-font-size: 0.8em;
+    -fx-font-weight: bold;
+}
+
+#description-area {
+
+    -fx-pref-width: 590px;
+    -fx-min-width: 590px;
+    -fx-max-width: 590px;
+
+    -fx-pref-height: 170px;
+    -fx-min-height: 170px;
+    -fx-max-height: 170px;
+}
+
+#co-team-schedule-manager #show-schedule{
+    /*-fx-background-color: red;*/
+}
+
+#co-team-schedule-manager #schedule-box{
+    -fx-background-radius: 5;
+    -fx-border-radius: 5;
+
+    -fx-pref-width: 400px;
+    -fx-min-width: 400px;
+    -fx-max-width: 400px;
+
+
+    /*-fx-background-color: blue;*/
+}
+
+#co-team-schedule-manager #main-vbox{
+    -fx-pref-width: 650px;
+    -fx-min-width: 650px;
+    -fx-max-width: 650px;
+
+}
+
+#co-team-schedule-manager #schedule-manage-scroll-pane{
+    -fx-pref-height: 750;
+
+    -fx-pref-width: 680px;
+    -fx-min-width: 680px;
+    -fx-max-width: 680px;
+
+}
+
+#co-team-schedule-manager #vbox{
+
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+
+    -fx-padding: 5;
+
+    -fx-spacing: 10;
+
+    -fx-pref-width: 420px;
+    -fx-min-width: 420px;
+    -fx-max-width: 420px;
+
+    -fx-pref-height: 410px;
+    -fx-min-height: 410px;
+    -fx-max-height: 410px;
+
+    -fx-background-color: #e7e7e7;
+}
+
+#co-team-schedule-manager .user-card{
+    -fx-padding: 5;
+
+    -fx-pref-width: 220px;
+    -fx-min-width: 220px;
+    -fx-max-width: 220px;
+
+    -fx-min-height: 50px;
+    -fx-pref-height: 50px;
+    -fx-max-height: 50px;
+}
+
+#co-team-schedule-manager #username-box{
+
+    -fx-pref-width: 120px;
+    -fx-min-width: 120px;
+    -fx-max-width: 120px;
+
+}
+
+#co-team-schedule-manager #show-member{
+    -fx-padding: 10;
+
+    -fx-pref-width: 250px;
+    -fx-min-width: 250px;
+    -fx-max-width: 250px;
+
+    -fx-background-color: grey;
+}
+
+#co-team-schedule-manager #member-manage{
+    -fx-pref-width: 250px;
+    -fx-min-width: 250px;
+    -fx-max-width: 250px;
+
+    -fx-background-color: grey;
+}
+
+#co-team-schedule-manager #member-manage-scroll-pane{
+    -fx-pref-height: 750;
+
+    -fx-pref-width: 270px;
+    -fx-min-width: 270px;
+    -fx-max-width: 270px;
+}
+
+#co-team-schedule-manager #member-head-label{
+    -fx-font-size: 1.8em;
+    -fx-font-weight: bold;
+    -fx-text-fill: #EEEEEE;
+}
+
+#warningPop{
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+
+    -fx-background-color:  #EEEEEE;
+
+    -fx-pref-width: 350px;
+    -fx-min-width: 350px;
+    -fx-max-width: 350px;
+
+    -fx-min-height: 270px;
+    -fx-pref-height: 270px;
+    -fx-max-height: 270px;
+
+}
+
+
+#exit-bar{
+    -fx-border-radius: 7 7 0 0;
+    -fx-background-radius: 7 7 0 0;
+    -fx-background-color: #676767;
+}
+
+#exit-button{
+    -fx-padding: 8;
+
+
+    -fx-min-height: 35px;
+    -fx-pref-height: 35px;
+    -fx-max-height: 35px;
+
+
+    -fx-background-color:  #676767;
+    -fx-font-size: 0.8em;
+    -fx-font-weight: bold;
+}
+
+#yes-button, #no-button{
+    -fx-padding: 5;
+
+    -fx-pref-width: 50px;
+    -fx-min-width: 50px;
+    -fx-max-width: 50px;
+
+
+    -fx-min-height: 30px;
+    -fx-pref-height: 30px;
+    -fx-max-height: 30px;
+
+}
+
+#description-pop{
+
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+
+    -fx-background-color:  #EEEEEE;
+
+    -fx-pref-width: 400px;
+    -fx-min-width: 400px;
+    -fx-max-width: 400px;
+
+    -fx-min-height: 300px;
+    -fx-pref-height: 300px;
+    -fx-max-height: 300px;
+
+}
+
+#description-box-label{
+    -fx-padding: 10;
+}
+
+#description-box{
+    -fx-padding: 10;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+
+    -fx-pref-width: 350px;
+    -fx-min-width: 350px;
+    -fx-max-width: 350px;
+
+    -fx-min-height: 230px;
+    -fx-pref-height: 230px;
+    -fx-max-height: 230px;
+
+    -fx-background-color: #d3d3d3;
+}
+
+#co-team-schedule-manager #schedule-label{
+    -fx-font-weight: bold;
+    -fx-font-size: 2em;
+}

@@ -51,7 +51,7 @@ public class CoTeamManagerController extends FXController {
         String maxNumString = maxNum.toString();
         String currentMemberString = currentMember.toString();
         Label maxNumAndEdit = new Label(currentMemberString + "/" + maxNumString);
-        Label dateAndTimeLabel = new Label(coTeam.getActivities().getTime().getStart().format(format)+ " - " +coTeam.getActivities().getTime().getEnd().format(format));
+        Label dateAndTimeLabel = new Label(coTeam.getTime().getStart().format(format)+ " - " +coTeam.getTime().getEnd().format(format));
         dateAndTimeBox.getChildren().add(dateAndTimeLabel);
 
         nameCoTeamBox.getChildren().add(nameCoTeam);
@@ -110,7 +110,7 @@ public class CoTeamManagerController extends FXController {
             VBox warning = new VBox();
             warning.setId("warningPop");
             HBox exitBar = new HBox();
-            exitBar.setId("exit-bar");
+            exitBar.getStyleClass().add("exit-bar");
             VBox warningBox = new VBox();
             VBox.setVgrow(warningBox,Priority.ALWAYS);
             warningBox.setSpacing(30);
@@ -130,7 +130,7 @@ public class CoTeamManagerController extends FXController {
             Label warningLabel = new Label("Do you want to deleted " + nameCoTeam +" team?");
 
             FXButton exitButton = new FXButton("x");
-            exitButton.setId("exit-button");
+            exitButton.getStyleClass().add("exit-button");
 
             FXButton yesButton = new FXButton("Yes",Status.DEFAULT);
             yesButton.setId("yes-button");
@@ -175,9 +175,6 @@ public class CoTeamManagerController extends FXController {
 
         });
 
-
-
-
         return  card;
 
     }
@@ -219,8 +216,6 @@ public class CoTeamManagerController extends FXController {
 
                     coTeamManagePop.getProperties().put("completed", true);
 
-
-
                     HBox exitBar = new HBox();
                     exitBar.getStyleClass().add("exit-bar");
                     HBox.setHgrow(exitBar,Priority.ALWAYS);
@@ -229,7 +224,7 @@ public class CoTeamManagerController extends FXController {
                     exitButton.getStyleClass().add("exit-button");
                     exitBar.setAlignment(Pos.BASELINE_RIGHT);
 
-                    FXButton doneButtonInPop = new FXButton("Done");
+                    FXButton doneButtonInPop = new FXButton("Add");
 
                     HBox dateTimePickerBox = new HBox();
                     dateTimePickerBox.setAlignment(Pos.CENTER);
@@ -239,28 +234,50 @@ public class CoTeamManagerController extends FXController {
                     textFieldBar.setAlignment(Pos.CENTER);
                     textFieldBar.setSpacing(10);
 
-                    HBox textFieldBar2 = new HBox();
-                    HBox.setHgrow(textFieldBar2,Priority.ALWAYS);
-                    textFieldBar2.setAlignment(Pos.CENTER);
-                    textFieldBar2.setSpacing(10);
+                    HBox dateTimeBar = new HBox();
+                    HBox.setHgrow(dateTimeBar,Priority.ALWAYS);
+                    dateTimeBar.setAlignment(Pos.CENTER);
+                    dateTimeBar.setSpacing(10);
+
+
+                    HBox dateTimeRegisBar = new HBox();
+                    HBox.setHgrow(dateTimeRegisBar,Priority.ALWAYS);
+                    dateTimeRegisBar.setAlignment(Pos.CENTER);
+                    dateTimeRegisBar.setSpacing(10);
 
                     VBox startTimeVBox = new VBox();
 
+                    VBox startTimeRegisVBox = new VBox();
+
                     VBox endTimeVBox = new VBox();
 
-                    Label startTimeLabel = new Label("Start date");
-                    Label endTimeLabel = new Label("End date");
+                    VBox endTimeRegisVBox = new VBox();
 
-                    DatePicker startdatePicker = new DatePicker();
-                    startdatePicker.setId("start-date-time-picker");
+                    Label startTimeLabel = new Label("Start date");
+                    Label startTimeRegisLabel = new Label("Start Register ");
+
+                    Label endTimeLabel = new Label("End date");
+                    Label endTimeRegisLabel = new Label("End Register");
+
+                    DatePicker startDatePicker = new DatePicker();
+                    startDatePicker.getStyleClass().add("start-date-time-picker");
                     DatePicker endDatePicker = new DatePicker();
-                    endDatePicker.setId("end-date-time-picker");
+                    endDatePicker.getStyleClass().add("end-date-time-picker");
+
+                    DatePicker startDateRegisPicker = new DatePicker();
+                    startDateRegisPicker.getStyleClass().add("start-date-time-picker");
+                    DatePicker endDateRegisPicker = new DatePicker();
+                    endDateRegisPicker.getStyleClass().add("end-date-time-picker");
 
                     startTimeVBox.getChildren().add(startTimeLabel);
-                    startTimeVBox.getChildren().add(startdatePicker);
+                    startTimeVBox.getChildren().add(startDatePicker);
                     endTimeVBox.getChildren().add(endTimeLabel);
                     endTimeVBox.getChildren().add(endDatePicker);
 
+                    startTimeRegisVBox.getChildren().add(startTimeRegisLabel);
+                    startTimeRegisVBox.getChildren().add(startDateRegisPicker);
+                    endTimeRegisVBox.getChildren().add(endTimeRegisLabel);
+                    endTimeRegisVBox.getChildren().add(endDateRegisPicker);
 
 
                     exitBar.getChildren().add(exitButton);
@@ -273,25 +290,41 @@ public class CoTeamManagerController extends FXController {
 
                     FXTextField startTimeTextField = new FXTextField("Start");
                     startTimeTextField.setRegex("\\d{1,2}:\\d{1,2}","not allow this format");
-                    startTimeTextField.setId("start-time-text-field");
+                    startTimeTextField.getStyleClass().add("start-time-text-field");
                     startTimeTextField.setBoxWidth(90);
 
                     FXTextField endTimeTextField = new FXTextField("End");
                     endTimeTextField.setRegex("\\d{1,2}:\\d{1,2}","not allow this format");
-                    endTimeTextField.setId("end-time-text-field");
+                    endTimeTextField.getStyleClass().add("end-time-text-field");
                     endTimeTextField.setBoxWidth(90);
 
-                    textFieldBar2.getChildren().add(startTimeVBox);
-                    textFieldBar2.getChildren().add(endTimeVBox);
-                    textFieldBar2.getChildren().add(startTimeTextField);
-                    textFieldBar2.getChildren().add(endTimeTextField);
+                    FXTextField startTimeRegisTextField = new FXTextField("Start");
+                    startTimeRegisTextField.setRegex("\\d{1,2}:\\d{1,2}","not allow this format");
+                    startTimeRegisTextField.getStyleClass().add("start-time-text-field");
+                    startTimeRegisTextField.setBoxWidth(90);
+
+                    FXTextField endTimeRegisTextField = new FXTextField("End");
+                    endTimeRegisTextField.setRegex("\\d{1,2}:\\d{1,2}","not allow this format");
+                    endTimeRegisTextField.getStyleClass().add("end-time-text-field");
+                    endTimeRegisTextField.setBoxWidth(90);
+
+                    dateTimeBar.getChildren().add(startTimeVBox);
+                    dateTimeBar.getChildren().add(endTimeVBox);
+                    dateTimeBar.getChildren().add(startTimeTextField);
+                    dateTimeBar.getChildren().add(endTimeTextField);
+
+                    dateTimeRegisBar.getChildren().add(startTimeRegisVBox);
+                    dateTimeRegisBar.getChildren().add(endTimeRegisVBox);
+                    dateTimeRegisBar.getChildren().add(startTimeRegisTextField);
+                    dateTimeRegisBar.getChildren().add(endTimeRegisTextField);
 
                     textFieldBar.getChildren().add(teamNameTextField);
                     textFieldBar.getChildren().add(maxMemberTextField);
 
                     coTeamManagePop.getChildren().add(exitBar);
                     coTeamManagePop.getChildren().add(textFieldBar);
-                    coTeamManagePop.getChildren().add(textFieldBar2);
+                    coTeamManagePop.getChildren().add(dateTimeBar);
+                    coTeamManagePop.getChildren().add(dateTimeRegisBar);
                     coTeamManagePop.getChildren().add(doneButtonInPop);
 
                     exitButton.setOnMouseClicked(mouseEvent1 -> {
@@ -300,11 +333,11 @@ public class CoTeamManagerController extends FXController {
 
                     doneButtonInPop.setOnMouseClicked(mouseEvent1 -> {
 
-                        if(teamNameTextField.getTextField().getText().isEmpty() || startTimeTextField.getTextField().getText().isEmpty() || endTimeTextField.getTextField().getText().isEmpty() || maxMemberTextField.getTextField().getText().isEmpty() || startdatePicker.getValue().toString().isEmpty() || endDatePicker.getValue().toString().isEmpty()){
+                        if(teamNameTextField.getTextField().getText().isEmpty() || startTimeTextField.getTextField().getText().isEmpty() || endTimeTextField.getTextField().getText().isEmpty() || maxMemberTextField.getTextField().getText().isEmpty() || startDatePicker.getValue().toString().isEmpty() || endDatePicker.getValue().toString().isEmpty()){
                             doneButtonInPop.setStatus(Status.DANGER);
 
                         }else{
-                            LocalDateTime startDateTime = tranToLocalDateTime(startdatePicker.getValue().toString(),startTimeTextField.getTextField().getText());
+                            LocalDateTime startDateTime = tranToLocalDateTime(startDatePicker.getValue().toString(),startTimeTextField.getTextField().getText());
                             LocalDateTime endDateTime = tranToLocalDateTime(endDatePicker.getValue().toString(),endTimeTextField.getTextField().getText());
                             System.out.println(startDateTime);
 
