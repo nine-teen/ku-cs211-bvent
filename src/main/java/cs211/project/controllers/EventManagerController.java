@@ -50,7 +50,7 @@ public class EventManagerController extends FXController {
         LocalDateTime x = LocalDateTime.of(1986, Month.APRIL, 8, 12, 30);
         LocalDateTime y = LocalDateTime.of(1999,Month.JANUARY,5,12,40);
 
-        Event event = new Event("101","Somchai","Event","Swiming",5,new Interval<>(x, y));
+        Event event = new Event("101","pool","Somchai","Event","Swiming",5,new Interval<>(x, y));
 
 
 

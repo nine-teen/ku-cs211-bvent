@@ -263,7 +263,7 @@ public class EventScheduleManagerController extends FXController {
             Activity act4 = new Activity("4","dance","asdf",new Interval<>(x4,y));
 
 
-            Event event = new Event("101","Somchai","Event","Swiming",5,new Interval<>(x,y));
+            Event event = new Event("101","pool","Somchai","Event","Swiming",5,new Interval<>(x,y));
             event.getActivities().getModels().add(act1);
         event.getActivities().getModels().add(act2);
         event.getActivities().getModels().add(act3);
