@@ -1,9 +1,13 @@
 package cs211.project.controllers;
 
 import cs211.project.component.FXController;
+import cs211.project.controls.FXAgendaPane;
 import cs211.project.controls.FXButton;
 import cs211.project.controls.FXCard;
+import cs211.project.models.Activity;
 import cs211.project.models.Event;
+import cs211.project.models.Interval;
+import cs211.project.models.collection.ActivityCollection;
 import cs211.project.models.collection.EventCollection;
 import cs211.project.services.FXComponentRouter;
 import cs211.project.services.FXUtils;
@@ -18,6 +22,9 @@ import javafx.scene.shape.SVGPath;
 import javafx.scene.text.Text;
 import javafx.scene.text.TextFlow;
 import javafx.util.Duration;
+
+import java.time.LocalDateTime;
+import java.util.UUID;
 
 public class EventController extends FXController  {
     private EventCollection modelCollection;
@@ -164,16 +171,42 @@ public class EventController extends FXController  {
                     lbllocation.getStyleClass().add("lbllocation");
                     Label locationDeatil = new Label(model.getLocation());
                     locationBox.getChildren().addAll(lbllocation,locationDeatil);
-
+                    
+                    // hardcode
+                    ActivityCollection activityCollection = new ActivityCollection();
+                    
+                    Activity ac1 = new Activity("test1", "description1", "123456", new Interval<>(LocalDateTime.parse("2023 11 15 11:20", FXUtils.dateTimeFormatter()), LocalDateTime.parse("2023 11 15 13:20", FXUtils.dateTimeFormatter())));
+                    Activity ac2 = new Activity("test2", "description2", "123456", new Interval<>(LocalDateTime.parse("2023-11-15 13:20", FXUtils.dateTimeFormatter()), LocalDateTime.parse("2023-11-15 15:20", FXUtils.dateTimeFormatter())));
+                    Activity ac3 = new Activity("test3", "description3", "123456", new Interval<>(LocalDateTime.parse("2023-11-15 15:20", FXUtils.dateTimeFormatter()), LocalDateTime.parse("2023-11-15 17:20", FXUtils.dateTimeFormatter())));
+                    Activity ac4 = new Activity("test4", "description4", "123456", new Interval<>(LocalDateTime.parse("2023-10-15 15:20", FXUtils.dateTimeFormatter()), LocalDateTime.parse("2023-10-15 17:20", FXUtils.dateTimeFormatter())));
+                    Activity ac5 = new Activity("test1", "description1", "123456", new Interval<>(LocalDateTime.parse("2023-11-20 11:20", FXUtils.dateTimeFormatter()), LocalDateTime.parse("2023-11-15 13:20", FXUtils.dateTimeFormatter())));
+                    Activity ac6 = new Activity("test2", "description2", "123456", new Interval<>(LocalDateTime.parse("2023-11-30 13:20", FXUtils.dateTimeFormatter()), LocalDateTime.parse("2023-11-15 15:20", FXUtils.dateTimeFormatter())));
+                    Activity ac7 = new Activity("test3", "description3", "123456", new Interval<>(LocalDateTime.parse("2023-11-12 15:20", FXUtils.dateTimeFormatter()), LocalDateTime.parse("2023-11-15 17:20", FXUtils.dateTimeFormatter())));
+                    Activity ac8 = new Activity("test4", "description4", "123456", new Interval<>(LocalDateTime.parse("2023-10-13 15:20", FXUtils.dateTimeFormatter()), LocalDateTime.parse("2023-10-15 17:20", FXUtils.dateTimeFormatter())));
+                    
+                    
+                    FXAgendaPane scrollAgenda = new FXAgendaPane(activityCollection);
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
                     HBox buttonBar = new HBox(20);
                     FXButton joinEvent = new FXButton("Join Event");
+                    joinEvent.setFocusTraversable(false);
                     FXButton joinCoTeam = new FXButton("Join Co-Team");
-
+                    joinCoTeam.setFocusTraversable(false);
                     buttonBar.getChildren().addAll(joinEvent,joinCoTeam);
 
 
 
-                    deatils.getChildren().addAll(nameDetailFlow,dateBox,locationBox,aboutBox,contactBox,buttonBar);
+                    deatils.getChildren().addAll(nameDetailFlow,dateBox,locationBox,aboutBox,contactBox,scrollAgenda,buttonBar);
 
 
 
