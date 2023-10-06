@@ -27,7 +27,6 @@ public class FXAgendaPane extends ScrollPane {
     
     public FXAgendaPane(ActivityCollection activityCollection) {
         this.activityCollection = activityCollection;
-        
         agendaBox = new VBox(15);
         agendaBox.getStyleClass().add("agendaBox");
         
