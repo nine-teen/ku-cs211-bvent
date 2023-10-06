@@ -51,7 +51,7 @@ public class FXUtils {
     }
 
     public static DateTimeFormatter dateTimeFormatter() {
-        return DateTimeFormatter.ofPattern("yyyy MM dd HH:mm");
+        return DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
     }
 
     public static class CSVFieldConverter {
@@ -102,12 +102,12 @@ public class FXUtils {
         private final StringConverter<Interval<LocalDateTime>> LocalDateTimeIntervalStringConverter = new StringConverter<>() {
             @Override
             public String toString(Interval<LocalDateTime> timeInterval) {
-                return timeInterval.getStart().toString() + "-" + timeInterval.getEnd().toString();
+                return timeInterval.getStart().toString() + "->" + timeInterval.getEnd().toString();
             }
 
             @Override
             public Interval<LocalDateTime> fromString(String s) {
-                String[] values = s.split("-");
+                String[] values = s.split("->");
 
                 if (values.length != 2)
                     return null;
