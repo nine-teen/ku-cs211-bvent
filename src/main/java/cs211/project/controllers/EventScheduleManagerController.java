@@ -115,7 +115,7 @@ public class EventScheduleManagerController extends FXController {
 
             yesButton.setOnMouseClicked(mouseEvent1 -> {
                 box.getChildren().remove(card);
-                event.getMembers().getModels().remove(user);
+                event.getMembers().getModelUnmodifiable().remove(user);
                 FXComponentRouter.pop();
 
             });
@@ -185,7 +185,7 @@ public class EventScheduleManagerController extends FXController {
 
         deletedButton.setOnMouseClicked(mouseEvent -> {
             box.getChildren().remove(card);
-            event.getActivities().getModels().remove(activity);
+            event.getActivities().remove(activity);
         });
 
         card.setOnMouseClicked(mouseEvent -> {
@@ -264,15 +264,15 @@ public class EventScheduleManagerController extends FXController {
 
 
             Event event = new Event("101","pool","Somchai","Event","Swiming",5,new Interval<>(x,y));
-            event.getActivities().getModels().add(act1);
-        event.getActivities().getModels().add(act2);
-        event.getActivities().getModels().add(act3);
-        event.getActivities().getModels().add(act4);
+            event.getActivities().add(act1);
+        event.getActivities().add(act2);
+        event.getActivities().add(act3);
+        event.getActivities().add(act4);
 
-            event.getMembers().getModels().add(new User("somsark","pornchai","1234555","pass"));
-        event.getMembers().getModels().add(new User("somsark","pornchai","1234556","pass"));
-        event.getMembers().getModels().add(new User("somsark","pornchai","1234557","pass"));
-        event.getMembers().getModels().add(new User("somsark","pornchai","1234558","pass"));
+            event.getMembers().add(new User("somsark","pornchai","1234555","pass"));
+        event.getMembers().add(new User("somsark","pornchai","1234556","pass"));
+        event.getMembers().add(new User("somsark","pornchai","1234557","pass"));
+        event.getMembers().add(new User("somsark","pornchai","1234558","pass"));
 
 
             LocalDateTime temp = x;
@@ -310,7 +310,7 @@ public class EventScheduleManagerController extends FXController {
 
                 showSchedule.getChildren().add(mainVBox);
                 showSchedule.getChildren().add(vbox);
-                for(Activity act: event.getActivities().getModels()){
+                for(Activity act: event.getActivities().getModelUnmodifiable()){
                     LocalDate localDateAct = LocalDate.parse(act.getTime().getStart().format(format));
                     LocalDate localDateTemp = LocalDate.parse(temp.format(format));
                     if(localDateAct.equals(localDateTemp)){
@@ -420,7 +420,7 @@ public class EventScheduleManagerController extends FXController {
             mainMemberVbox.setId("main-member-vbox");
 
 
-            for(User user:event.getMembers().getModels()){
+            for(User user:event.getMembers().getModelUnmodifiable()){
                 FXCard userCard = createUserCard(user,showMember,event);
                 showMember.getChildren().add(userCard);
             }

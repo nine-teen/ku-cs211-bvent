@@ -37,19 +37,19 @@ public class EventController extends FXController {
         Event e2 = new Event("c7e6fc59-fe10-404b-9eda-92ffc4b3504e", "Organizer Name01", "Event Name01", "Event Description01", "location", 100, new Interval<>(LocalDateTime.parse("2023 11 15 11:20", FXUtils.dateTimeFormatter()), LocalDateTime.parse("2023 11 20 13:20", FXUtils.dateTimeFormatter())));
         Event e3 = new Event("0e59f89c-4eb4-4f38-a06d-2dafc17a5cc2", "Organizer Name01", "Event Name01", "Event Description01", "location", 100, new Interval<>(LocalDateTime.parse("2023 11 15 11:20", FXUtils.dateTimeFormatter()), LocalDateTime.parse("2023 11 20 13:20", FXUtils.dateTimeFormatter())));
         Event e4 = new Event("eebcd52d-3f3b-44fc-b634-fee6dd826aa1", "Organizer Name01", "Event Name01", "Event Description01", "location", 100, new Interval<>(LocalDateTime.parse("2023 11 15 11:20", FXUtils.dateTimeFormatter()), LocalDateTime.parse("2023 11 20 13:20", FXUtils.dateTimeFormatter())));
- 
+
         modelCollection = new EventCollection();
-        modelCollection.getModels().add(e1);
-        modelCollection.getModels().add(e2);
-        modelCollection.getModels().add(e3);
-        modelCollection.getModels().add(e4);
+        modelCollection.add(e1);
+        modelCollection.add(e2);
+        modelCollection.add(e3);
+        modelCollection.add(e4);
         
         grid = (GridPane) getRoot().lookup("#gridCard");
         
         int col = 0;
         int row = 0;
         
-        for (Event model : modelCollection.getModels()) {
+        for (Event model : modelCollection.getModelUnmodifiable()) {
             Pane icon = new Pane();
             icon.setPrefHeight(150);
             icon.setStyle("-fx-background-color: #555453;" +
@@ -73,7 +73,7 @@ public class EventController extends FXController {
             
             VBox infoCard = new VBox();
             VBox.setMargin(infoCard, new Insets(10, 0, 0, 0));
-            Label memberCurr = new Label(model.getMembers().getModels().size() + " / " + model.getMaxMember());
+            Label memberCurr = new Label(model.getMembers().getModelUnmodifiable().size() + " / " + model.getMaxMember());
             infoCard.getChildren().addAll(organizerFlow, memberCurr);
             
             vbox.getChildren().addAll(nameFlow, startDate, location, infoCard);
@@ -190,15 +190,15 @@ public class EventController extends FXController {
                 Activity ac7 = new Activity(UUID.randomUUID().toString(), "test3", "description3", new Interval<>(LocalDateTime.parse("2023 11 12 15:20", FXUtils.dateTimeFormatter()), LocalDateTime.parse("2023 11 15 17:20", FXUtils.dateTimeFormatter())));
                 Activity ac8 = new Activity(UUID.randomUUID().toString(), "test4", "description4", new Interval<>(LocalDateTime.parse("2023 10 13 15:20", FXUtils.dateTimeFormatter()), LocalDateTime.parse("2023 10 15 17:20", FXUtils.dateTimeFormatter())));
                 
-                activityCollection.getModels().add(ac1);
-                activityCollection.getModels().add(ac2);
-                activityCollection.getModels().add(ac3);
-                activityCollection.getModels().add(ac4);
-                activityCollection.getModels().add(ac5);
-                activityCollection.getModels().add(ac6);
-                activityCollection.getModels().add(ac7);
-                activityCollection.getModels().add(ac8);
-                
+                activityCollection.add(ac1);
+                activityCollection.add(ac2);
+                activityCollection.add(ac3);
+                activityCollection.add(ac4);
+                activityCollection.add(ac5);
+                activityCollection.add(ac6);
+                activityCollection.add(ac7);
+                activityCollection.add(ac8);
+
                 FXAgendaPane scrollAgenda = new FXAgendaPane(activityCollection);
                 
                 
