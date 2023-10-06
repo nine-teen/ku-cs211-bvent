@@ -41,24 +41,19 @@ public class ActivityCollection extends StringIdentifierModelCollection<Activity
     public ReadOnlyObjectProperty<Interval<LocalDateTime>> timeProperty() {
         return time.getReadOnlyProperty();
     }
-
-    public void sortActivitiesByStartTime() {
+    public List<List<Activity>> getActivitiesByStartDate() {
         List<Activity> sortedActivities = new ArrayList<>(models);
         Collections.sort(sortedActivities);
-        models.clear();
-        models.addAll(sortedActivities);
-    }
-    public List<List<Activity>> getActivitiesByStartDate() {
-        sortActivitiesByStartTime();
-        ObservableSet<Activity> sortedActivities = getModels();
         
-        Map<LocalDate, List<Activity>> groupedActivities = sortedActivities.stream()
-                .collect(Collectors.groupingBy(
-                        activity -> activity.getTime().getStart().toLocalDate()
-                ));
+        Map<LocalDate, List<Activity>> activitiesGroupedByStartDate = new TreeMap<>();
         
-        List<List<Activity>> activitiesGroupedByStartDate = new ArrayList<>(groupedActivities.values());
+        for (Activity activity : sortedActivities) {
+            LocalDate startDate = activity.getTime().getStart().toLocalDate();
+            activitiesGroupedByStartDate
+                    .computeIfAbsent(startDate, k -> new ArrayList<>())
+                    .add(activity);
+        }
         
-        return activitiesGroupedByStartDate;
+        return new ArrayList<>(activitiesGroupedByStartDate.values());
     }
 }
