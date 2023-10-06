@@ -20,6 +20,10 @@ public class User extends Person implements Identifiable<String> {
     private final ObjectProperty<Role> role = new SimpleObjectProperty<>(this, "role");
     private final ObjectProperty<LocalDateTime> lastLogon = new SimpleObjectProperty<>(this, "lastLogon");
 
+    {
+        setLastLogon(LocalDateTime.now());
+    }
+
     public User() { }
 
     public User(String firstName, String lastName, String username, String password) {
@@ -44,6 +48,10 @@ public class User extends Person implements Identifiable<String> {
 
     public void setRole(Role role) {
         this.role.set(role);
+    }
+
+    public void setLastLogon(LocalDateTime lastLogon) {
+        this.lastLogon.set(lastLogon);
     }
 
     public String getUsername() {
