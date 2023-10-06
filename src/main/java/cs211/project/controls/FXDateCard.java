@@ -3,6 +3,10 @@ package cs211.project.controls;
 import javafx.scene.Node;
 import javafx.scene.layout.Pane;
 
+import java.time.DayOfWeek;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+
 public class FXDateCard extends FXCard {
 
     public enum State {
@@ -51,5 +55,27 @@ public class FXDateCard extends FXCard {
 
     public State getDateState() {
         return dateState;
+    }
+    public static State getStateForDate(LocalDateTime date) {
+        DayOfWeek dayOfWeek = date.getDayOfWeek();
+        
+        switch (dayOfWeek) {
+            case MONDAY:
+                return State.MONDAY;
+            case TUESDAY:
+                return State.TUESDAY;
+            case WEDNESDAY:
+                return State.WEDNESDAY;
+            case THURSDAY:
+                return State.THURSDAY;
+            case FRIDAY:
+                return State.FRIDAY;
+            case SATURDAY:
+                return State.SATURDAY;
+            case SUNDAY:
+                return State.SUNDAY;
+            default:
+                return State.DEFAULT;
+        }
     }
 }
