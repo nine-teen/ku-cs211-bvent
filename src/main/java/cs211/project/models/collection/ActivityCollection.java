@@ -17,8 +17,8 @@ public class ActivityCollection extends StringIdentifierModelCollection<Activity
         models.addListener((SetChangeListener<Activity>) change -> {
             if (change.wasAdded())
                 time.set(new Interval<>(
-                        (change.getElementAdded().getTime().getStart().isBefore(getTime().getStart())) ? change.getElementAdded().getTime().getStart() : getTime().getStart(),
-                        (change.getElementAdded().getTime().getEnd().isAfter(getTime().getEnd())) ? change.getElementAdded().getTime().getEnd() : getTime().getEnd()
+                        (getTime() == null || change.getElementAdded().getTime().getStart().isBefore(getTime().getStart())) ? change.getElementAdded().getTime().getStart() : getTime().getStart(),
+                        (getTime() == null || change.getElementAdded().getTime().getEnd().isAfter(getTime().getEnd())) ? change.getElementAdded().getTime().getEnd() : getTime().getEnd()
                 ));
 
             if (change.wasRemoved())

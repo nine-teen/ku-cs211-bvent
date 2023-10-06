@@ -27,4 +27,9 @@ public class Interval<T> {
     public ReadOnlyObjectProperty<T> endProperty() {
         return end.getReadOnlyProperty();
     }
+
+    @Override
+    public String toString() {
+        return getStart() + " - " + getEnd();
+    }
 }
