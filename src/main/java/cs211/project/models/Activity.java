@@ -9,7 +9,7 @@ import javafx.beans.property.ObjectProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.SimpleObjectProperty;
 
-public class Activity implements Identifiable<String> {
+public class Activity implements Identifiable<String> ,Comparable<Activity>{
     private final StringProperty id = new SimpleStringProperty(this, "id");
 
     private final StringProperty name = new SimpleStringProperty(this, "name");
@@ -83,5 +83,10 @@ public class Activity implements Identifiable<String> {
     @Override
     public int hashCode() {
         return Objects.hash(id);
+    }
+
+    @Override
+    public int compareTo(Activity other) {
+        return this.getTime().getStart().compareTo(other.getTime().getStart());
     }
 }
