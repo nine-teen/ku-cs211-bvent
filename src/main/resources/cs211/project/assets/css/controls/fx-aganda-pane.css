@@ -1,0 +1,44 @@
+.sp {
+    -fx-background-color: transparent;
+}
+
+.sp .viewport {
+    -fx-background-color: transparent;
+}
+
+.card {
+    -fx-border-color: #d7d7d7;
+    -fx-border-radius: 8;
+}
+
+.menu {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 15;
+    -fx-border-color: #d7d7d7;
+    -fx-border-radius: 15;
+    -fx-border-width: 2;
+}
+
+.cardSelected {
+    -fx-border-color: -blue;
+    -fx-border-radius: 8;
+}
+
+.dayOfMonth {
+    -fx-background-color: -blue;
+    -fx-background-radius: 360;
+    -fx-text-fill: white;
+}
+
+.agendaBox .box {
+    -fx-border-color: #d7d7d7;
+    -fx-border-radius: 8;
+}
+
+.sepDate {
+    -fx-background-color: #d7d7d7;
+}
+
+.sepActivity {
+    -fx-background-color: -blue;
+}
