@@ -78,16 +78,16 @@ public class FXAgendaPane extends ScrollPane {
             vb.setPadding(new Insets(20));
             VBox.setVgrow(vb, Priority.ALWAYS);
             
-            Label day = new Label(WordUtils.capitalizeFully(String.valueOf(activityStart.getStart().getDayOfWeek())));
+            Label day = new Label(WordUtils.capitalizeFully(String.valueOf(activityStart.getTime().getStart().getDayOfWeek())));
             Separator sep = new Separator();
             sep.getStyleClass().add("sepDate");
-            Label month = new Label(WordUtils.capitalizeFully(String.valueOf(activityStart.getStart().getMonth())));
-            Label dayOfMonth = new Label(WordUtils.capitalizeFully(String.valueOf(activityStart.getStart().getDayOfMonth())));
+            Label month = new Label(WordUtils.capitalizeFully(String.valueOf(activityStart.getTime().getStart().getMonth())));
+            Label dayOfMonth = new Label(WordUtils.capitalizeFully(String.valueOf(activityStart.getTime().getStart().getDayOfMonth())));
             dayOfMonth.getStyleClass().add("dayOfMonth");
             dayOfMonth.setAlignment(Pos.CENTER);
             dayOfMonth.setPrefSize(50, 50);
             
-            Label time = new Label(activityStart.getStart().format(DateTimeFormatter.ofPattern("HH:mm")));
+            Label time = new Label(activityStart.getTime().getStart().format(DateTimeFormatter.ofPattern("HH:mm")));
             vb.getChildren().addAll(day, sep, month, dayOfMonth, time);
             FXCard dayCard = new FXCard(vb, true);
             dayCard.getStyleClass().add("card");
@@ -117,12 +117,12 @@ public class FXAgendaPane extends ScrollPane {
     
     public void updateAgenda(List<Activity> activities) {
         Activity activityStart = activities.get(0);
-        String day = WordUtils.capitalizeFully(String.valueOf(activityStart.getStart().getDayOfWeek()));
-        String month = WordUtils.capitalizeFully(String.valueOf(activityStart.getStart().getMonth()));
-        String dayOfMonth = WordUtils.capitalizeFully(String.valueOf(activityStart.getStart().getDayOfMonth()));
-        String timeDateStart = activityStart.getStart().format(DateTimeFormatter.ofPattern("HH:mm"));
+        String day = WordUtils.capitalizeFully(String.valueOf(activityStart.getTime().getStart().getDayOfWeek()));
+        String month = WordUtils.capitalizeFully(String.valueOf(activityStart.getTime().getStart().getMonth()));
+        String dayOfMonth = WordUtils.capitalizeFully(String.valueOf(activityStart.getTime().getStart().getDayOfMonth()));
+        String timeDateStart = activityStart.getTime().getStart().format(DateTimeFormatter.ofPattern("HH:mm"));
         
-        String timeDateEnd = activities.get(activities.size() - 1).getEnd().format(DateTimeFormatter.ofPattern("HH:mm"));
+        String timeDateEnd = activities.get(activities.size() - 1).getTime().getEnd().format(DateTimeFormatter.ofPattern("HH:mm"));
         lbMain.setText(day + " " + dayOfMonth + " " + month + "·" + timeDateStart + " - " + timeDateEnd);
         agendaBox.getChildren().clear();
         
@@ -141,8 +141,8 @@ public class FXAgendaPane extends ScrollPane {
             VBox infoBox = new VBox();
             hbox.getChildren().add(infoBox);
             
-            String timeStart = activity.getStart().format(DateTimeFormatter.ofPattern("HH:mm"));
-            String timeEnd = activity.getEnd().format(DateTimeFormatter.ofPattern("HH:mm"));
+            String timeStart = activity.getTime().getStart().format(DateTimeFormatter.ofPattern("HH:mm"));
+            String timeEnd = activity.getTime().getEnd().format(DateTimeFormatter.ofPattern("HH:mm"));
             Label time = new Label(timeStart + " - " + timeEnd);
             Label name = new Label(activity.getName());
             Text description = new Text(activity.getDescription());
