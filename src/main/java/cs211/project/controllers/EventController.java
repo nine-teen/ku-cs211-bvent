@@ -85,7 +85,6 @@ public class EventController extends FXController {
             card.setFxCardId(model.getId());
             
             card.setOnCardClicked(event -> {
-                System.out.println(model.getId());
                 ScrollPane scrollPane = new ScrollPane();
                 scrollPane.setFitToWidth(true);
                 scrollPane.getProperties().put("completed", true);

@@ -1,6 +1,5 @@
 package cs211.project.models.collection;
 
-import java.util.Arrays;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.function.Predicate;
@@ -15,19 +14,20 @@ public abstract class ModelCollection<K, E extends Identifiable<? extends K>> {
 
     public abstract K generate();
 
-    @SafeVarargs
-    public final void add(E... models) {
-        addAll(Arrays.stream(models).toList());
+    public final void add(E model) {
+        if (find(model.getId()) == null)
+            models.add(model);
     }
 
     public final void addAll(Collection<E> models) {
-        this.models.addAll(models.stream().filter(model -> !this.models.contains(model)).toList());
+        models.forEach(this::add);
     }
 
     public final E find(K key) {
-        for (E model : models)
-            if (model.getId().equals(key))
-                return model;
+        if (key != null)
+            for (E model : models)
+                if (model.getId().equals(key))
+                    return model;
 
         return null;
     }
@@ -41,7 +41,8 @@ public abstract class ModelCollection<K, E extends Identifiable<? extends K>> {
     }
 
     public final void remove(E model) {
-        models.remove(model);
+        if (model != null)
+            models.remove(model);
     }
 
     public final void clear() {
