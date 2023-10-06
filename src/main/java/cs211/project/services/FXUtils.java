@@ -141,6 +141,13 @@ public class FXUtils {
                     setValueFactory(eventStringValueDataFeatures -> eventStringValueDataFeatures.model().idProperty());
                 }
             });
+            
+            eventCSVFields.add(new CSVField<Event, String>() {
+                {
+                    setConverter(FXUtils.getDefaultCsvFieldConverter().getStringStringConverter());
+                    setValueFactory(eventStringValueDataFeatures -> eventStringValueDataFeatures.model().organizerNameProperty());
+                }
+            });
             eventCSVFields.add(new CSVField<Event, String>() {
                 {
                     setConverter(FXUtils.getDefaultCsvFieldConverter().getStringStringConverter());

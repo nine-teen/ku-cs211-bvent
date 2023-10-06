@@ -1,10 +1,15 @@
 package cs211.project.models.collection;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.*;
+import java.util.stream.Collectors;
 
 import javafx.beans.property.ReadOnlyObjectWrapper;
 import javafx.beans.property.ReadOnlyObjectProperty;
 
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableSet;
 import javafx.collections.SetChangeListener;
 
 import cs211.project.models.Activity;
@@ -17,8 +22,8 @@ public class ActivityCollection extends StringIdentifierModelCollection<Activity
         models.addListener((SetChangeListener<Activity>) change -> {
             if (change.wasAdded())
                 time.set(new Interval<>(
-                        (change.getElementAdded().getTime().getStart().isBefore(getTime().getStart())) ? change.getElementAdded().getTime().getStart() : getTime().getStart(),
-                        (change.getElementAdded().getTime().getEnd().isAfter(getTime().getEnd())) ? change.getElementAdded().getTime().getEnd() : getTime().getEnd()
+                        (getTime() == null || change.getElementAdded().getTime().getStart().isBefore(getTime().getStart())) ? change.getElementAdded().getTime().getStart() : getTime().getStart(),
+                        (getTime() == null || change.getElementAdded().getTime().getEnd().isAfter(getTime().getEnd())) ? change.getElementAdded().getTime().getEnd() : getTime().getEnd()
                 ));
 
             if (change.wasRemoved())
@@ -35,5 +40,25 @@ public class ActivityCollection extends StringIdentifierModelCollection<Activity
 
     public ReadOnlyObjectProperty<Interval<LocalDateTime>> timeProperty() {
         return time.getReadOnlyProperty();
+    }
+
+    public void sortActivitiesByStartTime() {
+        List<Activity> sortedActivities = new ArrayList<>(models);
+        Collections.sort(sortedActivities);
+        models.clear();
+        models.addAll(sortedActivities);
+    }
+    public List<List<Activity>> getActivitiesByStartDate() {
+        sortActivitiesByStartTime();
+        ObservableSet<Activity> sortedActivities = getModels();
+        
+        Map<LocalDate, List<Activity>> groupedActivities = sortedActivities.stream()
+                .collect(Collectors.groupingBy(
+                        activity -> activity.getTime().getStart().toLocalDate()
+                ));
+        
+        List<List<Activity>> activitiesGroupedByStartDate = new ArrayList<>(groupedActivities.values());
+        
+        return activitiesGroupedByStartDate;
     }
 }
