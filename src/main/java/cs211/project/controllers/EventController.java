@@ -199,8 +199,6 @@ public class EventController extends FXController {
                 activityCollection.getModels().add(ac7);
                 activityCollection.getModels().add(ac8);
                 
-                System.out.println(activityCollection.getModels().size());
-                
                 FXAgendaPane scrollAgenda = new FXAgendaPane(activityCollection);
                 
                 
