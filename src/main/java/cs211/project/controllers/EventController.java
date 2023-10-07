@@ -33,10 +33,10 @@ public class EventController extends FXController {
     @Override
     public void initialize() {
         super.initialize();
-        Event e1 = new Event("83163a7d-5e2c-43f9-bbef-a6fe6c95c4e1", "Organizer Name01", "Event Name01", "Event Description01", "location", 100, new Interval<>(LocalDateTime.parse("2023 11 15 11:20", FXUtils.dateTimeFormatter()), LocalDateTime.parse("2023 11 20 13:20", FXUtils.dateTimeFormatter())));
-        Event e2 = new Event("c7e6fc59-fe10-404b-9eda-92ffc4b3504e", "Organizer Name01", "Event Name01", "Event Description01", "location", 100, new Interval<>(LocalDateTime.parse("2023 11 15 11:20", FXUtils.dateTimeFormatter()), LocalDateTime.parse("2023 11 20 13:20", FXUtils.dateTimeFormatter())));
-        Event e3 = new Event("0e59f89c-4eb4-4f38-a06d-2dafc17a5cc2", "Organizer Name01", "Event Name01", "Event Description01", "location", 100, new Interval<>(LocalDateTime.parse("2023 11 15 11:20", FXUtils.dateTimeFormatter()), LocalDateTime.parse("2023 11 20 13:20", FXUtils.dateTimeFormatter())));
-        Event e4 = new Event("eebcd52d-3f3b-44fc-b634-fee6dd826aa1", "Organizer Name01", "Event Name01", "Event Description01", "location", 100, new Interval<>(LocalDateTime.parse("2023 11 15 11:20", FXUtils.dateTimeFormatter()), LocalDateTime.parse("2023 11 20 13:20", FXUtils.dateTimeFormatter())));
+        Event e1 = new Event("83163a7d-5e2c-43f9-bbef-a6fe6c95c4e1", "Organizer Name01", "Event Name01", "Event Description01", "location", 100, new Interval<>(LocalDateTime.parse("2023-11-15 11:20", FXUtils.dateTimeFormatter()), LocalDateTime.parse("2023-11-20 13:20", FXUtils.dateTimeFormatter())));
+        Event e2 = new Event("c7e6fc59-fe10-404b-9eda-92ffc4b3504e", "Organizer Name01", "Event Name01", "Event Description01", "location", 100, new Interval<>(LocalDateTime.parse("2023-11-15 11:20", FXUtils.dateTimeFormatter()), LocalDateTime.parse("2023-11-20 13:20", FXUtils.dateTimeFormatter())));
+        Event e3 = new Event("0e59f89c-4eb4-4f38-a06d-2dafc17a5cc2", "Organizer Name01", "Event Name01", "Event Description01", "location", 100, new Interval<>(LocalDateTime.parse("2023-11-15 11:20", FXUtils.dateTimeFormatter()), LocalDateTime.parse("2023-11-20 13:20", FXUtils.dateTimeFormatter())));
+        Event e4 = new Event("eebcd52d-3f3b-44fc-b634-fee6dd826aa1", "Organizer Name01", "Event Name01", "Event Description01", "location", 100, new Interval<>(LocalDateTime.parse("2023-11-15 11:20", FXUtils.dateTimeFormatter()), LocalDateTime.parse("2023-11-20 13:20", FXUtils.dateTimeFormatter())));
 
         modelCollection = new EventCollection();
         modelCollection.add(e1);
