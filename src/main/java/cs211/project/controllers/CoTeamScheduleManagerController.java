@@ -20,6 +20,8 @@ import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.Month;
 import java.time.format.DateTimeFormatter;
+import java.util.Comparator;
+import java.util.List;
 import java.util.UUID;
 
 public class CoTeamScheduleManagerController extends FXController {
@@ -142,14 +144,12 @@ public class CoTeamScheduleManagerController extends FXController {
         nameBase.getChildren().add(new Label(activity.getName()));
         base.getChildren().add(nameBase);
 
-//        System.out.println(activity.getStart());
 
         LocalDateTime startTime = activity.getTime().getStart();
         LocalDateTime endTime = activity.getTime().getEnd();
 
         DateTimeFormatter timeFormatter = DateTimeFormatter.ofPattern("HH:mm");
 
-//        System.out.println(startTime.truncatedTo(ChronoUnit.MINUTES));
 
         Label startAndEndTime = new Label(startTime.format(timeFormatter)+ " - " + endTime.format(timeFormatter));
 
@@ -392,7 +392,6 @@ public class CoTeamScheduleManagerController extends FXController {
                     if(actNameTextField.getTextField().getText().isEmpty() || startTimeTextField.getTextField().getText().isEmpty() || endTimeTextField.getTextField().getText().isEmpty() || description.getText().isEmpty()){
                         saveButton.setStatus(Status.DANGER);
                     }else{
-
                         UUID id = UUID.randomUUID();
                         DateTimeFormatter dateFormatter = DateTimeFormatter.ISO_DATE;
                         DateTimeFormatter timeFormatter = DateTimeFormatter.ofPattern("HH:mm");
@@ -401,17 +400,30 @@ public class CoTeamScheduleManagerController extends FXController {
                         if(start.isAfter(end)){
                             saveButton.setStatus(Status.DANGER);
                         }else{
-                                 LocalDateTime startAct = tranToLocalDateTime(finalTemp.format(format),startTimeTextField.getTextField().getText());
-                                LocalDateTime endAct = tranToLocalDateTime(coTeam.getTime().getEnd().format(dateFormatter),endTimeTextField.getTextField().getText());
-                                Activity activity = new Activity(id.toString(),actNameTextField.getTextField().getText(),description.getText(),new Interval<LocalDateTime>(startAct,endAct));
-                                coTeam.getActivities().add(activity);
-                                FXDateCard card = crateActCard(activity,coTeam,scheduleBox);
-                                scheduleBox.getChildren().add(card);
-                                saveButton.setStatus(Status.SUCCESS);
-                                FXComponentRouter.pop();
+                            LocalDateTime startAct = tranToLocalDateTime(finalTemp.format(format),startTimeTextField.getTextField().getText());
+                            LocalDateTime endAct = tranToLocalDateTime(coTeam.getTime().getEnd().format(dateFormatter),endTimeTextField.getTextField().getText());
+                            Activity activity = new Activity(id.toString(),actNameTextField.getTextField().getText(),description.getText(),new Interval<LocalDateTime>(startAct,endAct));
+                            for(Activity act: coTeam.getActivities().getModelUnmodifiable()){
+                                LocalDate localDateAct = LocalDate.parse(act.getTime().getStart().format(format));
+                                LocalDate localDateTemp = activity.getTime().getStart().toLocalDate();
+                                if(localDateAct.equals(localDateTemp)){
+                                    scheduleBox.getChildren().clear();
+                                    coTeam.getActivities().add(activity);
+                                    coTeam.getActivities().add(activity);
+                                    List<Activity> activityArrayList = coTeam.getActivities().getModelUnmodifiable().stream().sorted(Comparator.comparing(o -> o.getTime().getStart())).toList();
+                                    for(Activity activity1:activityArrayList){
+                                        LocalDate localDateAct2 = LocalDate.parse(activity1.getTime().getStart().format(format));
+                                        LocalDate localDateTemp2 = LocalDate.parse(finalTemp.format(format));
+                                        if(localDateAct2.equals(localDateTemp2)){
+                                            FXDateCard dateCard = crateActCard(activity1,coTeam,scheduleBox);
+                                            scheduleBox.getChildren().add(dateCard);
+                                        }
+                                    }
+                                    FXComponentRouter.pop();
+                                }
+                            }
+
                         }
-
-
                     }
                 });
 

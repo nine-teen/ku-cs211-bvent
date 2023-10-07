@@ -69,9 +69,6 @@ public class EventManagerController extends FXController {
         endTimeRegisTextField.setText(event.getTime().getEnd().toLocalTime().toString());
         description.setText(event.getDescription());
 
-
-
-
         saveButton.setOnMouseClicked(mouseEvent -> {
 
             if (eventName.getTextField().getText().isEmpty() || location.getTextField().getText().isEmpty() || startTimeTextField.getTextField().getText().isEmpty() || endTimeTextField.getTextField().getText().isEmpty() || start.getValue().isAfter(end.getValue()) || maxMemberTextField.getTextField().getText().isEmpty() || startTimeRegisTextFieldView.getTextField().getText().isEmpty() || endTimeRegisTextField.getTextField().getText().isEmpty() || startRegis.getValue().isAfter(endRegis.getValue()) || start.getValue().toString().isEmpty() || end.getValue().toString().isEmpty() || startRegis.getValue().toString().isEmpty() || endRegis.getValue().toString().isEmpty() || description.getText().isEmpty()) {
@@ -79,7 +76,9 @@ public class EventManagerController extends FXController {
             } else {
                 LocalDateTime startDateTime = tranToLocalDateTime(startRegis.getValue().toString(),startTimeRegisTextFieldView.getTextField().getText());
                 LocalDateTime endDateTime = tranToLocalDateTime(endRegis.getValue().toString(),endTimeRegisTextField.getTextField().getText());
-                if(startDateTime.isAfter(endDateTime) || endDateTime.isBefore(startDateTime)){
+                LocalDateTime startDateTimeRegis = tranToLocalDateTime(startRegis.getValue().toString(),startTimeRegisTextFieldView.getTextField().getText());
+                LocalDateTime endDateTimeRegis = tranToLocalDateTime(endRegis.getValue().toString(),endTimeRegisTextField.getTextField().getText());
+                if(startDateTime.isAfter(endDateTime) || endDateTime.isBefore(startDateTime) || startDateTimeRegis.isAfter(startDateTime) || endDateTimeRegis.isAfter(endDateTime)){
                     saveButton.setStatus(Status.DANGER);
                 }else{
                     Integer maxMemberTemp = Integer.parseInt(maxMemberTextField.getTextField().getText());
