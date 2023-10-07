@@ -108,7 +108,7 @@ public class EventManager extends FXView {
         Label descriptionHead = new Label("Description");
 
         FXTextField eventNameTextField = new FXTextField("Event name");
-        eventNameTextField.setRegex("\\w+","Not allow special characters");
+        eventNameTextField.setRegex("\\w+","Not allow special characters.");
         eventNameTextField.setId("event-name");
 
         FXTextField maxMemberTextField = new FXTextField("Max member");
@@ -118,26 +118,26 @@ public class EventManager extends FXView {
         locationTextField.setId("location");
 
         FXTextField startTimeTextField = new FXTextField("Start");
-        startTimeTextField.setRegex("\\d{1,2}:\\d{1,2}","not allow this format");
+        startTimeTextField.setRegex("\\d{1,2}:\\d{1,2}","Not allow special characters.");
         startTimeTextField.setId("start-time-text-field-view");
         startTimeTextField.setBoxWidth(120);
 
         FXTextField endTimeTextField = new FXTextField("End");
-        endTimeTextField.setRegex("\\d{1,2}:\\d{1,2}","not allow this format");
+        endTimeTextField.setRegex("\\d{1,2}:\\d{1,2}","ex.00:00");
         endTimeTextField.setId("start-time-text-field-view");
         endTimeTextField.setBoxWidth(120);
 
         FXTextField startTimeRegisTextField = new FXTextField("Start");
-        startTimeTextField.setRegex("\\d{1,2}:\\d{1,2}","not allow this format");
+        startTimeTextField.setRegex("\\d{1,2}:\\d{1,2}","ex.00:00");
         startTimeTextField.setId("start-time-regis-text-field-view");
         startTimeTextField.setBoxWidth(120);
 
         FXTextField endTimeRegisTextField = new FXTextField("End");
-        endTimeTextField.setRegex("\\d{1,2}:\\d{1,2}","not allow this format");
+        endTimeTextField.setRegex("\\d{1,2}:\\d{1,2}","ex.00:00");
         endTimeTextField.setId("start-time-regis-text-field-view");
         endTimeTextField.setBoxWidth(120);
 
-        locationTextField.setRegex("\\w+","Not allow special characters");
+        locationTextField.setRegex("\\w+","Not allow special characters.");
         DatePicker startDate = new DatePicker();
         startDate.setId("start-date");
 
