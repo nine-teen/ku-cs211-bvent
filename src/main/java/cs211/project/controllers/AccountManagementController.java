@@ -38,7 +38,7 @@ public class AccountManagementController extends FXController {
             final Label firstNameLabel = new Label(user.getFirstName());
             final Label lastNameLabel = new Label(user.getLastName());
 
-            final Label lastLogonLabel = new Label(user.getLastLogon().format(FXUtils.dateTimeFormatter()));
+            final Label lastLogonLabel = new Label(user.getLastLogon().format(FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter()));
 
             card.add(imageBox, 0, 0);
             card.add(usernameLabel, 1, 0);
