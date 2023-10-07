@@ -6,42 +6,55 @@ import cs211.project.controls.FXPasswordField;
 import cs211.project.controls.FXTextField;
 import cs211.project.models.User;
 import cs211.project.models.collection.UserCollection;
+import cs211.project.services.CSVReader;
 import cs211.project.services.FXComponentRouter;
+import cs211.project.services.FXUtils;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
+
+import java.io.FileNotFoundException;
+import java.io.FileReader;
+import java.io.IOException;
 
 public class LoginController extends FXController {
     @Override
     public void initialize() {
         super.initialize();
 
-        FXTextField usernameField = (FXTextField) getRoot().lookup("#usernameField");
-        FXPasswordField passwordField = (FXPasswordField) getRoot().lookup("#passwordField");
+        try {
+            CSVReader<User> userCSVReader = new CSVReader<>(new FileReader(FXUtils.getDefaultDataSourcePath().getUser()));
+            userCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getUserCSVFields());
 
-        FXButton signInButton = (FXButton) getRoot().lookup("#signInButton");
-        Label signUpButton = (Label) getRoot().lookup("#signUp");
+            FXTextField usernameField = (FXTextField) getRoot().lookup("#usernameField");
+            FXPasswordField passwordField = (FXPasswordField) getRoot().lookup("#passwordField");
 
-        UserCollection users = new UserCollection();
+            FXButton signInButton = (FXButton) getRoot().lookup("#signInButton");
+            Label signUpButton = (Label) getRoot().lookup("#signUp");
 
-        users.add(new User("somchai","chaichan","somchai123","1234"));
-        users.add(new User("somsri","smornsri","somsri123","1234"));
+            UserCollection users = new UserCollection();
+            userCSVReader.exportAll(User::new, users);
 
-        signInButton.setOnMouseClicked(mouseEvent -> {
-            if(users.login(usernameField.getTextField().getText(),passwordField.getTextField().getText()) == null){
-                VBox warningLogin = new VBox();
-                warningLogin.setId("warningLogin");
-                warningLogin.getProperties().put("completed", true);
-                Label warningLabel = new Label("Invalid username or password.");
-                warningLogin.getChildren().add(warningLabel);
+            signInButton.setOnMouseClicked(mouseEvent -> {
+                if(users.login(usernameField.getTextField().getText(),passwordField.getTextField().getText()) == null){
+                    VBox warningLogin = new VBox();
+                    warningLogin.setId("warningLogin");
+                    warningLogin.getProperties().put("completed", true);
+                    Label warningLabel = new Label("Invalid username or password.");
+                    warningLogin.getChildren().add(warningLabel);
 
-                FXComponentRouter.push(warningLogin);
-            }
-        });
+                    FXComponentRouter.push(warningLogin);
+                } else {
+                    FXComponentRouter.set("sideNavMenu", FXComponentRouter.Layout.LEFT);
+                    FXComponentRouter.set("event", FXComponentRouter.Layout.CENTER);
+                }
+            });
 
-        signUpButton.setOnMouseClicked(mouseEvent -> {
-            FXComponentRouter.set("register", FXComponentRouter.Layout.CENTER);
-        });
-
+            signUpButton.setOnMouseClicked(mouseEvent -> {
+                FXComponentRouter.set("register", FXComponentRouter.Layout.CENTER);
+            });
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
 
 
     }

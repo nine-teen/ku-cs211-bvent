@@ -12,6 +12,7 @@ import cs211.project.models.collection.EventCollection;
 import cs211.project.services.FXComponentRouter;
 import cs211.project.services.FXUtils;
 import javafx.animation.FillTransition;
+import javafx.application.Platform;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
@@ -33,196 +34,198 @@ public class EventController extends FXController {
     @Override
     public void initialize() {
         super.initialize();
-        Event e1 = new Event("83163a7d-5e2c-43f9-bbef-a6fe6c95c4e1", "Organizer Name01", "Event Name01", "Event Description01", "location", 100, new Interval<>(LocalDateTime.parse("2023-11-15 11:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter()), LocalDateTime.parse("2023-11-20 13:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter())));
-        Event e2 = new Event("c7e6fc59-fe10-404b-9eda-92ffc4b3504e", "Organizer Name01", "Event Name01", "Event Description01", "location", 100, new Interval<>(LocalDateTime.parse("2023-11-15 11:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter()), LocalDateTime.parse("2023-11-20 13:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter())));
-        Event e3 = new Event("0e59f89c-4eb4-4f38-a06d-2dafc17a5cc2", "Organizer Name01", "Event Name01", "Event Description01", "location", 100, new Interval<>(LocalDateTime.parse("2023-11-15 11:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter()), LocalDateTime.parse("2023-11-20 13:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter())));
-        Event e4 = new Event("eebcd52d-3f3b-44fc-b634-fee6dd826aa1", "Organizer Name01", "Event Name01", "Event Description01", "location", 100, new Interval<>(LocalDateTime.parse("2023-11-15 11:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter()), LocalDateTime.parse("2023-11-20 13:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter())));
+        Platform.runLater(() -> {
+            Event e1 = new Event("83163a7d-5e2c-43f9-bbef-a6fe6c95c4e1", "Organizer Name01", "Event Name01", "Event Description01", "location", 100, new Interval<>(LocalDateTime.parse("2023-11-15 11:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter()), LocalDateTime.parse("2023-11-20 13:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter())));
+            Event e2 = new Event("c7e6fc59-fe10-404b-9eda-92ffc4b3504e", "Organizer Name01", "Event Name01", "Event Description01", "location", 100, new Interval<>(LocalDateTime.parse("2023-11-15 11:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter()), LocalDateTime.parse("2023-11-20 13:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter())));
+            Event e3 = new Event("0e59f89c-4eb4-4f38-a06d-2dafc17a5cc2", "Organizer Name01", "Event Name01", "Event Description01", "location", 100, new Interval<>(LocalDateTime.parse("2023-11-15 11:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter()), LocalDateTime.parse("2023-11-20 13:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter())));
+            Event e4 = new Event("eebcd52d-3f3b-44fc-b634-fee6dd826aa1", "Organizer Name01", "Event Name01", "Event Description01", "location", 100, new Interval<>(LocalDateTime.parse("2023-11-15 11:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter()), LocalDateTime.parse("2023-11-20 13:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter())));
 
-        modelCollection = new EventCollection();
-        modelCollection.add(e1);
-        modelCollection.add(e2);
-        modelCollection.add(e3);
-        modelCollection.add(e4);
-        
-        grid = (GridPane) getRoot().lookup("#gridCard");
-        
-        int col = 0;
-        int row = 0;
-        
-        for (Event model : modelCollection.getModelUnmodifiable()) {
-            Pane icon = new Pane();
-            icon.setPrefHeight(150);
-            icon.setStyle("-fx-background-color: #555453;" +
-                    "-fx-background-radius: 8 8 0 0");
-            
-            VBox pane = new VBox(5);
-            VBox vbox = new VBox(5);
-            vbox.setPadding(new Insets(15));
-            Text nameText = new Text(model.getName());
-            nameText.getStyleClass().add("nameText");
-            Text organizerText = new Text(model.getOrganizerName());
-            organizerText.getStyleClass().add("organizerText");
-            TextFlow nameFlow = new TextFlow(nameText);
-            TextFlow organizerFlow = new TextFlow(organizerText);
-            
-            Label startDate = new Label(model.getTime().getStart().format(FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter()));
-            startDate.getStyleClass().add("startDate");
-            Label location = new Label(model.getLocation());
-            location.getStyleClass().add("location");
-            
-            
-            VBox infoCard = new VBox();
-            VBox.setMargin(infoCard, new Insets(10, 0, 0, 0));
-            Label memberCurr = new Label(model.getMembers().getModelUnmodifiable().size() + " / " + model.getMaxMember());
-            infoCard.getChildren().addAll(organizerFlow, memberCurr);
-            
-            vbox.getChildren().addAll(nameFlow, startDate, location, infoCard);
-            pane.getChildren().addAll(icon, vbox);
-            
-            FXCard card = new FXCard(pane, true);
-            card.setDropShadow();
-            card.setPrefHeight(380);
-            card.setFxCardId(model.getId());
-            
-            card.setOnCardClicked(event -> {
-                ScrollPane scrollPane = new ScrollPane();
-                scrollPane.setFitToWidth(true);
-                scrollPane.getProperties().put("completed", true);
-                scrollPane.getStyleClass().add("detailScrollpane");
-                StackPane.setMargin(scrollPane, new Insets(50, 180, 50, 180));
-                
-                StackPane scIcon = new StackPane();
-                scIcon.setAlignment(Pos.TOP_RIGHT);
-                
-                VBox content = new VBox();
-                content.getChildren().add(scIcon);
-                content.getStyleClass().add("content");
-                scrollPane.setContent(content);
-                
-                Pane closeBt = new Pane();
-                
-                closeBt.setMaxSize(Region.USE_PREF_SIZE, Region.USE_PREF_SIZE);
-                SVGPath closeSvg = new SVGPath();
-                StackPane.setMargin(closeBt, new Insets(15, 20, 20, 20));
-                closeSvg.getStyleClass().add("close-svg");
-                closeBt.getChildren().add(closeSvg);
-                closeSvg.setContent("M7.314 5.9l3.535-3.536A1 1 0 1 0 9.435.95L5.899 4.485 2.364.95A1 1 0 1 0 .95 2.364l3.535 3.535L.95 9.435a1 1 0 1 0 1.414 1.414l3.535-3.535 3.536 3.535a1 1 0 1 0 1.414-1.414L7.314 5.899z");
-                
-                FillTransition fillTransition = new FillTransition(Duration.seconds(0.3), closeSvg);
-                
-                fillTransition.setFromValue(Color.rgb(57, 62, 70, 1));
-                fillTransition.setToValue(Color.rgb(249, 249, 249, 1));
-                
-                closeBt.setOnMouseEntered(e -> {
-                    fillTransition.setRate(1.0);
-                    fillTransition.play();
-                });
-                
-                closeBt.setOnMouseExited(e -> {
-                    fillTransition.setRate(-1.0);
-                    fillTransition.play();
-                });
-                
-                closeBt.setOnMouseClicked(e -> {
-                    FXComponentRouter.pop();
-                    scrollPane.getProperties().put("completed", false);
-                });
-                
-                VBox iconDatail = new VBox();
-                scIcon.getChildren().add(iconDatail);
-                scIcon.getChildren().add(closeBt);
-                iconDatail.setPrefHeight(250);
-                iconDatail.setStyle("-fx-background-color: #555453;" +
+            modelCollection = new EventCollection();
+            modelCollection.add(e1);
+            modelCollection.add(e2);
+            modelCollection.add(e3);
+            modelCollection.add(e4);
+
+            grid = (GridPane) getRoot().lookup("#gridCard");
+
+            int col = 0;
+            int row = 0;
+
+            for (Event model : modelCollection.getModelUnmodifiable()) {
+                Pane icon = new Pane();
+                icon.setPrefHeight(150);
+                icon.setStyle("-fx-background-color: #555453;" +
                         "-fx-background-radius: 8 8 0 0");
-                
-                
-                VBox deatils = new VBox(15);
-                deatils.getStyleClass().add("details");
-                content.getChildren().add(deatils);
-                
-                
-                Text nameDetailText = new Text(model.getName());
-                nameDetailText.getStyleClass().add("nameDetail");
-                Text organizerDetailText = new Text("By " + model.getOrganizerName());
-                organizerDetailText.getStyleClass().add("organizerDetail");
-                Text aboutEvent = new Text(model.getDescription());
-                aboutEvent.getStyleClass().add("aboutEvent");
-                
-                
-                TextFlow nameDetailFlow = new TextFlow(nameDetailText);
-                
-                VBox contactBox = new VBox();
-                Label lblcontact = new Label("Contact and Organizer Details");
-                lblcontact.getStyleClass().add("lblcontact");
-                TextFlow organizerDetailFlow = new TextFlow(organizerDetailText);
-                contactBox.getChildren().addAll(lblcontact, organizerDetailFlow);
-                
-                
-                VBox aboutBox = new VBox();
-                Label lblabout = new Label("About this event");
-                lblabout.getStyleClass().add("lblabout");
-                TextFlow aboutEventFlow = new TextFlow(aboutEvent);
-                aboutBox.getChildren().addAll(lblabout, aboutEventFlow);
-                
-                VBox dateBox = new VBox();
-                Label lbldate = new Label("Date");
-                lbldate.getStyleClass().add("lbldate");
-                Label startDateDeatil = new Label(model.getTime().getStart().format(FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter()));
-                startDateDeatil.getStyleClass().add("startDateDetail");
-                dateBox.getChildren().addAll(lbldate, startDateDeatil);
-                
-                VBox locationBox = new VBox();
-                Label lbllocation = new Label("Location");
-                lbllocation.getStyleClass().add("lbllocation");
-                Label locationDeatil = new Label(model.getLocation());
-                locationBox.getChildren().addAll(lbllocation, locationDeatil);
-                
-                // hardcode
-                ActivityCollection activityCollection = new ActivityCollection();
-                
-                Activity ac1 = new Activity(UUID.randomUUID().toString(), "test1", "description1", new Interval<>(LocalDateTime.parse("2023-11-15 11:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter()), LocalDateTime.parse("2023-11-15 13:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter())));
-                Activity ac2 = new Activity(UUID.randomUUID().toString(), "test2", "description2", new Interval<>(LocalDateTime.parse("2023-11-15 13:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter()), LocalDateTime.parse("2023-11-15 15:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter())));
-                Activity ac3 = new Activity(UUID.randomUUID().toString(), "test3", "description3", new Interval<>(LocalDateTime.parse("2023-11-15 15:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter()), LocalDateTime.parse("2023-11-15 17:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter())));
-                Activity ac4 = new Activity(UUID.randomUUID().toString(), "test4", "description4", new Interval<>(LocalDateTime.parse("2023-10-15 15:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter()), LocalDateTime.parse("2023-10-15 17:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter())));
-                Activity ac5 = new Activity(UUID.randomUUID().toString(), "test1", "description1", new Interval<>(LocalDateTime.parse("2023-11-20 11:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter()), LocalDateTime.parse("2023-11-15 13:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter())));
-                Activity ac6 = new Activity(UUID.randomUUID().toString(), "test2", "description2", new Interval<>(LocalDateTime.parse("2023-11-30 13:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter()), LocalDateTime.parse("2023-11-15 15:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter())));
-                Activity ac7 = new Activity(UUID.randomUUID().toString(), "test3", "description3", new Interval<>(LocalDateTime.parse("2023-11-12 15:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter()), LocalDateTime.parse("2023-11-15 17:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter())));
-                Activity ac8 = new Activity(UUID.randomUUID().toString(), "test4", "description4", new Interval<>(LocalDateTime.parse("2023-10-13 15:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter()), LocalDateTime.parse("2023-10-15 17:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter())));
-                
-                activityCollection.add(ac1);
-                activityCollection.add(ac2);
-                activityCollection.add(ac3);
-                activityCollection.add(ac4);
-                activityCollection.add(ac5);
-                activityCollection.add(ac6);
-                activityCollection.add(ac7);
-                activityCollection.add(ac8);
 
-                FXAgendaPane scrollAgenda = new FXAgendaPane(activityCollection);
-                
-                
-                HBox buttonBar = new HBox(20);
-                FXButton joinEvent = new FXButton("Join Event");
-                joinEvent.setFocusTraversable(false);
-                FXButton joinCoTeam = new FXButton("Join Co-Team");
-                joinCoTeam.setFocusTraversable(false);
-                buttonBar.getChildren().addAll(joinEvent, joinCoTeam);
-                
-                
-                deatils.getChildren().addAll(nameDetailFlow, dateBox, locationBox, aboutBox, contactBox, scrollAgenda, buttonBar);
-                
-                
-                FXComponentRouter.push(scrollPane);
-            });
-            
-            if (col == 3) {
-                col = 0;
-                row++;
+                VBox pane = new VBox(5);
+                VBox vbox = new VBox(5);
+                vbox.setPadding(new Insets(15));
+                Text nameText = new Text(model.getName());
+                nameText.getStyleClass().add("nameText");
+                Text organizerText = new Text(model.getOrganizerName());
+                organizerText.getStyleClass().add("organizerText");
+                TextFlow nameFlow = new TextFlow(nameText);
+                TextFlow organizerFlow = new TextFlow(organizerText);
+
+                Label startDate = new Label(model.getTime().getStart().format(FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter()));
+                startDate.getStyleClass().add("startDate");
+                Label location = new Label(model.getLocation());
+                location.getStyleClass().add("location");
+
+
+                VBox infoCard = new VBox();
+                VBox.setMargin(infoCard, new Insets(10, 0, 0, 0));
+                Label memberCurr = new Label(model.getMembers().getModelUnmodifiable().size() + " / " + model.getMaxMember());
+                infoCard.getChildren().addAll(organizerFlow, memberCurr);
+
+                vbox.getChildren().addAll(nameFlow, startDate, location, infoCard);
+                pane.getChildren().addAll(icon, vbox);
+
+                FXCard card = new FXCard(pane, true);
+                card.setDropShadow();
+                card.setPrefHeight(380);
+                card.setFxCardId(model.getId());
+
+                card.setOnCardClicked(event -> {
+                    ScrollPane scrollPane = new ScrollPane();
+                    scrollPane.setFitToWidth(true);
+                    scrollPane.getProperties().put("completed", true);
+                    scrollPane.getStyleClass().add("detailScrollpane");
+                    StackPane.setMargin(scrollPane, new Insets(50, 180, 50, 180));
+
+                    StackPane scIcon = new StackPane();
+                    scIcon.setAlignment(Pos.TOP_RIGHT);
+
+                    VBox content = new VBox();
+                    content.getChildren().add(scIcon);
+                    content.getStyleClass().add("content");
+                    scrollPane.setContent(content);
+
+                    Pane closeBt = new Pane();
+
+                    closeBt.setMaxSize(Region.USE_PREF_SIZE, Region.USE_PREF_SIZE);
+                    SVGPath closeSvg = new SVGPath();
+                    StackPane.setMargin(closeBt, new Insets(15, 20, 20, 20));
+                    closeSvg.getStyleClass().add("close-svg");
+                    closeBt.getChildren().add(closeSvg);
+                    closeSvg.setContent("M7.314 5.9l3.535-3.536A1 1 0 1 0 9.435.95L5.899 4.485 2.364.95A1 1 0 1 0 .95 2.364l3.535 3.535L.95 9.435a1 1 0 1 0 1.414 1.414l3.535-3.535 3.536 3.535a1 1 0 1 0 1.414-1.414L7.314 5.899z");
+
+                    FillTransition fillTransition = new FillTransition(Duration.seconds(0.3), closeSvg);
+
+                    fillTransition.setFromValue(Color.rgb(57, 62, 70, 1));
+                    fillTransition.setToValue(Color.rgb(249, 249, 249, 1));
+
+                    closeBt.setOnMouseEntered(e -> {
+                        fillTransition.setRate(1.0);
+                        fillTransition.play();
+                    });
+
+                    closeBt.setOnMouseExited(e -> {
+                        fillTransition.setRate(-1.0);
+                        fillTransition.play();
+                    });
+
+                    closeBt.setOnMouseClicked(e -> {
+                        FXComponentRouter.pop();
+                        scrollPane.getProperties().put("completed", false);
+                    });
+
+                    VBox iconDatail = new VBox();
+                    scIcon.getChildren().add(iconDatail);
+                    scIcon.getChildren().add(closeBt);
+                    iconDatail.setPrefHeight(250);
+                    iconDatail.setStyle("-fx-background-color: #555453;" +
+                            "-fx-background-radius: 8 8 0 0");
+
+
+                    VBox deatils = new VBox(15);
+                    deatils.getStyleClass().add("details");
+                    content.getChildren().add(deatils);
+
+
+                    Text nameDetailText = new Text(model.getName());
+                    nameDetailText.getStyleClass().add("nameDetail");
+                    Text organizerDetailText = new Text("By " + model.getOrganizerName());
+                    organizerDetailText.getStyleClass().add("organizerDetail");
+                    Text aboutEvent = new Text(model.getDescription());
+                    aboutEvent.getStyleClass().add("aboutEvent");
+
+
+                    TextFlow nameDetailFlow = new TextFlow(nameDetailText);
+
+                    VBox contactBox = new VBox();
+                    Label lblcontact = new Label("Contact and Organizer Details");
+                    lblcontact.getStyleClass().add("lblcontact");
+                    TextFlow organizerDetailFlow = new TextFlow(organizerDetailText);
+                    contactBox.getChildren().addAll(lblcontact, organizerDetailFlow);
+
+
+                    VBox aboutBox = new VBox();
+                    Label lblabout = new Label("About this event");
+                    lblabout.getStyleClass().add("lblabout");
+                    TextFlow aboutEventFlow = new TextFlow(aboutEvent);
+                    aboutBox.getChildren().addAll(lblabout, aboutEventFlow);
+
+                    VBox dateBox = new VBox();
+                    Label lbldate = new Label("Date");
+                    lbldate.getStyleClass().add("lbldate");
+                    Label startDateDeatil = new Label(model.getTime().getStart().format(FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter()));
+                    startDateDeatil.getStyleClass().add("startDateDetail");
+                    dateBox.getChildren().addAll(lbldate, startDateDeatil);
+
+                    VBox locationBox = new VBox();
+                    Label lbllocation = new Label("Location");
+                    lbllocation.getStyleClass().add("lbllocation");
+                    Label locationDeatil = new Label(model.getLocation());
+                    locationBox.getChildren().addAll(lbllocation, locationDeatil);
+
+                    // hardcode
+                    ActivityCollection activityCollection = new ActivityCollection();
+
+                    Activity ac1 = new Activity(UUID.randomUUID().toString(), "test1", "description1", new Interval<>(LocalDateTime.parse("2023-11-15 11:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter()), LocalDateTime.parse("2023-11-15 13:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter())));
+                    Activity ac2 = new Activity(UUID.randomUUID().toString(), "test2", "description2", new Interval<>(LocalDateTime.parse("2023-11-15 13:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter()), LocalDateTime.parse("2023-11-15 15:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter())));
+                    Activity ac3 = new Activity(UUID.randomUUID().toString(), "test3", "description3", new Interval<>(LocalDateTime.parse("2023-11-15 15:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter()), LocalDateTime.parse("2023-11-15 17:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter())));
+                    Activity ac4 = new Activity(UUID.randomUUID().toString(), "test4", "description4", new Interval<>(LocalDateTime.parse("2023-10-15 15:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter()), LocalDateTime.parse("2023-10-15 17:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter())));
+                    Activity ac5 = new Activity(UUID.randomUUID().toString(), "test1", "description1", new Interval<>(LocalDateTime.parse("2023-11-20 11:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter()), LocalDateTime.parse("2023-11-15 13:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter())));
+                    Activity ac6 = new Activity(UUID.randomUUID().toString(), "test2", "description2", new Interval<>(LocalDateTime.parse("2023-11-30 13:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter()), LocalDateTime.parse("2023-11-15 15:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter())));
+                    Activity ac7 = new Activity(UUID.randomUUID().toString(), "test3", "description3", new Interval<>(LocalDateTime.parse("2023-11-12 15:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter()), LocalDateTime.parse("2023-11-15 17:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter())));
+                    Activity ac8 = new Activity(UUID.randomUUID().toString(), "test4", "description4", new Interval<>(LocalDateTime.parse("2023-10-13 15:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter()), LocalDateTime.parse("2023-10-15 17:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter())));
+
+                    activityCollection.add(ac1);
+                    activityCollection.add(ac2);
+                    activityCollection.add(ac3);
+                    activityCollection.add(ac4);
+                    activityCollection.add(ac5);
+                    activityCollection.add(ac6);
+                    activityCollection.add(ac7);
+                    activityCollection.add(ac8);
+
+                    FXAgendaPane scrollAgenda = new FXAgendaPane(activityCollection);
+
+
+                    HBox buttonBar = new HBox(20);
+                    FXButton joinEvent = new FXButton("Join Event");
+                    joinEvent.setFocusTraversable(false);
+                    FXButton joinCoTeam = new FXButton("Join Co-Team");
+                    joinCoTeam.setFocusTraversable(false);
+                    buttonBar.getChildren().addAll(joinEvent, joinCoTeam);
+
+
+                    deatils.getChildren().addAll(nameDetailFlow, dateBox, locationBox, aboutBox, contactBox, scrollAgenda, buttonBar);
+
+
+                    FXComponentRouter.push(scrollPane);
+                });
+
+                if (col == 3) {
+                    col = 0;
+                    row++;
+                }
+
+                grid.add(card, col++, row);
             }
-            
-            grid.add(card, col++, row);
-        }
-        
+        });
+
     }
     
 }
