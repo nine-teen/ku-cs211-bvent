@@ -33,10 +33,10 @@ public class EventController extends FXController {
     @Override
     public void initialize() {
         super.initialize();
-        Event e1 = new Event("83163a7d-5e2c-43f9-bbef-a6fe6c95c4e1", "Organizer Name01", "Event Name01", "Event Description01", "location", 100, new Interval<>(LocalDateTime.parse("2023-11-15 11:20", FXUtils.dateTimeFormatter()), LocalDateTime.parse("2023-11-20 13:20", FXUtils.dateTimeFormatter())));
-        Event e2 = new Event("c7e6fc59-fe10-404b-9eda-92ffc4b3504e", "Organizer Name01", "Event Name01", "Event Description01", "location", 100, new Interval<>(LocalDateTime.parse("2023-11-15 11:20", FXUtils.dateTimeFormatter()), LocalDateTime.parse("2023-11-20 13:20", FXUtils.dateTimeFormatter())));
-        Event e3 = new Event("0e59f89c-4eb4-4f38-a06d-2dafc17a5cc2", "Organizer Name01", "Event Name01", "Event Description01", "location", 100, new Interval<>(LocalDateTime.parse("2023-11-15 11:20", FXUtils.dateTimeFormatter()), LocalDateTime.parse("2023-11-20 13:20", FXUtils.dateTimeFormatter())));
-        Event e4 = new Event("eebcd52d-3f3b-44fc-b634-fee6dd826aa1", "Organizer Name01", "Event Name01", "Event Description01", "location", 100, new Interval<>(LocalDateTime.parse("2023-11-15 11:20", FXUtils.dateTimeFormatter()), LocalDateTime.parse("2023-11-20 13:20", FXUtils.dateTimeFormatter())));
+        Event e1 = new Event("83163a7d-5e2c-43f9-bbef-a6fe6c95c4e1", "Organizer Name01", "Event Name01", "Event Description01", "location", 100, new Interval<>(LocalDateTime.parse("2023-11-15 11:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter()), LocalDateTime.parse("2023-11-20 13:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter())));
+        Event e2 = new Event("c7e6fc59-fe10-404b-9eda-92ffc4b3504e", "Organizer Name01", "Event Name01", "Event Description01", "location", 100, new Interval<>(LocalDateTime.parse("2023-11-15 11:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter()), LocalDateTime.parse("2023-11-20 13:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter())));
+        Event e3 = new Event("0e59f89c-4eb4-4f38-a06d-2dafc17a5cc2", "Organizer Name01", "Event Name01", "Event Description01", "location", 100, new Interval<>(LocalDateTime.parse("2023-11-15 11:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter()), LocalDateTime.parse("2023-11-20 13:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter())));
+        Event e4 = new Event("eebcd52d-3f3b-44fc-b634-fee6dd826aa1", "Organizer Name01", "Event Name01", "Event Description01", "location", 100, new Interval<>(LocalDateTime.parse("2023-11-15 11:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter()), LocalDateTime.parse("2023-11-20 13:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter())));
 
         modelCollection = new EventCollection();
         modelCollection.add(e1);
@@ -65,7 +65,7 @@ public class EventController extends FXController {
             TextFlow nameFlow = new TextFlow(nameText);
             TextFlow organizerFlow = new TextFlow(organizerText);
             
-            Label startDate = new Label(model.getTime().getStart().format(FXUtils.dateTimeFormatter()));
+            Label startDate = new Label(model.getTime().getStart().format(FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter()));
             startDate.getStyleClass().add("startDate");
             Label location = new Label(model.getLocation());
             location.getStyleClass().add("location");
@@ -167,7 +167,7 @@ public class EventController extends FXController {
                 VBox dateBox = new VBox();
                 Label lbldate = new Label("Date");
                 lbldate.getStyleClass().add("lbldate");
-                Label startDateDeatil = new Label(model.getTime().getStart().format(FXUtils.dateTimeFormatter()));
+                Label startDateDeatil = new Label(model.getTime().getStart().format(FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter()));
                 startDateDeatil.getStyleClass().add("startDateDetail");
                 dateBox.getChildren().addAll(lbldate, startDateDeatil);
                 
@@ -180,14 +180,14 @@ public class EventController extends FXController {
                 // hardcode
                 ActivityCollection activityCollection = new ActivityCollection();
                 
-                Activity ac1 = new Activity(UUID.randomUUID().toString(), "test1", "description1", new Interval<>(LocalDateTime.parse("2023-11-15 11:20", FXUtils.dateTimeFormatter()), LocalDateTime.parse("2023-11-15 13:20", FXUtils.dateTimeFormatter())));
-                Activity ac2 = new Activity(UUID.randomUUID().toString(), "test2", "description2", new Interval<>(LocalDateTime.parse("2023-11-15 13:20", FXUtils.dateTimeFormatter()), LocalDateTime.parse("2023-11-15 15:20", FXUtils.dateTimeFormatter())));
-                Activity ac3 = new Activity(UUID.randomUUID().toString(), "test3", "description3", new Interval<>(LocalDateTime.parse("2023-11-15 15:20", FXUtils.dateTimeFormatter()), LocalDateTime.parse("2023-11-15 17:20", FXUtils.dateTimeFormatter())));
-                Activity ac4 = new Activity(UUID.randomUUID().toString(), "test4", "description4", new Interval<>(LocalDateTime.parse("2023-10-15 15:20", FXUtils.dateTimeFormatter()), LocalDateTime.parse("2023-10-15 17:20", FXUtils.dateTimeFormatter())));
-                Activity ac5 = new Activity(UUID.randomUUID().toString(), "test1", "description1", new Interval<>(LocalDateTime.parse("2023-11-20 11:20", FXUtils.dateTimeFormatter()), LocalDateTime.parse("2023-11-15 13:20", FXUtils.dateTimeFormatter())));
-                Activity ac6 = new Activity(UUID.randomUUID().toString(), "test2", "description2", new Interval<>(LocalDateTime.parse("2023-11-30 13:20", FXUtils.dateTimeFormatter()), LocalDateTime.parse("2023-11-15 15:20", FXUtils.dateTimeFormatter())));
-                Activity ac7 = new Activity(UUID.randomUUID().toString(), "test3", "description3", new Interval<>(LocalDateTime.parse("2023-11-12 15:20", FXUtils.dateTimeFormatter()), LocalDateTime.parse("2023-11-15 17:20", FXUtils.dateTimeFormatter())));
-                Activity ac8 = new Activity(UUID.randomUUID().toString(), "test4", "description4", new Interval<>(LocalDateTime.parse("2023-10-13 15:20", FXUtils.dateTimeFormatter()), LocalDateTime.parse("2023-10-15 17:20", FXUtils.dateTimeFormatter())));
+                Activity ac1 = new Activity(UUID.randomUUID().toString(), "test1", "description1", new Interval<>(LocalDateTime.parse("2023-11-15 11:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter()), LocalDateTime.parse("2023-11-15 13:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter())));
+                Activity ac2 = new Activity(UUID.randomUUID().toString(), "test2", "description2", new Interval<>(LocalDateTime.parse("2023-11-15 13:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter()), LocalDateTime.parse("2023-11-15 15:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter())));
+                Activity ac3 = new Activity(UUID.randomUUID().toString(), "test3", "description3", new Interval<>(LocalDateTime.parse("2023-11-15 15:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter()), LocalDateTime.parse("2023-11-15 17:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter())));
+                Activity ac4 = new Activity(UUID.randomUUID().toString(), "test4", "description4", new Interval<>(LocalDateTime.parse("2023-10-15 15:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter()), LocalDateTime.parse("2023-10-15 17:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter())));
+                Activity ac5 = new Activity(UUID.randomUUID().toString(), "test1", "description1", new Interval<>(LocalDateTime.parse("2023-11-20 11:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter()), LocalDateTime.parse("2023-11-15 13:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter())));
+                Activity ac6 = new Activity(UUID.randomUUID().toString(), "test2", "description2", new Interval<>(LocalDateTime.parse("2023-11-30 13:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter()), LocalDateTime.parse("2023-11-15 15:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter())));
+                Activity ac7 = new Activity(UUID.randomUUID().toString(), "test3", "description3", new Interval<>(LocalDateTime.parse("2023-11-12 15:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter()), LocalDateTime.parse("2023-11-15 17:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter())));
+                Activity ac8 = new Activity(UUID.randomUUID().toString(), "test4", "description4", new Interval<>(LocalDateTime.parse("2023-10-13 15:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter()), LocalDateTime.parse("2023-10-15 17:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter())));
                 
                 activityCollection.add(ac1);
                 activityCollection.add(ac2);
