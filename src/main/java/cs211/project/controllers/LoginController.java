@@ -4,6 +4,7 @@ import cs211.project.component.FXController;
 import cs211.project.controls.FXButton;
 import cs211.project.controls.FXPasswordField;
 import cs211.project.controls.FXTextField;
+import cs211.project.cs211661project.BVent;
 import cs211.project.models.User;
 import cs211.project.models.collection.UserCollection;
 import cs211.project.services.CSVReader;
@@ -35,7 +36,8 @@ public class LoginController extends FXController {
             userCSVReader.exportAll(User::new, users);
 
             signInButton.setOnMouseClicked(mouseEvent -> {
-                if(users.login(usernameField.getTextField().getText(),passwordField.getTextField().getText()) == null){
+                User user = users.login(usernameField.getTextField().getText(),passwordField.getTextField().getText());
+                if(user == null){
                     VBox warningLogin = new VBox();
                     warningLogin.setId("warningLogin");
                     warningLogin.getProperties().put("completed", true);
@@ -44,6 +46,7 @@ public class LoginController extends FXController {
 
                     FXComponentRouter.push(warningLogin);
                 } else {
+                    BVent.getProperty().setUsername(user.getUsername());
                     FXComponentRouter.set("sideNavMenu", FXComponentRouter.Layout.LEFT);
                     FXComponentRouter.set("event", FXComponentRouter.Layout.CENTER);
                 }

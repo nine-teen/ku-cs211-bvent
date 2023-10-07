@@ -8,6 +8,9 @@
 
     -fx-graphic-text-gap: 15;
 }
+.fx-titled-pane:hover {
+    -fx-border-color: -gray;
+}
 .fx-titled-pane:expanded {
     -fx-text-fill: -primary;
 
@@ -20,6 +23,8 @@
     -fx-alignment: center-right;
 
     -fx-padding: 15 25;
+
+    -fx-cursor: hand;
 }
 .fx-titled-pane:expanded > .title {
     -fx-font-weight: bold;

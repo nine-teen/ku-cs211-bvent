@@ -9,6 +9,7 @@ public class FXTitledPane extends TitledPane {
     {
         getStyleClass().add("fx-titled-pane");
 
+        setExpanded(false);
         setNodeOrientation(NodeOrientation.RIGHT_TO_LEFT);
 
         setContentOrientation(NodeOrientation.LEFT_TO_RIGHT);
@@ -16,6 +17,10 @@ public class FXTitledPane extends TitledPane {
     }
 
     public FXTitledPane() { }
+
+    public FXTitledPane(String title) {
+        this(title, null);
+    }
 
     public FXTitledPane(String title, Node content) {
         super(title, content);

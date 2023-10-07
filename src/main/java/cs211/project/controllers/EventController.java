@@ -47,6 +47,7 @@ public class EventController extends FXController {
             modelCollection.add(e4);
 
             grid = (GridPane) getRoot().lookup("#gridCard");
+            grid.getChildren().clear();
 
             int col = 0;
             int row = 0;
