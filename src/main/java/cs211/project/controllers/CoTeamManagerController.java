@@ -358,15 +358,10 @@ public class CoTeamManagerController extends FXController {
                                 FXComponentRouter.pop();
 
                             }
-
-
                         }
 
                     });
-
-
                     FXComponentRouter.push(coTeamManagePop);
-
                 }
 
             });

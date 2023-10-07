@@ -11,6 +11,7 @@ import de.jensd.fx.glyphs.GlyphsDude;
 import de.jensd.fx.glyphs.fontawesome.FontAwesomeIcon;
 import javafx.application.Platform;
 import javafx.geometry.Pos;
+import javafx.scene.Node;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
@@ -27,6 +28,9 @@ import java.time.LocalTime;
 import java.time.Month;
 import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
 import java.util.UUID;
 
 public class EventScheduleManagerController extends FXController {
@@ -149,14 +153,12 @@ public class EventScheduleManagerController extends FXController {
         nameBase.getChildren().add(new Label(activity.getName()));
         base.getChildren().add(nameBase);
 
-//        System.out.println(activity.getStart());
 
         LocalDateTime startTime = activity.getTime().getStart();
         LocalDateTime endTime = activity.getTime().getEnd();
 
         DateTimeFormatter timeFormatter = DateTimeFormatter.ofPattern("HH:mm");
 
-//        System.out.println(startTime.truncatedTo(ChronoUnit.MINUTES));
 
         Label startAndEndTime = new Label(startTime.format(timeFormatter)+ " - " + endTime.format(timeFormatter));
 
@@ -250,29 +252,30 @@ public class EventScheduleManagerController extends FXController {
             showMember.getChildren().clear();
 
 
-            LocalDateTime x = LocalDateTime.of(2000, Month.JANUARY, 5, 12, 30);
-            LocalDateTime y = LocalDateTime.of(2000,Month.JANUARY,8,12,40);
+            LocalDateTime x = LocalDateTime.of(2000, Month.JANUARY, 5, 9, 30);
+            LocalDateTime y = LocalDateTime.of(2000,Month.JANUARY,8,9,40);
             LocalDateTime x2 = LocalDateTime.of(2000, Month.JANUARY, 6, 12, 30);
             LocalDateTime x3 = LocalDateTime.of(2000, Month.JANUARY, 7, 12, 30);
             LocalDateTime x4 = LocalDateTime.of(2000, Month.JANUARY, 8, 12, 30);
+        LocalDateTime y2 = LocalDateTime.of(2000,Month.JANUARY,8,13,40,10);
 
 
             Activity act1 = new Activity("1","play","asdf",new Interval<>(x,y));
-            Activity act2 = new Activity("2","sleep","asdf",new Interval<>(x2,y));
-            Activity act3 = new Activity("3","eat","asdf",new Interval<>(x3,y));
-            Activity act4 = new Activity("4","dance","asdf",new Interval<>(x4,y));
+            Activity act2 = new Activity("2","sleep","asdf",new Interval<>(x2,y2));
+            Activity act3 = new Activity("3","eat","asdf",new Interval<>(x3,y2));
+            Activity act4 = new Activity("4","dance","asdf",new Interval<>(x4,y2));
 
 
             Event event = new Event("101","pool","Somchai","Event","Swiming",5,new Interval<>(x,y));
             event.getActivities().add(act1);
-        event.getActivities().add(act2);
-        event.getActivities().add(act3);
-        event.getActivities().add(act4);
+            event.getActivities().add(act2);
+            event.getActivities().add(act3);
+            event.getActivities().add(act4);
 
             event.getMembers().add(new User("somsark","pornchai","1234555","pass"));
-        event.getMembers().add(new User("somsok","pornchai","1234556","pass"));
-        event.getMembers().add(new User("somsark","pornchai","1234557","pass"));
-        event.getMembers().add(new User("somsark","pornchai","1234558","pass"));
+            event.getMembers().add(new User("somsok","pornchai","1234556","pass"));
+            event.getMembers().add(new User("somsark","pornchai","1234557","pass"));
+            event.getMembers().add(new User("somsark","pornchai","1234558","pass"));
 
 
             LocalDateTime temp = x;
@@ -320,6 +323,8 @@ public class EventScheduleManagerController extends FXController {
                 }
 
                 LocalDateTime finalTemp = temp;
+                LocalDateTime finalTemp1 = temp;
+                LocalDateTime finalTemp2 = temp;
                 addButton.setOnMouseClicked(mouseEvent -> {
                     VBox addActivityPop = new VBox();
                     addActivityPop.setId("add-activity-pop");
@@ -380,10 +385,10 @@ public class EventScheduleManagerController extends FXController {
                     });
 
                     saveButton.setOnMouseClicked(mouseEvent1 -> {
+
                         if(actNameTextField.getTextField().getText().isEmpty() || startTimeTextField.getTextField().getText().isEmpty() || endTimeTextField.getTextField().getText().isEmpty() || description.getText().isEmpty()){
                             saveButton.setStatus(Status.DANGER);
                         }else{
-
                             UUID id = UUID.randomUUID();
                             DateTimeFormatter dateFormatter = DateTimeFormatter.ISO_DATE;
                             DateTimeFormatter timeFormatter = DateTimeFormatter.ofPattern("HH:mm");
@@ -395,11 +400,26 @@ public class EventScheduleManagerController extends FXController {
                                 LocalDateTime startAct = tranToLocalDateTime(finalTemp.format(format),startTimeTextField.getTextField().getText());
                                 LocalDateTime endAct = tranToLocalDateTime(event.getTime().getEnd().format(dateFormatter),endTimeTextField.getTextField().getText());
                                 Activity activity = new Activity(id.toString(),actNameTextField.getTextField().getText(),description.getText(),new Interval<LocalDateTime>(startAct,endAct));
-                                event.getActivities().add(activity);
-                                FXDateCard card = crateActCard(activity,event,scheduleBox);
-                                scheduleBox.getChildren().add(card);
-                                saveButton.setStatus(Status.SUCCESS);
-                                FXComponentRouter.pop();
+                                for(Activity act: event.getActivities().getModelUnmodifiable()){
+                                    LocalDate localDateAct = LocalDate.parse(act.getTime().getStart().format(format));
+                                    LocalDate localDateTemp = activity.getTime().getStart().toLocalDate();
+                                    if(localDateAct.equals(localDateTemp)){
+                                            scheduleBox.getChildren().clear();
+                                            event.getActivities().add(activity);
+                                            event.getActivities().add(activity);
+                                            List<Activity> activityArrayList = event.getActivities().getModelUnmodifiable().stream().sorted(Comparator.comparing(o -> o.getTime().getStart())).toList();
+                                            for(Activity activity1:activityArrayList){
+                                                LocalDate localDateAct2 = LocalDate.parse(activity1.getTime().getStart().format(format));
+                                                LocalDate localDateTemp2 = LocalDate.parse(finalTemp2.format(format));
+                                                if(localDateAct2.equals(localDateTemp2)){
+                                                    FXDateCard dateCard = crateActCard(activity1,event,scheduleBox);
+                                                    scheduleBox.getChildren().add(dateCard);
+                                                }
+                                            }
+                                            FXComponentRouter.pop();
+                                    }
+                                }
+
                             }
 
 
@@ -429,6 +449,3 @@ public class EventScheduleManagerController extends FXController {
 
     }
 }
-
-
-
