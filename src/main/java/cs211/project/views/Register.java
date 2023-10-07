@@ -60,10 +60,10 @@ public class Register extends FXView {
         FXTextField usernameTextField = new FXTextField("Username");
         usernameTextField.setId("usernameTextField");
 
-        FXPasswordField passwordField = new FXPasswordField("password");
+        FXPasswordField passwordField = new FXPasswordField("Password");
         passwordField.setId("passwordField");
 
-        FXPasswordField passwordConfirmField = new FXPasswordField("Confirm password");
+        FXPasswordField passwordConfirmField = new FXPasswordField("Confirm Password");
         passwordConfirmField.setId("passwordConfirmField");
 
 
