@@ -115,7 +115,7 @@ public class EventScheduleManagerController extends FXController {
 
             yesButton.setOnMouseClicked(mouseEvent1 -> {
                 box.getChildren().remove(card);
-                event.getMembers().getModelUnmodifiable().remove(user);
+                event.getMembers().remove(user);
                 FXComponentRouter.pop();
 
             });
@@ -270,7 +270,7 @@ public class EventScheduleManagerController extends FXController {
         event.getActivities().add(act4);
 
             event.getMembers().add(new User("somsark","pornchai","1234555","pass"));
-        event.getMembers().add(new User("somsark","pornchai","1234556","pass"));
+        event.getMembers().add(new User("somsok","pornchai","1234556","pass"));
         event.getMembers().add(new User("somsark","pornchai","1234557","pass"));
         event.getMembers().add(new User("somsark","pornchai","1234558","pass"));
 
@@ -392,12 +392,14 @@ public class EventScheduleManagerController extends FXController {
                             if(start.isAfter(end)){
                                 saveButton.setStatus(Status.DANGER);
                             }else{
-//                                Activity activity = new Activity(id.toString(),actNameTextField.getTextField().getText(),description.getText(), event.getId(), tranToLocalDateTime(finalTemp.format(format),startTimeTextField.getTextField().getText()),tranToLocalDateTime(event.getTime().getEnd().format(dateFormatter),endTimeTextField.getTextField().getText()));
-//                                event.getActivities().getModels().add(activity);
-//                                FXDateCard card = crateActCard(activity,event,scheduleBox);
-//                                scheduleBox.getChildren().add(card);
-//                                saveButton.setStatus(Status.SUCCESS);
-//                                FXComponentRouter.pop();
+                                LocalDateTime startAct = tranToLocalDateTime(finalTemp.format(format),startTimeTextField.getTextField().getText());
+                                LocalDateTime endAct = tranToLocalDateTime(event.getTime().getEnd().format(dateFormatter),endTimeTextField.getTextField().getText());
+                                Activity activity = new Activity(id.toString(),actNameTextField.getTextField().getText(),description.getText(),new Interval<LocalDateTime>(startAct,endAct));
+                                event.getActivities().add(activity);
+                                FXDateCard card = crateActCard(activity,event,scheduleBox);
+                                scheduleBox.getChildren().add(card);
+                                saveButton.setStatus(Status.SUCCESS);
+                                FXComponentRouter.pop();
                             }
 
 

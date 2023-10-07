@@ -24,6 +24,19 @@
     -fx-max-height: 50px;
 }
 
+#co-team-schedule-manager .date-card:hover{
+    -fx-opacity: 0.8;
+    -fx-pref-width: 379px;
+    -fx-min-width: 379px;
+    -fx-max-width: 379px;
+
+    -fx-min-height: 49px;
+    -fx-pref-height: 49px;
+    -fx-max-height: 49px;
+
+
+}
+
 #co-team-schedule-manager .deleted-button-card{
     -fx-padding: 0;
     -fx-pref-width: 30px;
@@ -168,6 +181,20 @@
     -fx-min-height: 50px;
     -fx-pref-height: 50px;
     -fx-max-height: 50px;
+}
+
+#co-team-schedule-manager .user-card:hover{
+    -fx-padding: 5;
+    -fx-opacity: 0.8;
+
+    -fx-pref-width: 219px;
+    -fx-min-width: 219px;
+    -fx-max-width: 219px;
+
+    -fx-min-height: 49px;
+    -fx-pref-height: 49px;
+    -fx-max-height: 49px;
+
 }
 
 #co-team-schedule-manager #username-box{

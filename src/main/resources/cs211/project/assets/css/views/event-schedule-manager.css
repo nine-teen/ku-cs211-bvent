@@ -9,6 +9,18 @@
 
 }
 
+#event-schedule-manager .date-card:hover{
+    -fx-opacity: 0.8;
+    -fx-pref-width: 379px;
+    -fx-min-width: 379px;
+    -fx-max-width: 379px;
+
+    -fx-min-height: 49px;
+    -fx-pref-height: 49px;
+    -fx-max-height: 49px;
+
+}
+
 #event-schedule-manager .date-card{
     -fx-padding: 10;
 
@@ -168,6 +180,19 @@
     -fx-min-height: 50px;
     -fx-pref-height: 50px;
     -fx-max-height: 50px;
+}
+
+#event-schedule-manager .user-card:hover{
+    -fx-padding: 5;
+    -fx-opacity: 0.8;
+
+    -fx-pref-width: 219px;
+    -fx-min-width: 219px;
+    -fx-max-width: 219px;
+
+    -fx-min-height: 49px;
+    -fx-pref-height: 49px;
+    -fx-max-height: 49px;
 }
 
 #event-schedule-manager #username-box{

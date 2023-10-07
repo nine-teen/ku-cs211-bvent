@@ -108,7 +108,7 @@ public class CoTeamScheduleManagerController extends FXController {
 
             yesButton.setOnMouseClicked(mouseEvent1 -> {
                 box.getChildren().remove(card);
-                coTeam.getMembers().getModels().remove(user);
+                coTeam.getMembers().remove(user);
                 FXComponentRouter.pop();
 
             });
@@ -178,7 +178,7 @@ public class CoTeamScheduleManagerController extends FXController {
 
         deletedButton.setOnMouseClicked(mouseEvent -> {
             box.getChildren().remove(card);
-            coTeam.getActivities().getModels().remove(activity);
+            coTeam.getActivities().remove(activity);
         });
 
         card.setOnMouseClicked(mouseEvent -> {
@@ -258,29 +258,28 @@ public class CoTeamScheduleManagerController extends FXController {
 
         CoTeam coTeam = (new CoTeam("010","asd",5,new Interval<>(x,y)));
 
-        coTeam.getActivities().getModels().add(act1);
-        coTeam.getActivities().getModels().add(act2);
-        coTeam.getActivities().getModels().add(act3);
-        coTeam.getActivities().getModels().add(act4);
+        coTeam.getActivities().add(act1);
+        coTeam.getActivities().add(act2);
+        coTeam.getActivities().add(act3);
+        coTeam.getActivities().add(act4);
 
-        cs211.project.models.Event event = new Event("101","Somchai","Event","Swiming",5,new Interval<>(x,y));
 //        event.getActivities().getModels().add(act1);
 //        event.getActivities().getModels().add(act2);
 //        event.getActivities().getModels().add(act3);
 //        event.getActivities().getModels().add(act4);
 //
-        coTeam.getMembers().getModels().add(new User("somsark","pornchai","1234555","pass"));
-        coTeam.getMembers().getModels().add(new User("somsark","pornchai","1234556","pass"));
-        coTeam.getMembers().getModels().add(new User("somsark","pornchai","1234557","pass"));
-        coTeam.getMembers().getModels().add(new User("somsark","pornchai","1234550","pass"));
-        coTeam.getMembers().getModels().add(new User("somsark","pornchai","1234566","pass"));
-        coTeam.getMembers().getModels().add(new User("somsark","pornchai","12345w56","pass"));
-        coTeam.getMembers().getModels().add(new User("somsark","pornchai","12345d57","pass"));
-        coTeam.getMembers().getModels().add(new User("somsark","pornchai","1234v558","pass"));
-        coTeam.getMembers().getModels().add(new User("somsark","pornchai","1234s555","pass"));
-        coTeam.getMembers().getModels().add(new User("somsark","pornchai","123e4556","pass"));
-        coTeam.getMembers().getModels().add(new User("somsark","pornchai","1234d557","pass"));
-        coTeam.getMembers().getModels().add(new User("somsark","pornchai","123a4558","pass"));
+        coTeam.getMembers().add(new User("somsark","pornchai","1234555","pass"));
+        coTeam.getMembers().add(new User("somsark","pornchai","1234556","pass"));
+        coTeam.getMembers().add(new User("somsark","pornchai","1234557","pass"));
+        coTeam.getMembers().add(new User("somsark","pornchai","1234550","pass"));
+        coTeam.getMembers().add(new User("somsark","pornchai","1234566","pass"));
+        coTeam.getMembers().add(new User("somsark","pornchai","12345w56","pass"));
+        coTeam.getMembers().add(new User("somsark","pornchai","12345d57","pass"));
+        coTeam.getMembers().add(new User("somsark","pornchai","1234v558","pass"));
+        coTeam.getMembers().add(new User("somsark","pornchai","1234s555","pass"));
+        coTeam.getMembers().add(new User("somsark","pornchai","123e4556","pass"));
+        coTeam.getMembers().add(new User("somsark","pornchai","1234d557","pass"));
+        coTeam.getMembers().add(new User("somsark","pornchai","123a4558","pass"));
 
 
 
@@ -320,7 +319,7 @@ public class CoTeamScheduleManagerController extends FXController {
 
             showSchedule.getChildren().add(mainVBox);
             showSchedule.getChildren().add(vbox);
-            for(Activity act: coTeam.getActivities().getModels()){
+            for(Activity act: coTeam.getActivities().getModelUnmodifiable()){
                 LocalDate localDateAct = LocalDate.parse(act.getTime().getStart().format(format));
                 LocalDate localDateTemp = LocalDate.parse(temp.format(format));
                 if(localDateAct.equals(localDateTemp)){
@@ -402,12 +401,14 @@ public class CoTeamScheduleManagerController extends FXController {
                         if(start.isAfter(end)){
                             saveButton.setStatus(Status.DANGER);
                         }else{
-//                                Activity activity = new Activity(id.toString(),actNameTextField.getTextField().getText(),description.getText(), event.getId(), tranToLocalDateTime(finalTemp.format(format),startTimeTextField.getTextField().getText()),tranToLocalDateTime(event.getTime().getEnd().format(dateFormatter),endTimeTextField.getTextField().getText()));
-//                                event.getActivities().getModels().add(activity);
-//                                FXDateCard card = crateActCard(activity,event,scheduleBox);
-//                                scheduleBox.getChildren().add(card);
-//                                saveButton.setStatus(Status.SUCCESS);
-//                                FXComponentRouter.pop();
+                                 LocalDateTime startAct = tranToLocalDateTime(finalTemp.format(format),startTimeTextField.getTextField().getText());
+                                LocalDateTime endAct = tranToLocalDateTime(coTeam.getTime().getEnd().format(dateFormatter),endTimeTextField.getTextField().getText());
+                                Activity activity = new Activity(id.toString(),actNameTextField.getTextField().getText(),description.getText(),new Interval<LocalDateTime>(startAct,endAct));
+                                coTeam.getActivities().add(activity);
+                                FXDateCard card = crateActCard(activity,coTeam,scheduleBox);
+                                scheduleBox.getChildren().add(card);
+                                saveButton.setStatus(Status.SUCCESS);
+                                FXComponentRouter.pop();
                         }
 
 
@@ -430,7 +431,7 @@ public class CoTeamScheduleManagerController extends FXController {
         mainMemberVbox.setId("main-member-vbox");
 
 
-        for(User user:coTeam.getMembers().getModels()){
+        for(User user:coTeam.getMembers().getModelUnmodifiable()){
             FXCard userCard = createUserCard(user,showMember,coTeam);
             showMember.getChildren().add(userCard);
         }
