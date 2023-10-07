@@ -23,7 +23,7 @@ public class SideNavMenu extends FXView {
 
         head.getChildren().add(logo);
         logo.getStyleClass().add("logo");
-        logo.getChildren().addAll(BVent.app.LOGO, new Label(BVent.app.NAME));
+        logo.getChildren().addAll(BVent.getProperty().getIcon(), new Label(BVent.getProperty().getName()));
 
         getRoot().getChildren().add(body);
         body.setId("sideNavMenu-body");

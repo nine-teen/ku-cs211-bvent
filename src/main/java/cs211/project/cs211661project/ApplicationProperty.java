@@ -10,9 +10,7 @@ public class ApplicationProperty {
     private final StringProperty name = new SimpleStringProperty(this, "name", "BVent");
     private final ObjectProperty<Text> icon = new SimpleObjectProperty<>(this, "icon", GlyphsDude.createIcon(FontAwesomeIcon.NAVICON));
 
-    private static final ApplicationProperty property = new ApplicationProperty();
-
-    private ApplicationProperty() { }
+    ApplicationProperty() { }
 
     public String getName() {
         return name.get();
@@ -28,9 +26,5 @@ public class ApplicationProperty {
 
     public ReadOnlyObjectProperty<Text> iconProperty() {
         return icon;
-    }
-
-    public static ApplicationProperty getProperty() {
-        return property;
     }
 }

@@ -20,6 +20,7 @@ public class FXUtils {
     public enum TextFormat { SNAKE_CASE, LOWER_CAMEL_CASE, UPPER_CAMEL_CASE, KEBAB_CASE, SCREAMING_SNAKE_CASE }
 
     private static final DateTimeFormatter DEFAULT_DATE_TIME_FORMATTER = new DateTimeFormatter();
+    private static final DataSourcePath DEFAULT_DATA_SOURCE_PATH = new DataSourcePath();
     private static final CSVFieldConverter DEFAULT_CSV_FIELD_CONVERTER = new CSVFieldConverter();
     private static final ModelCSVField DEFAULT_MODEL_CSV_FIELD = new ModelCSVField();
 
@@ -60,6 +61,26 @@ public class FXUtils {
 
         public java.time.format.DateTimeFormatter getDateTimeFormatter() {
             return dateTimeFormatter;
+        }
+    }
+
+    public static class DataSourcePath {
+        private DataSourcePath() { }
+
+        public String getUser() {
+            return "data/user.csv";
+        }
+
+        public String getEvent() {
+            return "data/event.csv";
+        }
+
+        public String getCoTeam() {
+            return "data/co_team.csv";
+        }
+
+        public String getActivity() {
+            return "data/activity.csv";
         }
     }
 
@@ -272,6 +293,10 @@ public class FXUtils {
 
     public static DateTimeFormatter getDefaultDateTimeFormatter() {
         return DEFAULT_DATE_TIME_FORMATTER;
+    }
+
+    public static DataSourcePath getDefaultDataSourcePath() {
+        return DEFAULT_DATA_SOURCE_PATH;
     }
 
     public static CSVFieldConverter getDefaultCsvFieldConverter() {
