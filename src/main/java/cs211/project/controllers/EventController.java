@@ -180,14 +180,14 @@ public class EventController extends FXController {
                 // hardcode
                 ActivityCollection activityCollection = new ActivityCollection();
                 
-                Activity ac1 = new Activity(UUID.randomUUID().toString(), "test1", "description1", new Interval<>(LocalDateTime.parse("2023 11 15 11:20", FXUtils.dateTimeFormatter()), LocalDateTime.parse("2023 11 15 13:20", FXUtils.dateTimeFormatter())));
-                Activity ac2 = new Activity(UUID.randomUUID().toString(), "test2", "description2", new Interval<>(LocalDateTime.parse("2023 11 15 13:20", FXUtils.dateTimeFormatter()), LocalDateTime.parse("2023 11 15 15:20", FXUtils.dateTimeFormatter())));
-                Activity ac3 = new Activity(UUID.randomUUID().toString(), "test3", "description3", new Interval<>(LocalDateTime.parse("2023 11 15 15:20", FXUtils.dateTimeFormatter()), LocalDateTime.parse("2023 11 15 17:20", FXUtils.dateTimeFormatter())));
-                Activity ac4 = new Activity(UUID.randomUUID().toString(), "test4", "description4", new Interval<>(LocalDateTime.parse("2023 10 15 15:20", FXUtils.dateTimeFormatter()), LocalDateTime.parse("2023 10 15 17:20", FXUtils.dateTimeFormatter())));
-                Activity ac5 = new Activity(UUID.randomUUID().toString(), "test1", "description1", new Interval<>(LocalDateTime.parse("2023 11 20 11:20", FXUtils.dateTimeFormatter()), LocalDateTime.parse("2023 11 15 13:20", FXUtils.dateTimeFormatter())));
-                Activity ac6 = new Activity(UUID.randomUUID().toString(), "test2", "description2", new Interval<>(LocalDateTime.parse("2023 11 30 13:20", FXUtils.dateTimeFormatter()), LocalDateTime.parse("2023 11 15 15:20", FXUtils.dateTimeFormatter())));
-                Activity ac7 = new Activity(UUID.randomUUID().toString(), "test3", "description3", new Interval<>(LocalDateTime.parse("2023 11 12 15:20", FXUtils.dateTimeFormatter()), LocalDateTime.parse("2023 11 15 17:20", FXUtils.dateTimeFormatter())));
-                Activity ac8 = new Activity(UUID.randomUUID().toString(), "test4", "description4", new Interval<>(LocalDateTime.parse("2023 10 13 15:20", FXUtils.dateTimeFormatter()), LocalDateTime.parse("2023 10 15 17:20", FXUtils.dateTimeFormatter())));
+                Activity ac1 = new Activity(UUID.randomUUID().toString(), "test1", "description1", new Interval<>(LocalDateTime.parse("2023-11-15 11:20", FXUtils.dateTimeFormatter()), LocalDateTime.parse("2023-11-15 13:20", FXUtils.dateTimeFormatter())));
+                Activity ac2 = new Activity(UUID.randomUUID().toString(), "test2", "description2", new Interval<>(LocalDateTime.parse("2023-11-15 13:20", FXUtils.dateTimeFormatter()), LocalDateTime.parse("2023-11-15 15:20", FXUtils.dateTimeFormatter())));
+                Activity ac3 = new Activity(UUID.randomUUID().toString(), "test3", "description3", new Interval<>(LocalDateTime.parse("2023-11-15 15:20", FXUtils.dateTimeFormatter()), LocalDateTime.parse("2023-11-15 17:20", FXUtils.dateTimeFormatter())));
+                Activity ac4 = new Activity(UUID.randomUUID().toString(), "test4", "description4", new Interval<>(LocalDateTime.parse("2023-10-15 15:20", FXUtils.dateTimeFormatter()), LocalDateTime.parse("2023-10-15 17:20", FXUtils.dateTimeFormatter())));
+                Activity ac5 = new Activity(UUID.randomUUID().toString(), "test1", "description1", new Interval<>(LocalDateTime.parse("2023-11-20 11:20", FXUtils.dateTimeFormatter()), LocalDateTime.parse("2023-11-15 13:20", FXUtils.dateTimeFormatter())));
+                Activity ac6 = new Activity(UUID.randomUUID().toString(), "test2", "description2", new Interval<>(LocalDateTime.parse("2023-11-30 13:20", FXUtils.dateTimeFormatter()), LocalDateTime.parse("2023-11-15 15:20", FXUtils.dateTimeFormatter())));
+                Activity ac7 = new Activity(UUID.randomUUID().toString(), "test3", "description3", new Interval<>(LocalDateTime.parse("2023-11-12 15:20", FXUtils.dateTimeFormatter()), LocalDateTime.parse("2023-11-15 17:20", FXUtils.dateTimeFormatter())));
+                Activity ac8 = new Activity(UUID.randomUUID().toString(), "test4", "description4", new Interval<>(LocalDateTime.parse("2023-10-13 15:20", FXUtils.dateTimeFormatter()), LocalDateTime.parse("2023-10-15 17:20", FXUtils.dateTimeFormatter())));
                 
                 activityCollection.add(ac1);
                 activityCollection.add(ac2);
