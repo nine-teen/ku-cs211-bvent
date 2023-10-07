@@ -3,7 +3,6 @@ package cs211.project.views;
 import cs211.project.component.FXView;
 import cs211.project.controls.FXButton;
 import cs211.project.controls.FXTextField;
-import cs211.project.services.FXComponentRouter;
 import javafx.geometry.Pos;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
@@ -118,28 +117,32 @@ public class EventManager extends FXView {
         locationTextField.setId("location");
 
         FXTextField startTimeTextField = new FXTextField("Start");
-        startTimeTextField.setRegex("\\d{1,2}:\\d{1,2}","Not allow special characters.");
+        startTimeTextField.setRegex("\\d{1,2}:\\d{1,2}","ex.00:00");
         startTimeTextField.setId("start-time-text-field-view");
         startTimeTextField.setBoxWidth(120);
 
         FXTextField endTimeTextField = new FXTextField("End");
         endTimeTextField.setRegex("\\d{1,2}:\\d{1,2}","ex.00:00");
-        endTimeTextField.setId("start-time-text-field-view");
+        endTimeTextField.setId("end-time-text-field-view");
         endTimeTextField.setBoxWidth(120);
 
         FXTextField startTimeRegisTextField = new FXTextField("Start");
-        startTimeTextField.setRegex("\\d{1,2}:\\d{1,2}","ex.00:00");
-        startTimeTextField.setId("start-time-regis-text-field-view");
-        startTimeTextField.setBoxWidth(120);
+        startTimeRegisTextField.setRegex("\\d{1,2}:\\d{1,2}","ex.00:00");
+        startTimeRegisTextField.setId("start-time-regis-text-field-view");
+        startTimeRegisTextField.setBoxWidth(120);
 
         FXTextField endTimeRegisTextField = new FXTextField("End");
-        endTimeTextField.setRegex("\\d{1,2}:\\d{1,2}","ex.00:00");
-        endTimeTextField.setId("start-time-regis-text-field-view");
-        endTimeTextField.setBoxWidth(120);
+        endTimeRegisTextField.setRegex("\\d{1,2}:\\d{1,2}","ex.00:00");
+        endTimeRegisTextField.setId("end-time-regis-text-field-view");
+        endTimeRegisTextField.setBoxWidth(120);
 
         locationTextField.setRegex("\\w+","Not allow special characters.");
+
         DatePicker startDate = new DatePicker();
         startDate.setId("start-date");
+
+        DatePicker endDate = new DatePicker();
+        endDate.setId("end-date");
 
         DatePicker startRegisDate = new DatePicker();
         startRegisDate.setId("start-regis-date");
@@ -156,9 +159,6 @@ public class EventManager extends FXView {
         descriptionBox.getChildren().add(descriptionTextField);
         descriptionBox.setSpacing(5);
 
-
-        DatePicker endDate = new DatePicker();
-        endDate.setId("end-date");
 
         startDateBox.getChildren().add(startDateHead);
         startDateBox.getChildren().add(startDate);
