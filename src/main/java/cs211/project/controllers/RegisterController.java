@@ -19,9 +19,9 @@ public class RegisterController extends FXController {
     public void initialize() {
         super.initialize();
         FXTextField firstNameTextField = (FXTextField) getRoot().lookup("#firstNameTextField");
-        firstNameTextField.setRegex("[a-zA-Z]+","Please fill only character");
+        firstNameTextField.setRegex("[a-zA-Z]+","Please fill only characters.");
         FXTextField lastNameTextField = (FXTextField) getRoot().lookup("#lastNameTextField");
-        lastNameTextField.setRegex("[a-zA-Z]+","Please fill only character");
+        lastNameTextField.setRegex("[a-zA-Z]+","Please fill only characters.");
         FXTextField usernameTextField = (FXTextField) getRoot().lookup("#usernameTextField");
         usernameTextField.setRegex("[a-zA-Z0-9]+","Not allow special characters.");
         FXTextField passwordField = (FXPasswordField) getRoot().lookup("#passwordField");
