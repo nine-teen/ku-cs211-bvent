@@ -79,7 +79,9 @@ public class EventManagerController extends FXController {
             } else {
                 LocalDateTime startDateTime = tranToLocalDateTime(startRegis.getValue().toString(),startTimeRegisTextFieldView.getTextField().getText());
                 LocalDateTime endDateTime = tranToLocalDateTime(endRegis.getValue().toString(),endTimeRegisTextField.getTextField().getText());
-                if(startDateTime.isAfter(endDateTime) || endDateTime.isBefore(startDateTime)){
+                LocalDateTime startDateTimeRegis = tranToLocalDateTime(startRegis.getValue().toString(),startTimeRegisTextFieldView.getTextField().getText());
+                LocalDateTime endDateTimeRegis = tranToLocalDateTime(endRegis.getValue().toString(),endTimeRegisTextField.getTextField().getText());
+                if(startDateTime.isAfter(endDateTime) || endDateTime.isBefore(startDateTime) || startDateTimeRegis.isAfter(startDateTime) || endDateTimeRegis.isAfter(endDateTime)){
                     saveButton.setStatus(Status.DANGER);
                 }else{
                     Integer maxMemberTemp = Integer.parseInt(maxMemberTextField.getTextField().getText());

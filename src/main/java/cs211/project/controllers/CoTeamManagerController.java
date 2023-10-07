@@ -289,22 +289,22 @@ public class CoTeamManagerController extends FXController {
                     maxMemberTextField.setId("max-member-text-field");
 
                     FXTextField startTimeTextField = new FXTextField("Start");
-                    startTimeTextField.setRegex("\\d{1,2}:\\d{1,2}","not allow this format");
+                    startTimeTextField.setRegex("\\d{1,2}:\\d{1,2}","ex.00:00");
                     startTimeTextField.getStyleClass().add("start-time-text-field");
                     startTimeTextField.setBoxWidth(90);
 
                     FXTextField endTimeTextField = new FXTextField("End");
-                    endTimeTextField.setRegex("\\d{1,2}:\\d{1,2}","not allow this format");
+                    endTimeTextField.setRegex("\\d{1,2}:\\d{1,2}","ex.00:00");
                     endTimeTextField.getStyleClass().add("end-time-text-field");
                     endTimeTextField.setBoxWidth(90);
 
                     FXTextField startTimeRegisTextField = new FXTextField("Start");
-                    startTimeRegisTextField.setRegex("\\d{1,2}:\\d{1,2}","not allow this format");
+                    startTimeRegisTextField.setRegex("\\d{1,2}:\\d{1,2}","ex.00:00");
                     startTimeRegisTextField.getStyleClass().add("start-time-text-field");
                     startTimeRegisTextField.setBoxWidth(90);
 
                     FXTextField endTimeRegisTextField = new FXTextField("End");
-                    endTimeRegisTextField.setRegex("\\d{1,2}:\\d{1,2}","not allow this format");
+                    endTimeRegisTextField.setRegex("\\d{1,2}:\\d{1,2}","ex.00:00");
                     endTimeRegisTextField.getStyleClass().add("end-time-text-field");
                     endTimeRegisTextField.setBoxWidth(90);
 
@@ -333,31 +333,31 @@ public class CoTeamManagerController extends FXController {
 
                     doneButtonInPop.setOnMouseClicked(mouseEvent1 -> {
 
-                        if(teamNameTextField.getTextField().getText().isEmpty() || startTimeTextField.getTextField().getText().isEmpty() || endTimeTextField.getTextField().getText().isEmpty() || maxMemberTextField.getTextField().getText().isEmpty() || startDatePicker.getValue().toString().isEmpty() || endDatePicker.getValue().toString().isEmpty()){
+                        if(teamNameTextField.getTextField().getText().isEmpty() || startTimeTextField.getTextField().getText().isEmpty() || endTimeTextField.getTextField().getText().isEmpty() || maxMemberTextField.getTextField().getText().isEmpty() || startDatePicker.getValue().toString().isEmpty() || endDatePicker.getValue().toString().isEmpty() || startDateRegisPicker.getValue().toString().isEmpty() || endDateRegisPicker.getValue().toString().isEmpty() || startTimeRegisTextField.getTextField().getText().isEmpty() || endTimeRegisTextField.getTextField().getText().isEmpty()){
                             doneButtonInPop.setStatus(Status.DANGER);
 
                         }else{
                             LocalDateTime startDateTime = tranToLocalDateTime(startDatePicker.getValue().toString(),startTimeTextField.getTextField().getText());
                             LocalDateTime endDateTime = tranToLocalDateTime(endDatePicker.getValue().toString(),endTimeTextField.getTextField().getText());
-                            System.out.println(startDateTime);
+                            LocalDateTime startDateTimeRegis = tranToLocalDateTime(startDateRegisPicker.getValue().toString(),startTimeRegisTextField.getTextField().getText());
+                            LocalDateTime endDateTimeRegis = tranToLocalDateTime(endDateRegisPicker.getValue().toString(),endTimeRegisTextField.getTextField().getText());
+                            if(startDateTime.isAfter(event.getTime().getStart())  || endDateTime.isAfter(event.getTime().getEnd()) || endDateTime.isAfter(event.getTime().getStart()) || startDateTimeRegis.isAfter(startDateTime) || endDateTimeRegis.isAfter(endDateTime)){
+                                doneButtonInPop.setStatus(Status.DANGER);
+                            }else{
+                                Integer maxMem = Integer.parseInt(maxMemberTextField.getTextField().getText());
+                                UUID id = UUID.randomUUID();
 
-//                            if(startDateTime.isAfter(event.getStart())  || endDateTime.isAfter(event.getEnd()) || endDateTime.isAfter(event.getStart())){
-//                                doneButtonInPop.setStatus(Status.DANGER);
-//                            }else{
-//                                Integer maxMem = Integer.parseInt(maxMemberTextField.getTextField().getText());
-//                                UUID id = UUID.randomUUID();
-//
-//                                CoTeam coTeam = new CoTeam(teamNameTextField.getTextField().getText(),id.toString(),event.getId(),startDateTime,endDateTime, maxMem);
-//                                FXCard card = createFXCard(coTeam,event);
-//                                 int tempNum = event.getCoTeams().getModels().size();
-//                                 event.getCoTeams().getModels().add(coTeam);
-//                                if(tempNum != event.getCoTeams().getModels().size()){
-//                                    showTeam.getChildren().add(card);
-//                                }
-//
-//                                FXComponentRouter.pop();
-//
-//                            }
+                                CoTeam coTeam = new CoTeam(id.toString(),teamNameTextField.getTextField().getText(),maxMem,new Interval<>(startDateTimeRegis,endDateTimeRegis));
+                                FXCard card = createFXCard(coTeam,event);
+                                 int tempNum = event.getCoTeams().getModelUnmodifiable().size();
+                                 event.getCoTeams().add(coTeam);
+                                if(tempNum != event.getCoTeams().getModelUnmodifiable().size()){
+                                    showTeam.getChildren().add(card);
+                                }
+
+                                FXComponentRouter.pop();
+
+                            }
 
 
                         }
