@@ -132,6 +132,17 @@ public class Event implements Identifiable<String> {
         return status;
     }
 
+    public void update() {
+        LocalDateTime now = LocalDateTime.now();
+
+        if (now.isBefore(getTime().getStart()))
+            setStatus(Status.UPCOMING);
+        else if (now.isAfter(getTime().getEnd()))
+            setStatus(Status.COMPLETED);
+        else
+            setStatus(Status.ONGOING);
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
