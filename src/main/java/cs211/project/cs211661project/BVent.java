@@ -1,23 +1,14 @@
 package cs211.project.cs211661project;
 
-import javafx.stage.Stage;
-
-import javafx.scene.text.Text;
-
-import javafx.application.Application;
-
 import java.io.IOException;
 
-import de.jensd.fx.glyphs.GlyphsDude;
-import de.jensd.fx.glyphs.fontawesome.FontAwesomeIcon;
+import javafx.stage.Stage;
+import javafx.application.Application;
 
 import cs211.project.services.FXComponentRouter;
 
 public class BVent extends Application {
-    private static final String NAME = "BVent";
-    private static final Text ICON = GlyphsDude.createIcon(FontAwesomeIcon.BOOK);
-
-    public static final VarConf app = new VarConf(NAME, ICON);
+    private static final ApplicationProperty property = new ApplicationProperty();
 
     @Override
     public void start(Stage stage) throws IOException {
@@ -33,8 +24,7 @@ public class BVent extends Application {
 
         FXComponentRouter.add(VIEW_PKG, CONTROLLER_PKG, CSS_PATH+"views/");
 
-//        FXComponentRouter.set("sideNavMenu", FXComponentRouter.Layout.LEFT);
-//        FXComponentRouter.set("eventManager", FXComponentRouter.Layout.CENTER);
+        FXComponentRouter.set("sideNavMenu", FXComponentRouter.Layout.LEFT);
         FXComponentRouter.set("event", FXComponentRouter.Layout.CENTER);
 
         FXComponentRouter.load();
@@ -42,5 +32,9 @@ public class BVent extends Application {
 
     public static void main(String[] args) {
         launch();
+    }
+
+    public static ApplicationProperty getProperty() {
+        return property;
     }
 }

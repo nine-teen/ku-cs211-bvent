@@ -1,7 +1,9 @@
 .fx-navigator {
     -fx-alignment: center-left;
 
-    -fx-padding: 15px 20px;
+    -fx-padding: 10px 20px;
+
+    -fx-cursor: hand;
 }
 .fx-navigator:hover {
 }

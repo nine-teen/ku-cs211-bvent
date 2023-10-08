@@ -1,66 +1,119 @@
 package cs211.project.controllers;
 
+import cs211.project.component.FXController;
+import cs211.project.controls.FXButton;
+import cs211.project.controls.FXIconTitledPane;
+import cs211.project.controls.FXNavigator;
+import cs211.project.controls.Status;
 import cs211.project.cs211661project.BVent;
-import javafx.scene.layout.VBox;
-
+import cs211.project.models.User;
+import cs211.project.models.collection.UserCollection;
+import cs211.project.services.CSVReader;
+import cs211.project.services.FXComponentRouter;
+import cs211.project.services.FXUtils;
 import de.jensd.fx.glyphs.GlyphsDude;
 import de.jensd.fx.glyphs.fontawesome.FontAwesomeIcon;
+import javafx.beans.value.ChangeListener;
+import javafx.beans.value.ObservableValue;
+import javafx.scene.control.Label;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.VBox;
 
-import cs211.project.services.FXComponentRouter;
-import cs211.project.component.FXController;
-import cs211.project.controls.FXNavigator;
-import cs211.project.controls.FXIconNavigator;
-import cs211.project.controls.FXDropdownBox;
+import java.io.FileNotFoundException;
+import java.io.FileReader;
+import java.io.IOException;
 
 public class SideNavMenuController extends FXController {
     @Override
     public void initialize() {
-//        super.initialize();
-//        VBox body = (VBox) getRoot().lookup("#sideNavMenu-body");
-//        body.getChildren().clear();
-//
-//        switch (BVent.app.role) {
-//            case GUEST -> {
-//                FXDropdownBox test = new FXDropdownBox(new FXIconNavigator(GlyphsDude.createIcon(FontAwesomeIcon.BOOKMARK), "Test"));
-//
-//                FXNavigator login = new FXNavigator("Login");
-//                login.getRoot().setOnMouseClicked(mouseEvent -> FXComponentRouter.set("login", FXComponentRouter.Layout.CENTER));
-//                test.add(login.getRoot());
-//
-//                FXNavigator register = new FXNavigator("Register");
-//                register.getRoot().setOnMouseClicked(mouseEvent -> FXComponentRouter.set("register", FXComponentRouter.Layout.CENTER));
-//                test.add(register.getRoot());
-//
-//                FXNavigator event = new FXNavigator("Event");
-//                event.getRoot().setOnMouseClicked(mouseEvent -> FXComponentRouter.set("event", FXComponentRouter.Layout.CENTER));
-//                test.add(event.getRoot());
-//
-//                FXNavigator history = new FXNavigator("History");
-//                history.getRoot().setOnMouseClicked(mouseEvent -> FXComponentRouter.set("history", FXComponentRouter.Layout.CENTER));
-//                test.add(history.getRoot());
-//
-//                FXNavigator accountSetting = new FXNavigator("AccountSetting");
-//                accountSetting.getRoot().setOnMouseClicked(mouseEvent -> FXComponentRouter.set("accountSetting", FXComponentRouter.Layout.CENTER));
-//                test.add(accountSetting.getRoot());
-//
-//                FXNavigator sideNavMenu = new FXNavigator("SideNavMenu");
-//                sideNavMenu.getRoot().setOnMouseClicked(mouseEvent -> FXComponentRouter.set("sideNavMenu", FXComponentRouter.Layout.LEFT));
-//                test.add(sideNavMenu.getRoot());
-//
-//                FXNavigator passwordSetting = new FXNavigator("PasswordSetting");
-//                passwordSetting.getRoot().setOnMouseClicked(mouseEvent -> FXComponentRouter.set("passwordSetting", FXComponentRouter.Layout.CENTER));
-//                test.add(passwordSetting.getRoot());
-//
-//                FXNavigator coTeamRegisterFormEdit = new FXNavigator("CoTeamRegisterFormEdit");
-//                coTeamRegisterFormEdit.getRoot().setOnMouseClicked(mouseEvent -> FXComponentRouter.set("coTeamRegisterFormEdit", FXComponentRouter.Layout.CENTER));
-//                test.add(coTeamRegisterFormEdit.getRoot());
-//
-//                FXNavigator testView = new FXNavigator("Test");
-//                testView.getRoot().setOnMouseClicked(mouseEvent -> FXComponentRouter.set("test", FXComponentRouter.Layout.CENTER));
-//                test.add(testView.getRoot());
-//
-//                body.getChildren().add(test.getRoot());
-//            }
-//        }
+        super.initialize();
+
+        final VBox navBox = (VBox) getRoot().lookup("#navBox");
+        navBox.getChildren().clear();
+
+        FXIconTitledPane event = new FXIconTitledPane("Event", GlyphsDude.createIcon(FontAwesomeIcon.BOOK));
+        event.setCollapsible(false);
+        event.setOnMouseClicked(mouseEvent -> FXComponentRouter.set("event", FXComponentRouter.Layout.CENTER));
+
+        FXIconTitledPane profile = new FXIconTitledPane("Profile", GlyphsDude.createIcon(FontAwesomeIcon.ADJUST));
+
+        FXNavigator login = new FXNavigator("Login");
+        login.getRoot().setOnMouseClicked(mouseEvent -> {
+            FXComponentRouter.set("", FXComponentRouter.Layout.LEFT);
+            FXComponentRouter.set("login", FXComponentRouter.Layout.CENTER);
+        });
+
+        FXNavigator personalDetail = new FXNavigator("Personal Detail");
+        personalDetail.getRoot().setOnMouseClicked(mouseEvent -> FXComponentRouter.set("accountSetting", FXComponentRouter.Layout.CENTER));
+
+        FXNavigator password = new FXNavigator("Password");
+        password.getRoot().setOnMouseClicked(mouseEvent -> FXComponentRouter.set("passwordSetting", FXComponentRouter.Layout.CENTER));
+
+        FXNavigator history = new FXNavigator("History");
+        history.getRoot().setOnMouseClicked(mouseEvent -> FXComponentRouter.set("history", FXComponentRouter.Layout.CENTER));
+
+        FXNavigator logout = new FXNavigator("Logout");
+        logout.getRoot().setOnMouseClicked(mouseEvent -> {
+            VBox logoutBody = new VBox();
+            logoutBody.setId("logoutBody");
+            logoutBody.setSpacing(30);
+
+            logoutBody.getChildren().add(new Label("Log out of your account?"));
+
+            FXButton logoutButton = new FXButton("Logout", Status.DANGER);
+            FXButton cancelButton = new FXButton("Cancel");
+            HBox button = new HBox(cancelButton, logoutButton);
+            button.setSpacing(30);
+
+            logoutButton.setOnMouseClicked(mouseEvent1 -> {
+                BVent.getProperty().setUsername(null);
+                FXComponentRouter.set("sideNavMenu", FXComponentRouter.Layout.LEFT);
+                FXComponentRouter.set("event", FXComponentRouter.Layout.CENTER);
+                FXComponentRouter.pop();
+            });
+            cancelButton.setOnMouseClicked(mouseEvent1 -> FXComponentRouter.pop());
+
+            logoutBody.getChildren().add(button);
+            logoutBody.getProperties().put("completed", true);
+
+            FXComponentRouter.push(logoutBody);
+        });
+
+        VBox profileBox = new VBox();
+        profile.setContent(profileBox);
+
+        profileBox.getChildren().add(login.getRoot());
+
+        FXIconTitledPane myEvent = new FXIconTitledPane("My Event", GlyphsDude.createIcon(FontAwesomeIcon.NAVICON));
+
+        navBox.getChildren().clear();
+        navBox.getChildren().addAll(event, profile);
+        if (BVent.getProperty().getUsername() != null) {
+            try {
+                CSVReader<User> userCSVReader = new CSVReader<>(new FileReader(FXUtils.getDefaultDataSourcePath().getUser()));
+                userCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getUserCSVFields());
+
+                UserCollection userCollection = new UserCollection();
+                userCSVReader.exportAll(User::new, userCollection);
+
+                User user = userCollection.find(BVent.getProperty().getUsername());
+
+                switch (user.getRole()) {
+                    case AUTHOR, ADMIN -> {
+                        profileBox.getChildren().clear();
+                        profileBox.getChildren().addAll(
+                                personalDetail.getRoot(),
+                                password.getRoot(),
+                                history.getRoot(),
+                                logout.getRoot()
+                        );
+
+                        navBox.getChildren().add(myEvent);
+                    }
+                }
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        }
     }
 }

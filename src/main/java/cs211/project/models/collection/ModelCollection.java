@@ -1,36 +1,55 @@
 package cs211.project.models.collection;
 
-import java.util.HashSet;
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.function.Predicate;
 
-import javafx.collections.ObservableSet;
 import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 
 import cs211.project.models.Identifiable;
 
 public abstract class ModelCollection<K, E extends Identifiable<? extends K>> {
-    protected final ObservableSet<E> models = FXCollections.observableSet(new HashSet<>());
+    private final ObservableList<E> models = FXCollections.observableList(new ArrayList<>());
 
     public abstract K generate();
 
-    public E find(K key) {
-        for (E model : models)
-            if (model.getId().equals(key))
-                return model;
+    public final void add(E model) {
+        if (find(model.getId()) == null)
+            models.add(model);
+    }
+
+    public final void addAll(Collection<E> models) {
+        models.forEach(this::add);
+    }
+
+    public final E find(K key) {
+        if (key != null)
+            for (E model : models)
+                if (model.getId().equals(key))
+                    return model;
 
         return null;
     }
 
-    public Collection<E> findAll(K key) {
-        return models.stream().filter(model -> model.getId().equals(key)).toList();
-    }
-
-    public Collection<E> findAll(Predicate<E> predicate) {
+    public final Collection<E> findAll(Predicate<E> predicate) {
         return models.stream().filter(predicate).toList();
     }
 
-    public ObservableSet<E> getModels() {
-        return models;
+    public final void remove(K key) {
+        remove(find(key));
+    }
+
+    public final void remove(E model) {
+        if (model != null)
+            models.remove(model);
+    }
+
+    public final void clear() {
+        models.clear();
+    }
+
+    public final ObservableList<E> getModelUnmodifiable() {
+        return FXCollections.unmodifiableObservableList(models);
     }
 }

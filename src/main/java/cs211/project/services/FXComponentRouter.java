@@ -69,9 +69,7 @@ public class FXComponentRouter {
 
         layoutComponentMap.addListener((MapChangeListener<Layout, Component>) change -> {
             if (change.wasRemoved()) {
-                change.getValueRemoved().view().setLoaded(false);
-
-                CSSManager.remove(change.getValueRemoved().cssLabel());
+                borderPaneLayoutPropertyMap.get(change.getKey()).set(null);
             }
 
             if (change.wasAdded()) {
@@ -131,14 +129,18 @@ public class FXComponentRouter {
     }
 
     public static void set(String label, Layout layout, Object data) {
-        Component component = labelComponentMap.get(label);
+        if (label == null || label.isEmpty()) {
+            layoutComponentMap.remove(layout);
+        } else {
+            Component component = labelComponentMap.get(label);
 
-        component.controller.setData(data);
-        Platform.runLater(component.controller::initialize);
+            component.controller.setData(data);
+            Platform.runLater(component.controller::initialize);
 
-        layoutComponentMap.put(layout, component);
+            layoutComponentMap.put(layout, component);
 
-        CSSManager.get().forEach(path -> scene.getStylesheets().add(path));
+            CSSManager.get().forEach(path -> scene.getStylesheets().add(path));
+        }
     }
 
     public static void push(Node content) {

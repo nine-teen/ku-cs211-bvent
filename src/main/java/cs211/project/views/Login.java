@@ -30,13 +30,9 @@ public class Login extends FXView {
         VBox logoBox = new VBox();
         logoBox.setId("logoBox");
 
-
-
         VBox textFieldBar = new VBox();
         textFieldBar.setId("textFieldBar");
 
-        HBox checkBar = new HBox();
-        checkBar.setId("checkBar");
 
         HBox signUpBar = new HBox();
         signUpBar.setId("signUpBar");
@@ -80,9 +76,6 @@ public class Login extends FXView {
         FXButton signInButton = new FXButton("Sign in", Status.DEFAULT);
         signInButton.setId("signInButton");
 
-        FXButton signUpButton = new FXButton("Sign up", Status.DEFAULT);
-        signUpButton.setId("signUpButton");
-
         //checkBox
 
         CheckBox checkBox = new CheckBox();
@@ -92,8 +85,7 @@ public class Login extends FXView {
         textFieldBar.getChildren().add(usernameField);
         textFieldBar.getChildren().add(passwordField);
 
-        checkBar.getChildren().add(checkBox);
-        checkBar.getChildren().add(agreeText);
+
 
         signUpBar.getChildren().add(signUpText);
         signUpBar.getChildren().add(signUp);
@@ -106,7 +98,6 @@ public class Login extends FXView {
         leftBar.getChildren().add(welcomeText);
         leftBar.getChildren().add(signInText);
         leftBar.getChildren().add(textFieldBar);
-        leftBar.getChildren().add(checkBar);
         leftBar.getChildren().add(signInButton);
         leftBar.getChildren().add(signUpBar);
 

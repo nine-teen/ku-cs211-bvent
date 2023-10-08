@@ -10,7 +10,10 @@ import java.util.ArrayList;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
-public class CSVWriter<S> extends BufferedWriter {
+import cs211.project.models.Identifiable;
+import cs211.project.models.collection.ModelCollection;
+
+public class CSVWriter<S extends Identifiable<?>> extends BufferedWriter {
     private final ObservableList<CSVField<S, ?>> fields = FXCollections.observableList(new ArrayList<>());
 
     public CSVWriter(Writer out) {
@@ -28,6 +31,16 @@ public class CSVWriter<S> extends BufferedWriter {
 
     private <T> void writeHelper(S model, List<String> values, CSVField<S, T> field) {
         values.add(field.getConverter().toString(field.getValueFactory().call(new CSVField.ValueDataFeatures<>(model, field)).getValue()));
+    }
+
+    public void writeAll(ModelCollection<?, S> collection) {
+        collection.getModelUnmodifiable().forEach(model -> {
+            try {
+                write(model);
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        });
     }
 
     public ObservableList<CSVField<S, ?>> getFields() {

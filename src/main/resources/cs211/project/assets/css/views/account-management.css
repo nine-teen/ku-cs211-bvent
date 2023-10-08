@@ -1,0 +1,19 @@
+#accountManagement {
+    -fx-padding: 30;
+}
+
+#accountManagement .separator {
+    -fx-background-color: white;
+}
+
+#accountManagement .head .header {
+    -fx-font-size: 1.2em;
+}
+
+#accountManagement #userCollectionBox {
+    -fx-padding: 0 20 0 0;
+}
+
+#accountManagement #userCollectionBox .card {
+    -fx-padding: 20 10;
+}

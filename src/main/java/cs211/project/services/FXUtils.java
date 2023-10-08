@@ -1,7 +1,6 @@
 package cs211.project.services;
 
 import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
 
 import java.util.Arrays;
 import java.util.ArrayList;
@@ -11,12 +10,17 @@ import java.util.function.Function;
 
 import javafx.util.StringConverter;
 
+import cs211.project.cs211661project.Role;
+
+import cs211.project.models.User;
 import cs211.project.models.Event;
 import cs211.project.models.Interval;
 
 public class FXUtils {
     public enum TextFormat { SNAKE_CASE, LOWER_CAMEL_CASE, UPPER_CAMEL_CASE, KEBAB_CASE, SCREAMING_SNAKE_CASE }
 
+    private static final DateTimeFormatter DEFAULT_DATE_TIME_FORMATTER = new DateTimeFormatter();
+    private static final DataSourcePath DEFAULT_DATA_SOURCE_PATH = new DataSourcePath();
     private static final CSVFieldConverter DEFAULT_CSV_FIELD_CONVERTER = new CSVFieldConverter();
     private static final ModelCSVField DEFAULT_MODEL_CSV_FIELD = new ModelCSVField();
 
@@ -50,8 +54,34 @@ public class FXUtils {
         return builder.toString();
     }
 
-    public static DateTimeFormatter dateTimeFormatter() {
-        return DateTimeFormatter.ofPattern("yyyy MM dd HH:mm");
+    public static class DateTimeFormatter {
+        private final java.time.format.DateTimeFormatter dateTimeFormatter = java.time.format.DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
+
+        private DateTimeFormatter() { }
+
+        public java.time.format.DateTimeFormatter getDateTimeFormatter() {
+            return dateTimeFormatter;
+        }
+    }
+
+    public static class DataSourcePath {
+        private DataSourcePath() { }
+
+        public String getUser() {
+            return "data/user.csv";
+        }
+
+        public String getEvent() {
+            return "data/event.csv";
+        }
+
+        public String getCoTeam() {
+            return "data/co_team.csv";
+        }
+
+        public String getActivity() {
+            return "data/activity.csv";
+        }
     }
 
     public static class CSVFieldConverter {
@@ -99,20 +129,44 @@ public class FXUtils {
             }
         };
 
-        private final StringConverter<Interval<LocalDateTime>> LocalDateTimeIntervalStringConverter = new StringConverter<>() {
+        private final StringConverter<LocalDateTime> localDateTimeStringConverter = new StringConverter<>() {
+            @Override
+            public String toString(LocalDateTime localDateTime) {
+                return localDateTime.format(FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter());
+            }
+
+            @Override
+            public LocalDateTime fromString(String s) {
+                return LocalDateTime.parse(s, FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter());
+            }
+        };
+
+        private final StringConverter<Interval<LocalDateTime>> localDateTimeIntervalStringConverter = new StringConverter<>() {
             @Override
             public String toString(Interval<LocalDateTime> timeInterval) {
-                return timeInterval.getStart().toString() + "-" + timeInterval.getEnd().toString();
+                return FXUtils.getDefaultCsvFieldConverter().getLocalDateTimeStringConverter().toString(timeInterval.getStart()) + "->" + FXUtils.getDefaultCsvFieldConverter().getLocalDateTimeStringConverter().toString(timeInterval.getEnd());
             }
 
             @Override
             public Interval<LocalDateTime> fromString(String s) {
-                String[] values = s.split("-");
+                String[] values = s.split("->");
 
                 if (values.length != 2)
                     return null;
 
-                return new Interval<>(LocalDateTime.parse(values[0]), LocalDateTime.parse(values[1]));
+                return new Interval<>(FXUtils.getDefaultCsvFieldConverter().getLocalDateTimeStringConverter().fromString(values[0]), FXUtils.getDefaultCsvFieldConverter().getLocalDateTimeStringConverter().fromString(values[1]));
+            }
+        };
+
+        private final StringConverter<Role> roleStringConverter = new StringConverter<>() {
+            @Override
+            public String toString(Role role) {
+                return role.getLabel();
+            }
+
+            @Override
+            public Role fromString(String s) {
+                return Role.roleOf(s);
             }
         };
 
@@ -126,15 +180,61 @@ public class FXUtils {
             return numberStringConverter;
         }
 
+        public StringConverter<LocalDateTime> getLocalDateTimeStringConverter() {
+            return localDateTimeStringConverter;
+        }
+
         public StringConverter<Interval<LocalDateTime>> getLocalDateTimeIntervalStringConverter() {
-            return LocalDateTimeIntervalStringConverter;
+            return localDateTimeIntervalStringConverter;
+        }
+
+        public StringConverter<Role> getRoleStringConverter() {
+            return roleStringConverter;
         }
     }
 
     public static class ModelCSVField {
+        private final Collection<CSVField<User, ?>> userCSVFields = new ArrayList<>();
         private final Collection<CSVField<Event, ?>> eventCSVFields = new ArrayList<>();
 
         {
+            userCSVFields.add(new CSVField<User, String>() {
+                {
+                    setConverter(FXUtils.getDefaultCsvFieldConverter().getStringStringConverter());
+                    setValueFactory(userStringValueDataFeatures -> userStringValueDataFeatures.model().usernameProperty());
+                }
+            });
+            userCSVFields.add(new CSVField<User, String>() {
+                {
+                    setConverter(FXUtils.getDefaultCsvFieldConverter().getStringStringConverter());
+                    setValueFactory(userStringValueDataFeatures -> userStringValueDataFeatures.model().passwordProperty());
+                }
+            });
+            userCSVFields.add(new CSVField<User, String>() {
+                {
+                    setConverter(FXUtils.getDefaultCsvFieldConverter().getStringStringConverter());
+                    setValueFactory(userStringValueDataFeatures -> userStringValueDataFeatures.model().firstNameProperty());
+                }
+            });
+            userCSVFields.add(new CSVField<User, String>() {
+                {
+                    setConverter(FXUtils.getDefaultCsvFieldConverter().getStringStringConverter());
+                    setValueFactory(userStringValueDataFeatures -> userStringValueDataFeatures.model().lastNameProperty());
+                }
+            });
+            userCSVFields.add(new CSVField<User, Role>() {
+                {
+                    setConverter(FXUtils.getDefaultCsvFieldConverter().getRoleStringConverter());
+                    setValueFactory(userStringValueDataFeatures -> userStringValueDataFeatures.model().roleProperty());
+                }
+            });
+            userCSVFields.add(new CSVField<User, LocalDateTime>() {
+                {
+                    setConverter(FXUtils.getDefaultCsvFieldConverter().getLocalDateTimeStringConverter());
+                    setValueFactory(userStringValueDataFeatures -> userStringValueDataFeatures.model().lastLogonProperty());
+                }
+            });
+
             eventCSVFields.add(new CSVField<Event, String>() {
                 {
                     setConverter(FXUtils.getDefaultCsvFieldConverter().getStringStringConverter());
@@ -182,9 +282,21 @@ public class FXUtils {
 
         private ModelCSVField() { }
 
+        public Collection<CSVField<User, ?>> getUserCSVFields() {
+            return Collections.unmodifiableCollection(userCSVFields);
+        }
+
         public Collection<CSVField<Event, ?>> getEventCSVFields() {
             return Collections.unmodifiableCollection(eventCSVFields);
         }
+    }
+
+    public static DateTimeFormatter getDefaultDateTimeFormatter() {
+        return DEFAULT_DATE_TIME_FORMATTER;
+    }
+
+    public static DataSourcePath getDefaultDataSourcePath() {
+        return DEFAULT_DATA_SOURCE_PATH;
     }
 
     public static CSVFieldConverter getDefaultCsvFieldConverter() {

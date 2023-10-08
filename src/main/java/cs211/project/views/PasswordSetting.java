@@ -27,14 +27,7 @@ public class PasswordSetting extends FXView {
         Label titleLabel = new Label("Change Your Password");
         titleLabel.setId("titleLabel");
 
-        Label currentPasswordLabel = new Label("Current Password");
-        currentPasswordLabel.getStyleClass().add("passwordLabel");
-        currentPasswordLabel.setPadding(new Insets(30, 0, 0, 0));
-
         GridPane currentPasswordGrid = createPasswordGrid("Current Password");
-
-        Label newPasswordLabel = new Label("New Password");
-        newPasswordLabel.getStyleClass().add("passwordLabel");
 
         GridPane newPasswordGrid = createPasswordGrid("New Password");
 
@@ -44,11 +37,9 @@ public class PasswordSetting extends FXView {
 
         mainVBox.getChildren().addAll(
                 titleLabel,
-                currentPasswordLabel,
-                currentPasswordGrid,
-                newPasswordLabel,
-                newPasswordGrid,
                 passwordRulesVBox,
+                currentPasswordGrid,
+                newPasswordGrid,
                 retypePasswordGrid
         );
 

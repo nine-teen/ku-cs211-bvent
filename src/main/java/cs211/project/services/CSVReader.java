@@ -7,11 +7,15 @@ import java.io.IOException;
 import java.util.Arrays;
 import java.util.ArrayList;
 import java.util.Iterator;
+import java.util.function.Supplier;
 
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
-public class CSVReader<S> extends BufferedReader {
+import cs211.project.models.Identifiable;
+import cs211.project.models.collection.ModelCollection;
+
+public class CSVReader<S extends Identifiable<?>> extends BufferedReader {
     private final ObservableList<CSVField<S, ?>> fields = FXCollections.observableList(new ArrayList<>());
 
     public CSVReader(Reader in) {
@@ -38,6 +42,12 @@ public class CSVReader<S> extends BufferedReader {
 
     private <T> void exportNextHelper(String value, S model, CSVField<S, T> field) {
         field.getValueFactory().call(new CSVField.ValueDataFeatures<>(model, field)).setValue(field.getConverter().fromString(value));
+    }
+
+    public void exportAll(Supplier<S> supplier, ModelCollection<?, S> collection) throws IOException {
+        for (S model = supplier.get(); exportNext(model); model = supplier.get()) {
+            collection.add(model);
+        }
     }
 
     public ObservableList<CSVField<S, ?>> getFields() {

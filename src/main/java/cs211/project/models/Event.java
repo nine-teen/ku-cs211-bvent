@@ -154,6 +154,23 @@ public class Event implements Identifiable<String> {
     }
 
     @Override
+    public String toString() {
+        return "Event{" +
+                "id=" + id +
+                ", organizerName=" + organizerName +
+                ", name=" + name +
+                ", description=" + description +
+                ", location=" + location +
+                ", maxMember=" + maxMember +
+                ", time=" + time +
+                ", status=" + status +
+                ", activities=" + activities +
+                ", coTeams=" + coTeams +
+                ", members=" + members +
+                '}';
+    }
+
+    @Override
     public int hashCode() {
         return Objects.hash(id);
     }

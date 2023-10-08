@@ -66,9 +66,6 @@
 
 }
 
-#event-manager-demo  #manage-bar{
-
-}
 
 #event-manager-demo #start-date{
     -fx-pref-width: 135px;
@@ -83,6 +80,21 @@
     -fx-max-width: 135px;
 
 }
+
+#event-manager-demo #start-regis-date{
+    -fx-pref-width: 135px;
+    -fx-min-width: 135px;
+    -fx-max-width: 135px;
+
+}
+
+#event-manager-demo #end-regis-date{
+    -fx-pref-width: 135px;
+    -fx-min-width: 135px;
+    -fx-max-width: 135px;
+
+}
+
 
 #event-manager-demo #go-button-box{
 

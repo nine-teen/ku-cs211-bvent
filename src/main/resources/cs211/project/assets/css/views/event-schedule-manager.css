@@ -9,6 +9,18 @@
 
 }
 
+#event-schedule-manager .date-card:hover{
+    -fx-opacity: 0.8;
+    -fx-pref-width: 379px;
+    -fx-min-width: 379px;
+    -fx-max-width: 379px;
+
+    -fx-min-height: 49px;
+    -fx-pref-height: 49px;
+    -fx-max-height: 49px;
+
+}
+
 #event-schedule-manager .date-card{
     -fx-padding: 10;
 
@@ -129,6 +141,15 @@
 
 }
 
+#event-schedule-manager #schedule-manage-scroll-pane{
+    -fx-pref-height: 750;
+
+    -fx-pref-width: 680px;
+    -fx-min-width: 680px;
+    -fx-max-width: 680px;
+
+}
+
 #event-schedule-manager #vbox{
 
     -fx-border-radius: 5;
@@ -152,40 +173,60 @@
 #event-schedule-manager .user-card{
     -fx-padding: 5;
 
-    -fx-pref-width: 200px;
-    -fx-min-width: 200px;
-    -fx-max-width: 200px;
+    -fx-pref-width: 220px;
+    -fx-min-width: 220px;
+    -fx-max-width: 220px;
 
     -fx-min-height: 50px;
     -fx-pref-height: 50px;
     -fx-max-height: 50px;
 }
 
+#event-schedule-manager .user-card:hover{
+    -fx-padding: 5;
+    -fx-opacity: 0.8;
+
+    -fx-pref-width: 219px;
+    -fx-min-width: 219px;
+    -fx-max-width: 219px;
+
+    -fx-min-height: 49px;
+    -fx-pref-height: 49px;
+    -fx-max-height: 49px;
+}
+
 #event-schedule-manager #username-box{
 
-    -fx-pref-width: 100px;
-    -fx-min-width: 100px;
-    -fx-max-width: 100px;
+    -fx-pref-width: 120px;
+    -fx-min-width: 120px;
+    -fx-max-width: 120px;
 
 }
 
 #event-schedule-manager #show-member{
     -fx-padding: 10;
 
+    -fx-pref-width: 250px;
+    -fx-min-width: 250px;
+    -fx-max-width: 250px;
+
     -fx-background-color: grey;
 }
 
-#event-schedule-manager #main-member-vbox{
-    -fx-background-color: red;
-}
-
 #event-schedule-manager #member-manage{
+    -fx-pref-width: 250px;
+    -fx-min-width: 250px;
+    -fx-max-width: 250px;
+
     -fx-background-color: grey;
 }
 
 #event-schedule-manager #member-manage-scroll-pane{
-    -fx-pref-height: 700;
-    -fx-pref-width: 250;
+    -fx-pref-height: 750;
+
+    -fx-pref-width: 270px;
+    -fx-min-width: 270px;
+    -fx-max-width: 270px;
 }
 
 #event-schedule-manager #member-head-label{
