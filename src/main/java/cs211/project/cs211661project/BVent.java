@@ -16,6 +16,7 @@ public class BVent extends Application {
         final String CONTROLLER_PKG = "cs211.project.controllers";
         final String CSS_PATH = "/cs211/project/assets/css/";
 
+//        property.setUsername("gibb");
         FXComponentRouter.bind(this, stage);
 
         FXComponentRouter.CSSManager.add(CSS_PATH);
@@ -27,7 +28,8 @@ public class BVent extends Application {
         FXComponentRouter.set("sideNavMenu", FXComponentRouter.Layout.LEFT);
 //        FXComponentRouter.set("accountSetting", FXComponentRouter.Layout.CENTER);
 //        FXComponentRouter.set("passwordSetting", FXComponentRouter.Layout.CENTER);
-        FXComponentRouter.set("event", FXComponentRouter.Layout.CENTER);
+//        FXComponentRouter.set("event", FXComponentRouter.Layout.CENTER);
+        FXComponentRouter.set("chat", FXComponentRouter.Layout.CENTER);
 
         FXComponentRouter.load();
     }
