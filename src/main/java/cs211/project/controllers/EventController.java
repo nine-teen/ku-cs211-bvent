@@ -17,6 +17,7 @@ import javafx.animation.FillTransition;
 import javafx.application.Platform;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.*;
@@ -50,7 +51,15 @@ public class EventController extends FXController {
                 grid.getChildren().clear();
 
                 FXCard newEventCard = new FXCard(true);
-                newEventCard.setBody(new Label("New Event"));
+                HBox boxNewEvent = new HBox(10);
+                boxNewEvent.setAlignment(Pos.CENTER);
+                SVGPath newSVG = new SVGPath();
+                newSVG.setContent("M 0.9998 9.3437 l 5 -0.0007 A 1 1 45 1 0 5.9998 7.3433 L 0.9998 7.3426 L 0.9998 2.3434 A 1 1 45 1 0 -0.9998 2.3434 l 0 4.9992 L -5.9998 7.3433 a 1 1 45 1 0 0 1.9997 l 4.9992 -0 l 0.0007 5 a 1 1 45 1 0 1.9997 -0 L 1.0006 9.343 z");
+                
+                boxNewEvent.getChildren().addAll(newSVG,new Label("New Event"));
+                newEventCard.setBody(boxNewEvent);
+                newEventCard.setDropShadow();
+                
                 newEventCard.setOnMouseClicked(mouseEvent -> {
                     if (BVent.getProperty().getUsername() == null) {
                         FXComponentRouter.set("", FXComponentRouter.Layout.LEFT);
