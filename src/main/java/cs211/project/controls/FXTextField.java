@@ -146,6 +146,12 @@ public class FXTextField extends StackPane {
         r.textProperty().addListener(((observableValue, s, t1) -> l.setText(t1)));
     }
 
+    public void reset() {
+        setText("");
+        setStatus(Status.DEFAULT);
+        close();
+    }
+
     public void setLabel(String label) {
         this.label.setText(label);
     }

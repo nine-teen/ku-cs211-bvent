@@ -1,18 +1,23 @@
 package cs211.project.controllers;
 
-import com.opencsv.bean.HeaderColumnNameMappingStrategy;
 import cs211.project.component.FXController;
 import cs211.project.controls.FXButton;
 import cs211.project.controls.FXTextField;
 import cs211.project.controls.Status;
+import cs211.project.cs211661project.BVent;
+import cs211.project.models.User;
+import cs211.project.models.collection.UserCollection;
+import cs211.project.services.CSVReader;
+import cs211.project.services.CSVWriter;
 import cs211.project.services.FXComponentRouter;
-import javafx.geometry.Insets;
+import cs211.project.services.FXUtils;
 import javafx.scene.control.Label;
-import javafx.scene.control.TextField;
 import javafx.scene.layout.HBox;
-import javafx.scene.layout.Pane;
-import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
+
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.IOException;
 
 public class AccountSettingController extends FXController {
     private Label idLabel;
@@ -21,8 +26,6 @@ public class AccountSettingController extends FXController {
     private FXTextField displayNameField;
     private FXTextField firstNameField;
     private FXTextField lastNameField;
-    private FXTextField ageField;
-    private FXTextField phoneNumberField;
     @Override
     public void initialize() {
         super.initialize();
@@ -31,62 +34,105 @@ public class AccountSettingController extends FXController {
         displayNameField = (FXTextField) getRoot().lookup("#displayNameField");
         firstNameField = (FXTextField) getRoot().lookup("#firstNameField");
         lastNameField = (FXTextField) getRoot().lookup("#lastNameField");
-        ageField = (FXTextField) getRoot().lookup("#ageField");
-        phoneNumberField = (FXTextField) getRoot().lookup("#phoneNumberField");
         saveButton = (FXButton) getRoot().lookup("#saveButton");
         deleteButton = (FXButton) getRoot().lookup("#deleteButton");
-        setPrompt();
-        
-        saveButton.setOnAction(e ->{
-        
-        
-        
-        });
-        
-        deleteButton.setOnAction(e ->{
-            VBox waringPane = new VBox(20);
-            waringPane.setId("warningPane");
-            waringPane.getProperties().put("completed", true);
-            Label label = new Label("Are you sure you want to delete your account?");
-            waringPane.getChildren().add(label);
-            
-            HBox hBox = new HBox(20);
-            hBox.setId("barButton");
-            waringPane.getChildren().add(hBox);
-            FXButton yesButton = new FXButton("Yes");
-            hBox.getChildren().add(yesButton);
-            FXButton noButton = new FXButton("No", Status.DANGER);
-            hBox.getChildren().add(noButton);
-            
-            
-            yesButton.setOnAction(event -> {
-            
-            });
-            
-            
-            noButton.setOnAction(event -> {
-            
-            
-            });
-            
-            
-            
-            
-            
-            
-            
-            
-            FXComponentRouter.push(waringPane);
-            
-        });
-        
+
+        displayNameField.reset();
+        firstNameField.reset();
+        lastNameField.reset();
+
+        UserCollection userCollection = new UserCollection();
+        CSVReader<User> userCSVReader;
+        try {
+            userCSVReader = new CSVReader<>(new FileReader(FXUtils.getDefaultDataSourcePath().getUser()));
+            userCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getUserCSVFields());
+            userCSVReader.exportAll(User::new, userCollection);
+            if (BVent.getProperty().getUsername() != null) {
+                User user = userCollection.find(BVent.getProperty().getUsername());
+                if (user != null) {
+                    setPrompt(user);
+                    saveButton.setOnAction(e ->{
+                        user.setFirstName(firstNameField.getTextField().getText());
+                        user.setLastName(lastNameField.getTextField().getText());
+                        try {
+                            CSVWriter<User> userCSVWriter = new CSVWriter<>(new FileWriter(FXUtils.getDefaultDataSourcePath().getUser()));
+                            userCSVWriter.getFields().addAll(FXUtils.getDefaultModelCsvField().getUserCSVFields());
+                            userCSVWriter.writeAll(userCollection);
+                            userCSVWriter.close();
+
+                            FXComponentRouter.set("event", FXComponentRouter.Layout.CENTER);
+                        } catch (IOException ex) {
+                            throw new RuntimeException(ex);
+                        }
+
+                    });
+
+
+                    deleteButton.setOnAction(e ->{
+                        VBox waringPane = new VBox(20);
+                        waringPane.setId("warningPane");
+                        waringPane.getProperties().put("completed", true);
+                        Label label = new Label("Are you sure you want to delete your account?");
+                        waringPane.getChildren().add(label);
+
+                        HBox hBox = new HBox(20);
+                        hBox.setId("barButton");
+                        waringPane.getChildren().add(hBox);
+                        FXButton yesButton = new FXButton("Yes");
+                        hBox.getChildren().add(yesButton);
+                        FXButton noButton = new FXButton("No", Status.DANGER);
+                        hBox.getChildren().add(noButton);
+
+
+                        yesButton.setOnAction(event -> {
+                            CSVWriter<User> userCSVWriter = null;
+                            try {
+                                userCSVWriter = new CSVWriter<>(new FileWriter(FXUtils.getDefaultDataSourcePath().getUser()));
+                                userCSVWriter.getFields().addAll(FXUtils.getDefaultModelCsvField().getUserCSVFields());
+                                userCollection.remove(user);
+                                userCSVWriter.writeAll(userCollection);
+                                userCSVWriter.close();
+                                BVent.getProperty().setUsername(null);
+                                FXComponentRouter.pop();
+                                FXComponentRouter.set("sideNavMenu", FXComponentRouter.Layout.LEFT);
+                                FXComponentRouter.set("event", FXComponentRouter.Layout.CENTER);
+                            } catch (IOException ex) {
+                                throw new RuntimeException(ex);
+                            }
+                        });
+
+
+                        noButton.setOnAction(event -> {
+                            FXComponentRouter.pop();
+                        });
+
+
+
+
+
+
+
+
+                        FXComponentRouter.push(waringPane);
+
+                    });
+                }
+            }
+
+            userCSVReader.close();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        userCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getUserCSVFields());
+
+
+
+
     }
     
-    private void setPrompt(){
-        displayNameField.setText("gbb19f");
-        firstNameField.setText("Thanachote");
-        lastNameField.setText("Ngamkana");
-        ageField.setText("21");
-        phoneNumberField.setText("0824215356");
+    private void setPrompt(User user){
+        displayNameField.setText(user.getUsername());
+        firstNameField.setText(user.getFirstName());
+        lastNameField.setText(user.getLastName());
     }
 }

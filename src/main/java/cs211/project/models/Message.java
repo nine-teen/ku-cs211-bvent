@@ -7,8 +7,8 @@ import javafx.beans.property.StringProperty;
 
 import java.time.LocalDateTime;
 
-public class Message implements Identifiable<Message.MessangeId> {
-    private final ObjectProperty<MessangeId> id  = new SimpleObjectProperty<>(this, "id");
+public class Message implements Identifiable<Message.MessageId> {
+    private final ObjectProperty<MessageId> id  = new SimpleObjectProperty<>(this, "id");
     private final StringProperty text = new SimpleStringProperty(this,"text");
 
     public String getText() {
@@ -19,25 +19,25 @@ public class Message implements Identifiable<Message.MessangeId> {
         return text;
     }
     @Override
-    public MessangeId getId() {
+    public MessageId getId() {
         return id.get();
     }
-    public static class MessangeId {
+    public static class MessageId {
         private final StringProperty sender = new SimpleStringProperty(this,"sender");
-        private final StringProperty coteamId = new SimpleStringProperty(this,"coteamId");
+        private final StringProperty coTeamId = new SimpleStringProperty(this,"coteamId");
         private final ObjectProperty<LocalDateTime> timeStamp = new SimpleObjectProperty<>(this,"timeStamp");
         
-        public MessangeId(String sender, String coteamId, LocalDateTime timeStamp) {
+        public MessageId(String sender, String coTeamId, LocalDateTime timeStamp) {
             this.sender.set(sender);
-            this.coteamId.set(coteamId);
+            this.coTeamId.set(coTeamId);
             this.timeStamp.set(timeStamp);
         }
         @Override
         public boolean equals(Object o) {
-            if(o instanceof MessangeId) {
-                MessangeId obj = (MessangeId)o;
+            if(o instanceof MessageId) {
+                MessageId obj = (MessageId)o;
                 return this.sender.get().equals(obj.sender.get()) &&
-                        this.coteamId.get().equals(obj.coteamId.get()) &&
+                        this.coTeamId.get().equals(obj.coTeamId.get()) &&
                         this.timeStamp.get().equals(obj.timeStamp.get());
             }
             
@@ -51,12 +51,12 @@ public class Message implements Identifiable<Message.MessangeId> {
             return sender;
         }
         
-        public String getCoteamId() {
-            return coteamId.get();
+        public String getCoTeamId() {
+            return coTeamId.get();
         }
         
-        public StringProperty coteamIdProperty() {
-            return coteamId;
+        public StringProperty coTeamIdProperty() {
+            return coTeamId;
         }
         
         public LocalDateTime getTimeStamp() {

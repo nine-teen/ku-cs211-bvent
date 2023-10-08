@@ -133,19 +133,9 @@ public class AccountSetting extends FXView {
         lastNameField.setId("lastNameField");
         lastNameField.setRegex("\\w+","Alphabet Only");
         lastNameField.getStyleClass().add("textFieldPane");
-        FXTextField ageField = new FXTextField("Age");
-        ageField.setId("ageField");
-        ageField.setRegex("\\d+","Number Only");
-        ageField.getStyleClass().add("textFieldPane");
-        FXTextField phoneNumberField = new FXTextField("Phone Number");
-        phoneNumberField.setId("phoneNumberField");
-        phoneNumberField.setRegex("(0\\d{9})","Please enter a valid 10-digit phone number with only numeric characters.");
-        phoneNumberField.getStyleClass().add("textFieldPane");
 
         personalGrid.add(firstNameField, 0, 0);
         personalGrid.add(lastNameField, 1, 0);
-        personalGrid.add(ageField, 0, 1);
-        personalGrid.add(phoneNumberField, 1, 1);
 
         return personalGrid;
     }

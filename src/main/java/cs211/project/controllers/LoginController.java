@@ -26,6 +26,8 @@ public class LoginController extends FXController {
 
             FXTextField usernameField = (FXTextField) getRoot().lookup("#usernameField");
             FXPasswordField passwordField = (FXPasswordField) getRoot().lookup("#passwordField");
+            usernameField.reset();
+            passwordField.reset();
 
             FXButton signInButton = (FXButton) getRoot().lookup("#signInButton");
             Label signUpButton = (Label) getRoot().lookup("#signUp");

@@ -43,6 +43,13 @@ public class RegisterController extends FXController {
             usernameTextField.setRegex("[a-zA-Z0-9]+","Not allow special characters.");
             FXTextField passwordField = (FXPasswordField) getRoot().lookup("#passwordField");
             FXTextField passwordConfirmField = (FXPasswordField) getRoot().lookup("#passwordConfirmField");
+
+            firstNameTextField.reset();
+            lastNameTextField.reset();
+            usernameTextField.reset();
+            passwordField.reset();
+            passwordConfirmField.reset();
+
             Label backToLogin = (Label) getRoot().lookup("#backToLogin");
             passwordField.getTextField().textProperty().addListener(new ChangeListener<String>() {
                 @Override
