@@ -22,7 +22,6 @@ public class Login extends FXView {
         setRoot(new HBox());
         getRoot().setId("login");
 
-        //Box
 
         VBox leftBar = new VBox();
         leftBar.setId("leftBar");
@@ -37,7 +36,6 @@ public class Login extends FXView {
         HBox signUpBar = new HBox();
         signUpBar.setId("signUpBar");
 
-        //textField
 
         FXTextField usernameField = new FXTextField("Username");
         usernameField.setId("usernameField");
@@ -46,7 +44,6 @@ public class Login extends FXView {
         passwordField.setId("passwordField");
 
 
-        //label
 
         Label appName = new Label("BVent");
         appName.setId("appName");
@@ -72,11 +69,9 @@ public class Login extends FXView {
         Label signUp = new Label("Sign up");
         signUp.setId("signUp");
 
-        //Button
         FXButton signInButton = new FXButton("Sign in", Status.DEFAULT);
         signInButton.setId("signInButton");
 
-        //checkBox
 
         CheckBox checkBox = new CheckBox();
         checkBox.setId("checkBox");

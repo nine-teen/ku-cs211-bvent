@@ -43,6 +43,7 @@ public class RegisterController extends FXController {
             usernameTextField.setRegex("[a-zA-Z0-9]+","Not allow special characters.");
             FXTextField passwordField = (FXPasswordField) getRoot().lookup("#passwordField");
             FXTextField passwordConfirmField = (FXPasswordField) getRoot().lookup("#passwordConfirmField");
+            Label backToLogin = (Label) getRoot().lookup("#backToLogin");
             passwordField.getTextField().textProperty().addListener(new ChangeListener<String>() {
                 @Override
                 public void changed(ObservableValue<? extends String> observableValue, String string, String t1) {
@@ -93,6 +94,12 @@ public class RegisterController extends FXController {
 
                 }
 
+
+
+            });
+
+            backToLogin.setOnMouseClicked(mouseEvent1 -> {
+                FXComponentRouter.set("login", FXComponentRouter.Layout.CENTER);
             });
         } catch (IOException e) {
             throw new RuntimeException(e);
