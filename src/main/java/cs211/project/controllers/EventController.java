@@ -85,6 +85,9 @@ public class EventController extends FXController {
                     Text nameText = new Text(model.getName());
                     nameText.getStyleClass().add("nameText");
                     TextFlow nameFlow = new TextFlow(nameText);
+                    Text organizerText = new Text("Popo");
+                    organizerText.getStyleClass().add("organizerText");
+                    TextFlow organizerFlow = new TextFlow(organizerText);
 
                     Label startDate = new Label(model.getTime().getStart().format(FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter()));
                     startDate.getStyleClass().add("startDate");
@@ -95,7 +98,7 @@ public class EventController extends FXController {
                     VBox infoCard = new VBox();
                     VBox.setMargin(infoCard, new Insets(10, 0, 0, 0));
                     Label memberCurr = new Label(model.getMembers().getModelUnmodifiable().size() + " / " + model.getMaxMember());
-
+                    infoCard.getChildren().addAll(organizerFlow, memberCurr);
                     vbox.getChildren().addAll(nameFlow, startDate, location, infoCard);
                     pane.getChildren().addAll(icon, vbox);
 
@@ -163,6 +166,8 @@ public class EventController extends FXController {
 
                         Text nameDetailText = new Text(model.getName());
                         nameDetailText.getStyleClass().add("nameDetail");
+                        Text organizerDetailText = new Text("By " + "Popo");
+                        organizerDetailText.getStyleClass().add("organizerDetail");
                         Text aboutEvent = new Text(model.getDescription());
                         aboutEvent.getStyleClass().add("aboutEvent");
 
@@ -172,7 +177,8 @@ public class EventController extends FXController {
                         VBox contactBox = new VBox();
                         Label lblcontact = new Label("Contact and Organizer Details");
                         lblcontact.getStyleClass().add("lblcontact");
-
+                        TextFlow organizerDetailFlow = new TextFlow(organizerDetailText);
+                        contactBox.getChildren().addAll(lblcontact, organizerDetailFlow);
 
                         VBox aboutBox = new VBox();
                         Label lblabout = new Label("About this event");
