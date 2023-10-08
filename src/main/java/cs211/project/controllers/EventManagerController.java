@@ -41,8 +41,6 @@ public class EventManagerController extends FXController {
 
     }
 
-//    setSaveButton(saveButton,event,eventName,location,startTimeTextField,endTimeTextField,maxMemberTextField,startTimeRegisTextFieldView,endTimeRegisTextField,start,end,startRegis,endRegis,description);
-//
     public void setSaveButton(UserEventCollection userEventCollection, FXButton saveButton, FXTextField eventName, FXTextField location, FXTextField startTimeTextField, FXTextField endTimeTextField, FXTextField maxMemberTextField, FXTextField startTimeRegisTextFieldView, FXTextField endTimeRegisTextField, DatePicker start, DatePicker end, DatePicker startRegis, DatePicker endRegis, TextArea description, EventCollection eventCollection, String path){
         saveButton.setOnMouseClicked(mouseEvent -> {
 
@@ -138,9 +136,6 @@ public class EventManagerController extends FXController {
                 FXButton goToCoTeam = (FXButton) getRoot().lookup("#go-to-co-team");
                 FXButton goToSchedule = (FXButton) getRoot().lookup("#go-to-schedule");
 
-                LocalDateTime x = LocalDateTime.of(1986, Month.APRIL, 8, 12, 30);
-                LocalDateTime y = LocalDateTime.of(1999,Month.JANUARY,5,12,40);
-
                 CSVReader<UserEvent> userEventCSVReader = new CSVReader<>(new FileReader(FXUtils.getDefaultDataSourcePath().getUserEvent()));
                 userEventCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getUserEventCSVFields());
                 UserEventCollection userEventCollection = new UserEventCollection();
@@ -154,6 +149,8 @@ public class EventManagerController extends FXController {
 
                     eventCollection.remove(event);
                     userEventCollection.remove(new UserEvent.UserEventId(BVent.getProperty().getUsername(), (String) getData()));
+                    System.out.println(BVent.getProperty().getUsername());
+                    System.out.println((String) getData());
 
                     Integer maxMember = event.getMaxMember();
                     eventName.setText(event.getName());
