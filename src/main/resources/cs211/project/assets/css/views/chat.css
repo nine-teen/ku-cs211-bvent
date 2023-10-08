@@ -1,0 +1,53 @@
+#title {
+    -fx-padding: 15 15 15 15;
+    -fx-pref-height: 60;
+    -fx-background-color: -background;
+}
+#lbltitle {
+    -fx-font-size: 1.5em;
+    -fx-font-weight: bold;
+}
+
+#messageBox {
+    -fx-spacing: 20;
+    -fx-alignment: BOTTOM_CENTER;
+}
+
+#writeBox {
+    -fx-padding: 5 5 5 5;
+    -fx-pref-height: 50;
+    -fx-background-color: #d7d7d7;
+    -fx-background-radius: 15;
+
+}
+
+#textArea {
+    -fx-background-color: transparent;
+}
+#textArea .content{
+    -fx-background-color: transparent;
+}
+#textArea .scroll-pane:fitToWidth .viewport{
+
+    -fx-background-color: transparent;
+}
+#textArea .scroll-pane:fitToWidth .viewport .content{
+    -fx-background-color: transparent;
+}
+#textArea .scroll-pane:fitToWidth .scroll-bar:vertical {
+    -fx-background-color: transparent;
+    -fx-translate-x: 0;
+}
+
+#textArea .scroll-pane:fitToWidth .scroll-bar:vertical .thumb{
+    -fx-background-color: transparent;
+}
+
+.sent-svg {
+    -fx-fill: #00adb5;
+}
+
+.textFlow {
+    -fx-background-color: -background;
+    -fx-padding: 15 15 15 15;
+}
