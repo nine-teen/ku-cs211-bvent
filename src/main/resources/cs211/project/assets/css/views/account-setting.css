@@ -47,9 +47,26 @@
     -fx-text-fill: -text-fill;
 }
 #accountSettings #icon{
-    -fx-background-color: -foreground;
+    -fx-background-color: -black;
 }
 
-#accountSettings #editButton  {
+
+#warningPane{
+    -fx-padding: 10 10 10 10;
+    -fx-background-radius: 8;
+
+    -fx-background-color: -background;
+
+    -fx-pref-width: 400;
+    -fx-min-width: 400;
+    -fx-max-width: 400;
+
+    -fx-pref-height: 120;
+    -fx-min-height: 120;
+    -fx-max-height: 120;
+
+}
+
+#barButton{
     -fx-alignment: center;
 }

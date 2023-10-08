@@ -25,6 +25,8 @@ public class BVent extends Application {
         FXComponentRouter.add(VIEW_PKG, CONTROLLER_PKG, CSS_PATH+"views/");
 
         FXComponentRouter.set("sideNavMenu", FXComponentRouter.Layout.LEFT);
+//        FXComponentRouter.set("accountSetting", FXComponentRouter.Layout.CENTER);
+//        FXComponentRouter.set("passwordSetting", FXComponentRouter.Layout.CENTER);
         FXComponentRouter.set("event", FXComponentRouter.Layout.CENTER);
 
         FXComponentRouter.load();
