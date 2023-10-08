@@ -197,7 +197,7 @@ public class CoTeamManagerController extends FXController {
             LocalDateTime z = LocalDateTime.of(2023, Month.OCTOBER, 11, 12, 30);
             LocalDateTime a = LocalDateTime.of(2023,Month.OCTOBER,13,12,40);
 
-            Event event = new Event("101","pool","Somchai","Event","Swimmng",5,new Interval<>(z, a));
+            Event event = new Event("101","Somchai","Event","Swimmng",5,new Interval<>(z, a));
             event.getCoTeams().add(new CoTeam("010","asd",5,new Interval<>(x,y)));
             event.getCoTeams().add(new CoTeam("011","sdf",5,new Interval<>(x,y)));
             event.getCoTeams().add(new CoTeam("111","dfd",10,new Interval<>(x,y)));

@@ -15,7 +15,6 @@ public class Event implements Identifiable<String> {
 
     private final StringProperty id = new SimpleStringProperty(this, "id");
     
-    private final StringProperty organizerName = new SimpleStringProperty(this,"organizer");
     private final StringProperty name = new SimpleStringProperty(this, "name");
     private final StringProperty description = new SimpleStringProperty(this, "description");
     private final StringProperty location = new SimpleStringProperty(this, "location");
@@ -30,11 +29,10 @@ public class Event implements Identifiable<String> {
 
     public Event() { }
 
-    public Event(String id,String organizerName, String name, String description, String location, int maxMember, Interval<LocalDateTime> time) {
+    public Event(String id, String name, String description, String location, int maxMember, Interval<LocalDateTime> time) {
         this.id.set(id);
 
         setName(name);
-        setOrganizerName(organizerName);
         setDescription(description);
         setLocation(location);
         setMaxMember(maxMember);
@@ -44,12 +42,7 @@ public class Event implements Identifiable<String> {
     public void setName(String name) {
         this.name.set(name);
     }
-    
-    
-    public void setOrganizerName(String organizerName) {
-        this.organizerName.set(organizerName);
-    }
-    
+
     public void setDescription(String description) {
         this.description.set(description);
     }
@@ -70,9 +63,6 @@ public class Event implements Identifiable<String> {
         this.status.set(status);
     }
     
-    public String getOrganizerName() {
-        return organizerName.get();
-    }
     @Override
     public String getId() {
         return id.get();
@@ -114,9 +104,6 @@ public class Event implements Identifiable<String> {
         return members;
     }
     
-    public StringProperty organizerNameProperty() {
-        return organizerName;
-    }
     public StringProperty idProperty() {
         return id;
     }
@@ -157,7 +144,6 @@ public class Event implements Identifiable<String> {
     public String toString() {
         return "Event{" +
                 "id=" + id +
-                ", organizerName=" + organizerName +
                 ", name=" + name +
                 ", description=" + description +
                 ", location=" + location +

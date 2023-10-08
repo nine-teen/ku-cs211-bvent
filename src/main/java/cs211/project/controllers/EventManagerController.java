@@ -5,10 +5,11 @@ import cs211.project.controls.FXButton;
 import cs211.project.controls.FXCard;
 import cs211.project.controls.FXTextField;
 import cs211.project.controls.Status;
-import cs211.project.models.Activity;
-import cs211.project.models.Event;
-import cs211.project.models.Interval;
+import cs211.project.cs211661project.BVent;
+import cs211.project.models.*;
 import cs211.project.models.collection.EventCollection;
+import cs211.project.models.collection.UserCollection;
+import cs211.project.models.collection.UserEventCollection;
 import cs211.project.services.CSVReader;
 import cs211.project.services.CSVWriter;
 import cs211.project.services.FXComponentRouter;
@@ -42,7 +43,7 @@ public class EventManagerController extends FXController {
 
 //    setSaveButton(saveButton,event,eventName,location,startTimeTextField,endTimeTextField,maxMemberTextField,startTimeRegisTextFieldView,endTimeRegisTextField,start,end,startRegis,endRegis,description);
 //
-    public void setSaveButton(FXButton saveButton,FXTextField eventName, FXTextField location, FXTextField startTimeTextField,FXTextField endTimeTextField, FXTextField maxMemberTextField,FXTextField startTimeRegisTextFieldView,FXTextField endTimeRegisTextField,DatePicker start,DatePicker end,DatePicker startRegis,DatePicker endRegis,TextArea description,EventCollection eventCollection,String path){
+    public void setSaveButton(UserEventCollection userEventCollection, FXButton saveButton, FXTextField eventName, FXTextField location, FXTextField startTimeTextField, FXTextField endTimeTextField, FXTextField maxMemberTextField, FXTextField startTimeRegisTextFieldView, FXTextField endTimeRegisTextField, DatePicker start, DatePicker end, DatePicker startRegis, DatePicker endRegis, TextArea description, EventCollection eventCollection, String path){
         saveButton.setOnMouseClicked(mouseEvent -> {
 
             if (eventName.getTextField().getText().isEmpty() || location.getTextField().getText().isEmpty() || startTimeTextField.getTextField().getText().isEmpty() || endTimeTextField.getTextField().getText().isEmpty() || start.getValue().isAfter(end.getValue()) || maxMemberTextField.getTextField().getText().isEmpty() || startTimeRegisTextFieldView.getTextField().getText().isEmpty() || endTimeRegisTextField.getTextField().getText().isEmpty() || startRegis.getValue().isAfter(endRegis.getValue()) || start.getValue().toString().isEmpty() || end.getValue().toString().isEmpty() || startRegis.getValue().toString().isEmpty() || endRegis.getValue().toString().isEmpty() || description.getText().isEmpty()) {
@@ -56,27 +57,29 @@ public class EventManagerController extends FXController {
                     saveButton.setStatus(Status.DANGER);
                 }else{
                     Integer maxMemberTemp = Integer.parseInt(maxMemberTextField.getTextField().getText());
-                    Event event = new Event();
-                    event.setName(eventName.getTextField().getText());
-                    event.setLocation(location.getTextField().getText());
-                    event.setDescription(description.getText());
-                    event.setMaxMember(maxMemberTemp);
-                    event.setTime(new Interval<>(startDateTime,endDateTime));
-                    eventCollection.add(event);
-                    if(path != null){
-                        FXComponentRouter.set(path,FXComponentRouter.Layout.CENTER);
-                    }
+                    Event event = new Event(eventCollection.generate(), eventName.getTextField().getText(), description.getText(), location.getTextField().getText(), maxMemberTemp, new Interval<>(startDateTime, endDateTime));
 
 
                     try {
                         CSVWriter<Event> writer = new CSVWriter<>(new FileWriter(FXUtils.getDefaultDataSourcePath().getEvent()));
                         writer.getFields().addAll(FXUtils.getDefaultModelCsvField().getEventCSVFields());
+                        eventCollection.add(event);
                         writer.writeAll(eventCollection);
                         writer.close();
+
+                        CSVWriter<UserEvent> userEventCSVWriter = new CSVWriter<>(new FileWriter(FXUtils.getDefaultDataSourcePath().getUserEvent()));
+                        userEventCSVWriter.getFields().addAll(FXUtils.getDefaultModelCsvField().getUserEventCSVFields());
+                        userEventCollection.add(new UserEvent(new UserEvent.UserEventId(BVent.getProperty().getUsername(), event.getId())));
+                        userEventCSVWriter.writeAll(userEventCollection);
+                        userEventCSVWriter.close();
                     } catch (IOException e) {
                         throw new RuntimeException(e);
                     }
                     saveButton.setStatus(Status.SUCCESS);
+                    if(path != null){
+                        FXComponentRouter.set("sideNavMenu", FXComponentRouter.Layout.LEFT);
+                        FXComponentRouter.set(path,FXComponentRouter.Layout.CENTER);
+                    }
                 }
             }
         });
@@ -138,9 +141,19 @@ public class EventManagerController extends FXController {
                 LocalDateTime x = LocalDateTime.of(1986, Month.APRIL, 8, 12, 30);
                 LocalDateTime y = LocalDateTime.of(1999,Month.JANUARY,5,12,40);
 
+                CSVReader<UserEvent> userEventCSVReader = new CSVReader<>(new FileReader(FXUtils.getDefaultDataSourcePath().getUserEvent()));
+                userEventCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getUserEventCSVFields());
+                UserEventCollection userEventCollection = new UserEventCollection();
+                userEventCSVReader.exportAll(UserEvent::new, userEventCollection);
+                userEventCSVReader.close();
+                Event event;
+
                 if (getData() == null || !(getData() instanceof String) || eventCollection.find((String) getData()) == null) {
                 } else {
-                    Event event = eventCollection.find((String) getData());
+                    event = eventCollection.find((String) getData());
+
+                    eventCollection.remove(event);
+                    userEventCollection.remove(new UserEvent.UserEventId(BVent.getProperty().getUsername(), (String) getData()));
 
                     Integer maxMember = event.getMaxMember();
                     eventName.setText(event.getName());
@@ -153,9 +166,10 @@ public class EventManagerController extends FXController {
                     description.setText(event.getDescription());
                 }
 
-                setSaveButton(saveButton,eventName,location,startTimeTextField,endTimeTextField,maxMemberTextField,startTimeRegisTextFieldView,endTimeRegisTextField,start,end,startRegis,endRegis,description,eventCollection,"event");
-                setSaveButton(goToSchedule,eventName,location,startTimeTextField,endTimeTextField,maxMemberTextField,startTimeRegisTextFieldView,endTimeRegisTextField,start,end,startRegis,endRegis,description,eventCollection,"eventScheduleManager");
-                setSaveButton(goToCoTeam,eventName,location,startTimeTextField,endTimeTextField,maxMemberTextField,startTimeRegisTextFieldView,endTimeRegisTextField,start,end,startRegis,endRegis,description,eventCollection,"coTeamManager");
+
+                setSaveButton(userEventCollection, saveButton,eventName,location,startTimeTextField,endTimeTextField,maxMemberTextField,startTimeRegisTextFieldView,endTimeRegisTextField,start,end,startRegis,endRegis,description,eventCollection,"event");
+                setSaveButton(userEventCollection, goToSchedule,eventName,location,startTimeTextField,endTimeTextField,maxMemberTextField,startTimeRegisTextFieldView,endTimeRegisTextField,start,end,startRegis,endRegis,description,eventCollection,"eventScheduleManager");
+                setSaveButton(userEventCollection, goToCoTeam,eventName,location,startTimeTextField,endTimeTextField,maxMemberTextField,startTimeRegisTextFieldView,endTimeRegisTextField,start,end,startRegis,endRegis,description,eventCollection,"coTeamManager");
 
             } catch (IOException e) {
                 throw new RuntimeException(e);
