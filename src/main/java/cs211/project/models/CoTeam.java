@@ -11,6 +11,7 @@ import cs211.project.models.collection.ActivityCollection;
 
 public class CoTeam implements Identifiable<String> {
     private final StringProperty id = new SimpleStringProperty(this, "id");
+    private final StringProperty eventId = new SimpleStringProperty(this, "eventId");
 
     private final StringProperty name = new SimpleStringProperty(this, "name");
     private final IntegerProperty maxMember = new SimpleIntegerProperty(this, "maxMember");
@@ -22,8 +23,9 @@ public class CoTeam implements Identifiable<String> {
 
     public CoTeam() { }
 
-    public CoTeam(String id, String name, int maxMember, Interval<LocalDateTime> time) {
+    public CoTeam(String id, String eventId, String name, int maxMember, Interval<LocalDateTime> time) {
         this.id.set(id);
+        this.eventId.set(eventId);
 
         setName(name);
         setMaxMember(maxMember);
@@ -45,6 +47,10 @@ public class CoTeam implements Identifiable<String> {
     @Override
     public String getId() {
         return id.get();
+    }
+
+    public String getEventId() {
+        return eventId.get();
     }
 
     public String getName() {
@@ -69,6 +75,10 @@ public class CoTeam implements Identifiable<String> {
 
     public StringProperty idProperty() {
         return id;
+    }
+
+    public StringProperty eventIdProperty() {
+        return eventId;
     }
 
     public StringProperty nameProperty() {

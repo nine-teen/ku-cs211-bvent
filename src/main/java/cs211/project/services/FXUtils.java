@@ -8,14 +8,10 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.function.Function;
 
-import cs211.project.models.UserEvent;
+import cs211.project.models.*;
 import javafx.util.StringConverter;
 
 import cs211.project.cs211661project.Role;
-
-import cs211.project.models.User;
-import cs211.project.models.Event;
-import cs211.project.models.Interval;
 
 public class FXUtils {
     public enum TextFormat { SNAKE_CASE, LOWER_CAMEL_CASE, UPPER_CAMEL_CASE, KEBAB_CASE, SCREAMING_SNAKE_CASE }
@@ -81,7 +77,7 @@ public class FXUtils {
         }
 
         public String getCoTeam() {
-            return "data/co_team.csv";
+            return "data/co-team.csv";
         }
 
         public String getActivity() {
@@ -202,6 +198,7 @@ public class FXUtils {
         private final Collection<CSVField<User, ?>> userCSVFields = new ArrayList<>();
         private final Collection<CSVField<UserEvent, ?>> userEventCSVFields = new ArrayList<>();
         private final Collection<CSVField<Event, ?>> eventCSVFields = new ArrayList<>();
+        private final Collection<CSVField<CoTeam, ?>> coTeamCSVFields = new ArrayList<>();
 
         {
             userCSVFields.add(new CSVField<User, String>() {
@@ -290,6 +287,37 @@ public class FXUtils {
                     setValueFactory(eventIntervalValueDataFeatures -> eventIntervalValueDataFeatures.model().timeProperty());
                 }
             });
+
+            coTeamCSVFields.add(new CSVField<CoTeam, String>() {
+                {
+                    setConverter(FXUtils.getDefaultCsvFieldConverter().getStringStringConverter());
+                    setValueFactory(coTeamStringValueDataFeatures -> coTeamStringValueDataFeatures.model().idProperty());
+                }
+            });
+            coTeamCSVFields.add(new CSVField<CoTeam, String>() {
+                {
+                    setConverter(FXUtils.getDefaultCsvFieldConverter().getStringStringConverter());
+                    setValueFactory(coTeamStringValueDataFeatures -> coTeamStringValueDataFeatures.model().eventIdProperty());
+                }
+            });
+            coTeamCSVFields.add(new CSVField<CoTeam, String>() {
+                {
+                    setConverter(FXUtils.getDefaultCsvFieldConverter().getStringStringConverter());
+                    setValueFactory(coTeamStringValueDataFeatures -> coTeamStringValueDataFeatures.model().nameProperty());
+                }
+            });
+            coTeamCSVFields.add(new CSVField<CoTeam, Number>() {
+                {
+                    setConverter(FXUtils.getDefaultCsvFieldConverter().getNumberStringConverter());
+                    setValueFactory(coTeamStringValueDataFeatures -> coTeamStringValueDataFeatures.model().maxMemberProperty());
+                }
+            });
+            coTeamCSVFields.add(new CSVField<CoTeam, Interval<LocalDateTime>>() {
+                {
+                    setConverter(FXUtils.getDefaultCsvFieldConverter().getLocalDateTimeIntervalStringConverter());
+                    setValueFactory(coTeamStringValueDataFeatures -> coTeamStringValueDataFeatures.model().timeProperty());
+                }
+            });
         }
 
         private ModelCSVField() { }
@@ -304,6 +332,10 @@ public class FXUtils {
 
         public Collection<CSVField<Event, ?>> getEventCSVFields() {
             return Collections.unmodifiableCollection(eventCSVFields);
+        }
+
+        public Collection<CSVField<CoTeam, ?>> getCoTeamCSVFields() {
+            return coTeamCSVFields;
         }
     }
 

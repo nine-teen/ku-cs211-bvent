@@ -26,7 +26,6 @@ public class UserEvent implements Identifiable<UserEvent.UserEventId> {
     }
 
     public static class UserEventId {
-
         private final StringProperty username = new SimpleStringProperty(this, "username");
         private final StringProperty eventId = new SimpleStringProperty(this, "eventId");
 
@@ -63,7 +62,7 @@ public class UserEvent implements Identifiable<UserEvent.UserEventId> {
 
         @Override
         public int hashCode() {
-            return Objects.hash(username, eventId);
+            return Objects.hash(getUsername(), getEventId());
         }
     }
 }

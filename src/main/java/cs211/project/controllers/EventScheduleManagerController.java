@@ -238,6 +238,8 @@ public class EventScheduleManagerController extends FXController {
 
     @Override
     public void initialize() {
+        Platform.runLater(() -> {
+
             VBox showSchedule = (VBox) getRoot().lookup("#show-schedule");
             showSchedule.getChildren().clear();
             showSchedule.setSpacing(5);
@@ -257,7 +259,7 @@ public class EventScheduleManagerController extends FXController {
             LocalDateTime x2 = LocalDateTime.of(2000, Month.JANUARY, 6, 12, 30);
             LocalDateTime x3 = LocalDateTime.of(2000, Month.JANUARY, 7, 12, 30);
             LocalDateTime x4 = LocalDateTime.of(2000, Month.JANUARY, 8, 12, 30);
-        LocalDateTime y2 = LocalDateTime.of(2000,Month.JANUARY,8,13,40,10);
+            LocalDateTime y2 = LocalDateTime.of(2000,Month.JANUARY,8,13,40,10);
 
 
             Activity act1 = new Activity("1","play","asdf",new Interval<>(x,y));
@@ -404,19 +406,19 @@ public class EventScheduleManagerController extends FXController {
                                     LocalDate localDateAct = LocalDate.parse(act.getTime().getStart().format(format));
                                     LocalDate localDateTemp = activity.getTime().getStart().toLocalDate();
                                     if(localDateAct.equals(localDateTemp)){
-                                            scheduleBox.getChildren().clear();
-                                            event.getActivities().add(activity);
-                                            event.getActivities().add(activity);
-                                            List<Activity> activityArrayList = event.getActivities().getModelUnmodifiable().stream().sorted(Comparator.comparing(o -> o.getTime().getStart())).toList();
-                                            for(Activity activity1:activityArrayList){
-                                                LocalDate localDateAct2 = LocalDate.parse(activity1.getTime().getStart().format(format));
-                                                LocalDate localDateTemp2 = LocalDate.parse(finalTemp2.format(format));
-                                                if(localDateAct2.equals(localDateTemp2)){
-                                                    FXDateCard dateCard = crateActCard(activity1,event,scheduleBox);
-                                                    scheduleBox.getChildren().add(dateCard);
-                                                }
+                                        scheduleBox.getChildren().clear();
+                                        event.getActivities().add(activity);
+                                        event.getActivities().add(activity);
+                                        List<Activity> activityArrayList = event.getActivities().getModelUnmodifiable().stream().sorted(Comparator.comparing(o -> o.getTime().getStart())).toList();
+                                        for(Activity activity1:activityArrayList){
+                                            LocalDate localDateAct2 = LocalDate.parse(activity1.getTime().getStart().format(format));
+                                            LocalDate localDateTemp2 = LocalDate.parse(finalTemp2.format(format));
+                                            if(localDateAct2.equals(localDateTemp2)){
+                                                FXDateCard dateCard = crateActCard(activity1,event,scheduleBox);
+                                                scheduleBox.getChildren().add(dateCard);
                                             }
-                                            FXComponentRouter.pop();
+                                        }
+                                        FXComponentRouter.pop();
                                     }
                                 }
 
@@ -446,6 +448,7 @@ public class EventScheduleManagerController extends FXController {
                 FXCard userCard = createUserCard(user,showMember,event);
                 showMember.getChildren().add(userCard);
             }
+        });
 
     }
 }
