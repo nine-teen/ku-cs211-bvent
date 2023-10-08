@@ -58,7 +58,7 @@ public class UserEvent implements Identifiable<UserEvent.UserEventId> {
             if (this == o) return true;
             if (o == null || getClass() != o.getClass()) return false;
             UserEventId that = (UserEventId) o;
-            return Objects.equals(username, that.username) && Objects.equals(eventId, that.eventId);
+            return getUsername().equals(that.getUsername()) && getEventId().equals(that.getEventId());
         }
 
         @Override

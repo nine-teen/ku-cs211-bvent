@@ -133,8 +133,10 @@ public class SideNavMenuController extends FXController {
                         eventCSVReader.close();
 
                         for (UserEvent userEvent : userEventCollection.getModelUnmodifiable().stream().filter(userEvent -> userEvent.getId().getUsername().equals(BVent.getProperty().getUsername())).toList()) {
-                            FXNavigator navigator = new FXNavigator(eventCollection.find(userEvent.getId().getEventId()).getName());
+                            Event e = eventCollection.find(userEvent.getId().getEventId());
+                            FXNavigator navigator = new FXNavigator(e.getName());
                             myEventBox.getChildren().add(navigator.getRoot());
+                            navigator.getRoot().setOnMouseClicked(mouseEvent -> FXComponentRouter.set("eventManager", FXComponentRouter.Layout.CENTER, e.getId()));
                         }
                     }
                 }
