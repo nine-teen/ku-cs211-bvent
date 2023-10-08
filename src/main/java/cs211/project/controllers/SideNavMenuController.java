@@ -92,6 +92,10 @@ public class SideNavMenuController extends FXController {
         VBox myEventBox = new VBox();
         myEvent.setContent(myEventBox);
 
+        FXNavigator newEvent = new FXNavigator("New Event");
+        myEventBox.getChildren().add(newEvent.getRoot());
+        newEvent.getRoot().setOnMouseClicked(mouseEvent -> FXComponentRouter.set("eventManager", FXComponentRouter.Layout.CENTER));
+
         navBox.getChildren().clear();
         navBox.getChildren().addAll(event, profile);
         if (BVent.getProperty().getUsername() != null) {

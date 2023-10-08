@@ -59,9 +59,6 @@ public class RegisterController extends FXController {
             });
             FXButton registerButton = (FXButton)getRoot().lookup("#registerButton");
 
-            CSVWriter<User> userCSVWriter = new CSVWriter<>(new FileWriter(FXUtils.getDefaultDataSourcePath().getUser()));
-            userCSVWriter.getFields().addAll(FXUtils.getDefaultModelCsvField().getUserCSVFields());
-
             registerButton.setOnMouseClicked(mouseEvent -> {
                 if(firstNameTextField.getTextField().getText().isEmpty() || lastNameTextField.getTextField().getText().isEmpty() || usernameTextField.getTextField().getText().isEmpty() || passwordField.getTextField().getText().isEmpty() || passwordField.getTextField().getText().isEmpty()){
                     VBox warningRegis = new VBox();
@@ -77,9 +74,12 @@ public class RegisterController extends FXController {
 
                     }else{
                         if(userCollection.find(usernameTextField.getTextField().getText()) == null){
-                            userCollection.add(new User(firstNameTextField.getTextField().getText(),lastNameTextField.getTextField().getText(),usernameTextField.getTextField().getText(),passwordField.getTextField().getText()));
-                            userCSVWriter.writeAll(userCollection);
                             try {
+                                CSVWriter<User> userCSVWriter = new CSVWriter<>(new FileWriter(FXUtils.getDefaultDataSourcePath().getUser()));
+                                userCSVWriter.getFields().addAll(FXUtils.getDefaultModelCsvField().getUserCSVFields());
+
+                                userCollection.add(new User(firstNameTextField.getTextField().getText(),lastNameTextField.getTextField().getText(),usernameTextField.getTextField().getText(),passwordField.getTextField().getText()));
+                                userCSVWriter.writeAll(userCollection);
                                 userCSVWriter.close();
                             } catch (IOException e) {
                                 throw new RuntimeException(e);
