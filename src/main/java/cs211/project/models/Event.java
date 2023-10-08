@@ -22,7 +22,6 @@ public class Event implements Identifiable<String> {
 
     private final ObjectProperty<Interval<LocalDateTime>> time = new SimpleObjectProperty<>(this, "time");
     private final ObjectProperty<Status> status = new SimpleObjectProperty<>(this, "status");
-
     private final ActivityCollection activities = new ActivityCollection();
     private final UserCollection members = new UserCollection();
 

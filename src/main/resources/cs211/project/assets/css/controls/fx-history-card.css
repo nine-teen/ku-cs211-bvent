@@ -2,12 +2,12 @@
     -fx-background-color:-background;
     -fx-background-radius: 4;
 }
-.fx-history-card.done  {
-    -fx-background-color: -red;
+.fx-history-card.completed  {
+    -fx-background-color: -red-op;
 }
-.fx-history-card.in-progress {
-    -fx-background-color: -green;
+.fx-history-card.on-going {
+    -fx-background-color: -green-op;
 }
-.fx-history-card.not-yet{
-    -fx-background-color: -blue;
+.fx-history-card.up-coming{
+    -fx-background-color: -blue-op;
 }

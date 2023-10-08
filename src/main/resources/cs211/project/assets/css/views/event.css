@@ -48,3 +48,20 @@
     -fx-font-weight: bold;
     -fx-font-size: 1.2em;
 }
+
+#event #searchTextField{
+    -fx-background-color: white;
+
+    -fx-pref-width: 800px;
+    -fx-min-width: 800px;
+    -fx-max-width: 800px;
+
+    -fx-min-height: 40px;
+    -fx-pref-height: 40px;
+    -fx-max-height: 40px;
+
+}
+
+#event #searchBarHBox{
+    -fx-padding: 0 0 0 30;
+}
