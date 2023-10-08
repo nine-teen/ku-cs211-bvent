@@ -68,10 +68,11 @@
     -fx-fill: -red;
 }
 
-.fx-text-field .error-label {
+.fx-text-field .error-text {
     -fx-font-size: .7em;
     -fx-font-weight: bold;
-    -fx-text-fill: -red;
+    -fx-text-fill: -red !important;
+    -fx-fill: -red;
 
     -fx-padding: 0;
 }

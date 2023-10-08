@@ -73,6 +73,8 @@ public class FXTextField extends StackPane {
         errorGrid.setMaxSize(USE_PREF_SIZE, USE_PREF_SIZE);
         GridPane.setHalignment(errorGrid, HPos.RIGHT);
 
+        errorText.getStyleClass().add("error-text");
+
         errorGrid.add(EXCLAMATION, 0, 0);
         EXCLAMATION.getStyleClass().add("exclamation");
 

@@ -42,6 +42,7 @@ public class RegisterController extends FXController {
             FXTextField usernameTextField = (FXTextField) getRoot().lookup("#usernameTextField");
             usernameTextField.setRegex("[a-zA-Z0-9]+","Not allow special characters.");
             FXTextField passwordField = (FXPasswordField) getRoot().lookup("#passwordField");
+            passwordField.setRegex("^(?=.*[0-9])(?=.*[a-zA-Z]).{7,}$","Password must have 7+ characters, at least 1 number, at least 1 letter, and no whitespace");
             FXTextField passwordConfirmField = (FXPasswordField) getRoot().lookup("#passwordConfirmField");
 
             firstNameTextField.reset();
