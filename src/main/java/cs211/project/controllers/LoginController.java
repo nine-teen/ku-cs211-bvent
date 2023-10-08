@@ -12,8 +12,6 @@ import cs211.project.services.FXComponentRouter;
 import cs211.project.services.FXUtils;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
-
-import java.io.FileNotFoundException;
 import java.io.FileReader;
 import java.io.IOException;
 
