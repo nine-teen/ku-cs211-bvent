@@ -129,4 +129,15 @@
 
 }
 
+#register #backToLogin{
+    -fx-cursor: hand;
+    -fx-text-fill: -primary;
+}
+
+#register #backToLogin:hover{
+    -fx-text-fill: #023d3d;
+
+
+}
+
 

@@ -23,12 +23,12 @@ public class AccountSetting extends FXView {
         getRoot().setPadding(new Insets(30,60,30,60));
 
         idLabel.setId("idLabel");
-        idLabel.setText("Test");
 
         VBox main = createMainVBox();
         GridPane accountInfoGrid = createAccountInfoGrid();
         GridPane personalGrid = createPersonalGrid();
         HBox saveHbox = createSaveHBox();
+        VBox.setMargin(saveHbox,new Insets(10,0,0,0));
         HBox accoutDeleteHbox = createAccountDeleteHBox();
 
         main.getChildren().addAll(
@@ -53,6 +53,7 @@ public class AccountSetting extends FXView {
     private HBox createSaveHBox() {
         HBox saveHbox = new HBox();
         FXButton saveButton = new FXButton("SAVE");
+        saveButton.setId("saveButton");
         saveHbox.getChildren().add(saveButton);
         return saveHbox;
     }
@@ -60,6 +61,7 @@ public class AccountSetting extends FXView {
     private HBox createAccountDeleteHBox() {
         HBox accoutDeleteHbox = new HBox();
         FXButton accoutDeleteButton = new FXButton("ACCOUNT DELETE", Status.DANGER);
+        accoutDeleteButton.setId("deleteButton");
         accoutDeleteHbox.getChildren().add(accoutDeleteButton);
         accoutDeleteHbox.setPadding(new Insets(10, 0, 0, 0));
         accoutDeleteHbox.setAlignment(Pos.TOP_RIGHT);
@@ -68,38 +70,29 @@ public class AccountSetting extends FXView {
 
     private GridPane createAccountInfoGrid() {
         GridPane accountInfoGrid = new GridPane();
+        accountInfoGrid.setHgap(20);
         accountInfoGrid.setPrefHeight(110);
         accountInfoGrid.setPrefWidth(860);
 
         ColumnConstraints colAccountInfo1 = new ColumnConstraints();
         ColumnConstraints colAccountInfo2 = new ColumnConstraints();
-        ColumnConstraints colAccountInfo3 = new ColumnConstraints();
 
         colAccountInfo1.setHgrow(Priority.SOMETIMES);
         colAccountInfo2.setHgrow(Priority.SOMETIMES);
-        colAccountInfo3.setHgrow(Priority.SOMETIMES);
 
         colAccountInfo1.setMinWidth(100);
-        colAccountInfo2.setMinWidth(110);
-        colAccountInfo3.setMinWidth(110);
 
-        colAccountInfo1.setPrefWidth(340);
-        colAccountInfo2.setPrefWidth(110);
-        colAccountInfo3.setPrefWidth(400);
+        colAccountInfo1.setPrefWidth(400);
+        colAccountInfo2.setPrefWidth(400);
 
-        colAccountInfo2.setMaxWidth(110);
 
         colAccountInfo1.setHalignment(HPos.CENTER);
         colAccountInfo2.setHalignment(HPos.CENTER);
-        colAccountInfo3.setHalignment(HPos.CENTER);
 
-        accountInfoGrid.getColumnConstraints().addAll(colAccountInfo1, colAccountInfo2, colAccountInfo3);
+        accountInfoGrid.getColumnConstraints().addAll(colAccountInfo1,  colAccountInfo2);
 
         FXTextField displayNameField = new FXTextField("Display Name");
-        displayNameField.setId("displayNameTextField");
-
-        FXButton editButton = new FXButton("EDIT");
-        editButton.setId("editButton");
+        displayNameField.setId("displayNameField");
 
         Pane iconPane = new Pane();
         iconPane.setPrefSize(110,110);
@@ -109,8 +102,7 @@ public class AccountSetting extends FXView {
 
         accountInfoGrid.add(displayNameField, 0, 0);
         GridPane.setValignment(displayNameField, VPos.CENTER);
-        accountInfoGrid.add(editButton, 1, 0);
-        accountInfoGrid.add(iconPane, 2, 0);
+        accountInfoGrid.add(iconPane, 1, 0);
 
         return accountInfoGrid;
     }
@@ -134,16 +126,20 @@ public class AccountSetting extends FXView {
         personalGrid.getColumnConstraints().addAll(personalCol1, personalCol2);
 
         FXTextField firstNameField = new FXTextField("First Name");
+        firstNameField.setId("firstNameField");
         firstNameField.setRegex("\\w+","Alphabet Only");
         firstNameField.getStyleClass().add("textFieldPane");
         FXTextField lastNameField = new FXTextField("Last Name");
+        lastNameField.setId("lastNameField");
         lastNameField.setRegex("\\w+","Alphabet Only");
         lastNameField.getStyleClass().add("textFieldPane");
         FXTextField ageField = new FXTextField("Age");
-        ageField.setRegex("0\\d{2}","Number Only");
+        ageField.setId("ageField");
+        ageField.setRegex("\\d+","Number Only");
         ageField.getStyleClass().add("textFieldPane");
         FXTextField phoneNumberField = new FXTextField("Phone Number");
-        phoneNumberField.setRegex("0\\d{9}","Number Only");
+        phoneNumberField.setId("phoneNumberField");
+        phoneNumberField.setRegex("(0\\d{9})","Please enter a valid 10-digit phone number with only numeric characters.");
         phoneNumberField.getStyleClass().add("textFieldPane");
 
         personalGrid.add(firstNameField, 0, 0);

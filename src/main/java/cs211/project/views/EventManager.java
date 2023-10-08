@@ -111,6 +111,7 @@ public class EventManager extends FXView {
         eventNameTextField.setId("event-name");
 
         FXTextField maxMemberTextField = new FXTextField("Max member");
+        maxMemberTextField.setRegex("\\d+", "Number only");
         maxMemberTextField.setId("max-member");
 
         FXTextField locationTextField = new FXTextField("Location");

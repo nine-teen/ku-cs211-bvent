@@ -10,6 +10,7 @@ import javafx.animation.KeyValue;
 import javafx.animation.KeyFrame;
 import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.Priority;
+import javafx.scene.text.TextFlow;
 import javafx.util.Duration;
 
 import javafx.geometry.Pos;
@@ -22,7 +23,6 @@ import javafx.scene.control.TextField;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
 
-import cs211.project.services.FXUtils;
 import cs211.project.services.FXAnimation;
 
 public class FXTextField extends StackPane {
@@ -37,7 +37,8 @@ public class FXTextField extends StackPane {
     protected Status status = Status.DEFAULT;
 
     protected final Label label = new Label();
-    protected final Label errorLabel = new Label();
+    protected final Text errorText = new Text();
+    protected final TextFlow errorFlow = new TextFlow(errorText);
     protected final TextField textField = new TextField();
     protected final GridPane textFieldGrid = new GridPane();
     protected final GridPane rootGrid = new GridPane();
@@ -75,8 +76,8 @@ public class FXTextField extends StackPane {
         errorGrid.add(EXCLAMATION, 0, 0);
         EXCLAMATION.getStyleClass().add("exclamation");
 
-        errorGrid.add(errorLabel, 1, 0);
-        errorLabel.getStyleClass().add("error-label");
+        errorGrid.add(errorFlow, 1, 0);
+        errorFlow.getStyleClass().add("error-label");
 
         setBoxHeight(HEIGHT);
 
@@ -156,7 +157,7 @@ public class FXTextField extends StackPane {
 
     public void setRegex(String regex, String errorMessage) {
         pattern = Pattern.compile(regex);
-        errorLabel.setText(errorMessage);
+        errorText.setText(errorMessage);
     }
 
     protected void setOpened(boolean opened) {
@@ -201,7 +202,9 @@ public class FXTextField extends StackPane {
             else rootGrid.getChildren().remove(errorGrid);
         }
     }
-
+    public void setErrorText(String text) {
+        errorText.setText(text);
+    }
     public boolean isOpened() {
         return opened;
     }

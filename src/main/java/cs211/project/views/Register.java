@@ -19,7 +19,6 @@ public class Register extends FXView {
         setRoot(new HBox());
         getRoot().setId("register");
 
-        //Box
         VBox leftBar = new VBox();
         leftBar.setId("leftBar");
 
@@ -34,7 +33,6 @@ public class Register extends FXView {
         VBox logoBox = new VBox();
         logoBox.setId("logoBox");
 
-        //Label
 
         Label registerText = new Label("Register");
         registerText.setId("registerText");
@@ -48,7 +46,9 @@ public class Register extends FXView {
         Text logo = GlyphsDude.createIcon(FontAwesomeIcon.BOOK,"10em");
         logo.setId("logoIcon");
 
-        //textField
+        Label backToLogin = new Label("< Back to login.");
+        backToLogin.setId("backToLogin");
+
 
         FXTextField firstNameTextField = new FXTextField("First name");
         firstNameTextField.setId("firstNameTextField");
@@ -67,17 +67,14 @@ public class Register extends FXView {
         passwordConfirmField.setId("passwordConfirmField");
 
 
-        //Button
 
         FXButton registerButton = new FXButton("Register", Status.DEFAULT);
         registerButton.setId("registerButton");
 
-        //add to nameBar
 
         nameBar.getChildren().add(firstNameTextField);
         nameBar.getChildren().add(lastNameTextField);
 
-        //add to textFieldBar
 
         textFieldBar.getChildren().add(registerText);
         textFieldBar.getChildren().add(announceText);
@@ -87,12 +84,12 @@ public class Register extends FXView {
         textFieldBar.getChildren().add(passwordConfirmField);
         textFieldBar.getChildren().add(registerButton);
 
-        //add to leftBar
         leftBar.getChildren().add(textFieldBar);
 
-        //add to logoBox
         logoBox.getChildren().add(logo);
         logoBox.getChildren().add(logoText);
+
+        leftBar.getChildren().add(backToLogin);
 
 
 
