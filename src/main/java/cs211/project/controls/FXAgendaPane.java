@@ -96,6 +96,10 @@ public class FXAgendaPane extends ScrollPane {
             
             gp.getColumnConstraints().add(colMenu);
             gp.add(dayCard, c++, 0);
+            
+            if(dateSelected == null){
+                selected(dayCard, sep, activitiesOnStartDate);
+            }
         }
         
         menu.getChildren().add(agendaBox);
