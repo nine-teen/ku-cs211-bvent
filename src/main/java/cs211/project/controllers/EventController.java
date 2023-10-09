@@ -304,9 +304,12 @@ public class EventController extends FXController {
 
 
                         if (activityCollectionByEventId.getModelUnmodifiable().isEmpty())
-                            deatils.getChildren().addAll(nameDetailFlow, dateBox, locationBox, aboutBox, contactBox, buttonBar);
+                            deatils.getChildren().addAll(nameDetailFlow, dateBox, locationBox, aboutBox, contactBox);
                         else
-                            deatils.getChildren().addAll(nameDetailFlow, dateBox, locationBox, aboutBox, contactBox, scrollAgenda, buttonBar);
+                            deatils.getChildren().addAll(nameDetailFlow, dateBox, locationBox, aboutBox, contactBox, scrollAgenda);
+
+                        if (BVent.getProperty().getUsername() != null && !BVent.getProperty().getUsername().equals(model.getUsername()))
+                            deatils.getChildren().add(buttonBar);
 
 
                         FXComponentRouter.push(scrollPane);
@@ -566,12 +569,13 @@ public class EventController extends FXController {
 
                                     });
 
-
                                     if (activityCollectionByEventId.getModelUnmodifiable().isEmpty())
-                                        deatils.getChildren().addAll(nameDetailFlow, dateBox, locationBox, aboutBox, contactBox, buttonBar);
+                                        deatils.getChildren().addAll(nameDetailFlow, dateBox, locationBox, aboutBox, contactBox);
                                     else
-                                        deatils.getChildren().addAll(nameDetailFlow, dateBox, locationBox, aboutBox, contactBox, scrollAgenda, buttonBar);
+                                        deatils.getChildren().addAll(nameDetailFlow, dateBox, locationBox, aboutBox, contactBox, scrollAgenda);
 
+                                    if (BVent.getProperty().getUsername() != null && !BVent.getProperty().getUsername().equals(model.getUsername()))
+                                        deatils.getChildren().add(buttonBar);
 
                                     FXComponentRouter.push(scrollPane);
                                 });

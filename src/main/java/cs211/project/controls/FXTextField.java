@@ -151,7 +151,6 @@ public class FXTextField extends StackPane {
     public void reset() {
         setText("");
         setStatus(Status.DEFAULT);
-        close();
     }
 
     public void setLabel(String label) {
