@@ -138,8 +138,7 @@ public class CoTeamManagerController extends FXController {
                     throw new RuntimeException(ex);
                 }
                 ActivityCollection activityCollection = new ActivityCollection();
-                Event finalEvent = event;
-                activityCollection.addAll(tmp.getModelUnmodifiable().stream().filter(activity -> activity.getParentId().equals(finalEvent.getId())).toList());
+                activityCollection.addAll(tmp.getModelUnmodifiable().stream().filter(activity -> activity.getParentId().equals(coTeam.getId())).toList());
 
                 if (!activityCollection.getTime().getStart().isEqual(LocalDateTime.MAX) && !activityCollection.getTime().getEnd().isEqual(LocalDateTime.MAX)) {
                     startDate.setValue(activityCollection.getTime().getStart().toLocalDate());
@@ -157,21 +156,20 @@ public class CoTeamManagerController extends FXController {
                 dateMain.getChildren().add(endDateBox);
                 dateMain.getChildren().add(doneButton);
 
-                Event ee = event;
 
                 doneButton.setOnMouseClicked(mouseEvent1 -> {
 
                     if(startDate.getValue() == null || endDate.getValue() == null || startDate.getValue().toString().isEmpty() || endDate.getValue().toString().isEmpty()){
                         doneButton.setStatus(Status.DANGER);
                     }else{
-                        LocalDateTime endRegisTemp = ee.getTime().getEnd();
+                        LocalDateTime endRegisTemp = coTeam.getTime().getEnd();
                         LocalDateTime start = tranToLocalDateTime(startDate.getValue().toString(),"23:59");
                         LocalDateTime end = tranToLocalDateTime(endDate.getValue().toString(),"23:59");
                         if(start.isBefore(endRegisTemp) || start.isAfter(end)){
                             doneButton.setStatus(Status.DANGER);
                         }else{
                             FXComponentRouter.pop();
-                            FXComponentRouter.set("coTeamScheduleManager", FXComponentRouter.Layout.CENTER);
+                            FXComponentRouter.set("coTeamScheduleManager", FXComponentRouter.Layout.CENTER, new Data(event.getId(), coTeam.getId(), new Interval<>(start, end)));
 
                         }
                     }
@@ -190,7 +188,7 @@ public class CoTeamManagerController extends FXController {
 
     }
 
-    public record Data(String coTeamId, Interval<LocalDateTime> interval) {
+    public record Data(String eventId, String coTeamId, Interval<LocalDateTime> interval) {
     }
 
     public FXCard createFXCardEditVer(CoTeam coTeam, VBox showTeam, CoTeamCollection coTeamCollection){

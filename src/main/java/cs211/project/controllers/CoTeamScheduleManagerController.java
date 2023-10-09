@@ -466,7 +466,7 @@ public class CoTeamScheduleManagerController extends FXController {
                             userCoTeamCSVWriter.writeAll(userCoTeamCollection);
                             userCoTeamCSVWriter.close();
 
-                            FXComponentRouter.set("coTeamManager",FXComponentRouter.Layout.CENTER,data.coTeamId());
+                            FXComponentRouter.set("coTeamManager",FXComponentRouter.Layout.CENTER,data.eventId());
                         } catch (IOException e) {
                             throw new RuntimeException(e);
                         }
