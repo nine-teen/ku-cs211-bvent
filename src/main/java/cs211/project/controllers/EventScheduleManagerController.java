@@ -6,7 +6,11 @@ import cs211.project.models.Activity;
 import cs211.project.models.Event;
 import cs211.project.models.Interval;
 import cs211.project.models.User;
+import cs211.project.models.collection.ActivityCollection;
+import cs211.project.models.collection.EventCollection;
+import cs211.project.services.CSVReader;
 import cs211.project.services.FXComponentRouter;
+import cs211.project.services.FXUtils;
 import de.jensd.fx.glyphs.GlyphsDude;
 import de.jensd.fx.glyphs.fontawesome.FontAwesomeIcon;
 import javafx.application.Platform;
@@ -22,6 +26,7 @@ import javafx.scene.layout.VBox;
 import javafx.scene.shape.Circle;
 import javafx.scene.text.Text;
 
+import java.io.IOException;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
@@ -35,7 +40,7 @@ import java.util.UUID;
 
 public class EventScheduleManagerController extends FXController {
 
-    private DateTimeFormatter format = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
+    private DateTimeFormatter format = FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter();
 
     public FXCard createUserCard(User user, VBox box, Event event){
 
@@ -140,7 +145,7 @@ public class EventScheduleManagerController extends FXController {
 
     }
 
-    public FXDateCard crateActCard(Activity activity, Event event, VBox box){
+    public FXDateCard crateActCard(Activity activity, ActivityCollection activityCollection, VBox box){
         HBox base = new HBox();
 
         Text iconDeleted = GlyphsDude.createIcon(FontAwesomeIcon.TRASH, "0.8em");
@@ -187,7 +192,7 @@ public class EventScheduleManagerController extends FXController {
 
         deletedButton.setOnMouseClicked(mouseEvent -> {
             box.getChildren().remove(card);
-            event.getActivities().remove(activity);
+            activityCollection.remove(activity);
         });
 
         card.setOnMouseClicked(mouseEvent -> {
@@ -253,201 +258,191 @@ public class EventScheduleManagerController extends FXController {
             VBox showMember = (VBox) getRoot().lookup("#show-member");
             showMember.getChildren().clear();
 
+            if (getData() != null && getData() instanceof String eventId) {
+                try {
+                    CSVReader<Event> eventCSVReader = null;
+                    eventCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getEvent());
+                    eventCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getEventCSVFields());
+                    EventCollection eventCollection = new EventCollection();
+                    eventCSVReader.exportAll(Event::new, eventCollection);
+                    eventCSVReader.close();
 
-            LocalDateTime x = LocalDateTime.of(2000, Month.JANUARY, 5, 9, 30);
-            LocalDateTime y = LocalDateTime.of(2000,Month.JANUARY,8,9,40);
-            LocalDateTime x2 = LocalDateTime.of(2000, Month.JANUARY, 6, 12, 30);
-            LocalDateTime x3 = LocalDateTime.of(2000, Month.JANUARY, 7, 12, 30);
-            LocalDateTime x4 = LocalDateTime.of(2000, Month.JANUARY, 8, 12, 30);
-            LocalDateTime y2 = LocalDateTime.of(2000,Month.JANUARY,8,13,40,10);
+                    CSVReader<Activity> activityCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getActivity());
+                    activityCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getActivityCSVFields());
+                    ActivityCollection tmp = new ActivityCollection();
+                    activityCSVReader.exportAll(Activity::new, tmp);
+                    activityCSVReader.close();
+                    ActivityCollection activityCollection = new ActivityCollection();
+                    activityCollection.addAll(tmp.getModelUnmodifiable().stream().filter(activity -> activity.getParentId().equals(eventId)).toList());
 
+                    Event event = eventCollection.find(eventId);
+                    event.getMembers().add(new User("somsark","pornchai","1234555","pass"));
+                    event.getMembers().add(new User("somsok","pornchai","1234556","pass"));
+                    event.getMembers().add(new User("somsark","pornchai","1234557","pass"));
+                    event.getMembers().add(new User("somsark","pornchai","1234558","pass"));
 
-//            Activity act1 = new Activity("1","play","asdf",new Interval<>(x,y));
-//            Activity act2 = new Activity("2","sleep","asdf",new Interval<>(x2,y2));
-//            Activity act3 = new Activity("3","eat","asdf",new Interval<>(x3,y2));
-//            Activity act4 = new Activity("4","dance","asdf",new Interval<>(x4,y2));
+                    // jfdsal;fjkalfjsaf;lsajfl;aj------------------------------------
+                    LocalDateTime x = LocalDateTime.of(2023, 10, 5, 9, 30);
+                    LocalDateTime y = LocalDateTime.of(2023,10,15,9,40);
 
+                    LocalDateTime temp = x;
 
-            Event event = new Event("101","ZTTTT","Somchai","Event","Swiming",5,new Interval<>(x,y));
-//            event.getActivities().add(act1);
-//            event.getActivities().add(act2);
-//            event.getActivities().add(act3);
-//            event.getActivities().add(act4);
-//
-            event.getMembers().add(new User("somsark","pornchai","1234555","pass"));
-            event.getMembers().add(new User("somsok","pornchai","1234556","pass"));
-            event.getMembers().add(new User("somsark","pornchai","1234557","pass"));
-            event.getMembers().add(new User("somsark","pornchai","1234558","pass"));
+                    DateTimeFormatter format = DateTimeFormatter.ISO_DATE;
 
+                    while(!(temp.isAfter(y))){
+                        VBox mainVBox = new VBox();
+                        mainVBox.setId("main-vbox");
+                        mainVBox.setAlignment(Pos.CENTER);
 
-            LocalDateTime temp = x;
+                        mainVBox.setSpacing(5);
 
-            DateTimeFormatter format = DateTimeFormatter.ISO_DATE;
+                        Label date = new Label(temp.format(format) +" "+ temp.getDayOfWeek());
 
-            while(!(temp.isAfter(y))){
-                VBox mainVBox = new VBox();
-                mainVBox.setId("main-vbox");
-                mainVBox.setAlignment(Pos.CENTER);
+                        VBox vbox = new VBox();
+                        vbox.setId("vbox");
+                        vbox.setAlignment(Pos.CENTER);
+                        vbox.setSpacing(10);
 
-                mainVBox.setSpacing(5);
+                        vbox.getChildren().add(date);
 
-                Label date = new Label(temp.format(format) +" "+ temp.getDayOfWeek());
+                        VBox scheduleBox = new VBox();
 
-                VBox vbox = new VBox();
-                vbox.setId("vbox");
-                vbox.setAlignment(Pos.CENTER);
-                vbox.setSpacing(10);
+                        scheduleBox.setId("schedule-box");
+                        scheduleBox.setSpacing(10);
+                        scheduleBox.setAlignment(Pos.TOP_CENTER);
 
-                vbox.getChildren().add(date);
+                        vbox.getChildren().add(scheduleBox);
 
-                VBox scheduleBox = new VBox();
+                        FXButton addButton = new FXButton("Add");
+                        addButton.setId("add-button");
 
-                scheduleBox.setId("schedule-box");
-                scheduleBox.setSpacing(10);
-                scheduleBox.setAlignment(Pos.TOP_CENTER);
+                        showSchedule.setAlignment(Pos.CENTER);
 
-                vbox.getChildren().add(scheduleBox);
+                        showSchedule.getChildren().add(mainVBox);
+                        showSchedule.getChildren().add(vbox);
+                        for(Activity act: activityCollection.getModelUnmodifiable()){
+                            LocalDate localDateAct = LocalDate.parse(act.getTime().getStart().format(format));
+                            LocalDate localDateTemp = LocalDate.parse(temp.format(format));
+                            if(localDateAct.equals(localDateTemp)){
+                                FXDateCard dateCard = crateActCard(act,activityCollection,scheduleBox);
+                                scheduleBox.getChildren().add(dateCard);
+                            }
+                        }
 
-                FXButton addButton = new FXButton("Add");
-                addButton.setId("add-button");
+                        LocalDateTime finalTemp = temp;
+                        addButton.setOnMouseClicked(mouseEvent -> {
+                            VBox addActivityPop = new VBox();
+                            addActivityPop.setId("add-activity-pop");
 
-                showSchedule.setAlignment(Pos.CENTER);
+                            addActivityPop.getProperties().put("completed", true);
 
-                showSchedule.getChildren().add(mainVBox);
-                showSchedule.getChildren().add(vbox);
-                for(Activity act: event.getActivities().getModelUnmodifiable()){
-                    LocalDate localDateAct = LocalDate.parse(act.getTime().getStart().format(format));
-                    LocalDate localDateTemp = LocalDate.parse(temp.format(format));
-                    if(localDateAct.equals(localDateTemp)){
-                        FXDateCard dateCard = crateActCard(act,event,scheduleBox);
-                        scheduleBox.getChildren().add(dateCard);
-                    }
-                }
+                            addActivityPop.setAlignment(Pos.TOP_CENTER);
 
-                LocalDateTime finalTemp = temp;
-                LocalDateTime finalTemp1 = temp;
-                LocalDateTime finalTemp2 = temp;
-                addButton.setOnMouseClicked(mouseEvent -> {
-                    VBox addActivityPop = new VBox();
-                    addActivityPop.setId("add-activity-pop");
+                            HBox exitBar = new HBox();
+                            exitBar.getStyleClass().add("exit-bar");
+                            HBox.setHgrow(exitBar,Priority.ALWAYS);
 
-                    addActivityPop.getProperties().put("completed", true);
+                            FXButton exitButton = new FXButton("x");
+                            exitButton.getStyleClass().add("exit-button");
+                            exitBar.setAlignment(Pos.BASELINE_RIGHT);
 
-                    addActivityPop.setAlignment(Pos.TOP_CENTER);
+                            FXButton saveButton = new FXButton("Save");
 
-                    HBox exitBar = new HBox();
-                    exitBar.getStyleClass().add("exit-bar");
-                    HBox.setHgrow(exitBar,Priority.ALWAYS);
-
-                    FXButton exitButton = new FXButton("x");
-                    exitButton.getStyleClass().add("exit-button");
-                    exitBar.setAlignment(Pos.BASELINE_RIGHT);
-
-                    FXButton saveButton = new FXButton("Save");
-
-                    FXTextField actNameTextField = new FXTextField("Activity name");
-                    actNameTextField.setId("act-name-text-field");
+                            FXTextField actNameTextField = new FXTextField("Activity name");
+                            actNameTextField.setId("act-name-text-field");
 
 
-                    FXTextField startTimeTextField = new FXTextField("Start Time");
-                    startTimeTextField.setRegex("\\d{1,2}:\\d{1,2}","not allow this format");
-                    startTimeTextField.setId("start-time-text-field");
-                    startTimeTextField.setBoxWidth(140);
+                            FXTextField startTimeTextField = new FXTextField("Start Time");
+                            startTimeTextField.setRegex("\\d{1,2}:\\d{1,2}","not allow this format");
+                            startTimeTextField.setId("start-time-text-field");
+                            startTimeTextField.setBoxWidth(140);
 
 
-                    FXTextField endTimeTextField = new FXTextField("End Time");
-                    endTimeTextField.setRegex("\\d{1,2}:\\d{1,2}","not allow this format");
-                    endTimeTextField.setId("end-time-text-field");
-                    endTimeTextField.setBoxWidth(140);
+                            FXTextField endTimeTextField = new FXTextField("End Time");
+                            endTimeTextField.setRegex("\\d{1,2}:\\d{1,2}","not allow this format");
+                            endTimeTextField.setId("end-time-text-field");
+                            endTimeTextField.setBoxWidth(140);
 
-                    TextArea description = new TextArea();
-                    description.setId("description-area");
+                            TextArea description = new TextArea();
+                            description.setId("description-area");
 
-                    exitBar.getChildren().add(exitButton);
+                            exitBar.getChildren().add(exitButton);
 
-                    Label descriptionHead = new Label("Description");
+                            Label descriptionHead = new Label("Description");
 
-                    HBox textFieldBar = new HBox();
-                    textFieldBar.setId("text-field-bar-in-pop");
-                    textFieldBar.setAlignment(Pos.CENTER);
-                    textFieldBar.setSpacing(10);
+                            HBox textFieldBar = new HBox();
+                            textFieldBar.setId("text-field-bar-in-pop");
+                            textFieldBar.setAlignment(Pos.CENTER);
+                            textFieldBar.setSpacing(10);
 
-                    textFieldBar.getChildren().add(actNameTextField);
-                    textFieldBar.getChildren().add(startTimeTextField);
-                    textFieldBar.getChildren().add(endTimeTextField);
+                            textFieldBar.getChildren().add(actNameTextField);
+                            textFieldBar.getChildren().add(startTimeTextField);
+                            textFieldBar.getChildren().add(endTimeTextField);
 
-                    addActivityPop.getChildren().add(exitBar);
-                    addActivityPop.getChildren().add(textFieldBar);
-                    addActivityPop.getChildren().add(descriptionHead);
-                    addActivityPop.getChildren().add(description);
-                    addActivityPop.getChildren().add(saveButton);
+                            addActivityPop.getChildren().add(exitBar);
+                            addActivityPop.getChildren().add(textFieldBar);
+                            addActivityPop.getChildren().add(descriptionHead);
+                            addActivityPop.getChildren().add(description);
+                            addActivityPop.getChildren().add(saveButton);
 
-                    exitButton.setOnMouseClicked(mouseEvent1 -> {
-                        FXComponentRouter.pop();
-                    });
+                            exitButton.setOnMouseClicked(mouseEvent1 -> {
+                                FXComponentRouter.pop();
+                            });
 
-                    saveButton.setOnMouseClicked(mouseEvent1 -> {
+                            saveButton.setOnMouseClicked(mouseEvent1 -> {
 
-                        if(actNameTextField.getTextField().getText().isEmpty() || startTimeTextField.getTextField().getText().isEmpty() || endTimeTextField.getTextField().getText().isEmpty() || description.getText().isEmpty()){
-                            saveButton.setStatus(Status.DANGER);
-                        }else{
-                            UUID id = UUID.randomUUID();
-                            DateTimeFormatter dateFormatter = DateTimeFormatter.ISO_DATE;
-                            DateTimeFormatter timeFormatter = DateTimeFormatter.ofPattern("HH:mm");
-                            LocalTime start = LocalTime.parse(startTimeTextField.getTextField().getText(),timeFormatter);
-                            LocalTime end = LocalTime.parse(endTimeTextField.getTextField().getText(),timeFormatter);
-                            if(start.isAfter(end)){
-                                saveButton.setStatus(Status.DANGER);
-                            }else{
-                                LocalDateTime startAct = tranToLocalDateTime(finalTemp.format(format),startTimeTextField.getTextField().getText());
-                                LocalDateTime endAct = tranToLocalDateTime(event.getTime().getEnd().format(dateFormatter),endTimeTextField.getTextField().getText());
-                                Activity activity = new Activity(id.toString(),"bugggggggggggggggggggggggggggggggggggggggg",actNameTextField.getTextField().getText(),description.getText(),new Interval<LocalDateTime>(startAct,endAct));
-                                for(Activity act: event.getActivities().getModelUnmodifiable()){
-                                    LocalDate localDateAct = LocalDate.parse(act.getTime().getStart().format(format));
-                                    LocalDate localDateTemp = activity.getTime().getStart().toLocalDate();
-                                    if(localDateAct.equals(localDateTemp)){
+                                if(actNameTextField.getTextField().getText().isEmpty() || startTimeTextField.getTextField().getText().isEmpty() || endTimeTextField.getTextField().getText().isEmpty() || description.getText().isEmpty()){
+                                    saveButton.setStatus(Status.DANGER);
+                                }else{
+                                    DateTimeFormatter timeFormatter = DateTimeFormatter.ofPattern("HH:mm");
+                                    LocalTime start = LocalTime.parse(startTimeTextField.getTextField().getText(),timeFormatter);
+                                    LocalTime end = LocalTime.parse(endTimeTextField.getTextField().getText(),timeFormatter);
+                                    if(start.isAfter(end)){
+                                        saveButton.setStatus(Status.DANGER);
+                                    }else{
+                                        LocalDateTime startAct = tranToLocalDateTime(finalTemp.format(format),startTimeTextField.getTextField().getText());
+                                        LocalDateTime endAct = tranToLocalDateTime(finalTemp.format(format),endTimeTextField.getTextField().getText());
+                                        Activity activity = new Activity(activityCollection.generate(),eventId,actNameTextField.getTextField().getText(),description.getText(), new Interval<>(startAct, endAct));
+                                        activityCollection.add(activity);
                                         scheduleBox.getChildren().clear();
-                                        event.getActivities().add(activity);
-                                        event.getActivities().add(activity);
-                                        List<Activity> activityArrayList = event.getActivities().getModelUnmodifiable().stream().sorted(Comparator.comparing(o -> o.getTime().getStart())).toList();
-                                        for(Activity activity1:activityArrayList){
+                                        for(Activity activity1:activityCollection.getModelUnmodifiable().stream().filter(activity1 -> activity1.getTime().getStart().toLocalDate().equals(finalTemp.toLocalDate())).toList()){
                                             LocalDate localDateAct2 = LocalDate.parse(activity1.getTime().getStart().format(format));
-                                            LocalDate localDateTemp2 = LocalDate.parse(finalTemp2.format(format));
-                                            if(localDateAct2.equals(localDateTemp2)){
-                                                FXDateCard dateCard = crateActCard(activity1,event,scheduleBox);
+                                            if(localDateAct2.equals(finalTemp.toLocalDate())){
+                                                FXDateCard dateCard = crateActCard(activity1,activityCollection,scheduleBox);
                                                 scheduleBox.getChildren().add(dateCard);
                                             }
                                         }
+
                                         FXComponentRouter.pop();
                                     }
                                 }
+                            });
 
-                            }
+                            FXComponentRouter.push(addActivityPop);
+
+                        });
+
+                        vbox.getChildren().add(addButton);
+
+                        temp = temp.plusDays(1);
+
+                    }
+
+                    showMember.setSpacing(5);
+
+                    VBox mainMemberVbox = new VBox();
+                    mainMemberVbox.setId("main-member-vbox");
 
 
-                        }
-                    });
-
-                    FXComponentRouter.push(addActivityPop);
-
-                });
-
-                vbox.getChildren().add(addButton);
-
-                temp = temp.plusDays(1);
-
+                    for(User user:event.getMembers().getModelUnmodifiable()){
+                        FXCard userCard = createUserCard(user,showMember,event);
+                        showMember.getChildren().add(userCard);
+                    }
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
             }
 
-            showMember.setSpacing(5);
-
-            VBox mainMemberVbox = new VBox();
-            mainMemberVbox.setId("main-member-vbox");
-
-
-            for(User user:event.getMembers().getModelUnmodifiable()){
-                FXCard userCard = createUserCard(user,showMember,event);
-                showMember.getChildren().add(userCard);
-            }
         });
 
     }
