@@ -5,9 +5,11 @@ import cs211.project.controls.FXButton;
 import cs211.project.controls.FXCard;
 import cs211.project.controls.FXTextField;
 import cs211.project.controls.Status;
+import cs211.project.models.Activity;
 import cs211.project.models.CoTeam;
 import cs211.project.models.Event;
 import cs211.project.models.Interval;
+import cs211.project.models.collection.ActivityCollection;
 import cs211.project.models.collection.CoTeamCollection;
 import cs211.project.models.collection.EventCollection;
 import cs211.project.services.CSVReader;
@@ -76,10 +78,112 @@ public class CoTeamManagerController extends FXController {
                 coTeamCSVWriter.getFields().addAll(FXUtils.getDefaultModelCsvField().getCoTeamCSVFields());
                 coTeamCSVWriter.writeAll(coTeamCollection);
                 coTeamCSVWriter.close();
+
+                VBox dateMain = new VBox();
+                dateMain.setId("dateMainInCoTeam");
+                dateMain.setAlignment(Pos.TOP_CENTER);
+                dateMain.setSpacing(10);
+                dateMain.setStyle("-fx-background-color: #EEEEEE;" +
+                        "-fx-padding: 10px;" +
+                        "-fx-background-radius: 10;" +
+                        "-fx-border-radius: 10;" +
+                        "-fx-pref-width: 400px;" +
+                        "-fx-min-width: 400px;" +
+                        "-fx-max-width: 400px;" +
+                        "-fx-min-height: 250px;" +
+                        "-fx-pref-height: 250px;" +
+                        "-fx-max-height: 250px;");
+
+                Label label = new Label("Please fill start and end date for this co-team.");
+                label.setId("inPopLabelInCoTeam");
+
+                label.setStyle("-fx-font-weight: bold;");
+
+                FXButton doneButton = new FXButton("Done");
+
+                dateMain.getProperties().put("completed", true);
+
+                VBox startDateBox = new VBox();
+                startDateBox.setAlignment(Pos.CENTER);
+
+
+                VBox endDateBox = new VBox();
+                endDateBox.setAlignment(Pos.CENTER);
+
+
+                Label startDateLabel = new Label("Start");
+                Label endDateLabel = new Label("End");
+
+                DatePicker startDate = new DatePicker();
+                startDate.setId("start-date-in-co-team");
+                startDate.setStyle("-fx-pref-width: 135px;" +
+                        "    -fx-min-width: 135px;" +
+                        "    -fx-max-width: 135px;");
+
+                DatePicker endDate = new DatePicker();
+                endDate.setId("end-date-in-coTeam");
+                endDate.setStyle("-fx-pref-width: 135px;\n" +
+                        "    -fx-min-width: 135px;\n" +
+                        "    -fx-max-width: 135px;");
+
+                ActivityCollection tmp = new ActivityCollection();
+                try {
+                    CSVReader<Activity> activityCSVReader = null;
+                    activityCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getActivity());
+                    activityCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getActivityCSVFields());
+                    activityCSVReader.exportAll(Activity::new, tmp);
+                    activityCSVReader.close();
+
+                } catch (IOException ex) {
+                    throw new RuntimeException(ex);
+                }
+                ActivityCollection activityCollection = new ActivityCollection();
+                Event finalEvent = event;
+                activityCollection.addAll(tmp.getModelUnmodifiable().stream().filter(activity -> activity.getParentId().equals(finalEvent.getId())).toList());
+
+                if (!activityCollection.getTime().getStart().isEqual(LocalDateTime.MAX) && !activityCollection.getTime().getEnd().isEqual(LocalDateTime.MAX)) {
+                    startDate.setValue(activityCollection.getTime().getStart().toLocalDate());
+                    endDate.setValue(activityCollection.getTime().getEnd().toLocalDate());
+                }
+
+                startDateBox.getChildren().add(startDateLabel);
+                startDateBox.getChildren().add(startDate);
+
+                endDateBox.getChildren().add(endDateLabel);
+                endDateBox.getChildren().add(endDate);
+
+                dateMain.getChildren().add(label);
+                dateMain.getChildren().add(startDateBox);
+                dateMain.getChildren().add(endDateBox);
+                dateMain.getChildren().add(doneButton);
+
+                Event ee = event;
+
+                doneButton.setOnMouseClicked(mouseEvent1 -> {
+
+                    if(startDate.getValue() == null || endDate.getValue() == null || startDate.getValue().toString().isEmpty() || endDate.getValue().toString().isEmpty()){
+                        doneButton.setStatus(Status.DANGER);
+                    }else{
+                        LocalDateTime endRegisTemp = ee.getTime().getEnd();
+                        LocalDateTime start = tranToLocalDateTime(startDate.getValue().toString(),"23:59");
+                        LocalDateTime end = tranToLocalDateTime(endDate.getValue().toString(),"23:59");
+                        if(start.isBefore(endRegisTemp) || start.isAfter(end)){
+                            doneButton.setStatus(Status.DANGER);
+                        }else{
+                            FXComponentRouter.pop();
+                            FXComponentRouter.set("coTeamScheduleManager", FXComponentRouter.Layout.CENTER);
+
+                        }
+                    }
+
+                });
+
+                FXComponentRouter.push(dateMain);
+
+
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
-            FXComponentRouter.set("coTeamScheduleManager", FXComponentRouter.Layout.CENTER);
         });
 
         return  card;
