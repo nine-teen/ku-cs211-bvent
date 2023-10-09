@@ -18,6 +18,7 @@ import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextArea;
 import javafx.scene.input.DataFormat;
 import javafx.scene.layout.HBox;
@@ -285,11 +286,9 @@ public class EventScheduleManagerController extends FXController {
 
                     CSVReader<Activity> activityCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getActivity());
                     activityCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getActivityCSVFields());
-                    ActivityCollection tmp = new ActivityCollection();
-                    activityCSVReader.exportAll(Activity::new, tmp);
-                    activityCSVReader.close();
                     ActivityCollection activityCollection = new ActivityCollection();
-                    activityCollection.addAll(tmp.getModelUnmodifiable().stream().filter(activity -> activity.getParentId().equals(data.eventId())).toList());
+                    activityCSVReader.exportAll(Activity::new, activityCollection);
+                    activityCSVReader.close();
 
                     CSVReader<UserEvent> userEventCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getUserEvent());
                     userEventCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getUserEventCSVFields());
@@ -332,9 +331,15 @@ public class EventScheduleManagerController extends FXController {
 
                         showSchedule.setAlignment(Pos.CENTER);
 
+                        ScrollPane scheduleBoxScrollPane = new ScrollPane();
+                        scheduleBoxScrollPane.setContent(scheduleBox);
+                        scheduleBoxScrollPane.setId("scheduleBoxScrollPane");
+
+                        vbox.getChildren().add(scheduleBoxScrollPane);
+
                         showSchedule.getChildren().add(mainVBox);
                         showSchedule.getChildren().add(vbox);
-                        for(Activity act: activityCollection.getModelUnmodifiable().sorted((Comparator.comparing(o -> o.getTime().getStart())))){
+                        for(Activity act: activityCollection.getModelUnmodifiable().stream().filter(activity -> activity.getParentId().equals(data.eventId())).sorted((Comparator.comparing(o -> o.getTime().getStart()))).toList()){
                             LocalDate localDateAct = LocalDate.parse(act.getTime().getStart().format(format));
                             LocalDate localDateTemp = LocalDate.parse(temp.format(format));
                             if(localDateAct.equals(localDateTemp)){
@@ -419,7 +424,7 @@ public class EventScheduleManagerController extends FXController {
                                         Activity activity = new Activity(activityCollection.generate(),data.eventId(),actNameTextField.getTextField().getText(),description.getText(), new Interval<>(startAct, endAct));
                                         activityCollection.add(activity);
                                         scheduleBox.getChildren().clear();
-                                        for(Activity activity1:activityCollection.getModelUnmodifiable().stream().filter(activity1 -> activity1.getTime().getStart().toLocalDate().equals(finalTemp.toLocalDate())).sorted(Comparator.comparing(o -> o.getTime().getStart())).toList()){
+                                        for(Activity activity1:activityCollection.getModelUnmodifiable().stream().filter(activity1 -> activity1.getParentId().equals(data.eventId()) && activity1.getTime().getStart().toLocalDate().equals(finalTemp.toLocalDate())).sorted(Comparator.comparing(o -> o.getTime().getStart())).toList()){
                                             LocalDate localDateAct2 = LocalDate.parse(activity1.getTime().getStart().format(format));
                                             if(localDateAct2.equals(finalTemp.toLocalDate())){
                                                 FXDateCard dateCard = crateActCard(activity1,activityCollection,scheduleBox);

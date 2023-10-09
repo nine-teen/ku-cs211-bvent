@@ -304,9 +304,12 @@ public class EventController extends FXController {
 
 
                         if (activityCollectionByEventId.getModelUnmodifiable().isEmpty())
-                            deatils.getChildren().addAll(nameDetailFlow, dateBox, locationBox, aboutBox, contactBox, buttonBar);
+                            deatils.getChildren().addAll(nameDetailFlow, dateBox, locationBox, aboutBox, contactBox);
                         else
-                            deatils.getChildren().addAll(nameDetailFlow, dateBox, locationBox, aboutBox, contactBox, scrollAgenda, buttonBar);
+                            deatils.getChildren().addAll(nameDetailFlow, dateBox, locationBox, aboutBox, contactBox, scrollAgenda);
+
+                        if (BVent.getProperty().getUsername() != null && !BVent.getProperty().getUsername().equals(model.getUsername()))
+                            deatils.getChildren().add(buttonBar);
 
 
                         FXComponentRouter.push(scrollPane);
@@ -348,12 +351,7 @@ public class EventController extends FXController {
                         int col = 1;
                         int row = 0;
 
-                        for (Event model : modelCollection.getModelUnmodifiable().stream().filter(new Predicate<Event>() {
-                            @Override
-                            public boolean test(Event event) {
-                                return event.getName().toLowerCase().contains(t1.toLowerCase());
-                            }
-                        }).toList()) {
+                        for (Event model : modelCollection.getModelUnmodifiable().stream().filter(event -> event.getName().toLowerCase().contains(t1.toLowerCase())).toList()) {
                             try {
                                 CSVReader<UserEvent> userEventCSVReader = null;
                                 userEventCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getUserEvent());
@@ -566,12 +564,13 @@ public class EventController extends FXController {
 
                                     });
 
-
                                     if (activityCollectionByEventId.getModelUnmodifiable().isEmpty())
-                                        deatils.getChildren().addAll(nameDetailFlow, dateBox, locationBox, aboutBox, contactBox, buttonBar);
+                                        deatils.getChildren().addAll(nameDetailFlow, dateBox, locationBox, aboutBox, contactBox);
                                     else
-                                        deatils.getChildren().addAll(nameDetailFlow, dateBox, locationBox, aboutBox, contactBox, scrollAgenda, buttonBar);
+                                        deatils.getChildren().addAll(nameDetailFlow, dateBox, locationBox, aboutBox, contactBox, scrollAgenda);
 
+                                    if (BVent.getProperty().getUsername() != null && !BVent.getProperty().getUsername().equals(model.getUsername()))
+                                        deatils.getChildren().add(buttonBar);
 
                                     FXComponentRouter.push(scrollPane);
                                 });

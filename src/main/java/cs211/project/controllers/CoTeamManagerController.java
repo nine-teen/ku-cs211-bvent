@@ -195,6 +195,9 @@ public class CoTeamManagerController extends FXController {
 
             FXButton done = (FXButton) getRoot().lookup("#done-button");
             FXButton editButton = (FXButton) getRoot().lookup("#edit-button");
+            editButton.setStatus(Status.DEFAULT);
+            done.setStatus(Status.DEFAULT);
+            state=true;
 
             FXButton backToEventManager = (FXButton) getRoot().lookup("#back-to-event-manager");
 
@@ -333,6 +336,8 @@ public class CoTeamManagerController extends FXController {
 
                                 });
                                 FXComponentRouter.push(coTeamManagePop);
+                            } else {
+                                System.out.println("please exit edit mode!!!");
                             }
 
                         });

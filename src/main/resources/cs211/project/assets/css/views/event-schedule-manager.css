@@ -56,15 +56,23 @@
 
     -fx-spacing: 10;
 
-    -fx-pref-width: 300px;
-    -fx-min-width: 300px;
-    -fx-max-width: 300px;
+    -fx-pref-width: 390px;
+    -fx-min-width: 390px;
+    -fx-max-width: 390px;
+
+
+
+}
+
+#event-schedule-manager #scheduleBoxScrollPane{
+    -fx-pref-width: 415px;
+    -fx-min-width: 415px;
+    -fx-max-width: 415px;
 
     -fx-pref-height: 300px;
     -fx-min-height: 300px;
     -fx-max-height: 300px;
 
-    -fx-background-color: #EEEEEE;
 
 }
 
@@ -118,9 +126,6 @@
     -fx-max-height: 170px;
 }
 
-#event-schedule-manager #show-schedule{
-    /*-fx-background-color: red;*/
-}
 
 #event-schedule-manager #schedule-box{
     -fx-background-radius: 5;
@@ -131,14 +136,12 @@
     -fx-max-width: 400px;
 
 
-    /*-fx-background-color: blue;*/
 }
 
 #event-schedule-manager #main-vbox{
     -fx-pref-width: 650px;
     -fx-min-width: 650px;
     -fx-max-width: 650px;
-
 }
 
 #event-schedule-manager #schedule-manage-scroll-pane{
@@ -155,6 +158,8 @@
     -fx-border-radius: 5;
     -fx-background-radius: 5;
 
+    -fx-border-color: grey;
+
     -fx-padding: 5;
 
     -fx-spacing: 10;
@@ -167,7 +172,6 @@
     -fx-min-height: 410px;
     -fx-max-height: 410px;
 
-    -fx-background-color: #e7e7e7;
 }
 
 #event-schedule-manager .user-card{
