@@ -69,3 +69,6 @@
     -fx-background-color: -background;
     -fx-text-fill: -text-fill;
 }
+.lbluser{
+    -fx-font-size: 0.8em;
+}
