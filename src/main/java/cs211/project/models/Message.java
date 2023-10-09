@@ -19,7 +19,7 @@ public class Message implements Identifiable<Message.MessageId> {
         return text;
     }
     public Message(String sender, String coteamId, LocalDateTime timeStamp,String text){
-        MessangeId id = new MessangeId(sender, coteamId, timeStamp);
+        MessageId id = new MessageId(sender, coteamId, timeStamp);
         this.id.set(id);
         this.text.set(text);
     }

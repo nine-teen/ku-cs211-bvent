@@ -40,7 +40,7 @@ public class ChatController extends FXController {
         
         if (BVent.getProperty().getUsername() != null) {
             try {
-                CSVReader<User> userCSVReader = new CSVReader<>(new FileReader(FXUtils.getDefaultDataSourcePath().getUser()));
+                CSVReader<User> userCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getUser());
                 userCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getUserCSVFields());
                 
                 UserCollection userCollection = new UserCollection();
@@ -147,7 +147,6 @@ public class ChatController extends FXController {
         textFlow.setFocusTraversable(true);
         textFlow.getStyleClass().add("textFlow");
         
-        System.out.println(text);
         this.textArea.clear();
         updateChat(textFlow, 3, row++);
     }
