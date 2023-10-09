@@ -18,6 +18,7 @@ import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextArea;
 import javafx.scene.input.DataFormat;
 import javafx.scene.layout.HBox;
@@ -332,8 +333,15 @@ public class EventScheduleManagerController extends FXController {
 
                         showSchedule.setAlignment(Pos.CENTER);
 
+                        ScrollPane scheduleBoxScrollPane = new ScrollPane();
+                        scheduleBoxScrollPane.setContent(scheduleBox);
+                        scheduleBoxScrollPane.setId("scheduleBoxScrollPane");
+
+                        vbox.getChildren().add(scheduleBoxScrollPane);
+
                         showSchedule.getChildren().add(mainVBox);
                         showSchedule.getChildren().add(vbox);
+
                         for(Activity act: activityCollection.getModelUnmodifiable().sorted((Comparator.comparing(o -> o.getTime().getStart())))){
                             LocalDate localDateAct = LocalDate.parse(act.getTime().getStart().format(format));
                             LocalDate localDateTemp = LocalDate.parse(temp.format(format));
