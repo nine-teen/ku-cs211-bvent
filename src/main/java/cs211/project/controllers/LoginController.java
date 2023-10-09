@@ -22,7 +22,7 @@ public class LoginController extends FXController {
         super.initialize();
 
         try {
-            CSVReader<User> userCSVReader = new CSVReader<>(new FileReader(FXUtils.getDefaultDataSourcePath().getUser()));
+            CSVReader<User> userCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getUser());
             userCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getUserCSVFields());
 
             FXTextField usernameField = (FXTextField) getRoot().lookup("#usernameField");

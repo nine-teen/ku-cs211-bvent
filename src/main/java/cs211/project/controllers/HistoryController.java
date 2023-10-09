@@ -46,7 +46,7 @@ public class HistoryController extends FXController {
             try {
                 TextField searchTextField = (TextField) getRoot().lookup("#searchTextField");
 
-                CSVReader<Event> csvReader = new CSVReader<>(new FileReader(FXUtils.getDefaultDataSourcePath().getEvent()));
+                CSVReader<Event> csvReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getEvent());
                 csvReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getEventCSVFields());
 
                 modelCollection = new EventCollection();

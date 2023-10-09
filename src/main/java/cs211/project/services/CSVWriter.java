@@ -1,8 +1,6 @@
 package cs211.project.services;
 
-import java.io.Writer;
-import java.io.BufferedWriter;
-import java.io.IOException;
+import java.io.*;
 
 import java.util.List;
 import java.util.ArrayList;
@@ -13,11 +11,17 @@ import javafx.collections.ObservableList;
 import cs211.project.models.Identifiable;
 import cs211.project.models.collection.ModelCollection;
 
-public class CSVWriter<S extends Identifiable<?>> extends BufferedWriter {
+public class CSVWriter<S extends Identifiable<?>> {
+    private final BufferedWriter writer;
     private final ObservableList<CSVField<S, ?>> fields = FXCollections.observableList(new ArrayList<>());
 
-    public CSVWriter(Writer out) {
-        super(out);
+    public CSVWriter(String path) throws IOException {
+        File file = new File(path);
+
+        file.getParentFile().mkdirs();
+        file.createNewFile();
+
+        writer = new BufferedWriter(new FileWriter(file));
     }
 
     public void write(S model) throws IOException {
@@ -25,8 +29,8 @@ public class CSVWriter<S extends Identifiable<?>> extends BufferedWriter {
 
         fields.forEach(field -> writeHelper(model, values, field));
 
-        write(String.join(",", values));
-        newLine();
+        writer.write(String.join(",", values));
+        writer.newLine();
     }
 
     private <T> void writeHelper(S model, List<String> values, CSVField<S, T> field) {
@@ -41,6 +45,10 @@ public class CSVWriter<S extends Identifiable<?>> extends BufferedWriter {
                 throw new RuntimeException(e);
             }
         });
+    }
+
+    public void close() throws IOException {
+        writer.close();
     }
 
     public ObservableList<CSVField<S, ?>> getFields() {

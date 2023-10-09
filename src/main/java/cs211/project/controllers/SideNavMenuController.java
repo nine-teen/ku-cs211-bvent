@@ -98,7 +98,7 @@ public class SideNavMenuController extends FXController {
         navBox.getChildren().addAll(event, profile);
         if (BVent.getProperty().getUsername() != null) {
             try {
-                CSVReader<User> userCSVReader = new CSVReader<>(new FileReader(FXUtils.getDefaultDataSourcePath().getUser()));
+                CSVReader<User> userCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getUser());
                 userCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getUserCSVFields());
 
                 UserCollection userCollection = new UserCollection();
@@ -118,7 +118,7 @@ public class SideNavMenuController extends FXController {
 
                         navBox.getChildren().add(myEvent);
 
-                        CSVReader<Event> eventCSVReader = new CSVReader<>(new FileReader(FXUtils.getDefaultDataSourcePath().getEvent()));
+                        CSVReader<Event> eventCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getEvent());
                         eventCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getEventCSVFields());
                         EventCollection eventCollection = new EventCollection();
                         eventCSVReader.exportAll(Event::new, eventCollection);

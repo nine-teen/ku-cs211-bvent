@@ -62,7 +62,7 @@ public class EventManagerController extends FXController {
                 }
 
                 try {
-                    CSVWriter<Event> writer = new CSVWriter<>(new FileWriter(FXUtils.getDefaultDataSourcePath().getEvent()));
+                    CSVWriter<Event> writer = new CSVWriter<>(FXUtils.getDefaultDataSourcePath().getEvent());
                     writer.getFields().addAll(FXUtils.getDefaultModelCsvField().getEventCSVFields());
                     eventCollection.add(event);
                     writer.writeAll(eventCollection);
@@ -85,7 +85,7 @@ public class EventManagerController extends FXController {
 
         Platform.runLater(()->{
             try {
-                CSVReader<Event> reader = new CSVReader<>(new FileReader(FXUtils.getDefaultDataSourcePath().getEvent()));
+                CSVReader<Event> reader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getEvent());
 
                 reader.getFields().addAll(FXUtils.getDefaultModelCsvField().getEventCSVFields());
 

@@ -200,7 +200,7 @@ public class CoTeamManagerController extends FXController {
 
             if (getData() != null && getData() instanceof String) {
                 try {
-                    CSVReader<Event> eventCSVReader = new CSVReader<>(new FileReader(FXUtils.getDefaultDataSourcePath().getEvent()));
+                    CSVReader<Event> eventCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getEvent());
                     eventCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getEventCSVFields());
                     EventCollection eventCollection = new EventCollection();
                     eventCSVReader.exportAll(Event::new, eventCollection);
@@ -209,7 +209,7 @@ public class CoTeamManagerController extends FXController {
                     Event event = eventCollection.find((String) getData());
 
                     CoTeamCollection coTeamCollection = new CoTeamCollection();
-                    CSVReader<CoTeam> coTeamCSVReader = new CSVReader<>(new FileReader(FXUtils.getDefaultDataSourcePath().getCoTeam()));
+                    CSVReader<CoTeam> coTeamCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getCoTeam());
                     coTeamCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getCoTeamCSVFields());
                     coTeamCSVReader.exportAll(CoTeam::new, coTeamCollection);
                     coTeamCSVReader.close();
@@ -366,7 +366,7 @@ public class CoTeamManagerController extends FXController {
 
                         backToEventManager.setOnMouseClicked(mouseEvent -> {
                             try {
-                                CSVWriter<CoTeam> coTeamCSVWriter = new CSVWriter<>(new FileWriter(FXUtils.getDefaultDataSourcePath().getCoTeam()));
+                                CSVWriter<CoTeam> coTeamCSVWriter = new CSVWriter<>(FXUtils.getDefaultDataSourcePath().getCoTeam());
                                 coTeamCSVWriter.getFields().addAll(FXUtils.getDefaultModelCsvField().getCoTeamCSVFields());
                                 coTeamCSVWriter.writeAll(coTeamCollection);
                                 coTeamCSVWriter.close();
