@@ -48,6 +48,7 @@ public class EventController extends FXController {
         Platform.runLater(() -> {
             try {
                 TextField searchTextField = (TextField) getRoot().lookup("#searchTextField");
+                searchTextField.clear();
 
                 CSVReader<Event> csvReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getEvent());
                 csvReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getEventCSVFields());
@@ -236,11 +237,32 @@ public class EventController extends FXController {
                         // copy to bottom!!!
                         joinEvent.setOnAction(actionEvent -> {
                             if (userEvents.size() >= model.getMaxMember()) {
-                               // Alert full member of this event!!!!!!!!!!!!!!!!!!!!!
-                                System.out.println("full");
+
+                                VBox warningMain = new VBox();
+                                warningMain.setAlignment(Pos.CENTER);
+                                warningMain.setId("warningMain");
+                                warningMain.getProperties().put("completed", true);
+
+                                Label warningFullLabel = new Label("This event is full.");
+                                warningFullLabel.setId("warningFullLabel");
+
+                                warningMain.getChildren().add(warningFullLabel);
+
+                                FXComponentRouter.push(warningMain);
+
                             } else if (userEventCollection.find(new UserEvent.UserEventId(BVent.getProperty().getUsername(), model.getId())) != null) {
-                               // Alert you are already joined.
-                                System.out.println("joined");
+
+                                VBox warningAlreadyJoinedMain = new VBox();
+                                warningAlreadyJoinedMain.setAlignment(Pos.CENTER);
+                                warningAlreadyJoinedMain.setId("warningAlreadyJoinedMain");
+                                warningAlreadyJoinedMain.getProperties().put("completed", true);
+
+                                Label warningAlreadyJoinedLabel = new Label("You already joined this event.");
+                                warningAlreadyJoinedLabel.setId("warningAlreadyJoinedLabel");
+
+                                warningAlreadyJoinedMain.getChildren().add(warningAlreadyJoinedLabel);
+
+                                FXComponentRouter.push(warningAlreadyJoinedMain);
                             } else {
                                 VBox joinBody = new VBox();
                                 joinBody.getStyleClass().add("event_join_body");
@@ -472,6 +494,84 @@ public class EventController extends FXController {
                                 FXButton joinCoTeam = new FXButton("Join Co-Team");
                                 joinCoTeam.setFocusTraversable(false);
                                 buttonBar.getChildren().addAll(joinEvent, joinCoTeam);
+
+                                CSVReader<UserEvent> userEventCSVReader = null;
+                                try {
+                                    userEventCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getUserEvent());
+                                    userEventCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getUserEventCSVFields());
+                                    UserEventCollection userEventCollection = new UserEventCollection();
+                                    userEventCSVReader.exportAll(UserEvent::new, userEventCollection);
+                                    userEventCSVReader.close();
+
+                                    List<UserEvent> userEvents = userEventCollection.getModelUnmodifiable().stream().filter(userEvent -> userEvent.getId().getEventId().equals(model.getId())).toList();
+
+                                    joinEvent.setOnAction(actionEvent -> {
+                                        if (userEvents.size() >= model.getMaxMember()) {
+
+                                            VBox warningMain = new VBox();
+                                            warningMain.setAlignment(Pos.CENTER);
+                                            warningMain.setId("warningMain");
+                                            warningMain.getProperties().put("completed", true);
+
+                                            Label warningFullLabel = new Label("This event is full.");
+                                            warningFullLabel.setId("warningFullLabel");
+
+                                            warningMain.getChildren().add(warningFullLabel);
+
+                                            FXComponentRouter.push(warningMain);
+
+                                        } else if (userEventCollection.find(new UserEvent.UserEventId(BVent.getProperty().getUsername(), model.getId())) != null) {
+
+                                            VBox warningAlreadyJoinedMain = new VBox();
+                                            warningAlreadyJoinedMain.setAlignment(Pos.CENTER);
+                                            warningAlreadyJoinedMain.setId("warningAlreadyJoinedMain");
+                                            warningAlreadyJoinedMain.getProperties().put("completed", true);
+
+                                            Label warningAlreadyJoinedLabel = new Label("You already joined this event.");
+                                            warningAlreadyJoinedLabel.setId("warningAlreadyJoinedLabel");
+
+                                            warningAlreadyJoinedMain.getChildren().add(warningAlreadyJoinedLabel);
+
+                                            FXComponentRouter.push(warningAlreadyJoinedMain);
+                                        } else {
+                                            VBox joinBody = new VBox();
+                                            joinBody.getStyleClass().add("event_join_body");
+                                            joinBody.setSpacing(30);
+
+                                            joinBody.getChildren().add(new Label("Do you want to join this event?"));
+
+                                            FXButton acceptButton = new FXButton("Yes", Status.SUCCESS);
+                                            FXButton cancelButton = new FXButton("Cancel");
+                                            HBox button = new HBox(cancelButton, acceptButton);
+                                            button.setSpacing(30);
+
+                                            acceptButton.setOnMouseClicked(mouseEvent1 -> {
+                                                try {
+                                                    userEventCollection.add(new UserEvent(new UserEvent.UserEventId(BVent.getProperty().getUsername(), model.getId())));
+                                                    CSVWriter<UserEvent> userEventCSVWriter = new CSVWriter<>(FXUtils.getDefaultDataSourcePath().getUserEvent());
+                                                    userEventCSVWriter.getFields().addAll(FXUtils.getDefaultModelCsvField().getUserEventCSVFields());
+                                                    userEventCSVWriter.writeAll(userEventCollection);
+                                                    userEventCSVWriter.close();
+                                                    FXComponentRouter.set("", FXComponentRouter.Layout.CENTER);
+                                                    FXComponentRouter.set("event", FXComponentRouter.Layout.CENTER);
+                                                    FXComponentRouter.pop();
+                                                } catch (IOException e) {
+                                                    throw new RuntimeException(e);
+                                                }
+                                            });
+                                            cancelButton.setOnMouseClicked(mouseEvent1 -> FXComponentRouter.pop());
+
+                                            joinBody.getChildren().add(button);
+                                            joinBody.getProperties().put("completed", true);
+
+                                            FXComponentRouter.push(joinBody);
+                                        }
+
+                                    });
+
+                                } catch (IOException e) {
+                                    throw new RuntimeException(e);
+                                }
 
 
                                 if (activityCollectionByEventId.getModelUnmodifiable().isEmpty())
