@@ -337,7 +337,17 @@ public class CoTeamManagerController extends FXController {
                                 });
                                 FXComponentRouter.push(coTeamManagePop);
                             } else {
-                                System.out.println("please exit edit mode!!!");
+                                VBox warningExitEditModeMain = new VBox();
+                                warningExitEditModeMain.setAlignment(Pos.CENTER);
+                                warningExitEditModeMain.setId("warningExitEditModeMain");
+                                warningExitEditModeMain.getProperties().put("completed", true);
+
+                                Label warningExitEditModeLabel = new Label("Please exit edit mode.");
+                                warningExitEditModeLabel.setId("warningExitEditModeLabel");
+
+                                warningExitEditModeMain.getChildren().add(warningExitEditModeLabel);
+
+                                FXComponentRouter.push(warningExitEditModeMain);
                             }
 
                         });
