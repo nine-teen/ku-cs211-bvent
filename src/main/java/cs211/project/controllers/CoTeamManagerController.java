@@ -42,8 +42,8 @@ public class CoTeamManagerController extends FXController {
         return LocalDateTime.parse(date + " "+ time,FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter());
     }
 
-    public FXCard createFXCard(CoTeam coTeam, Event event){
-        FXCard card = new FXCard();
+    public FXCard createFXCard(CoTeam coTeam, Event event, CoTeamCollection coTeamCollection){
+        FXCard card = new FXCard(true);
         HBox baseCard = new HBox();
         HBox nameCoTeamBox = new HBox();
         HBox maxNumAndEditBox = new HBox();
@@ -69,6 +69,18 @@ public class CoTeamManagerController extends FXController {
 
         card.getChildren().add(baseCard);
         card.getStyleClass().add("team-card");
+
+        card.setOnMouseClicked(mouseEvent -> {
+            try {
+                CSVWriter<CoTeam> coTeamCSVWriter = new CSVWriter<>(FXUtils.getDefaultDataSourcePath().getCoTeam());
+                coTeamCSVWriter.getFields().addAll(FXUtils.getDefaultModelCsvField().getCoTeamCSVFields());
+                coTeamCSVWriter.writeAll(coTeamCollection);
+                coTeamCSVWriter.close();
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+            FXComponentRouter.set("coTeamScheduleManager", FXComponentRouter.Layout.CENTER);
+        });
 
         return  card;
 
@@ -173,13 +185,6 @@ public class CoTeamManagerController extends FXController {
 
             FXComponentRouter.push(warning);
 
-//            card.setOnMouseClicked(mouseEvent1 -> {
-//
-//                VBox coTeamInformation
-//
-//            });
-
-
         });
 
         return  card;
@@ -219,7 +224,7 @@ public class CoTeamManagerController extends FXController {
 
                     if (event != null) {
                         for(CoTeam coTeam:coTeamCollection.getModelUnmodifiable().stream().filter(coTeam -> coTeam.getEventId().equals(event.getId())).toList()){
-                            FXCard tempCard = createFXCard(coTeam,event);
+                            FXCard tempCard = createFXCard(coTeam,event, coTeamCollection);
                             showTeam.getChildren().add(tempCard);
                         }
 
@@ -327,7 +332,7 @@ public class CoTeamManagerController extends FXController {
                                         int maxMem = Integer.parseInt(maxMemberTextField.getTextField().getText());
 
                                         CoTeam coTeam = new CoTeam(eventCollection.generate(), event.getId(),teamNameTextField.getTextField().getText(),maxMem,new Interval<>(startDateTimeRegis,endDateTimeRegis));
-                                        FXCard card = createFXCard(coTeam,event);
+                                        FXCard card = createFXCard(coTeam,event,coTeamCollection);
                                         coTeamCollection.add(coTeam);
                                         showTeam.getChildren().add(card);
 
@@ -358,7 +363,7 @@ public class CoTeamManagerController extends FXController {
                                     state = false;
                                 }else{
                                     for(CoTeam coTeam:coTeamCollection.getModelUnmodifiable().stream().filter(coTeam -> coTeam.getEventId().equals(event.getId())).toList()){
-                                        FXCard tempCard = createFXCard(coTeam,event);
+                                        FXCard tempCard = createFXCard(coTeam,event,coTeamCollection);
                                         showTeam.getChildren().add(tempCard);
                                         editButton.setStatus(Status.DEFAULT);
                                     }
