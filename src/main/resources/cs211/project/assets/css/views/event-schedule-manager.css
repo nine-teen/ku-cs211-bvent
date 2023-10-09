@@ -327,3 +327,9 @@
     -fx-font-weight: bold;
     -fx-font-size: 2em;
 }
+
+#event-schedule-manager #button-box{
+    -fx-pref-width: 275px;
+    -fx-min-width: 275px;
+    -fx-max-width: 275px;
+}
