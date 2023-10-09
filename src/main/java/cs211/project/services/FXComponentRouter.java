@@ -73,11 +73,7 @@ public class FXComponentRouter {
             }
 
             if (change.wasAdded()) {
-                change.getValueAdded().view().setLoaded(true);
                 borderPaneLayoutPropertyMap.get(change.getKey()).set(change.getValueAdded().view().getRoot());
-
-
-                CSSManager.load(change.getValueAdded().cssLabel());
             }
         });
     }
@@ -129,16 +125,24 @@ public class FXComponentRouter {
     }
 
     public static void set(String label, Layout layout, Object data) {
+        if (layoutComponentMap.get(layout) != null) {
+            layoutComponentMap.get(layout).view.setLoaded(false);
+            CSSManager.remove(layoutComponentMap.get(layout).cssLabel);
+        }
+
         if (label == null || label.isEmpty()) {
             layoutComponentMap.remove(layout);
         } else {
             Component component = labelComponentMap.get(label);
+            component.view.setLoaded(true);
 
             component.controller.setData(data);
             Platform.runLater(component.controller::initialize);
 
             layoutComponentMap.put(layout, component);
+            CSSManager.load(component.cssLabel);
 
+            scene.getStylesheets().clear();
             CSSManager.get().forEach(path -> scene.getStylesheets().add(path));
         }
     }

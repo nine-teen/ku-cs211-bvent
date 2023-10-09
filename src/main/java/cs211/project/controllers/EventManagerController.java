@@ -9,7 +9,6 @@ import cs211.project.cs211661project.BVent;
 import cs211.project.models.*;
 import cs211.project.models.collection.EventCollection;
 import cs211.project.models.collection.UserCollection;
-import cs211.project.models.collection.UserEventCollection;
 import cs211.project.services.CSVReader;
 import cs211.project.services.CSVWriter;
 import cs211.project.services.FXComponentRouter;
@@ -41,7 +40,7 @@ public class EventManagerController extends FXController {
 
     }
 
-    public void setSaveButton(Event e, UserEventCollection userEventCollection, FXButton saveButton, FXTextField eventName, FXTextField location, FXTextField maxMemberTextField, FXTextField startTimeRegisTextFieldView, FXTextField endTimeRegisTextField, DatePicker startRegis, DatePicker endRegis, TextArea description, EventCollection eventCollection, String path){
+    public void setSaveButton(Event e, FXButton saveButton, FXTextField eventName, FXTextField location, FXTextField maxMemberTextField, FXTextField startTimeRegisTextFieldView, FXTextField endTimeRegisTextField, DatePicker startRegis, DatePicker endRegis, TextArea description, EventCollection eventCollection, String path){
         saveButton.setOnMouseClicked(mouseEvent -> {
 
             if (eventName.getTextField().getText().isEmpty() || location.getTextField().getText().isEmpty() || maxMemberTextField.getTextField().getText().isEmpty() || startTimeRegisTextFieldView.getTextField().getText().isEmpty() || endTimeRegisTextField.getTextField().getText().isEmpty() || startRegis.getValue().isAfter(endRegis.getValue()) || startRegis.getValue().toString().isEmpty() || endRegis.getValue().toString().isEmpty() || description.getText().isEmpty()) {
@@ -52,7 +51,7 @@ public class EventManagerController extends FXController {
                 Integer maxMemberTemp = Integer.parseInt(maxMemberTextField.getTextField().getText());
                 Event event = null;
                 if (e == null) {
-                    event = new Event(eventCollection.generate(), eventName.getTextField().getText(), description.getText(), location.getTextField().getText(), maxMemberTemp, new Interval<>(startDateTimeRegis, endDateTimeRegis));
+                    event = new Event(eventCollection.generate(), BVent.getProperty().getUsername(), eventName.getTextField().getText(), description.getText(), location.getTextField().getText(), maxMemberTemp, new Interval<>(startDateTimeRegis, endDateTimeRegis));
                 } else {
                     event = e;
                     event.setName(eventName.getTextField().getText());
@@ -68,12 +67,6 @@ public class EventManagerController extends FXController {
                     eventCollection.add(event);
                     writer.writeAll(eventCollection);
                     writer.close();
-
-                    CSVWriter<UserEvent> userEventCSVWriter = new CSVWriter<>(new FileWriter(FXUtils.getDefaultDataSourcePath().getUserEvent()));
-                    userEventCSVWriter.getFields().addAll(FXUtils.getDefaultModelCsvField().getUserEventCSVFields());
-                    userEventCollection.add(new UserEvent(new UserEvent.UserEventId(BVent.getProperty().getUsername(), event.getId())));
-                    userEventCSVWriter.writeAll(userEventCollection);
-                    userEventCSVWriter.close();
                 } catch (IOException ioException) {
                     throw new RuntimeException(ioException);
                 }
@@ -106,16 +99,11 @@ public class EventManagerController extends FXController {
                 FXTextField startTimeRegisTextFieldView = (FXTextField) getRoot().lookup("#start-time-regis-text-field-view");
                 FXTextField endTimeRegisTextField = (FXTextField) getRoot().lookup("#end-time-regis-text-field-view");
 
-                eventName.getTextField().clear();
-                eventName.setStatus(Status.DEFAULT);
-                location.getTextField().clear();
-                location.setStatus(Status.DEFAULT);
-                maxMemberTextField.getTextField().clear();
-                maxMemberTextField.setStatus(Status.DEFAULT);
-                startTimeRegisTextFieldView.getTextField().clear();
-                startTimeRegisTextFieldView.setStatus(Status.DEFAULT);
-                endTimeRegisTextField.getTextField().clear();
-                endTimeRegisTextField.setStatus(Status.DEFAULT);
+                eventName.reset();
+                location.reset();
+                maxMemberTextField.reset();
+                startTimeRegisTextFieldView.reset();
+                endTimeRegisTextField.reset();
 
                 TextArea description = (TextArea) getRoot().lookup("#description-text-field");
                 description.clear();
@@ -129,11 +117,10 @@ public class EventManagerController extends FXController {
                 FXButton goToCoTeam = (FXButton) getRoot().lookup("#go-to-co-team");
                 FXButton goToSchedule = (FXButton) getRoot().lookup("#go-to-schedule");
 
-                CSVReader<UserEvent> userEventCSVReader = new CSVReader<>(new FileReader(FXUtils.getDefaultDataSourcePath().getUserEvent()));
-                userEventCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getUserEventCSVFields());
-                UserEventCollection userEventCollection = new UserEventCollection();
-                userEventCSVReader.exportAll(UserEvent::new, userEventCollection);
-                userEventCSVReader.close();
+                saveButton.setStatus(Status.DEFAULT);
+                goToCoTeam.setStatus(Status.DEFAULT);
+                goToSchedule.setStatus(Status.DEFAULT);
+
                 Event event;
 
                 if (getData() == null || !(getData() instanceof String) || eventCollection.find((String) getData()) == null) {
@@ -154,9 +141,9 @@ public class EventManagerController extends FXController {
                 }
 
 
-                setSaveButton(event, userEventCollection, saveButton,eventName,location,maxMemberTextField,startTimeRegisTextFieldView,endTimeRegisTextField,startRegis,endRegis,description,eventCollection,"event");
-                setSaveButton(event, userEventCollection, goToSchedule,eventName,location,maxMemberTextField,startTimeRegisTextFieldView,endTimeRegisTextField,startRegis,endRegis,description,eventCollection,"eventScheduleManager");
-                setSaveButton(event, userEventCollection, goToCoTeam,eventName,location,maxMemberTextField,startTimeRegisTextFieldView,endTimeRegisTextField,startRegis,endRegis,description,eventCollection,"coTeamManager");
+                setSaveButton(event, saveButton,eventName,location,maxMemberTextField,startTimeRegisTextFieldView,endTimeRegisTextField,startRegis,endRegis,description,eventCollection,"event");
+                setSaveButton(event, goToSchedule,eventName,location,maxMemberTextField,startTimeRegisTextFieldView,endTimeRegisTextField,startRegis,endRegis,description,eventCollection,"eventScheduleManager");
+                setSaveButton(event, goToCoTeam,eventName,location,maxMemberTextField,startTimeRegisTextFieldView,endTimeRegisTextField,startRegis,endRegis,description,eventCollection,"coTeamManager");
 
             } catch (IOException e) {
                 throw new RuntimeException(e);

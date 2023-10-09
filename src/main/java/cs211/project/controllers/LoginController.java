@@ -4,6 +4,7 @@ import cs211.project.component.FXController;
 import cs211.project.controls.FXButton;
 import cs211.project.controls.FXPasswordField;
 import cs211.project.controls.FXTextField;
+import cs211.project.controls.Status;
 import cs211.project.cs211661project.BVent;
 import cs211.project.models.User;
 import cs211.project.models.collection.UserCollection;
@@ -30,6 +31,7 @@ public class LoginController extends FXController {
             passwordField.reset();
 
             FXButton signInButton = (FXButton) getRoot().lookup("#signInButton");
+            signInButton.setStatus(Status.DEFAULT);
             Label signUpButton = (Label) getRoot().lookup("#signUp");
 
             UserCollection users = new UserCollection();

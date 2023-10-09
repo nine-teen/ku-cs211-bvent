@@ -59,6 +59,7 @@ public class RegisterController extends FXController {
                 }
             });
             FXButton registerButton = (FXButton)getRoot().lookup("#registerButton");
+            registerButton.setStatus(Status.DEFAULT);
 
             registerButton.setOnMouseClicked(mouseEvent -> {
                 if(firstNameTextField.getTextField().getText().isEmpty() || lastNameTextField.getTextField().getText().isEmpty() || usernameTextField.getTextField().getText().isEmpty() || passwordField.getTextField().getText().isEmpty() || passwordField.getTextField().getText().isEmpty()){
