@@ -249,14 +249,30 @@ public class EventScheduleManagerController extends FXController {
             showSchedule.getChildren().clear();
             showSchedule.setSpacing(5);
 
+            FXButton saveAllButton = new FXButton("Save");
+
+            HBox buttonAndLabelBox = new HBox();
+            HBox buttonBox = new HBox();
+            buttonBox.setAlignment(Pos.BASELINE_LEFT);
+            buttonBox.setId("button-box");
+
+            buttonBox.getChildren().add(saveAllButton);
+
+            buttonAndLabelBox.getChildren().add(buttonBox);
+
             Label scheduleLabel = new Label("Schedule");
             scheduleLabel.setId("schedule-label");
 
-            showSchedule.getChildren().add(scheduleLabel);
+            buttonAndLabelBox.getChildren().add(scheduleLabel);
+
+            showSchedule.getChildren().add(buttonAndLabelBox);
+
 
 
             VBox showMember = (VBox) getRoot().lookup("#show-member");
             showMember.getChildren().clear();
+
+
 
             if (getData() != null && getData() instanceof EventManagerController.Data data) {
                 try {
@@ -434,6 +450,10 @@ public class EventScheduleManagerController extends FXController {
                         FXCard userCard = createUserCard(user,showMember,event);
                         showMember.getChildren().add(userCard);
                     }
+
+                    saveAllButton.setOnMouseClicked(mouseEvent -> {
+                        FXComponentRouter.set("eventManager",FXComponentRouter.Layout.CENTER,data.eventId());
+                    });
                 } catch (IOException e) {
                     throw new RuntimeException(e);
                 }

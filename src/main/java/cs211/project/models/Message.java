@@ -10,13 +10,18 @@ import java.time.LocalDateTime;
 public class Message implements Identifiable<Message.MessageId> {
     private final ObjectProperty<MessageId> id  = new SimpleObjectProperty<>(this, "id");
     private final StringProperty text = new SimpleStringProperty(this,"text");
-
+    
     public String getText() {
         return text.get();
     }
     
     public StringProperty textProperty() {
         return text;
+    }
+    public Message(String sender, String coteamId, LocalDateTime timeStamp,String text){
+        MessageId id = new MessageId(sender, coteamId, timeStamp);
+        this.id.set(id);
+        this.text.set(text);
     }
     @Override
     public MessageId getId() {
