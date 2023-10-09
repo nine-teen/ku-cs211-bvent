@@ -36,6 +36,7 @@ public class ChatController extends FXController {
     private GridPane gridPane;
     private TextArea textArea;
     private Pane sendBt;
+    private int index = 1;
     private int row = 0;
     
     @Override
@@ -149,6 +150,7 @@ public class ChatController extends FXController {
         
         Text text = new Text(message.getText());
         TextFlow textFlow = new TextFlow(text);
+        GridPane.setColumnSpan(textFlow, 2);
         textFlow.setPrefWidth(Region.USE_COMPUTED_SIZE);
         textFlow.getStyleClass().add("textFlow");
         
@@ -157,7 +159,6 @@ public class ChatController extends FXController {
         RowConstraints rowConstraints = new RowConstraints();
         rowConstraints.setFillHeight(false);
         rowConstraints.setValignment(VPos.BOTTOM);
-        GridPane.setColumnSpan(textFlow, 2);
         rowConstraints.setMaxHeight(Region.USE_COMPUTED_SIZE);
         gridPane.getRowConstraints().add(rowConstraints);
         
@@ -174,7 +175,7 @@ public class ChatController extends FXController {
         ObservableList<Message> messages = model.getModelUnmodifiable();
         
         
-        if (!gridPane.getChildren().isEmpty() && message.getId().getSender().equals(messages.get(row - 1).getId().getSender())) {
+        if (!gridPane.getChildren().isEmpty() && message.getId().getSender().equals(messages.get(index++ - 1).getId().getSender())) {
             for (Node node : gridPane.getChildren()) {
                 if (GridPane.getColumnIndex(node) != null && GridPane.getColumnIndex(node) == (col - 1) * 4 &&
                         GridPane.getRowIndex(node) != null && GridPane.getRowIndex(node) == row - 1) {
@@ -185,9 +186,16 @@ public class ChatController extends FXController {
             }
         } else {
             Pane iconPane = new Pane();
+            GridPane.setValignment(iconPane, VPos.BOTTOM);
             iconPane.setPrefSize(30, 30);
+            iconPane.setMaxSize(30, 30);
             iconPane.setStyle("-fx-background-color: grey");
+            Label lbluser = new Label(message.getId().getSender());
+            lbluser.getStyleClass().add("lbluser");
+            GridPane.setColumnSpan(lbluser, 2);
+            gridPane.add(lbluser, col, row++);
             gridPane.add(iconPane, (col - 1) * 4, row);
+            
         }
         
         
