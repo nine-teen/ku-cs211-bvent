@@ -17,7 +17,7 @@
 #gridPane {
     -fx-padding: 14 14 14 14;
     -fx-hgap: 7;
-    -fx-vgap: 3;
+    -fx-vgap: 4;
     -fx-min-width: 450;
 }
 #messageBox {
@@ -63,4 +63,9 @@
 .textFlow {
     -fx-background-color: -background;
     -fx-padding: 5 10 5 10;
+}
+
+.tooltip {
+    -fx-background-color: -background;
+    -fx-text-fill: -text-fill;
 }
