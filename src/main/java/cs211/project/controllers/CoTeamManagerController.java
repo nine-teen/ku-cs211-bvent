@@ -86,6 +86,8 @@ public class CoTeamManagerController extends FXController {
 
     }
 
+    public record Data(String coTeamId, Interval<LocalDateTime> interval) {
+    }
 
     public FXCard createFXCardEditVer(CoTeam coTeam, VBox showTeam, CoTeamCollection coTeamCollection){
         FXCard card = new FXCard();
