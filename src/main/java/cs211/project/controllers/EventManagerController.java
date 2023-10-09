@@ -145,6 +145,94 @@ public class EventManagerController extends FXController {
                 setSaveButton(event, goToSchedule,eventName,location,maxMemberTextField,startTimeRegisTextFieldView,endTimeRegisTextField,startRegis,endRegis,description,eventCollection,"eventScheduleManager");
                 setSaveButton(event, goToCoTeam,eventName,location,maxMemberTextField,startTimeRegisTextFieldView,endTimeRegisTextField,startRegis,endRegis,description,eventCollection,"coTeamManager");
 
+                goToSchedule.setOnMouseClicked(mouseEvent -> {
+                    VBox dateMain = new VBox();
+                    dateMain.setId("dateMain");
+                    dateMain.setAlignment(Pos.TOP_CENTER);
+
+                    Label label = new Label("Please fill start and end date for this co-team.");
+                    label.setId("inPopLabel");
+
+                    FXButton doneButton = new FXButton("Done");
+
+                    dateMain.getProperties().put("completed", true);
+
+                    VBox startDateBox = new VBox();
+                    startDateBox.setSpacing(5);
+
+                    VBox endDateBox = new VBox();
+                    endDateBox.setSpacing(5);
+
+                    HBox startDateTime = new HBox();
+                    startDateTime.setSpacing(20);
+
+                    HBox endDateTime = new HBox();
+                    endDateTime.setSpacing(20);
+
+                    FXTextField startTimeTextField = new FXTextField("Start");
+                    startTimeTextField.setRegex("\\d{1,2}:\\d{1,2}","ex.00:00");
+                    startTimeTextField.setId("start-time-text-field-view");
+                    startTimeTextField.setBoxWidth(120);
+
+                    FXTextField endTimeTextField = new FXTextField("End");
+                    endTimeTextField.setRegex("\\d{1,2}:\\d{1,2}","ex.00:00");
+                    endTimeTextField.setId("end-time-text-field-view");
+                    endTimeTextField.setBoxWidth(120);
+
+                    Label startDateLabel = new Label("Start");
+                    Label endDateLabel = new Label("End");
+
+                    DatePicker startDate = new DatePicker();
+                    startDate.setId("start-date");
+
+                    DatePicker endDate = new DatePicker();
+                    endDate.setId("end-date");
+
+                    startDateBox.getChildren().add(startDateLabel);
+                    startDateBox.getChildren().add(startDate);
+
+                    startDateTime.getChildren().add(startDateBox);
+                    startDateTime.getChildren().add(startTimeTextField);
+                    startDateTime.setAlignment(Pos.CENTER);
+
+                    endDateBox.getChildren().add(endDateLabel);
+                    endDateBox.getChildren().add(endDate);
+
+                    endDateTime.getChildren().add(endDateBox);
+                    endDateTime.getChildren().add(endTimeTextField);
+                    endDateTime.setAlignment(Pos.CENTER);
+
+                    dateMain.getChildren().add(label);
+                    dateMain.getChildren().add(startDateTime);
+                    dateMain.getChildren().add(endDateTime);
+                    dateMain.getChildren().add(doneButton);
+
+                    doneButton.setOnMouseClicked(mouseEvent1 -> {
+                        LocalDateTime startRegisTemp = event.getTime().getStart();
+                        LocalDateTime endRegisTemp = event.getTime().getEnd();
+                        LocalDateTime start = tranToLocalDateTime(startDate.getValue().toString(),startTimeTextField.getTextField().getText());
+                        LocalDateTime end = tranToLocalDateTime(endDate.getValue().toString(),endTimeTextField.getTextField().getText());
+
+                        if(startDate.getValue().toString().isEmpty() || endDate.getValue().toString().isEmpty() || startTimeTextField.getTextField().getText().isEmpty() || endTimeTextField.getTextField().getText().isEmpty()){
+                            doneButton.setStatus(Status.DANGER);
+                        }else{
+                            if(start.isBefore(startRegisTemp) || end.isBefore(endRegisTemp) || start.isAfter(end) || end.isBefore(start)){
+                                doneButton.setStatus(Status.DANGER);
+                            }else{
+                                FXComponentRouter.set("eventScheduleManager",FXComponentRouter.Layout.CENTER);
+                                FXComponentRouter.pop();
+                            }
+                        }
+
+                    });
+
+                    FXComponentRouter.push(dateMain);
+
+
+
+
+                });
+
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }

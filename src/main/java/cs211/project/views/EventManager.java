@@ -16,7 +16,7 @@ public class EventManager extends FXView {
     @Override
     public void initialize() {
         setRoot(new VBox());
-        getRoot().setId("event-manager-demo");
+        getRoot().setId("event-manager");
 
 
         HBox manageEventInformationVBox = new HBox();

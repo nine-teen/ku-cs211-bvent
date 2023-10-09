@@ -1,9 +1,9 @@
-#event-manager-demo{
+#event-manager{
     -fx-padding: 20;
     -fx-spacing: 20;
 }
 
-#event-manager-demo #manage-event-information-vbox{
+#event-manager #manage-event-information-vbox{
     -fx-border-radius: 5;
     -fx-background-radius:5;
 
@@ -21,7 +21,7 @@
     -fx-background-color: #EEEEEE;
 }
 
-#event-manager-demo #description-text-field{
+#event-manager #description-text-field{
     -fx-pref-width: 400px;
     -fx-min-width: 400px;
     -fx-max-width: 400px;
@@ -33,7 +33,7 @@
 }
 
 
-#event-manager-demo #photo-box{
+#event-manager #photo-box{
 
     -fx-border-radius: 5;
     -fx-background-radius:5;
@@ -48,7 +48,7 @@
 
 }
 
-#event-manager-demo #photo{
+#event-manager #photo{
 
     -fx-border-radius: 5;
     -fx-background-radius:5;
@@ -67,28 +67,48 @@
 }
 
 
-#event-manager-demo #start-date{
+#start-date{
     -fx-pref-width: 135px;
     -fx-min-width: 135px;
     -fx-max-width: 135px;
 
 }
 
-#event-manager-demo #end-date{
+#end-date{
     -fx-pref-width: 135px;
     -fx-min-width: 135px;
     -fx-max-width: 135px;
 
 }
 
-#event-manager-demo #start-regis-date{
+#event-manager #start-regis-date{
     -fx-pref-width: 135px;
     -fx-min-width: 135px;
     -fx-max-width: 135px;
 
 }
 
-#event-manager-demo #end-regis-date{
+#dateMain {
+
+    -fx-padding: 10;
+
+
+    -fx-background-color: #EEEEEE;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+
+    -fx-pref-width: 400px;
+    -fx-min-width: 400px;
+    -fx-max-width: 400px;
+
+    -fx-min-height: 250px;
+    -fx-pref-height: 250px;
+    -fx-max-height: 250px;
+
+
+}
+
+#event-manager #end-regis-date{
     -fx-pref-width: 135px;
     -fx-min-width: 135px;
     -fx-max-width: 135px;
@@ -96,7 +116,7 @@
 }
 
 
-#event-manager-demo #go-button-box{
+#event-manager #go-button-box{
 
     -fx-pref-width: 250px;
     -fx-min-width: 250px;
@@ -108,7 +128,7 @@
 
 }
 
-#event-manager-demo #go-to-schedule{
+#event-manager #go-to-schedule{
 
     -fx-border-radius: 10 10 0 0 !important;
     -fx-background-radius: 10 10 0 0 !important;
@@ -130,7 +150,7 @@
 
 
 
-#event-manager-demo #go-to-co-team{
+#event-manager #go-to-co-team{
 
     -fx-border-radius: 0 0 10 10 !important;
     -fx-background-radius: 0 0 10 10 !important;
@@ -150,7 +170,7 @@
 
 }
 
-#event-manager-demo #bottom-bar{
+#event-manager #bottom-bar{
     -fx-pref-width: 250px;
     -fx-min-width: 250px;
     -fx-max-width: 250px;
@@ -161,7 +181,7 @@
 
 }
 
-#event-manager-demo #save-box{
+#event-manager #save-box{
     -fx-background-color: red;
 
     -fx-pref-width: 800px;
@@ -172,6 +192,10 @@
     -fx-pref-height: 250px;
     -fx-max-height: 250px;
 
+}
+
+#inPopLabel {
+    -fx-font-weight: bold;
 }
 
 
