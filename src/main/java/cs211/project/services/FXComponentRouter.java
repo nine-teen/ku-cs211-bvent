@@ -137,7 +137,16 @@ public class FXComponentRouter {
             component.view.setLoaded(true);
 
             component.controller.setData(data);
-            Platform.runLater(component.controller::initialize);
+
+            Thread thread = new Thread(() -> {
+                try {
+                    Thread.sleep(300);
+                    Platform.runLater(component.controller::initialize);
+                } catch (InterruptedException e) {
+                    throw new RuntimeException(e);
+                }
+            });
+            thread.start();
 
             layoutComponentMap.put(layout, component);
             CSSManager.load(component.cssLabel);

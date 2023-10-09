@@ -258,7 +258,7 @@ public class EventScheduleManagerController extends FXController {
             VBox showMember = (VBox) getRoot().lookup("#show-member");
             showMember.getChildren().clear();
 
-            if (getData() != null && getData() instanceof String eventId) {
+            if (getData() != null && getData() instanceof EventManagerController.Data data) {
                 try {
                     CSVReader<Event> eventCSVReader = null;
                     eventCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getEvent());
@@ -273,23 +273,19 @@ public class EventScheduleManagerController extends FXController {
                     activityCSVReader.exportAll(Activity::new, tmp);
                     activityCSVReader.close();
                     ActivityCollection activityCollection = new ActivityCollection();
-                    activityCollection.addAll(tmp.getModelUnmodifiable().stream().filter(activity -> activity.getParentId().equals(eventId)).toList());
+                    activityCollection.addAll(tmp.getModelUnmodifiable().stream().filter(activity -> activity.getParentId().equals(data.eventId())).toList());
 
-                    Event event = eventCollection.find(eventId);
+                    Event event = eventCollection.find(data.eventId());
                     event.getMembers().add(new User("somsark","pornchai","1234555","pass"));
                     event.getMembers().add(new User("somsok","pornchai","1234556","pass"));
                     event.getMembers().add(new User("somsark","pornchai","1234557","pass"));
                     event.getMembers().add(new User("somsark","pornchai","1234558","pass"));
 
-                    // jfdsal;fjkalfjsaf;lsajfl;aj------------------------------------
-                    LocalDateTime x = LocalDateTime.of(2023, 10, 5, 9, 30);
-                    LocalDateTime y = LocalDateTime.of(2023,10,15,9,40);
-
-                    LocalDateTime temp = x;
+                    LocalDateTime temp = data.interval().getStart();
 
                     DateTimeFormatter format = DateTimeFormatter.ISO_DATE;
 
-                    while(!(temp.isAfter(y))){
+                    while(!(temp.toLocalDate().isAfter(data.interval().getEnd().toLocalDate()))){
                         VBox mainVBox = new VBox();
                         mainVBox.setId("main-vbox");
                         mainVBox.setAlignment(Pos.CENTER);
@@ -402,7 +398,7 @@ public class EventScheduleManagerController extends FXController {
                                     }else{
                                         LocalDateTime startAct = tranToLocalDateTime(finalTemp.format(format),startTimeTextField.getTextField().getText());
                                         LocalDateTime endAct = tranToLocalDateTime(finalTemp.format(format),endTimeTextField.getTextField().getText());
-                                        Activity activity = new Activity(activityCollection.generate(),eventId,actNameTextField.getTextField().getText(),description.getText(), new Interval<>(startAct, endAct));
+                                        Activity activity = new Activity(activityCollection.generate(),data.eventId(),actNameTextField.getTextField().getText(),description.getText(), new Interval<>(startAct, endAct));
                                         activityCollection.add(activity);
                                         scheduleBox.getChildren().clear();
                                         for(Activity activity1:activityCollection.getModelUnmodifiable().stream().filter(activity1 -> activity1.getTime().getStart().toLocalDate().equals(finalTemp.toLocalDate())).toList()){

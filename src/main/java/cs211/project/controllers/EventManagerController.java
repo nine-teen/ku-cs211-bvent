@@ -2,37 +2,24 @@ package cs211.project.controllers;
 
 import cs211.project.component.FXController;
 import cs211.project.controls.FXButton;
-import cs211.project.controls.FXCard;
 import cs211.project.controls.FXTextField;
 import cs211.project.controls.Status;
 import cs211.project.cs211661project.BVent;
 import cs211.project.models.*;
 import cs211.project.models.collection.EventCollection;
-import cs211.project.models.collection.UserCollection;
 import cs211.project.services.CSVReader;
 import cs211.project.services.CSVWriter;
 import cs211.project.services.FXComponentRouter;
 import cs211.project.services.FXUtils;
-import de.jensd.fx.glyphs.GlyphsDude;
-import de.jensd.fx.glyphs.fontawesome.FontAwesomeIcon;
 import javafx.application.Platform;
 import javafx.geometry.Pos;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
-import javafx.scene.layout.HBox;
-import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
-import javafx.scene.text.Text;
 
-import java.io.FileNotFoundException;
-import java.io.FileReader;
-import java.io.FileWriter;
 import java.io.IOException;
 import java.time.LocalDateTime;
-import java.time.Month;
-import java.time.format.DateTimeFormatter;
-import java.time.temporal.ChronoUnit;
 
 public class EventManagerController extends FXController {
     public LocalDateTime tranToLocalDateTime(String date, String time) {
@@ -72,13 +59,78 @@ public class EventManagerController extends FXController {
                 }
                 saveButton.setStatus(Status.SUCCESS);
                 if(path != null){
-                    FXComponentRouter.set("sideNavMenu", FXComponentRouter.Layout.LEFT);
-                    FXComponentRouter.set(path,FXComponentRouter.Layout.CENTER, event.getId());
+                    if (path.equals("eventScheduleManager")) {
+                        VBox dateMain = new VBox();
+                        dateMain.setId("dateMain");
+                        dateMain.setAlignment(Pos.TOP_CENTER);
+                        dateMain.setSpacing(10);
+
+                        Label label = new Label("Please fill start and end date for this co-team.");
+                        label.setId("inPopLabel");
+
+                        FXButton doneButton = new FXButton("Done");
+
+                        dateMain.getProperties().put("completed", true);
+
+                        VBox startDateBox = new VBox();
+                        startDateBox.setAlignment(Pos.CENTER);
+
+                        VBox endDateBox = new VBox();
+                        endDateBox.setAlignment(Pos.CENTER);
+
+                        Label startDateLabel = new Label("Start");
+                        Label endDateLabel = new Label("End");
+
+                        DatePicker startDate = new DatePicker();
+                        startDate.setId("start-date");
+
+                        DatePicker endDate = new DatePicker();
+                        endDate.setId("end-date");
+
+                        startDateBox.getChildren().add(startDateLabel);
+                        startDateBox.getChildren().add(startDate);
+
+                        endDateBox.getChildren().add(endDateLabel);
+                        endDateBox.getChildren().add(endDate);
+
+                        dateMain.getChildren().add(label);
+                        dateMain.getChildren().add(startDateBox);
+                        dateMain.getChildren().add(endDateBox);
+                        dateMain.getChildren().add(doneButton);
+
+                        Event ee = event;
+
+                        doneButton.setOnMouseClicked(mouseEvent1 -> {
+
+                            if(startDate.getValue() == null || endDate.getValue() == null || startDate.getValue().toString().isEmpty() || endDate.getValue().toString().isEmpty()){
+                                doneButton.setStatus(Status.DANGER);
+                            }else{
+                                LocalDateTime endRegisTemp = ee.getTime().getEnd();
+                                LocalDateTime start = tranToLocalDateTime(startDate.getValue().toString(),"23:59");
+                                LocalDateTime end = tranToLocalDateTime(endDate.getValue().toString(),"23:59");
+                                if(start.isBefore(endRegisTemp) || start.isAfter(end)){
+                                    doneButton.setStatus(Status.DANGER);
+                                }else{
+                                    FXComponentRouter.pop();
+                                    FXComponentRouter.set("eventScheduleManager",FXComponentRouter.Layout.CENTER, new Data(ee.getId(), new Interval<>(start, end)));
+                                }
+                            }
+
+                        });
+
+                        FXComponentRouter.push(dateMain);
+                    } else {
+                        FXComponentRouter.set("sideNavMenu", FXComponentRouter.Layout.LEFT);
+                        FXComponentRouter.set(path,FXComponentRouter.Layout.CENTER, event.getId());
+                    }
                 }
             }
         });
 
 
+    }
+
+    public record Data(String eventId, Interval<LocalDateTime> interval) {
     }
 
     public void initialize() {
@@ -140,99 +192,9 @@ public class EventManagerController extends FXController {
                     description.setText(event.getDescription());
                 }
 
-
                 setSaveButton(event, saveButton,eventName,location,maxMemberTextField,startTimeRegisTextFieldView,endTimeRegisTextField,startRegis,endRegis,description,eventCollection,"event");
                 setSaveButton(event, goToSchedule,eventName,location,maxMemberTextField,startTimeRegisTextFieldView,endTimeRegisTextField,startRegis,endRegis,description,eventCollection,"eventScheduleManager");
                 setSaveButton(event, goToCoTeam,eventName,location,maxMemberTextField,startTimeRegisTextFieldView,endTimeRegisTextField,startRegis,endRegis,description,eventCollection,"coTeamManager");
-
-                goToSchedule.setOnMouseClicked(mouseEvent -> {
-                    VBox dateMain = new VBox();
-                    dateMain.setId("dateMain");
-                    dateMain.setAlignment(Pos.TOP_CENTER);
-
-                    Label label = new Label("Please fill start and end date for this co-team.");
-                    label.setId("inPopLabel");
-
-                    FXButton doneButton = new FXButton("Done");
-
-                    dateMain.getProperties().put("completed", true);
-
-                    VBox startDateBox = new VBox();
-                    startDateBox.setSpacing(5);
-
-                    VBox endDateBox = new VBox();
-                    endDateBox.setSpacing(5);
-
-                    HBox startDateTime = new HBox();
-                    startDateTime.setSpacing(20);
-
-                    HBox endDateTime = new HBox();
-                    endDateTime.setSpacing(20);
-
-                    FXTextField startTimeTextField = new FXTextField("Start");
-                    startTimeTextField.setRegex("\\d{1,2}:\\d{1,2}","ex.00:00");
-                    startTimeTextField.setId("start-time-text-field-view");
-                    startTimeTextField.setBoxWidth(120);
-
-                    FXTextField endTimeTextField = new FXTextField("End");
-                    endTimeTextField.setRegex("\\d{1,2}:\\d{1,2}","ex.00:00");
-                    endTimeTextField.setId("end-time-text-field-view");
-                    endTimeTextField.setBoxWidth(120);
-
-                    Label startDateLabel = new Label("Start");
-                    Label endDateLabel = new Label("End");
-
-                    DatePicker startDate = new DatePicker();
-                    startDate.setId("start-date");
-
-                    DatePicker endDate = new DatePicker();
-                    endDate.setId("end-date");
-
-                    startDateBox.getChildren().add(startDateLabel);
-                    startDateBox.getChildren().add(startDate);
-
-                    startDateTime.getChildren().add(startDateBox);
-                    startDateTime.getChildren().add(startTimeTextField);
-                    startDateTime.setAlignment(Pos.CENTER);
-
-                    endDateBox.getChildren().add(endDateLabel);
-                    endDateBox.getChildren().add(endDate);
-
-                    endDateTime.getChildren().add(endDateBox);
-                    endDateTime.getChildren().add(endTimeTextField);
-                    endDateTime.setAlignment(Pos.CENTER);
-
-                    dateMain.getChildren().add(label);
-                    dateMain.getChildren().add(startDateTime);
-                    dateMain.getChildren().add(endDateTime);
-                    dateMain.getChildren().add(doneButton);
-
-                    doneButton.setOnMouseClicked(mouseEvent1 -> {
-                        LocalDateTime startRegisTemp = event.getTime().getStart();
-                        LocalDateTime endRegisTemp = event.getTime().getEnd();
-                        LocalDateTime start = tranToLocalDateTime(startDate.getValue().toString(),startTimeTextField.getTextField().getText());
-                        LocalDateTime end = tranToLocalDateTime(endDate.getValue().toString(),endTimeTextField.getTextField().getText());
-
-                        if(startDate.getValue().toString().isEmpty() || endDate.getValue().toString().isEmpty() || startTimeTextField.getTextField().getText().isEmpty() || endTimeTextField.getTextField().getText().isEmpty()){
-                            doneButton.setStatus(Status.DANGER);
-                        }else{
-                            if(start.isBefore(startRegisTemp) || end.isBefore(endRegisTemp) || start.isAfter(end) || end.isBefore(start)){
-                                doneButton.setStatus(Status.DANGER);
-                            }else{
-                                FXComponentRouter.set("eventScheduleManager",FXComponentRouter.Layout.CENTER);
-                                FXComponentRouter.pop();
-                            }
-                        }
-
-                    });
-
-                    FXComponentRouter.push(dateMain);
-
-
-
-
-                });
-
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
