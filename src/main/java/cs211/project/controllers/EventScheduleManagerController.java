@@ -2,13 +2,13 @@ package cs211.project.controllers;
 
 import cs211.project.component.FXController;
 import cs211.project.controls.*;
-import cs211.project.models.Activity;
-import cs211.project.models.Event;
-import cs211.project.models.Interval;
-import cs211.project.models.User;
+import cs211.project.models.*;
 import cs211.project.models.collection.ActivityCollection;
 import cs211.project.models.collection.EventCollection;
+import cs211.project.models.collection.UserCollection;
+import cs211.project.models.collection.UserEventCollection;
 import cs211.project.services.CSVReader;
+import cs211.project.services.CSVWriter;
 import cs211.project.services.FXComponentRouter;
 import cs211.project.services.FXUtils;
 import de.jensd.fx.glyphs.GlyphsDude;
@@ -291,11 +291,15 @@ public class EventScheduleManagerController extends FXController {
                     ActivityCollection activityCollection = new ActivityCollection();
                     activityCollection.addAll(tmp.getModelUnmodifiable().stream().filter(activity -> activity.getParentId().equals(data.eventId())).toList());
 
+                    CSVReader<UserEvent> userEventCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getUserEvent());
+                    userEventCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getUserEventCSVFields());
+                    UserEventCollection tmp2 = new UserEventCollection();
+                    userEventCSVReader.exportAll(UserEvent::new, tmp2);
+                    userEventCSVReader.close();
+                    UserEventCollection userEventCollection = new UserEventCollection();
+                    userEventCollection.addAll(tmp2.getModelUnmodifiable().stream().filter(userEvent -> userEvent.getId().getEventId().equals(data.eventId())).toList());
+
                     Event event = eventCollection.find(data.eventId());
-                    event.getMembers().add(new User("somsark","pornchai","1234555","pass"));
-                    event.getMembers().add(new User("somsok","pornchai","1234556","pass"));
-                    event.getMembers().add(new User("somsark","pornchai","1234557","pass"));
-                    event.getMembers().add(new User("somsark","pornchai","1234558","pass"));
 
                     LocalDateTime temp = data.interval().getStart();
 
@@ -332,7 +336,7 @@ public class EventScheduleManagerController extends FXController {
 
                         showSchedule.getChildren().add(mainVBox);
                         showSchedule.getChildren().add(vbox);
-                        for(Activity act: activityCollection.getModelUnmodifiable()){
+                        for(Activity act: activityCollection.getModelUnmodifiable().sorted((Comparator.comparing(o -> o.getTime().getStart())))){
                             LocalDate localDateAct = LocalDate.parse(act.getTime().getStart().format(format));
                             LocalDate localDateTemp = LocalDate.parse(temp.format(format));
                             if(localDateAct.equals(localDateTemp)){
@@ -417,7 +421,7 @@ public class EventScheduleManagerController extends FXController {
                                         Activity activity = new Activity(activityCollection.generate(),data.eventId(),actNameTextField.getTextField().getText(),description.getText(), new Interval<>(startAct, endAct));
                                         activityCollection.add(activity);
                                         scheduleBox.getChildren().clear();
-                                        for(Activity activity1:activityCollection.getModelUnmodifiable().stream().filter(activity1 -> activity1.getTime().getStart().toLocalDate().equals(finalTemp.toLocalDate())).toList()){
+                                        for(Activity activity1:activityCollection.getModelUnmodifiable().stream().filter(activity1 -> activity1.getTime().getStart().toLocalDate().equals(finalTemp.toLocalDate())).sorted(Comparator.comparing(o -> o.getTime().getStart())).toList()){
                                             LocalDate localDateAct2 = LocalDate.parse(activity1.getTime().getStart().format(format));
                                             if(localDateAct2.equals(finalTemp.toLocalDate())){
                                                 FXDateCard dateCard = crateActCard(activity1,activityCollection,scheduleBox);
@@ -446,13 +450,26 @@ public class EventScheduleManagerController extends FXController {
                     mainMemberVbox.setId("main-member-vbox");
 
 
-                    for(User user:event.getMembers().getModelUnmodifiable()){
-                        FXCard userCard = createUserCard(user,showMember,event);
+                    for(UserEvent userEvent:userEventCollection.getModelUnmodifiable()){
+                        CSVReader<User> userCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getUser());
+                        userCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getUserCSVFields());
+                        UserCollection userCollection = new UserCollection();
+                        userCSVReader.exportAll(User::new, userCollection);
+                        userCSVReader.close();
+                        FXCard userCard = createUserCard(userCollection.find(userEvent.getId().getUsername()),showMember,event);
                         showMember.getChildren().add(userCard);
                     }
 
                     saveAllButton.setOnMouseClicked(mouseEvent -> {
-                        FXComponentRouter.set("eventManager",FXComponentRouter.Layout.CENTER,data.eventId());
+                        try {
+                            CSVWriter<Activity> activityCSVWriter = new CSVWriter<>(FXUtils.getDefaultDataSourcePath().getActivity());
+                            activityCSVWriter.getFields().addAll(FXUtils.getDefaultModelCsvField().getActivityCSVFields());
+                            activityCSVWriter.writeAll(activityCollection);
+                            activityCSVWriter.close();
+                            FXComponentRouter.set("eventManager",FXComponentRouter.Layout.CENTER,data.eventId());
+                        } catch (IOException e) {
+                            throw new RuntimeException(e);
+                        }
                     });
                 } catch (IOException e) {
                     throw new RuntimeException(e);
