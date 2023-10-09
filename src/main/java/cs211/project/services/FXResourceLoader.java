@@ -16,15 +16,15 @@ import java.util.stream.Stream;
 import java.io.IOException;
 
 public class FXResourceLoader implements Loader<Path> {
-    private final Application application;
+    private final Object ref;
 
-    public FXResourceLoader(Application application) {
-        this.application = application;
+    public FXResourceLoader(Object ref) {
+        this.ref = ref;
     }
 
     @Override
     public List<Path> load(String path) {
-        final URL url = application.getClass().getResource(path);
+        final URL url = ref.getClass().getResource(path);
 
         try (Stream<Path> walk = Files.walk(Paths.get(Objects.requireNonNull(url).toURI()), 1)) {
             return walk.filter(Files::isRegularFile).toList();
