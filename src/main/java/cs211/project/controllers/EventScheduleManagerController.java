@@ -262,18 +262,18 @@ public class EventScheduleManagerController extends FXController {
             LocalDateTime y2 = LocalDateTime.of(2000,Month.JANUARY,8,13,40,10);
 
 
-            Activity act1 = new Activity("1","play","asdf",new Interval<>(x,y));
-            Activity act2 = new Activity("2","sleep","asdf",new Interval<>(x2,y2));
-            Activity act3 = new Activity("3","eat","asdf",new Interval<>(x3,y2));
-            Activity act4 = new Activity("4","dance","asdf",new Interval<>(x4,y2));
+//            Activity act1 = new Activity("1","play","asdf",new Interval<>(x,y));
+//            Activity act2 = new Activity("2","sleep","asdf",new Interval<>(x2,y2));
+//            Activity act3 = new Activity("3","eat","asdf",new Interval<>(x3,y2));
+//            Activity act4 = new Activity("4","dance","asdf",new Interval<>(x4,y2));
 
 
             Event event = new Event("101","ZTTTT","Somchai","Event","Swiming",5,new Interval<>(x,y));
-            event.getActivities().add(act1);
-            event.getActivities().add(act2);
-            event.getActivities().add(act3);
-            event.getActivities().add(act4);
-
+//            event.getActivities().add(act1);
+//            event.getActivities().add(act2);
+//            event.getActivities().add(act3);
+//            event.getActivities().add(act4);
+//
             event.getMembers().add(new User("somsark","pornchai","1234555","pass"));
             event.getMembers().add(new User("somsok","pornchai","1234556","pass"));
             event.getMembers().add(new User("somsark","pornchai","1234557","pass"));
@@ -401,7 +401,7 @@ public class EventScheduleManagerController extends FXController {
                             }else{
                                 LocalDateTime startAct = tranToLocalDateTime(finalTemp.format(format),startTimeTextField.getTextField().getText());
                                 LocalDateTime endAct = tranToLocalDateTime(event.getTime().getEnd().format(dateFormatter),endTimeTextField.getTextField().getText());
-                                Activity activity = new Activity(id.toString(),actNameTextField.getTextField().getText(),description.getText(),new Interval<LocalDateTime>(startAct,endAct));
+                                Activity activity = new Activity(id.toString(),"bugggggggggggggggggggggggggggggggggggggggg",actNameTextField.getTextField().getText(),description.getText(),new Interval<LocalDateTime>(startAct,endAct));
                                 for(Activity act: event.getActivities().getModelUnmodifiable()){
                                     LocalDate localDateAct = LocalDate.parse(act.getTime().getStart().format(format));
                                     LocalDate localDateTemp = activity.getTime().getStart().toLocalDate();

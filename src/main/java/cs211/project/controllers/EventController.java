@@ -70,14 +70,20 @@ public class EventController extends FXController {
                     if (BVent.getProperty().getUsername() == null) {
                         FXComponentRouter.set("", FXComponentRouter.Layout.LEFT);
                         FXComponentRouter.set("login", FXComponentRouter.Layout.CENTER);
-                    } else
+                    } else {
                         FXComponentRouter.set("eventManager", FXComponentRouter.Layout.CENTER);
+                    }
                 });
 
                 grid.add(newEventCard, 0, 0);
 
                 int col = 1;
                 int row = 0;
+
+                CSVReader<Activity> activityCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getActivity());
+                activityCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getActivityCSVFields());
+                ActivityCollection activityCollection = new ActivityCollection();
+                activityCSVReader.exportAll(Activity::new, activityCollection);
 
                 for (Event model : modelCollection.getModelUnmodifiable()) {
                     Pane icon = new Pane();
@@ -205,28 +211,10 @@ public class EventController extends FXController {
                         Label locationDeatil = new Label(model.getLocation());
                         locationBox.getChildren().addAll(lbllocation, locationDeatil);
 
-                        // hardcode
-                        ActivityCollection activityCollection = new ActivityCollection();
+                        ActivityCollection activityCollectionByEventId = new ActivityCollection();
+                        activityCollectionByEventId.addAll(activityCollection.getModelUnmodifiable().stream().filter(activity -> activity.getParentId().equals(model.getId())).toList());
 
-                        Activity ac1 = new Activity(UUID.randomUUID().toString(), "test1", "description1", new Interval<>(LocalDateTime.parse("2023-11-15 11:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter()), LocalDateTime.parse("2023-11-15 13:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter())));
-                        Activity ac2 = new Activity(UUID.randomUUID().toString(), "test2", "description2", new Interval<>(LocalDateTime.parse("2023-11-15 13:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter()), LocalDateTime.parse("2023-11-15 15:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter())));
-                        Activity ac3 = new Activity(UUID.randomUUID().toString(), "test3", "description3", new Interval<>(LocalDateTime.parse("2023-11-15 15:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter()), LocalDateTime.parse("2023-11-15 17:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter())));
-                        Activity ac4 = new Activity(UUID.randomUUID().toString(), "test4", "description4", new Interval<>(LocalDateTime.parse("2023-10-15 15:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter()), LocalDateTime.parse("2023-10-15 17:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter())));
-                        Activity ac5 = new Activity(UUID.randomUUID().toString(), "test1", "description1", new Interval<>(LocalDateTime.parse("2023-11-20 11:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter()), LocalDateTime.parse("2023-11-15 13:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter())));
-                        Activity ac6 = new Activity(UUID.randomUUID().toString(), "test2", "description2", new Interval<>(LocalDateTime.parse("2023-11-30 13:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter()), LocalDateTime.parse("2023-11-15 15:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter())));
-                        Activity ac7 = new Activity(UUID.randomUUID().toString(), "test3", "description3", new Interval<>(LocalDateTime.parse("2023-11-12 15:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter()), LocalDateTime.parse("2023-11-15 17:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter())));
-                        Activity ac8 = new Activity(UUID.randomUUID().toString(), "test4", "description4", new Interval<>(LocalDateTime.parse("2023-10-13 15:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter()), LocalDateTime.parse("2023-10-15 17:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter())));
-
-                        activityCollection.add(ac1);
-                        activityCollection.add(ac2);
-                        activityCollection.add(ac3);
-                        activityCollection.add(ac4);
-                        activityCollection.add(ac5);
-                        activityCollection.add(ac6);
-                        activityCollection.add(ac7);
-                        activityCollection.add(ac8);
-
-                        FXAgendaPane scrollAgenda = new FXAgendaPane(activityCollection);
+                        FXAgendaPane scrollAgenda = new FXAgendaPane(activityCollectionByEventId);
 
 
                         HBox buttonBar = new HBox(20);
@@ -236,11 +224,14 @@ public class EventController extends FXController {
                         joinCoTeam.setFocusTraversable(false);
                         buttonBar.getChildren().addAll(joinEvent, joinCoTeam);
 
-
-                        deatils.getChildren().addAll(nameDetailFlow, dateBox, locationBox, aboutBox, contactBox, scrollAgenda, buttonBar);
+                        if (activityCollectionByEventId.getModelUnmodifiable().isEmpty())
+                            deatils.getChildren().addAll(nameDetailFlow, dateBox, locationBox, aboutBox, contactBox, buttonBar);
+                        else
+                            deatils.getChildren().addAll(nameDetailFlow, dateBox, locationBox, aboutBox, contactBox, scrollAgenda, buttonBar);
 
 
                         FXComponentRouter.push(scrollPane);
+
                     });
 
                     if (col == 3) {
@@ -409,28 +400,11 @@ public class EventController extends FXController {
                                 Label locationDeatil = new Label(model.getLocation());
                                 locationBox.getChildren().addAll(lbllocation, locationDeatil);
 
-                                // hardcode
-                                ActivityCollection activityCollection = new ActivityCollection();
 
-                                Activity ac1 = new Activity(UUID.randomUUID().toString(), "test1", "description1", new Interval<>(LocalDateTime.parse("2023-11-15 11:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter()), LocalDateTime.parse("2023-11-15 13:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter())));
-                                Activity ac2 = new Activity(UUID.randomUUID().toString(), "test2", "description2", new Interval<>(LocalDateTime.parse("2023-11-15 13:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter()), LocalDateTime.parse("2023-11-15 15:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter())));
-                                Activity ac3 = new Activity(UUID.randomUUID().toString(), "test3", "description3", new Interval<>(LocalDateTime.parse("2023-11-15 15:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter()), LocalDateTime.parse("2023-11-15 17:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter())));
-                                Activity ac4 = new Activity(UUID.randomUUID().toString(), "test4", "description4", new Interval<>(LocalDateTime.parse("2023-10-15 15:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter()), LocalDateTime.parse("2023-10-15 17:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter())));
-                                Activity ac5 = new Activity(UUID.randomUUID().toString(), "test1", "description1", new Interval<>(LocalDateTime.parse("2023-11-20 11:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter()), LocalDateTime.parse("2023-11-15 13:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter())));
-                                Activity ac6 = new Activity(UUID.randomUUID().toString(), "test2", "description2", new Interval<>(LocalDateTime.parse("2023-11-30 13:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter()), LocalDateTime.parse("2023-11-15 15:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter())));
-                                Activity ac7 = new Activity(UUID.randomUUID().toString(), "test3", "description3", new Interval<>(LocalDateTime.parse("2023-11-12 15:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter()), LocalDateTime.parse("2023-11-15 17:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter())));
-                                Activity ac8 = new Activity(UUID.randomUUID().toString(), "test4", "description4", new Interval<>(LocalDateTime.parse("2023-10-13 15:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter()), LocalDateTime.parse("2023-10-15 17:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter())));
+                                ActivityCollection activityCollectionByEventId = new ActivityCollection();
+                                activityCollectionByEventId.addAll(activityCollection.getModelUnmodifiable().stream().filter(activity -> activity.getParentId().equals(model.getId())).toList());
 
-                                activityCollection.add(ac1);
-                                activityCollection.add(ac2);
-                                activityCollection.add(ac3);
-                                activityCollection.add(ac4);
-                                activityCollection.add(ac5);
-                                activityCollection.add(ac6);
-                                activityCollection.add(ac7);
-                                activityCollection.add(ac8);
-
-                                FXAgendaPane scrollAgenda = new FXAgendaPane(activityCollection);
+                                FXAgendaPane scrollAgenda = new FXAgendaPane(activityCollectionByEventId);
 
 
                                 HBox buttonBar = new HBox(20);
@@ -441,7 +415,10 @@ public class EventController extends FXController {
                                 buttonBar.getChildren().addAll(joinEvent, joinCoTeam);
 
 
-                                deatils.getChildren().addAll(nameDetailFlow, dateBox, locationBox, aboutBox, contactBox, scrollAgenda, buttonBar);
+                                if (activityCollectionByEventId.getModelUnmodifiable().isEmpty())
+                                    deatils.getChildren().addAll(nameDetailFlow, dateBox, locationBox, aboutBox, contactBox, buttonBar);
+                                else
+                                    deatils.getChildren().addAll(nameDetailFlow, dateBox, locationBox, aboutBox, contactBox, scrollAgenda, buttonBar);
 
 
                                 FXComponentRouter.push(scrollPane);
