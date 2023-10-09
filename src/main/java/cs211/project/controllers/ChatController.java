@@ -10,24 +10,28 @@ import cs211.project.services.CSVReader;
 import cs211.project.services.FXUtils;
 import javafx.animation.PauseTransition;
 import javafx.application.Platform;
+import javafx.collections.ObservableList;
+import javafx.geometry.VPos;
+import javafx.scene.Node;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextArea;
+import javafx.scene.control.Tooltip;
 import javafx.scene.input.KeyCode;
 import javafx.scene.layout.*;
 import javafx.scene.text.Text;
 import javafx.scene.text.TextFlow;
 import javafx.util.Duration;
+import org.apache.commons.text.WordUtils;
 
-import java.io.FileReader;
 import java.io.IOException;
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 public class ChatController extends FXController {
     private MessageCollection model;
     private User user;
     private Label lbltitle;
-    private StackPane stackPane;
     private ScrollPane scrollPane;
     private GridPane gridPane;
     private TextArea textArea;
@@ -67,10 +71,8 @@ public class ChatController extends FXController {
         LocalDateTime x8 = LocalDateTime.now().plusMinutes(8);
         LocalDateTime x9 = LocalDateTime.now().plusMinutes(9);
         
-        MessageCollection messageCollection = new MessageCollection();
-        String str = "sdddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd" +
-                "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd" +
-                "dddddddddddddddddddddddddddddddddddddddddddddddddddddd";
+        model = new MessageCollection();
+        String str = "sdddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd" + "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd" + "dddddddddddddddddddddddddddddddddddddddddddddddddddddd";
         
         Message message1 = new Message("User1", "TeamA", x1, "Hello");
         Message message2 = new Message("User1", "TeamA", x2, str);
@@ -82,20 +84,19 @@ public class ChatController extends FXController {
         Message message8 = new Message("User2", "TeamA", x8, str);
         Message message9 = new Message("User1", "TeamA", x9, str);
         
-        messageCollection.add(message1);
-        messageCollection.add(message2);
-        messageCollection.add(message3);
-        messageCollection.add(message4);
-        messageCollection.add(message5);
-        messageCollection.add(message6);
-        messageCollection.add(message7);
-        messageCollection.add(message8);
-        messageCollection.add(message9);
+        model.add(message1);
+        model.add(message2);
+        model.add(message3);
+        model.add(message4);
+        model.add(message5);
+        model.add(message6);
+        model.add(message7);
+        model.add(message8);
+        model.add(message9);
         
         
         Platform.runLater(() -> {
             lbltitle = (Label) getRoot().lookup("#lbltitle");
-            stackPane = (StackPane) getRoot().lookup("#stackPane");
             scrollPane = (ScrollPane) getRoot().lookup("#scrollPane");
             gridPane = (GridPane) getRoot().lookup("#gridPane");
             textArea = (TextArea) getRoot().lookup("#textArea");
@@ -103,13 +104,8 @@ public class ChatController extends FXController {
             
             lbltitle.setText("Team A");
             
-            for (Message message : messageCollection.getModelUnmodifiable()) {
-                Text text = new Text();
-                TextFlow textFlow = new TextFlow(text);
-                textFlow.getStyleClass().add("textFlow");
-                textFlow.setPrefWidth(Region.USE_COMPUTED_SIZE);
-                text.setText(message.getText());
-                updateChat(textFlow, message.getId().getSender().equals("User2") ? 1 : 3, row++);
+            for (Message message : model.getModelUnmodifiable()) {
+                updateChat(message);
             }
             
             
@@ -137,26 +133,66 @@ public class ChatController extends FXController {
     public void sendFunction() {
         String text = textArea.getText().trim();
         text = text.replaceAll("\\n+$", "");
+        
         if (text.isEmpty()) {
             textArea.clear();
             return;
         }
-        
-        Text textSend = new Text(text);
-        TextFlow textFlow = new TextFlow(textSend);
-        textFlow.setFocusTraversable(true);
-        textFlow.getStyleClass().add("textFlow");
+        Message message = new Message("User2", "TeamA", LocalDateTime.now(), text);
         
         this.textArea.clear();
-        updateChat(textFlow, 3, row++);
+        updateChat(message);
     }
     
-    public void updateChat(TextFlow textFlow, int c, int r) {
+    public void updateChat(Message message) {
+        int col = message.getId().getSender().equals("User1") ? 1 : 2;
+        
+        Text text = new Text(message.getText());
+        TextFlow textFlow = new TextFlow(text);
+        textFlow.setPrefWidth(Region.USE_COMPUTED_SIZE);
+        textFlow.getStyleClass().add("textFlow");
+        
+        
         scrollPane.vvalueProperty().bind(gridPane.heightProperty());
-        RowConstraints row = new RowConstraints();
-        row.setMaxHeight(Region.USE_COMPUTED_SIZE);
-        gridPane.getRowConstraints().add(row);
-        gridPane.add(textFlow, c, r);
+        RowConstraints rowConstraints = new RowConstraints();
+        rowConstraints.setFillHeight(false);
+        rowConstraints.setValignment(VPos.BOTTOM);
+        GridPane.setColumnSpan(textFlow, 2);
+        rowConstraints.setMaxHeight(Region.USE_COMPUTED_SIZE);
+        gridPane.getRowConstraints().add(rowConstraints);
+        
+        String day = WordUtils.capitalizeFully(String.valueOf(message.getId().getTimeStamp().getDayOfWeek()));
+        String dayOfmount = WordUtils.capitalizeFully(String.valueOf(message.getId().getTimeStamp().getDayOfMonth()));
+        String mounth = WordUtils.capitalizeFully(String.valueOf(message.getId().getTimeStamp().getMonth()));
+        String time = message.getId().getTimeStamp().format(DateTimeFormatter.ofPattern("HH:mm"));
+        
+        Tooltip tooltip = new Tooltip(day + " " + dayOfmount + " " + mounth + " " + time);
+        tooltip.getStyleClass().add("tooltip");
+        Tooltip.install(textFlow, tooltip);
+        
+        
+        ObservableList<Message> messages = model.getModelUnmodifiable();
+        
+        
+        if (!gridPane.getChildren().isEmpty() && message.getId().getSender().equals(messages.get(row - 1).getId().getSender())) {
+            for (Node node : gridPane.getChildren()) {
+                if (GridPane.getColumnIndex(node) != null && GridPane.getColumnIndex(node) == (col - 1) * 4 &&
+                        GridPane.getRowIndex(node) != null && GridPane.getRowIndex(node) == row - 1) {
+                    gridPane.getChildren().remove(node);
+                    gridPane.add(node, (col - 1) * 4, row);
+                    break;
+                }
+            }
+        } else {
+            Pane iconPane = new Pane();
+            iconPane.setPrefSize(30, 30);
+            iconPane.setStyle("-fx-background-color: grey");
+            gridPane.add(iconPane, (col - 1) * 4, row);
+        }
+        
+        
+        gridPane.add(textFlow, col, row++);
+        
         
         PauseTransition pause = new PauseTransition(Duration.seconds(0.02));
         pause.setOnFinished(e -> {
@@ -164,5 +200,7 @@ public class ChatController extends FXController {
             scrollPane.setVvalue(1.0);
         });
         pause.play();
+        
+        model.add(message);
     }
 }

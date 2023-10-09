@@ -50,7 +50,7 @@ public class Chat extends FXView {
         
         ColumnConstraints col1 = createColumnConstraints(30, false, HPos.LEFT);
         ColumnConstraints col2 = createColumnConstraints(150, true, HPos.LEFT);
-        ColumnConstraints col3 = createColumnConstraints(15, false, HPos.CENTER);
+        ColumnConstraints col3 = createColumnConstraints(80, false, HPos.RIGHT);
         ColumnConstraints col4 = createColumnConstraints(150, true, HPos.RIGHT);
         ColumnConstraints col5 = createColumnConstraints(30, false, HPos.RIGHT);
         
