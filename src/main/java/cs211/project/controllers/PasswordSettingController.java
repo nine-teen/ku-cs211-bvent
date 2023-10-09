@@ -38,7 +38,7 @@ public class PasswordSettingController extends FXController {
         saveButton.setOnAction(e ->{
             CSVReader<User> userCSVReader;
             try {
-                userCSVReader = new CSVReader<>(new FileReader(FXUtils.getDefaultDataSourcePath().getUser()));
+                userCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getUser());
                 userCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getUserCSVFields());
                 UserCollection userCollection = new UserCollection();
                 userCSVReader.exportAll(User::new, userCollection);
@@ -49,7 +49,7 @@ public class PasswordSettingController extends FXController {
                 if (user != null && user.verify(currentPassword.getTextField().getText())) {
                     if (currentPassword.getStatus() == Status.SUCCESS && newPassword.getStatus() == Status.SUCCESS && retypePassword.getStatus() == Status.SUCCESS) {
                         user.setPassword(newPassword.getTextField().getText());
-                        CSVWriter<User> userCSVWriter = new CSVWriter<>(new FileWriter(FXUtils.getDefaultDataSourcePath().getUser()));
+                        CSVWriter<User> userCSVWriter = new CSVWriter<>(FXUtils.getDefaultDataSourcePath().getUser());
                         userCSVWriter.getFields().addAll(FXUtils.getDefaultModelCsvField().getUserCSVFields());
                         userCSVWriter.writeAll(userCollection);
                         userCSVWriter.close();

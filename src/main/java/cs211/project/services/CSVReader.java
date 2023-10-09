@@ -1,8 +1,6 @@
 package cs211.project.services;
 
-import java.io.Reader;
-import java.io.BufferedReader;
-import java.io.IOException;
+import java.io.*;
 
 import java.util.Arrays;
 import java.util.ArrayList;
@@ -15,15 +13,21 @@ import javafx.collections.ObservableList;
 import cs211.project.models.Identifiable;
 import cs211.project.models.collection.ModelCollection;
 
-public class CSVReader<S extends Identifiable<?>> extends BufferedReader {
+public class CSVReader<S extends Identifiable<?>> {
+    private final BufferedReader reader;
     private final ObservableList<CSVField<S, ?>> fields = FXCollections.observableList(new ArrayList<>());
 
-    public CSVReader(Reader in) {
-        super(in);
+    public CSVReader(String path) throws IOException {
+        File file = new File(path);
+
+        file.getParentFile().mkdirs();
+        file.createNewFile();
+
+        reader = new BufferedReader(new FileReader(file));
     }
 
     public boolean exportNext(S model) throws IOException {
-        String record = readLine();
+        String record = reader.readLine();
 
         if (record == null)
             return false;
@@ -48,6 +52,10 @@ public class CSVReader<S extends Identifiable<?>> extends BufferedReader {
         for (S model = supplier.get(); exportNext(model); model = supplier.get()) {
             collection.add(model);
         }
+    }
+
+    public void close() throws IOException {
+        reader.close();
     }
 
     public ObservableList<CSVField<S, ?>> getFields() {

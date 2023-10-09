@@ -8,10 +8,8 @@ import cs211.project.controls.Status;
 import cs211.project.cs211661project.BVent;
 import cs211.project.models.Event;
 import cs211.project.models.User;
-import cs211.project.models.UserEvent;
 import cs211.project.models.collection.EventCollection;
 import cs211.project.models.collection.UserCollection;
-import cs211.project.models.collection.UserEventCollection;
 import cs211.project.services.CSVReader;
 import cs211.project.services.FXComponentRouter;
 import cs211.project.services.FXUtils;
@@ -100,7 +98,7 @@ public class SideNavMenuController extends FXController {
         navBox.getChildren().addAll(event, profile);
         if (BVent.getProperty().getUsername() != null) {
             try {
-                CSVReader<User> userCSVReader = new CSVReader<>(new FileReader(FXUtils.getDefaultDataSourcePath().getUser()));
+                CSVReader<User> userCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getUser());
                 userCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getUserCSVFields());
 
                 UserCollection userCollection = new UserCollection();
@@ -120,20 +118,13 @@ public class SideNavMenuController extends FXController {
 
                         navBox.getChildren().add(myEvent);
 
-                        CSVReader<UserEvent> userEventCSVReader = new CSVReader<>(new FileReader(FXUtils.getDefaultDataSourcePath().getUserEvent()));
-                        userEventCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getUserEventCSVFields());
-                        UserEventCollection userEventCollection = new UserEventCollection();
-                        userEventCSVReader.exportAll(UserEvent::new, userEventCollection);
-                        userEventCSVReader.close();
-
-                        CSVReader<Event> eventCSVReader = new CSVReader<>(new FileReader(FXUtils.getDefaultDataSourcePath().getEvent()));
+                        CSVReader<Event> eventCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getEvent());
                         eventCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getEventCSVFields());
                         EventCollection eventCollection = new EventCollection();
                         eventCSVReader.exportAll(Event::new, eventCollection);
                         eventCSVReader.close();
 
-                        for (UserEvent userEvent : userEventCollection.getModelUnmodifiable().stream().filter(userEvent -> userEvent.getId().getUsername().equals(BVent.getProperty().getUsername())).toList()) {
-                            Event e = eventCollection.find(userEvent.getId().getEventId());
+                        for (Event e : eventCollection.getModelUnmodifiable().stream().filter(ee -> ee.getUsername().equals(BVent.getProperty().getUsername())).toList()) {
                             FXNavigator navigator = new FXNavigator(e.getName());
                             myEventBox.getChildren().add(navigator.getRoot());
                             navigator.getRoot().setOnMouseClicked(mouseEvent -> FXComponentRouter.set("eventManager", FXComponentRouter.Layout.CENTER, e.getId()));

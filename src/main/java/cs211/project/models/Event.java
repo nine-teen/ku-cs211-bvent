@@ -14,6 +14,7 @@ public class Event implements Identifiable<String> {
     public enum Status { UPCOMING, ONGOING, COMPLETED, CANCELLED }
 
     private final StringProperty id = new SimpleStringProperty(this, "id");
+    private final StringProperty username = new SimpleStringProperty(this, "username");
     
     private final StringProperty name = new SimpleStringProperty(this, "name");
     private final StringProperty description = new SimpleStringProperty(this, "description");
@@ -27,8 +28,9 @@ public class Event implements Identifiable<String> {
 
     public Event() { }
 
-    public Event(String id, String name, String description, String location, int maxMember, Interval<LocalDateTime> time) {
+    public Event(String id, String username, String name, String description, String location, int maxMember, Interval<LocalDateTime> time) {
         this.id.set(id);
+        this.username.set(username);
 
         setName(name);
         setDescription(description);
@@ -66,6 +68,10 @@ public class Event implements Identifiable<String> {
         return id.get();
     }
 
+    public String getUsername() {
+        return username.get();
+    }
+
     public String getName() {
         return name.get();
     }
@@ -100,6 +106,10 @@ public class Event implements Identifiable<String> {
     
     public StringProperty idProperty() {
         return id;
+    }
+
+    public StringProperty usernameProperty() {
+        return username;
     }
 
     public StringProperty nameProperty() {

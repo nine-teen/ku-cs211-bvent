@@ -44,7 +44,7 @@ public class AccountSettingController extends FXController {
         UserCollection userCollection = new UserCollection();
         CSVReader<User> userCSVReader;
         try {
-            userCSVReader = new CSVReader<>(new FileReader(FXUtils.getDefaultDataSourcePath().getUser()));
+            userCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getUser());
             userCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getUserCSVFields());
             userCSVReader.exportAll(User::new, userCollection);
             if (BVent.getProperty().getUsername() != null) {
@@ -55,7 +55,7 @@ public class AccountSettingController extends FXController {
                         user.setFirstName(firstNameField.getTextField().getText());
                         user.setLastName(lastNameField.getTextField().getText());
                         try {
-                            CSVWriter<User> userCSVWriter = new CSVWriter<>(new FileWriter(FXUtils.getDefaultDataSourcePath().getUser()));
+                            CSVWriter<User> userCSVWriter = new CSVWriter<>(FXUtils.getDefaultDataSourcePath().getUser());
                             userCSVWriter.getFields().addAll(FXUtils.getDefaultModelCsvField().getUserCSVFields());
                             userCSVWriter.writeAll(userCollection);
                             userCSVWriter.close();
@@ -87,7 +87,7 @@ public class AccountSettingController extends FXController {
                         yesButton.setOnAction(event -> {
                             CSVWriter<User> userCSVWriter = null;
                             try {
-                                userCSVWriter = new CSVWriter<>(new FileWriter(FXUtils.getDefaultDataSourcePath().getUser()));
+                                userCSVWriter = new CSVWriter<>(FXUtils.getDefaultDataSourcePath().getUser());
                                 userCSVWriter.getFields().addAll(FXUtils.getDefaultModelCsvField().getUserCSVFields());
                                 userCollection.remove(user);
                                 userCSVWriter.writeAll(userCollection);

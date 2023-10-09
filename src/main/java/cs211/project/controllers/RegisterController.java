@@ -27,7 +27,7 @@ public class RegisterController extends FXController {
         super.initialize();
 
         try {
-            CSVReader<User> userCSVReader = new CSVReader<>(new FileReader(FXUtils.getDefaultDataSourcePath().getUser()));
+            CSVReader<User> userCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getUser());
             userCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getUserCSVFields());
 
             UserCollection userCollection = new UserCollection();
@@ -59,6 +59,7 @@ public class RegisterController extends FXController {
                 }
             });
             FXButton registerButton = (FXButton)getRoot().lookup("#registerButton");
+            registerButton.setStatus(Status.DEFAULT);
 
             registerButton.setOnMouseClicked(mouseEvent -> {
                 if(firstNameTextField.getTextField().getText().isEmpty() || lastNameTextField.getTextField().getText().isEmpty() || usernameTextField.getTextField().getText().isEmpty() || passwordField.getTextField().getText().isEmpty() || passwordField.getTextField().getText().isEmpty()){
@@ -76,7 +77,7 @@ public class RegisterController extends FXController {
                     }else{
                         if(userCollection.find(usernameTextField.getTextField().getText()) == null){
                             try {
-                                CSVWriter<User> userCSVWriter = new CSVWriter<>(new FileWriter(FXUtils.getDefaultDataSourcePath().getUser()));
+                                CSVWriter<User> userCSVWriter = new CSVWriter<>(FXUtils.getDefaultDataSourcePath().getUser());
                                 userCSVWriter.getFields().addAll(FXUtils.getDefaultModelCsvField().getUserCSVFields());
 
                                 userCollection.add(new User(firstNameTextField.getTextField().getText(),lastNameTextField.getTextField().getText(),usernameTextField.getTextField().getText(),passwordField.getTextField().getText()));
