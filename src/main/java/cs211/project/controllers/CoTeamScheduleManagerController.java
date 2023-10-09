@@ -251,19 +251,19 @@ public class CoTeamScheduleManagerController extends FXController {
             LocalDateTime x3 = LocalDateTime.of(2000, Month.JANUARY, 7, 12, 30);
             LocalDateTime x4 = LocalDateTime.of(2000, Month.JANUARY, 8, 12, 30);
 
-
-            Activity act1 = new Activity("1","play","asdf",new Interval<>(x,y));
-            Activity act2 = new Activity("2","sleep","asdf",new Interval<>(x2,y));
-            Activity act3 = new Activity("3","eat","asdf",new Interval<>(x3,y));
-            Activity act4 = new Activity("4","dance","asdf",new Interval<>(x4,y));
+//
+//            Activity act1 = new Activity("1","play","asdf",new Interval<>(x,y));
+//            Activity act2 = new Activity("2","sleep","asdf",new Interval<>(x2,y));
+//            Activity act3 = new Activity("3","eat","asdf",new Interval<>(x3,y));
+//            Activity act4 = new Activity("4","dance","asdf",new Interval<>(x4,y));
 
 
             CoTeam coTeam = (new CoTeam("010","","asd",5,new Interval<>(x,y)));
 
-            coTeam.getActivities().add(act1);
-            coTeam.getActivities().add(act2);
-            coTeam.getActivities().add(act3);
-            coTeam.getActivities().add(act4);
+//            coTeam.getActivities().add(act1);
+//            coTeam.getActivities().add(act2);
+//            coTeam.getActivities().add(act3);
+//            coTeam.getActivities().add(act4);
 
 //        event.getActivities().getModels().add(act1);
 //        event.getActivities().getModels().add(act2);
@@ -404,7 +404,7 @@ public class CoTeamScheduleManagerController extends FXController {
                             }else{
                                 LocalDateTime startAct = tranToLocalDateTime(finalTemp.format(format),startTimeTextField.getTextField().getText());
                                 LocalDateTime endAct = tranToLocalDateTime(coTeam.getTime().getEnd().format(dateFormatter),endTimeTextField.getTextField().getText());
-                                Activity activity = new Activity(id.toString(),actNameTextField.getTextField().getText(),description.getText(),new Interval<LocalDateTime>(startAct,endAct));
+                                Activity activity = new Activity(id.toString(),"fjsal;kfjsdal;fjskl;fjfl;aj;f",actNameTextField.getTextField().getText(),description.getText(),new Interval<LocalDateTime>(startAct,endAct));
                                 for(Activity act: coTeam.getActivities().getModelUnmodifiable()){
                                     LocalDate localDateAct = LocalDate.parse(act.getTime().getStart().format(format));
                                     LocalDate localDateTemp = activity.getTime().getStart().toLocalDate();

@@ -188,20 +188,20 @@ public class CoTeamInformationController extends FXController {
             LocalDateTime x3 = LocalDateTime.of(2000, Month.JANUARY, 7, 12, 30);
             LocalDateTime x4 = LocalDateTime.of(2000, Month.JANUARY, 8, 12, 30);
 
-
-            Activity act1 = new Activity("1","play","asdf",new Interval<>(x,y));
-            Activity act2 = new Activity("2","sleep","asdf",new Interval<>(x2,y));
-            Activity act3 = new Activity("3","eat","asdf",new Interval<>(x3,y));
-            Activity act4 = new Activity("4","dance","asdf",new Interval<>(x4,y));
+//
+//            Activity act1 = new Activity("1","play","asdf",new Interval<>(x,y));
+//            Activity act2 = new Activity("2","sleep","asdf",new Interval<>(x2,y));
+//            Activity act3 = new Activity("3","eat","asdf",new Interval<>(x3,y));
+//            Activity act4 = new Activity("4","dance","asdf",new Interval<>(x4,y));
 
 
             CoTeam coTeam = (new CoTeam("010","","asd",5,new Interval<>(x,y)));
 
-            coTeam.getActivities().add(act1);
-            coTeam.getActivities().add(act2);
-            coTeam.getActivities().add(act3);
-            coTeam.getActivities().add(act4);
-
+//            coTeam.getActivities().add(act1);
+//            coTeam.getActivities().add(act2);
+//            coTeam.getActivities().add(act3);
+//            coTeam.getActivities().add(act4);
+//
 //        event.getActivities().getModels().add(act1);
 //        event.getActivities().getModels().add(act2);
 //        event.getActivities().getModels().add(act3);

@@ -194,6 +194,7 @@ public class FXUtils {
         private final Collection<CSVField<User, ?>> userCSVFields = new ArrayList<>();
         private final Collection<CSVField<Event, ?>> eventCSVFields = new ArrayList<>();
         private final Collection<CSVField<CoTeam, ?>> coTeamCSVFields = new ArrayList<>();
+        private final Collection<CSVField<Activity, ?>> activityCSVFields = new ArrayList<>();
 
         {
             userCSVFields.add(new CSVField<User, String>() {
@@ -306,6 +307,37 @@ public class FXUtils {
                     setValueFactory(coTeamStringValueDataFeatures -> coTeamStringValueDataFeatures.model().timeProperty());
                 }
             });
+
+            activityCSVFields.add(new CSVField<Activity, String>() {
+                {
+                    setConverter(FXUtils.getDefaultCsvFieldConverter().getStringStringConverter());
+                    setValueFactory(activityStringValueDataFeatures -> activityStringValueDataFeatures.model().idProperty());
+                }
+            });
+            activityCSVFields.add(new CSVField<Activity, String>() {
+                {
+                    setConverter(FXUtils.getDefaultCsvFieldConverter().getStringStringConverter());
+                    setValueFactory(activityStringValueDataFeatures -> activityStringValueDataFeatures.model().parentIdProperty());
+                }
+            });
+            activityCSVFields.add(new CSVField<Activity, String>() {
+                {
+                    setConverter(FXUtils.getDefaultCsvFieldConverter().getStringStringConverter());
+                    setValueFactory(activityStringValueDataFeatures -> activityStringValueDataFeatures.model().nameProperty());
+                }
+            });
+            activityCSVFields.add(new CSVField<Activity, String>() {
+                {
+                    setConverter(FXUtils.getDefaultCsvFieldConverter().getStringStringConverter());
+                    setValueFactory(activityStringValueDataFeatures -> activityStringValueDataFeatures.model().descriptionProperty());
+                }
+            });
+            activityCSVFields.add(new CSVField<Activity, Interval<LocalDateTime>>() {
+                {
+                    setConverter(FXUtils.getDefaultCsvFieldConverter().getLocalDateTimeIntervalStringConverter());
+                    setValueFactory(activityStringValueDataFeatures -> activityStringValueDataFeatures.model().timeProperty());
+                }
+            });
         }
 
         private ModelCSVField() { }
@@ -320,6 +352,10 @@ public class FXUtils {
 
         public Collection<CSVField<CoTeam, ?>> getCoTeamCSVFields() {
             return coTeamCSVFields;
+        }
+
+        public Collection<CSVField<Activity, ?>> getActivityCSVFields() {
+            return activityCSVFields;
         }
     }
 

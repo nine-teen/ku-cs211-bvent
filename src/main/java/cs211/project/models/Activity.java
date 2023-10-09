@@ -11,6 +11,7 @@ import javafx.beans.property.SimpleObjectProperty;
 
 public class Activity implements Identifiable<String> ,Comparable<Activity>{
     private final StringProperty id = new SimpleStringProperty(this, "id");
+    private final StringProperty parentId = new SimpleStringProperty(this, "parentId");
 
     private final StringProperty name = new SimpleStringProperty(this, "name");
     private final StringProperty description = new SimpleStringProperty(this, "description");
@@ -19,8 +20,9 @@ public class Activity implements Identifiable<String> ,Comparable<Activity>{
 
     public Activity() { }
 
-    public Activity(String id, String name, String description, Interval<LocalDateTime> time) {
+    public Activity(String id, String parentId, String name, String description, Interval<LocalDateTime> time) {
         this.id.set(id);
+        this.parentId.set(parentId);
 
         setName(name);
         setDescription(description);
@@ -44,6 +46,10 @@ public class Activity implements Identifiable<String> ,Comparable<Activity>{
         return id.get();
     }
 
+    public String getParentId() {
+        return parentId.get();
+    }
+
     public String getName() {
         return name.get();
     }
@@ -58,6 +64,10 @@ public class Activity implements Identifiable<String> ,Comparable<Activity>{
 
     public StringProperty idProperty() {
         return id;
+    }
+
+    public StringProperty parentIdProperty() {
+        return parentId;
     }
 
     public StringProperty nameProperty() {
