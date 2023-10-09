@@ -241,6 +241,30 @@
     -fx-background-color: red;
 }
 
+#warningExitEditModeMain{
+    -fx-padding: 5;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+
+    -fx-font-weight: bold;
+
+    -fx-background-color: -red;
+
+    -fx-pref-width: 250px;
+    -fx-min-width: 250px;
+    -fx-max-width: 250px;
+
+    -fx-min-height: 40px;
+    -fx-pref-height: 40px;
+    -fx-max-height: 40px;
+
+}
+
+#warningExitEditModeLabel{
+    -fx-text-fill: white;
+
+}
+
 
 
 
