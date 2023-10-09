@@ -102,6 +102,7 @@ public class Event implements Identifiable<String> {
     }
 
     public Status getStatus() {
+        update();
         return status.get();
     }
 

@@ -1,15 +1,17 @@
 package cs211.project.controllers;
 
 import cs211.project.component.FXController;
-import cs211.project.controls.FXAgendaPane;
-import cs211.project.controls.FXButton;
-import cs211.project.controls.FXHistoryCard;
+import cs211.project.controls.*;
+import cs211.project.cs211661project.BVent;
 import cs211.project.models.Activity;
 import cs211.project.models.Event;
 import cs211.project.models.Interval;
+import cs211.project.models.UserEvent;
 import cs211.project.models.collection.ActivityCollection;
 import cs211.project.models.collection.EventCollection;
+import cs211.project.models.collection.UserEventCollection;
 import cs211.project.services.CSVReader;
+import cs211.project.services.CSVWriter;
 import cs211.project.services.FXComponentRouter;
 import cs211.project.services.FXUtils;
 import javafx.animation.FillTransition;
@@ -32,6 +34,7 @@ import java.io.FileReader;
 import java.io.IOException;
 import java.time.LocalDateTime;
 import java.util.Comparator;
+import java.util.List;
 import java.util.UUID;
 import java.util.function.Predicate;
 
@@ -59,7 +62,19 @@ public class HistoryController extends FXController {
                 int col = 0;
                 int row = 0;
 
-                for (Event model : modelCollection.getModelUnmodifiable()) {
+                CSVReader<Activity> activityCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getActivity());
+                activityCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getActivityCSVFields());
+                ActivityCollection activityCollection = new ActivityCollection();
+                activityCSVReader.exportAll(Activity::new, activityCollection);
+                CSVReader<UserEvent> userEventCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getUserEvent());
+                userEventCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getUserEventCSVFields());
+                UserEventCollection userEventCollection = new UserEventCollection();
+                userEventCSVReader.exportAll(UserEvent::new, userEventCollection);
+                userEventCSVReader.close();
+
+                for (Event model : modelCollection.getModelUnmodifiable().stream().filter(event -> userEventCollection.find(new UserEvent.UserEventId(BVent.getProperty().getUsername(), event.getId())) != null).sorted(((o1, o2) -> o2.getTime().getStart().compareTo(o1.getTime().getStart()))).toList()) {
+                    List<UserEvent> userEvents = userEventCollection.getModelUnmodifiable().stream().filter(userEvent -> userEvent.getId().getEventId().equals(model.getId())).toList();
+
                     Pane icon = new Pane();
                     icon.setPrefHeight(150);
                     icon.setStyle("-fx-background-color: #555453;" +
@@ -71,7 +86,7 @@ public class HistoryController extends FXController {
                     Text nameText = new Text(model.getName());
                     nameText.getStyleClass().add("nameText");
                     TextFlow nameFlow = new TextFlow(nameText);
-                    Text organizerText = new Text("Popo");
+                    Text organizerText = new Text(model.getUsername());
                     organizerText.getStyleClass().add("organizerText");
                     TextFlow organizerFlow = new TextFlow(organizerText);
 
@@ -83,14 +98,12 @@ public class HistoryController extends FXController {
 
                     VBox infoCard = new VBox();
                     VBox.setMargin(infoCard, new Insets(10, 0, 0, 0));
-                    Label memberCurr = new Label(model.getMembers().getModelUnmodifiable().size() + " / " + model.getMaxMember());
+                    Label memberCurr = new Label(userEvents.size() + " / " + model.getMaxMember());
                     infoCard.getChildren().addAll(organizerFlow, memberCurr);
                     vbox.getChildren().addAll(nameFlow, startDate, location, infoCard);
                     pane.getChildren().addAll(icon, vbox);
 
-                    model.update();
-
-                    FXHistoryCard card = new FXHistoryCard(pane, true,model.getStatus());
+                    FXHistoryCard card = new FXHistoryCard(pane, true, model.getStatus());
                     card.setDropShadow();
                     card.setPrefHeight(380);
                     card.setFxCardId(model.getId());
@@ -154,7 +167,7 @@ public class HistoryController extends FXController {
 
                         Text nameDetailText = new Text(model.getName());
                         nameDetailText.getStyleClass().add("nameDetail");
-                        Text organizerDetailText = new Text("By " + "Popo");
+                        Text organizerDetailText = new Text("By " + model.getUsername());
                         organizerDetailText.getStyleClass().add("organizerDetail");
                         Text aboutEvent = new Text(model.getDescription());
                         aboutEvent.getStyleClass().add("aboutEvent");
@@ -187,42 +200,23 @@ public class HistoryController extends FXController {
                         Label locationDeatil = new Label(model.getLocation());
                         locationBox.getChildren().addAll(lbllocation, locationDeatil);
 
-                        // hardcode
-                        ActivityCollection activityCollection = new ActivityCollection();
+                        ActivityCollection activityCollectionByEventId = new ActivityCollection();
+                        activityCollectionByEventId.addAll(activityCollection.getModelUnmodifiable().stream().filter(activity -> activity.getParentId().equals(model.getId())).toList());
 
-////                        Activity ac1 = new Activity(UUID.randomUUID().toString(), "test1", "description1", new Interval<>(LocalDateTime.parse("2023-11-15 11:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter()), LocalDateTime.parse("2023-11-15 13:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter())));
-////                        Activity ac2 = new Activity(UUID.randomUUID().toString(), "test2", "description2", new Interval<>(LocalDateTime.parse("2023-11-15 13:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter()), LocalDateTime.parse("2023-11-15 15:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter())));
-////                        Activity ac3 = new Activity(UUID.randomUUID().toString(), "test3", "description3", new Interval<>(LocalDateTime.parse("2023-11-15 15:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter()), LocalDateTime.parse("2023-11-15 17:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter())));
-////                        Activity ac4 = new Activity(UUID.randomUUID().toString(), "test4", "description4", new Interval<>(LocalDateTime.parse("2023-10-15 15:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter()), LocalDateTime.parse("2023-10-15 17:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter())));
-////                        Activity ac5 = new Activity(UUID.randomUUID().toString(), "test1", "description1", new Interval<>(LocalDateTime.parse("2023-11-20 11:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter()), LocalDateTime.parse("2023-11-15 13:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter())));
-////                        Activity ac6 = new Activity(UUID.randomUUID().toString(), "test2", "description2", new Interval<>(LocalDateTime.parse("2023-11-30 13:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter()), LocalDateTime.parse("2023-11-15 15:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter())));
-////                        Activity ac7 = new Activity(UUID.randomUUID().toString(), "test3", "description3", new Interval<>(LocalDateTime.parse("2023-11-12 15:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter()), LocalDateTime.parse("2023-11-15 17:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter())));
-////                        Activity ac8 = new Activity(UUID.randomUUID().toString(), "test4", "description4", new Interval<>(LocalDateTime.parse("2023-10-13 15:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter()), LocalDateTime.parse("2023-10-15 17:20", FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter())));
-//
-//                        activityCollection.add(ac1);
-//                        activityCollection.add(ac2);
-//                        activityCollection.add(ac3);
-//                        activityCollection.add(ac4);
-//                        activityCollection.add(ac5);
-//                        activityCollection.add(ac6);
-//                        activityCollection.add(ac7);
-//                        activityCollection.add(ac8);
-
-                        FXAgendaPane scrollAgenda = new FXAgendaPane(activityCollection);
+                        FXAgendaPane scrollAgenda = new FXAgendaPane(activityCollectionByEventId);
 
 
-                        HBox buttonBar = new HBox(20);
-                        FXButton joinEvent = new FXButton("Join Event");
-                        joinEvent.setFocusTraversable(false);
-                        FXButton joinCoTeam = new FXButton("Join Co-Team");
-                        joinCoTeam.setFocusTraversable(false);
-                        buttonBar.getChildren().addAll(joinEvent, joinCoTeam);
+                        // go to CoTeam View (like Event View)
+//                        joinCoTeam.setOnAction(actionEvent -> FXComponentRouter.set("------------------", FXComponentRouter.Layout.CENTER));
 
 
-                        deatils.getChildren().addAll(nameDetailFlow, dateBox, locationBox, aboutBox, contactBox, scrollAgenda, buttonBar);
-
+                        if (activityCollectionByEventId.getModelUnmodifiable().isEmpty())
+                            deatils.getChildren().addAll(nameDetailFlow, dateBox, locationBox, aboutBox, contactBox);
+                        else
+                            deatils.getChildren().addAll(nameDetailFlow, dateBox, locationBox, aboutBox, contactBox, scrollAgenda);
 
                         FXComponentRouter.push(scrollPane);
+
                     });
 
                     if (col == 3) {
