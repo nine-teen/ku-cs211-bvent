@@ -4,13 +4,14 @@ import cs211.project.component.FXController;
 import cs211.project.controls.FXAgendaPane;
 import cs211.project.controls.FXButton;
 import cs211.project.controls.FXCard;
+import cs211.project.controls.Status;
 import cs211.project.cs211661project.BVent;
-import cs211.project.models.Activity;
-import cs211.project.models.Event;
-import cs211.project.models.Interval;
+import cs211.project.models.*;
 import cs211.project.models.collection.ActivityCollection;
 import cs211.project.models.collection.EventCollection;
+import cs211.project.models.collection.UserEventCollection;
 import cs211.project.services.CSVReader;
+import cs211.project.services.CSVWriter;
 import cs211.project.services.FXComponentRouter;
 import cs211.project.services.FXUtils;
 import javafx.animation.FillTransition;
@@ -33,6 +34,7 @@ import javafx.util.Duration;
 import java.io.FileReader;
 import java.io.IOException;
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.UUID;
 import java.util.function.Predicate;
 
@@ -86,6 +88,13 @@ public class EventController extends FXController {
                 activityCSVReader.exportAll(Activity::new, activityCollection);
 
                 for (Event model : modelCollection.getModelUnmodifiable()) {
+                    CSVReader<UserEvent> userEventCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getUserEvent());
+                    userEventCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getUserEventCSVFields());
+                    UserEventCollection userEventCollection = new UserEventCollection();
+                    userEventCSVReader.exportAll(UserEvent::new, userEventCollection);
+                    userEventCSVReader.close();
+                    List<UserEvent> userEvents = userEventCollection.getModelUnmodifiable().stream().filter(userEvent -> userEvent.getId().getEventId().equals(model.getId())).toList();
+
                     Pane icon = new Pane();
                     icon.setPrefHeight(150);
                     icon.setStyle("-fx-background-color: #555453;" +
@@ -97,7 +106,7 @@ public class EventController extends FXController {
                     Text nameText = new Text(model.getName());
                     nameText.getStyleClass().add("nameText");
                     TextFlow nameFlow = new TextFlow(nameText);
-                    Text organizerText = new Text("Popo");
+                    Text organizerText = new Text(model.getUsername());
                     organizerText.getStyleClass().add("organizerText");
                     TextFlow organizerFlow = new TextFlow(organizerText);
 
@@ -109,7 +118,7 @@ public class EventController extends FXController {
 
                     VBox infoCard = new VBox();
                     VBox.setMargin(infoCard, new Insets(10, 0, 0, 0));
-                    Label memberCurr = new Label(model.getMembers().getModelUnmodifiable().size() + " / " + model.getMaxMember());
+                    Label memberCurr = new Label(userEvents.size() + " / " + model.getMaxMember());
                     infoCard.getChildren().addAll(organizerFlow, memberCurr);
                     vbox.getChildren().addAll(nameFlow, startDate, location, infoCard);
                     pane.getChildren().addAll(icon, vbox);
@@ -178,7 +187,7 @@ public class EventController extends FXController {
 
                         Text nameDetailText = new Text(model.getName());
                         nameDetailText.getStyleClass().add("nameDetail");
-                        Text organizerDetailText = new Text("By " + "Popo");
+                        Text organizerDetailText = new Text("By " + model.getUsername());
                         organizerDetailText.getStyleClass().add("organizerDetail");
                         Text aboutEvent = new Text(model.getDescription());
                         aboutEvent.getStyleClass().add("aboutEvent");
@@ -223,6 +232,56 @@ public class EventController extends FXController {
                         FXButton joinCoTeam = new FXButton("Join Co-Team");
                         joinCoTeam.setFocusTraversable(false);
                         buttonBar.getChildren().addAll(joinEvent, joinCoTeam);
+                        //---------------------------------------------------------------------
+                        // copy to bottom!!!
+                        joinEvent.setOnAction(actionEvent -> {
+                            if (userEvents.size() >= model.getMaxMember()) {
+                               // Alert full member of this event!!!!!!!!!!!!!!!!!!!!!
+                                System.out.println("full");
+                            } else if (userEventCollection.find(new UserEvent.UserEventId(BVent.getProperty().getUsername(), model.getId())) != null) {
+                               // Alert you are already joined.
+                                System.out.println("joined");
+                            } else {
+                                VBox joinBody = new VBox();
+                                joinBody.getStyleClass().add("event_join_body");
+                                joinBody.setSpacing(30);
+
+                                joinBody.getChildren().add(new Label("Do you want to join this event?"));
+
+                                FXButton acceptButton = new FXButton("Yes", Status.SUCCESS);
+                                FXButton cancelButton = new FXButton("Cancel");
+                                HBox button = new HBox(cancelButton, acceptButton);
+                                button.setSpacing(30);
+
+                                acceptButton.setOnMouseClicked(mouseEvent1 -> {
+                                    try {
+                                        userEventCollection.add(new UserEvent(new UserEvent.UserEventId(BVent.getProperty().getUsername(), model.getId())));
+                                        CSVWriter<UserEvent> userEventCSVWriter = new CSVWriter<>(FXUtils.getDefaultDataSourcePath().getUserEvent());
+                                        userEventCSVWriter.getFields().addAll(FXUtils.getDefaultModelCsvField().getUserEventCSVFields());
+                                        userEventCSVWriter.writeAll(userEventCollection);
+                                        userEventCSVWriter.close();
+                                        FXComponentRouter.set("", FXComponentRouter.Layout.CENTER);
+                                        FXComponentRouter.set("event", FXComponentRouter.Layout.CENTER);
+                                        FXComponentRouter.pop();
+                                    } catch (IOException e) {
+                                        throw new RuntimeException(e);
+                                    }
+                                });
+                                cancelButton.setOnMouseClicked(mouseEvent1 -> FXComponentRouter.pop());
+
+                                joinBody.getChildren().add(button);
+                                joinBody.getProperties().put("completed", true);
+
+                                FXComponentRouter.push(joinBody);
+                            }
+
+                        });
+
+
+                        // go to CoTeam View (like Event View)
+//                        joinCoTeam.setOnAction(actionEvent -> FXComponentRouter.set("------------------", FXComponentRouter.Layout.CENTER));
+
+                        //--------------------------------------------------------------
 
                         if (activityCollectionByEventId.getModelUnmodifiable().isEmpty())
                             deatils.getChildren().addAll(nameDetailFlow, dateBox, locationBox, aboutBox, contactBox, buttonBar);

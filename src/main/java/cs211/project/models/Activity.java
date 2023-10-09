@@ -4,10 +4,7 @@ import java.time.LocalDateTime;
 
 import java.util.Objects;
 
-import javafx.beans.property.StringProperty;
-import javafx.beans.property.ObjectProperty;
-import javafx.beans.property.SimpleStringProperty;
-import javafx.beans.property.SimpleObjectProperty;
+import javafx.beans.property.*;
 
 public class Activity implements Identifiable<String> ,Comparable<Activity>{
     private final StringProperty id = new SimpleStringProperty(this, "id");
@@ -15,6 +12,7 @@ public class Activity implements Identifiable<String> ,Comparable<Activity>{
 
     private final StringProperty name = new SimpleStringProperty(this, "name");
     private final StringProperty description = new SimpleStringProperty(this, "description");
+    private final BooleanProperty finished = new SimpleBooleanProperty(this, "finished");
 
     private final ObjectProperty<Interval<LocalDateTime>> time = new SimpleObjectProperty<>(this, "time");
 
@@ -58,6 +56,10 @@ public class Activity implements Identifiable<String> ,Comparable<Activity>{
         return description.get();
     }
 
+    public boolean isFinished() {
+        return finished.get();
+    }
+
     public Interval<LocalDateTime> getTime() {
         return time.get();
     }
@@ -78,6 +80,10 @@ public class Activity implements Identifiable<String> ,Comparable<Activity>{
         return description;
     }
 
+    public BooleanProperty finishedProperty() {
+        return finished;
+    }
+
     public ObjectProperty<Interval<LocalDateTime>> timeProperty() {
         return time;
     }
@@ -88,6 +94,11 @@ public class Activity implements Identifiable<String> ,Comparable<Activity>{
         if (o == null || getClass() != o.getClass()) return false;
         Activity activity = (Activity) o;
         return Objects.equals(id, activity.id);
+    }
+
+    public void update() {
+        LocalDateTime now = LocalDateTime.now();
+        this.finished.set(now.isAfter(getTime().getEnd()));
     }
 
     @Override

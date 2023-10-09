@@ -11,7 +11,7 @@ import cs211.project.models.collection.CoTeamCollection;
 import cs211.project.models.collection.ActivityCollection;
 
 public class Event implements Identifiable<String> {
-    public enum Status { UPCOMING, ONGOING, COMPLETED, CANCELLED }
+    public enum Status { UPCOMING, ONGOING, COMPLETED}
 
     private final StringProperty id = new SimpleStringProperty(this, "id");
     private final StringProperty username = new SimpleStringProperty(this, "username");
@@ -20,6 +20,7 @@ public class Event implements Identifiable<String> {
     private final StringProperty description = new SimpleStringProperty(this, "description");
     private final StringProperty location = new SimpleStringProperty(this, "location");
     private final IntegerProperty maxMember = new SimpleIntegerProperty(this, "maxMember");
+    private BooleanProperty cancelled = new SimpleBooleanProperty(this, "cancelled");
 
     private final ObjectProperty<Interval<LocalDateTime>> time = new SimpleObjectProperty<>(this, "time");
     private final ObjectProperty<Status> status = new SimpleObjectProperty<>(this, "status");
@@ -55,6 +56,10 @@ public class Event implements Identifiable<String> {
         this.maxMember.set(maxMember);
     }
 
+    public void setCancelled(boolean cancelled) {
+        this.cancelled.set(cancelled);
+    }
+
     public void setTime(Interval<LocalDateTime> time) {
         this.time.set(time);
     }
@@ -86,6 +91,10 @@ public class Event implements Identifiable<String> {
 
     public int getMaxMember() {
         return maxMember.get();
+    }
+
+    public boolean isCancelled() {
+        return cancelled.get();
     }
 
     public Interval<LocalDateTime> getTime() {
@@ -126,6 +135,10 @@ public class Event implements Identifiable<String> {
 
     public IntegerProperty maxMemberProperty() {
         return maxMember;
+    }
+
+    public BooleanProperty cancelledProperty() {
+        return cancelled;
     }
 
     public ObjectProperty<Interval<LocalDateTime>> timeProperty() {

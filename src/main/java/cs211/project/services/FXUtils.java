@@ -68,6 +68,10 @@ public class FXUtils {
             return "data/user.csv";
         }
 
+        public String getUserEvent() {
+            return "data/user_event.csv";
+        }
+
         public String getEvent() {
             return "data/event.csv";
         }
@@ -126,6 +130,18 @@ public class FXUtils {
             }
         };
 
+        private final StringConverter<Boolean> booleanStringConverter = new StringConverter<Boolean>() {
+            @Override
+            public String toString(Boolean aBoolean) {
+                return aBoolean.toString();
+            }
+
+            @Override
+            public Boolean fromString(String s) {
+                return Boolean.parseBoolean(s);
+            }
+        };
+
         private final StringConverter<LocalDateTime> localDateTimeStringConverter = new StringConverter<>() {
             @Override
             public String toString(LocalDateTime localDateTime) {
@@ -177,6 +193,10 @@ public class FXUtils {
             return numberStringConverter;
         }
 
+        public StringConverter<Boolean> getBooleanStringConverter() {
+            return booleanStringConverter;
+        }
+
         public StringConverter<LocalDateTime> getLocalDateTimeStringConverter() {
             return localDateTimeStringConverter;
         }
@@ -192,6 +212,7 @@ public class FXUtils {
 
     public static class ModelCSVField {
         private final Collection<CSVField<User, ?>> userCSVFields = new ArrayList<>();
+        private final Collection<CSVField<UserEvent, ?>> userEventCSVFields = new ArrayList<>();
         private final Collection<CSVField<Event, ?>> eventCSVFields = new ArrayList<>();
         private final Collection<CSVField<CoTeam, ?>> coTeamCSVFields = new ArrayList<>();
         private final Collection<CSVField<Activity, ?>> activityCSVFields = new ArrayList<>();
@@ -234,6 +255,19 @@ public class FXUtils {
                 }
             });
 
+            userEventCSVFields.add(new CSVField<UserEvent, String>() {
+                {
+                    setConverter(FXUtils.getDefaultCsvFieldConverter().getStringStringConverter());
+                    setValueFactory(userEventStringValueDataFeatures -> userEventStringValueDataFeatures.model().getId().usernameProperty());
+                }
+            });
+            userEventCSVFields.add(new CSVField<UserEvent, String>() {
+                {
+                    setConverter(FXUtils.getDefaultCsvFieldConverter().getStringStringConverter());
+                    setValueFactory(userEventStringValueDataFeatures -> userEventStringValueDataFeatures.model().getId().eventIdProperty());
+                }
+            });
+
             eventCSVFields.add(new CSVField<Event, String>() {
                 {
                     setConverter(FXUtils.getDefaultCsvFieldConverter().getStringStringConverter());
@@ -268,6 +302,12 @@ public class FXUtils {
                 {
                     setConverter(FXUtils.getDefaultCsvFieldConverter().getNumberStringConverter());
                     setValueFactory(eventNumberValueDataFeatures -> eventNumberValueDataFeatures.model().maxMemberProperty());
+                }
+            });
+            eventCSVFields.add(new CSVField<Event, Boolean>() {
+                {
+                    setConverter(FXUtils.getDefaultCsvFieldConverter().getBooleanStringConverter());
+                    setValueFactory(eventBooleanValueDataFeatures -> eventBooleanValueDataFeatures.model().cancelledProperty());
                 }
             });
             eventCSVFields.add(new CSVField<Event, Interval<LocalDateTime>>() {
@@ -344,6 +384,10 @@ public class FXUtils {
 
         public Collection<CSVField<User, ?>> getUserCSVFields() {
             return Collections.unmodifiableCollection(userCSVFields);
+        }
+
+        public Collection<CSVField<UserEvent, ?>> getUserEventCSVFields() {
+            return userEventCSVFields;
         }
 
         public Collection<CSVField<Event, ?>> getEventCSVFields() {

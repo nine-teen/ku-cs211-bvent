@@ -65,3 +65,15 @@
 #event #searchBarHBox{
     -fx-padding: 0 0 0 30;
 }
+
+.event_join_body {
+    -fx-min-width: 320;
+    -fx-max-width: 320;
+    -fx-min-height: 180;
+    -fx-max-height: 180;
+
+    -fx-background-color: white;
+    -fx-background-radius: 4;
+
+    -fx-padding: 50;
+}

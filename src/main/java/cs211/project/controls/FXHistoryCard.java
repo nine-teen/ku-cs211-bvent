@@ -23,7 +23,6 @@ public class FXHistoryCard extends FXCard {
             case UPCOMING -> getStyleClass().add("up-coming");
             case ONGOING -> getStyleClass().add("on-going");
             case COMPLETED -> getStyleClass().add("completed");
-            case CANCELLED -> getStyleClass().add("cancelled");
         }
     }
 
