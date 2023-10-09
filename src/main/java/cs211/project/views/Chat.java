@@ -30,32 +30,35 @@ public class Chat extends FXView {
         title.getChildren().add(lbltitle);
         
         ScrollPane scrollPane = new ScrollPane();
+        scrollPane.setId("scrollPane");
         borderPane.setCenter(scrollPane);
         VBox.setVgrow(scrollPane, Priority.ALWAYS);
         scrollPane.setFitToWidth(true);
         
         StackPane stackPane = new StackPane();
+        stackPane.setId("stackPane");
         scrollPane.setContent(stackPane);
         
         
+        
         GridPane gridPane = new GridPane();
+        
+        
+        scrollPane.vvalueProperty().bind(gridPane.heightProperty());
         gridPane.setId("gridPane");
         stackPane.getChildren().add(gridPane);
-        gridPane.setPadding(new Insets(14));
-        gridPane.setHgap(7);
-        gridPane.setVgap(7);
         
-        ColumnConstraints col1 = createColumnConstraints(50, false, HPos.LEFT);
+        ColumnConstraints col1 = createColumnConstraints(30, false, HPos.LEFT);
         ColumnConstraints col2 = createColumnConstraints(150, true, HPos.LEFT);
-        ColumnConstraints col3 = createColumnConstraints(65, false, HPos.CENTER);
+        ColumnConstraints col3 = createColumnConstraints(15, false, HPos.CENTER);
         ColumnConstraints col4 = createColumnConstraints(150, true, HPos.RIGHT);
-        ColumnConstraints col5 = createColumnConstraints(50, false, HPos.RIGHT);
+        ColumnConstraints col5 = createColumnConstraints(30, false, HPos.RIGHT);
         
         HBox messageBox = new HBox();
         messageBox.setId("messageBox");
         borderPane.setBottom(messageBox);
         
-        BorderPane.setMargin(messageBox, new Insets(15));
+        BorderPane.setMargin(messageBox, new Insets(10,15,10,15));
         
         HBox writeBox = new HBox();
         HBox.setHgrow(writeBox, Priority.ALWAYS);
@@ -73,15 +76,16 @@ public class Chat extends FXView {
                 double oldHeight = oldValue.getHeight();
                 double newHeight = newValue.getHeight();
                 double currentWriteBoxHeight = writeBox.getPrefHeight();
-                
-                if (oldHeight < newHeight && currentWriteBoxHeight < 150) {
-                    double newWriteBoxHeight = currentWriteBoxHeight + 25;
+                double change = (newHeight - oldHeight);
+                if (oldHeight < newHeight && currentWriteBoxHeight <= 150) {
+                    change = Math.min(change,150);
+                    double newWriteBoxHeight = currentWriteBoxHeight + change;
                     writeBox.setPrefHeight(newWriteBoxHeight);
-                } else if (oldHeight > newHeight && newHeight < 125) {
-                    double newWriteBoxHeight = currentWriteBoxHeight + (newHeight - oldHeight);
+                } else if (oldHeight > newHeight && newHeight <= 125) {
+                    double newWriteBoxHeight = currentWriteBoxHeight + change;
                     writeBox.setPrefHeight(newWriteBoxHeight);
                     if(text.getText().isEmpty()){
-                        writeBox.setPrefHeight(50);
+                        writeBox.setPrefHeight(45);
                     }
                 }
             });

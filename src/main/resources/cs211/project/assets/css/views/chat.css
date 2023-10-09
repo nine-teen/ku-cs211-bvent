@@ -7,15 +7,28 @@
     -fx-font-size: 1.5em;
     -fx-font-weight: bold;
 }
-
+#scrollPane {
+    -fx-min-width: 500;
+}
+#scrollPane .scroll-bar:vertical {
+    -fx-pref-width: 0.3em;
+    -fx-translate-x: 0;
+}
+#gridPane {
+    -fx-padding: 14 14 14 14;
+    -fx-hgap: 7;
+    -fx-vgap: 3;
+    -fx-min-width: 450;
+}
 #messageBox {
     -fx-spacing: 20;
     -fx-alignment: BOTTOM_CENTER;
 }
 
 #writeBox {
-    -fx-padding: 5 5 5 5;
-    -fx-pref-height: 50;
+    -fx-padding: 2 2 0 2;
+    -fx-alignment: center;
+    -fx-pref-height: 45;
     -fx-background-color: #d7d7d7;
     -fx-background-radius: 15;
 
@@ -49,5 +62,5 @@
 
 .textFlow {
     -fx-background-color: -background;
-    -fx-padding: 15 15 15 15;
+    -fx-padding: 5 10 5 10;
 }
