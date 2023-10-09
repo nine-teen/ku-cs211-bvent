@@ -258,7 +258,7 @@ public class CoTeamScheduleManagerController extends FXController {
             Activity act4 = new Activity("4","dance","asdf",new Interval<>(x4,y));
 
 
-            CoTeam coTeam = (new CoTeam("010","asd",5,new Interval<>(x,y)));
+            CoTeam coTeam = (new CoTeam("010","","asd",5,new Interval<>(x,y)));
 
             coTeam.getActivities().add(act1);
             coTeam.getActivities().add(act2);

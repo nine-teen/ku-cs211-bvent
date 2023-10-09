@@ -23,7 +23,6 @@ public class Event implements Identifiable<String> {
     private final ObjectProperty<Interval<LocalDateTime>> time = new SimpleObjectProperty<>(this, "time");
     private final ObjectProperty<Status> status = new SimpleObjectProperty<>(this, "status");
     private final ActivityCollection activities = new ActivityCollection();
-    private final CoTeamCollection coTeams = new CoTeamCollection();
     private final UserCollection members = new UserCollection();
 
     public Event() { }
@@ -95,10 +94,6 @@ public class Event implements Identifiable<String> {
         return activities;
     }
 
-    public CoTeamCollection getCoTeams() {
-        return coTeams;
-    }
-
     public UserCollection getMembers() {
         return members;
     }
@@ -161,7 +156,6 @@ public class Event implements Identifiable<String> {
                 ", time=" + time +
                 ", status=" + status +
                 ", activities=" + activities +
-                ", coTeams=" + coTeams +
                 ", members=" + members +
                 '}';
     }

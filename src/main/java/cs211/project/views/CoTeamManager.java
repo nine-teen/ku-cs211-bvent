@@ -64,7 +64,7 @@ public class CoTeamManager extends FXView {
         editButton.setId("edit-button");
 
 
-        FXButton doneButton = new FXButton("Done");
+        FXButton doneButton = new FXButton("New CoTeam");
         doneButton.setId("done-button");
         backButtonBar.getChildren().add(backButton);
 
@@ -72,7 +72,7 @@ public class CoTeamManager extends FXView {
 
         FXTextField teamNameTextField = new FXTextField("Name");
         teamNameTextField.setId("team-name-text-field");
-        FXTextField maxMemberTextField = new FXTextField("Max member");
+        FXTextField maxMemberTextField = new FXTextField("Max Member");
         maxMemberTextField.setId("max-member-text-field");
 
         //scrollPane

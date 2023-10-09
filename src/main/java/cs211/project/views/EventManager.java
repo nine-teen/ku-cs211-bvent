@@ -38,26 +38,14 @@ public class EventManager extends FXView {
         textFieldVBox.setId("text-field-vbox");
         textFieldVBox.setSpacing(10);
 
-        HBox startDateTime = new HBox();
-        startDateTime.setSpacing(10);
-        HBox endDateTime = new HBox();
-        endDateTime.setSpacing(10);
-
-
         VBox startDateRegisBox = new VBox();
         startDateRegisBox.setSpacing(10);
 
         VBox endDateRegisBox = new VBox();
         endDateRegisBox.setSpacing(10);
 
-        HBox startEndDateTime = new HBox();
-        HBox.setHgrow(startEndDateTime,Priority.ALWAYS);
-        startDateTime.setAlignment(Pos.CENTER);
-        endDateTime.setAlignment(Pos.CENTER);
-
         HBox startEndDateRegisTime = new HBox();
         HBox.setHgrow(startEndDateRegisTime,Priority.ALWAYS);
-
 
         VBox descriptionBox = new VBox();
         descriptionBox.setId("description-box");
@@ -96,14 +84,8 @@ public class EventManager extends FXView {
         VBox photo = new VBox();
         photo.setId("photo");
 
-        VBox startDateBox = new VBox();
-        VBox endDateBox = new VBox();
-
-
         Label startDateRegis = new Label("Start register");
         Label endDateRegis = new Label("End register");
-        Label startDateHead = new Label("Start date");
-        Label endDateHead = new Label("End date");
         Label descriptionHead = new Label("Description");
 
         FXTextField eventNameTextField = new FXTextField("Event name");
@@ -117,16 +99,6 @@ public class EventManager extends FXView {
         FXTextField locationTextField = new FXTextField("Location");
         locationTextField.setId("location");
 
-        FXTextField startTimeTextField = new FXTextField("Start");
-        startTimeTextField.setRegex("\\d{1,2}:\\d{1,2}","ex.00:00");
-        startTimeTextField.setId("start-time-text-field-view");
-        startTimeTextField.setBoxWidth(120);
-
-        FXTextField endTimeTextField = new FXTextField("End");
-        endTimeTextField.setRegex("\\d{1,2}:\\d{1,2}","ex.00:00");
-        endTimeTextField.setId("end-time-text-field-view");
-        endTimeTextField.setBoxWidth(120);
-
         FXTextField startTimeRegisTextField = new FXTextField("Start");
         startTimeRegisTextField.setRegex("\\d{1,2}:\\d{1,2}","ex.00:00");
         startTimeRegisTextField.setId("start-time-regis-text-field-view");
@@ -138,12 +110,6 @@ public class EventManager extends FXView {
         endTimeRegisTextField.setBoxWidth(120);
 
         locationTextField.setRegex("\\w+","Not allow special characters.");
-
-        DatePicker startDate = new DatePicker();
-        startDate.setId("start-date");
-
-        DatePicker endDate = new DatePicker();
-        endDate.setId("end-date");
 
         DatePicker startRegisDate = new DatePicker();
         startRegisDate.setId("start-regis-date");
@@ -160,13 +126,6 @@ public class EventManager extends FXView {
         descriptionBox.getChildren().add(descriptionTextField);
         descriptionBox.setSpacing(5);
 
-
-        startDateBox.getChildren().add(startDateHead);
-        startDateBox.getChildren().add(startDate);
-
-        endDateBox.getChildren().add(endDateHead);
-        endDateBox.getChildren().add(endDate);
-
         startDateRegisBox.getChildren().add(startDateRegis);
         startDateRegisBox.getChildren().add(startRegisDate);
 
@@ -177,16 +136,6 @@ public class EventManager extends FXView {
         textFieldVBox.getChildren().add(eventNameTextField);
         textFieldVBox.getChildren().add(locationTextField);
         textFieldVBox.getChildren().add(maxMemberTextField);
-
-        startDateTime.getChildren().add(startDateBox);
-        startDateTime.getChildren().add(startTimeTextField);
-
-        endDateTime.getChildren().add(endDateBox);
-        endDateTime.getChildren().add(endTimeTextField);
-
-        startEndDateTime.getChildren().add(startDateTime);
-        startEndDateTime.getChildren().add(endDateTime);
-        startEndDateTime.setSpacing(5);
 
         startEndDateRegisTime.getChildren().add(startDateRegisBox);
         startEndDateRegisTime.getChildren().add(startTimeRegisTextField);
@@ -199,7 +148,6 @@ public class EventManager extends FXView {
         photoBox.getChildren().add(photo);
 
         manageBar.getChildren().add(textFieldVBox);
-        manageBar.getChildren().add(startEndDateTime);
         manageBar.getChildren().add(startEndDateRegisTime);
 
         saveVBox.getChildren().add(saveButton);
