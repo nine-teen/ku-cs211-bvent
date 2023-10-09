@@ -14,7 +14,7 @@ import cs211.project.models.Activity;
 import cs211.project.models.Interval;
 
 public class ActivityCollection extends StringIdentifierModelCollection<Activity> {
-    private final ReadOnlyObjectWrapper<Interval<LocalDateTime>> time = new ReadOnlyObjectWrapper<>(this, "time");
+    private final ReadOnlyObjectWrapper<Interval<LocalDateTime>> time = new ReadOnlyObjectWrapper<>(this, "time", new Interval<>(LocalDateTime.MIN, LocalDateTime.MAX));
 
     {
         getModelUnmodifiable().addListener((ListChangeListener<? super Activity>) change -> time.set(new Interval<>(

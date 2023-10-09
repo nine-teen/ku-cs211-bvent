@@ -6,6 +6,7 @@ import cs211.project.controls.FXTextField;
 import cs211.project.controls.Status;
 import cs211.project.cs211661project.BVent;
 import cs211.project.models.*;
+import cs211.project.models.collection.ActivityCollection;
 import cs211.project.models.collection.EventCollection;
 import cs211.project.services.CSVReader;
 import cs211.project.services.CSVWriter;
@@ -86,6 +87,26 @@ public class EventManagerController extends FXController {
 
                         DatePicker endDate = new DatePicker();
                         endDate.setId("end-date");
+
+                        ActivityCollection tmp = new ActivityCollection();
+                        try {
+                            CSVReader<Activity> activityCSVReader = null;
+                            activityCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getActivity());
+                            activityCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getActivityCSVFields());
+                            activityCSVReader.exportAll(Activity::new, tmp);
+                            activityCSVReader.close();
+
+                        } catch (IOException ex) {
+                            throw new RuntimeException(ex);
+                        }
+                        ActivityCollection activityCollection = new ActivityCollection();
+                        Event finalEvent = event;
+                        activityCollection.addAll(tmp.getModelUnmodifiable().stream().filter(activity -> activity.getParentId().equals(finalEvent.getId())).toList());
+
+                        if (!activityCollection.getTime().getStart().isEqual(LocalDateTime.MAX) && !activityCollection.getTime().getEnd().isEqual(LocalDateTime.MAX)) {
+                            startDate.setValue(activityCollection.getTime().getStart().toLocalDate());
+                            endDate.setValue(activityCollection.getTime().getEnd().toLocalDate());
+                        }
 
                         startDateBox.getChildren().add(startDateLabel);
                         startDateBox.getChildren().add(startDate);

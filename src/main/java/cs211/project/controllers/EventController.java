@@ -233,8 +233,7 @@ public class EventController extends FXController {
                         FXButton joinCoTeam = new FXButton("Join Co-Team");
                         joinCoTeam.setFocusTraversable(false);
                         buttonBar.getChildren().addAll(joinEvent, joinCoTeam);
-                        //---------------------------------------------------------------------
-                        // copy to bottom!!!
+
                         joinEvent.setOnAction(actionEvent -> {
                             if (userEvents.size() >= model.getMaxMember()) {
 
@@ -303,7 +302,6 @@ public class EventController extends FXController {
                         // go to CoTeam View (like Event View)
 //                        joinCoTeam.setOnAction(actionEvent -> FXComponentRouter.set("------------------", FXComponentRouter.Layout.CENTER));
 
-                        //--------------------------------------------------------------
 
                         if (activityCollectionByEventId.getModelUnmodifiable().isEmpty())
                             deatils.getChildren().addAll(nameDetailFlow, dateBox, locationBox, aboutBox, contactBox, buttonBar);
@@ -356,154 +354,153 @@ public class EventController extends FXController {
                                 return event.getName().toLowerCase().contains(t1.toLowerCase());
                             }
                         }).toList()) {
-                            Pane icon = new Pane();
-                            icon.setPrefHeight(150);
-                            icon.setStyle("-fx-background-color: #555453;" +
-                                    "-fx-background-radius: 8 8 0 0");
+                            try {
+                                CSVReader<UserEvent> userEventCSVReader = null;
+                                userEventCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getUserEvent());
+                                userEventCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getUserEventCSVFields());
+                                UserEventCollection userEventCollection = new UserEventCollection();
+                                userEventCSVReader.exportAll(UserEvent::new, userEventCollection);
+                                userEventCSVReader.close();
 
-                            VBox pane = new VBox(5);
-                            VBox vbox = new VBox(5);
-                            vbox.setPadding(new Insets(15));
-                            Text nameText = new Text(model.getName());
-                            nameText.getStyleClass().add("nameText");
-                            TextFlow nameFlow = new TextFlow(nameText);
-                            Text organizerText = new Text("Popo");
-                            organizerText.getStyleClass().add("organizerText");
-                            TextFlow organizerFlow = new TextFlow(organizerText);
-
-                            Label startDate = new Label(model.getTime().getStart().format(FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter()));
-                            startDate.getStyleClass().add("startDate");
-                            Label location = new Label(model.getLocation());
-                            location.getStyleClass().add("location");
-
-
-                            VBox infoCard = new VBox();
-                            VBox.setMargin(infoCard, new Insets(10, 0, 0, 0));
-                            Label memberCurr = new Label(model.getMembers().getModelUnmodifiable().size() + " / " + model.getMaxMember());
-                            infoCard.getChildren().addAll(organizerFlow, memberCurr);
-                            vbox.getChildren().addAll(nameFlow, startDate, location, infoCard);
-                            pane.getChildren().addAll(icon, vbox);
-
-                            FXCard card = new FXCard(pane, true);
-                            card.setDropShadow();
-                            card.setPrefHeight(380);
-                            card.setFxCardId(model.getId());
-
-                            card.setOnCardClicked(event -> {
-                                ScrollPane scrollPane = new ScrollPane();
-                                scrollPane.setFitToWidth(true);
-                                scrollPane.getProperties().put("completed", true);
-                                scrollPane.getStyleClass().add("detailScrollpane");
-                                StackPane.setMargin(scrollPane, new Insets(50, 180, 50, 180));
-
-                                StackPane scIcon = new StackPane();
-                                scIcon.setAlignment(Pos.TOP_RIGHT);
-
-                                VBox content = new VBox();
-                                content.getChildren().add(scIcon);
-                                content.getStyleClass().add("content");
-                                scrollPane.setContent(content);
-
-                                Pane closeBt = new Pane();
-
-                                closeBt.setMaxSize(Region.USE_PREF_SIZE, Region.USE_PREF_SIZE);
-                                SVGPath closeSvg = new SVGPath();
-                                StackPane.setMargin(closeBt, new Insets(15, 20, 20, 20));
-                                closeSvg.getStyleClass().add("close-svg");
-                                closeBt.getChildren().add(closeSvg);
-                                closeSvg.setContent("M7.314 5.9l3.535-3.536A1 1 0 1 0 9.435.95L5.899 4.485 2.364.95A1 1 0 1 0 .95 2.364l3.535 3.535L.95 9.435a1 1 0 1 0 1.414 1.414l3.535-3.535 3.536 3.535a1 1 0 1 0 1.414-1.414L7.314 5.899z");
-
-                                FillTransition fillTransition = new FillTransition(Duration.seconds(0.3), closeSvg);
-
-                                fillTransition.setFromValue(Color.rgb(57, 62, 70, 1));
-                                fillTransition.setToValue(Color.rgb(249, 249, 249, 1));
-
-                                closeBt.setOnMouseEntered(e -> {
-                                    fillTransition.setRate(1.0);
-                                    fillTransition.play();
-                                });
-
-                                closeBt.setOnMouseExited(e -> {
-                                    fillTransition.setRate(-1.0);
-                                    fillTransition.play();
-                                });
-
-                                closeBt.setOnMouseClicked(e -> {
-                                    FXComponentRouter.pop();
-                                    scrollPane.getProperties().put("completed", false);
-                                });
-
-                                VBox iconDatail = new VBox();
-                                scIcon.getChildren().add(iconDatail);
-                                scIcon.getChildren().add(closeBt);
-                                iconDatail.setPrefHeight(250);
-                                iconDatail.setStyle("-fx-background-color: #555453;" +
+                                List<UserEvent> userEvents = userEventCollection.getModelUnmodifiable().stream().filter(userEvent -> userEvent.getId().getEventId().equals(model.getId())).toList();
+                                Pane icon = new Pane();
+                                icon.setPrefHeight(150);
+                                icon.setStyle("-fx-background-color: #555453;" +
                                         "-fx-background-radius: 8 8 0 0");
 
+                                VBox pane = new VBox(5);
+                                VBox vbox = new VBox(5);
+                                vbox.setPadding(new Insets(15));
+                                Text nameText = new Text(model.getName());
+                                nameText.getStyleClass().add("nameText");
+                                TextFlow nameFlow = new TextFlow(nameText);
+                                Text organizerText = new Text(model.getUsername());
+                                organizerText.getStyleClass().add("organizerText");
+                                TextFlow organizerFlow = new TextFlow(organizerText);
 
-                                VBox deatils = new VBox(15);
-                                deatils.getStyleClass().add("details");
-                                content.getChildren().add(deatils);
-
-
-                                Text nameDetailText = new Text(model.getName());
-                                nameDetailText.getStyleClass().add("nameDetail");
-                                Text organizerDetailText = new Text("By " + "Popo");
-                                organizerDetailText.getStyleClass().add("organizerDetail");
-                                Text aboutEvent = new Text(model.getDescription());
-                                aboutEvent.getStyleClass().add("aboutEvent");
-
-
-                                TextFlow nameDetailFlow = new TextFlow(nameDetailText);
-
-                                VBox contactBox = new VBox();
-                                Label lblcontact = new Label("Contact and Organizer Details");
-                                lblcontact.getStyleClass().add("lblcontact");
-                                TextFlow organizerDetailFlow = new TextFlow(organizerDetailText);
-                                contactBox.getChildren().addAll(lblcontact, organizerDetailFlow);
-
-                                VBox aboutBox = new VBox();
-                                Label lblabout = new Label("About this event");
-                                lblabout.getStyleClass().add("lblabout");
-                                TextFlow aboutEventFlow = new TextFlow(aboutEvent);
-                                aboutBox.getChildren().addAll(lblabout, aboutEventFlow);
-
-                                VBox dateBox = new VBox();
-                                Label lbldate = new Label("Date");
-                                lbldate.getStyleClass().add("lbldate");
-                                Label startDateDeatil = new Label(model.getTime().getStart().format(FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter()));
-                                startDateDeatil.getStyleClass().add("startDateDetail");
-                                dateBox.getChildren().addAll(lbldate, startDateDeatil);
-
-                                VBox locationBox = new VBox();
-                                Label lbllocation = new Label("Location");
-                                lbllocation.getStyleClass().add("lbllocation");
-                                Label locationDeatil = new Label(model.getLocation());
-                                locationBox.getChildren().addAll(lbllocation, locationDeatil);
+                                Label startDate = new Label(model.getTime().getStart().format(FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter()));
+                                startDate.getStyleClass().add("startDate");
+                                Label location = new Label(model.getLocation());
+                                location.getStyleClass().add("location");
 
 
-                                ActivityCollection activityCollectionByEventId = new ActivityCollection();
-                                activityCollectionByEventId.addAll(activityCollection.getModelUnmodifiable().stream().filter(activity -> activity.getParentId().equals(model.getId())).toList());
+                                VBox infoCard = new VBox();
+                                VBox.setMargin(infoCard, new Insets(10, 0, 0, 0));
+                                Label memberCurr = new Label(userEvents.size() + " / " + model.getMaxMember());
+                                infoCard.getChildren().addAll(organizerFlow, memberCurr);
+                                vbox.getChildren().addAll(nameFlow, startDate, location, infoCard);
+                                pane.getChildren().addAll(icon, vbox);
 
-                                FXAgendaPane scrollAgenda = new FXAgendaPane(activityCollectionByEventId);
+                                FXCard card = new FXCard(pane, true);
+                                card.setDropShadow();
+                                card.setPrefHeight(380);
+                                card.setFxCardId(model.getId());
+
+                                card.setOnCardClicked(event -> {
+                                    ScrollPane scrollPane = new ScrollPane();
+                                    scrollPane.setFitToWidth(true);
+                                    scrollPane.getProperties().put("completed", true);
+                                    scrollPane.getStyleClass().add("detailScrollpane");
+                                    StackPane.setMargin(scrollPane, new Insets(50, 180, 50, 180));
+
+                                    StackPane scIcon = new StackPane();
+                                    scIcon.setAlignment(Pos.TOP_RIGHT);
+
+                                    VBox content = new VBox();
+                                    content.getChildren().add(scIcon);
+                                    content.getStyleClass().add("content");
+                                    scrollPane.setContent(content);
+
+                                    Pane closeBt = new Pane();
+
+                                    closeBt.setMaxSize(Region.USE_PREF_SIZE, Region.USE_PREF_SIZE);
+                                    SVGPath closeSvg = new SVGPath();
+                                    StackPane.setMargin(closeBt, new Insets(15, 20, 20, 20));
+                                    closeSvg.getStyleClass().add("close-svg");
+                                    closeBt.getChildren().add(closeSvg);
+                                    closeSvg.setContent("M7.314 5.9l3.535-3.536A1 1 0 1 0 9.435.95L5.899 4.485 2.364.95A1 1 0 1 0 .95 2.364l3.535 3.535L.95 9.435a1 1 0 1 0 1.414 1.414l3.535-3.535 3.536 3.535a1 1 0 1 0 1.414-1.414L7.314 5.899z");
+
+                                    FillTransition fillTransition = new FillTransition(Duration.seconds(0.3), closeSvg);
+
+                                    fillTransition.setFromValue(Color.rgb(57, 62, 70, 1));
+                                    fillTransition.setToValue(Color.rgb(249, 249, 249, 1));
+
+                                    closeBt.setOnMouseEntered(e -> {
+                                        fillTransition.setRate(1.0);
+                                        fillTransition.play();
+                                    });
+
+                                    closeBt.setOnMouseExited(e -> {
+                                        fillTransition.setRate(-1.0);
+                                        fillTransition.play();
+                                    });
+
+                                    closeBt.setOnMouseClicked(e -> {
+                                        FXComponentRouter.pop();
+                                        scrollPane.getProperties().put("completed", false);
+                                    });
+
+                                    VBox iconDatail = new VBox();
+                                    scIcon.getChildren().add(iconDatail);
+                                    scIcon.getChildren().add(closeBt);
+                                    iconDatail.setPrefHeight(250);
+                                    iconDatail.setStyle("-fx-background-color: #555453;" +
+                                            "-fx-background-radius: 8 8 0 0");
 
 
-                                HBox buttonBar = new HBox(20);
-                                FXButton joinEvent = new FXButton("Join Event");
-                                joinEvent.setFocusTraversable(false);
-                                FXButton joinCoTeam = new FXButton("Join Co-Team");
-                                joinCoTeam.setFocusTraversable(false);
-                                buttonBar.getChildren().addAll(joinEvent, joinCoTeam);
+                                    VBox deatils = new VBox(15);
+                                    deatils.getStyleClass().add("details");
+                                    content.getChildren().add(deatils);
 
-                                CSVReader<UserEvent> userEventCSVReader = null;
-                                try {
-                                    userEventCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getUserEvent());
-                                    userEventCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getUserEventCSVFields());
-                                    UserEventCollection userEventCollection = new UserEventCollection();
-                                    userEventCSVReader.exportAll(UserEvent::new, userEventCollection);
-                                    userEventCSVReader.close();
 
-                                    List<UserEvent> userEvents = userEventCollection.getModelUnmodifiable().stream().filter(userEvent -> userEvent.getId().getEventId().equals(model.getId())).toList();
+                                    Text nameDetailText = new Text(model.getName());
+                                    nameDetailText.getStyleClass().add("nameDetail");
+                                    Text organizerDetailText = new Text("By " + model.getUsername());
+                                    organizerDetailText.getStyleClass().add("organizerDetail");
+                                    Text aboutEvent = new Text(model.getDescription());
+                                    aboutEvent.getStyleClass().add("aboutEvent");
+
+
+                                    TextFlow nameDetailFlow = new TextFlow(nameDetailText);
+
+                                    VBox contactBox = new VBox();
+                                    Label lblcontact = new Label("Contact and Organizer Details");
+                                    lblcontact.getStyleClass().add("lblcontact");
+                                    TextFlow organizerDetailFlow = new TextFlow(organizerDetailText);
+                                    contactBox.getChildren().addAll(lblcontact, organizerDetailFlow);
+
+                                    VBox aboutBox = new VBox();
+                                    Label lblabout = new Label("About this event");
+                                    lblabout.getStyleClass().add("lblabout");
+                                    TextFlow aboutEventFlow = new TextFlow(aboutEvent);
+                                    aboutBox.getChildren().addAll(lblabout, aboutEventFlow);
+
+                                    VBox dateBox = new VBox();
+                                    Label lbldate = new Label("Date");
+                                    lbldate.getStyleClass().add("lbldate");
+                                    Label startDateDeatil = new Label(model.getTime().getStart().format(FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter()));
+                                    startDateDeatil.getStyleClass().add("startDateDetail");
+                                    dateBox.getChildren().addAll(lbldate, startDateDeatil);
+
+                                    VBox locationBox = new VBox();
+                                    Label lbllocation = new Label("Location");
+                                    lbllocation.getStyleClass().add("lbllocation");
+                                    Label locationDeatil = new Label(model.getLocation());
+                                    locationBox.getChildren().addAll(lbllocation, locationDeatil);
+
+
+                                    ActivityCollection activityCollectionByEventId = new ActivityCollection();
+                                    activityCollectionByEventId.addAll(activityCollection.getModelUnmodifiable().stream().filter(activity -> activity.getParentId().equals(model.getId())).toList());
+
+                                    FXAgendaPane scrollAgenda = new FXAgendaPane(activityCollectionByEventId);
+
+
+                                    HBox buttonBar = new HBox(20);
+                                    FXButton joinEvent = new FXButton("Join Event");
+                                    joinEvent.setFocusTraversable(false);
+                                    FXButton joinCoTeam = new FXButton("Join Co-Team");
+                                    joinCoTeam.setFocusTraversable(false);
+                                    buttonBar.getChildren().addAll(joinEvent, joinCoTeam);
 
                                     joinEvent.setOnAction(actionEvent -> {
                                         if (userEvents.size() >= model.getMaxMember()) {
@@ -569,26 +566,25 @@ public class EventController extends FXController {
 
                                     });
 
-                                } catch (IOException e) {
-                                    throw new RuntimeException(e);
+
+                                    if (activityCollectionByEventId.getModelUnmodifiable().isEmpty())
+                                        deatils.getChildren().addAll(nameDetailFlow, dateBox, locationBox, aboutBox, contactBox, buttonBar);
+                                    else
+                                        deatils.getChildren().addAll(nameDetailFlow, dateBox, locationBox, aboutBox, contactBox, scrollAgenda, buttonBar);
+
+
+                                    FXComponentRouter.push(scrollPane);
+                                });
+
+                                if (col == 3) {
+                                    col = 0;
+                                    row++;
                                 }
 
-
-                                if (activityCollectionByEventId.getModelUnmodifiable().isEmpty())
-                                    deatils.getChildren().addAll(nameDetailFlow, dateBox, locationBox, aboutBox, contactBox, buttonBar);
-                                else
-                                    deatils.getChildren().addAll(nameDetailFlow, dateBox, locationBox, aboutBox, contactBox, scrollAgenda, buttonBar);
-
-
-                                FXComponentRouter.push(scrollPane);
-                            });
-
-                            if (col == 3) {
-                                col = 0;
-                                row++;
+                                grid.add(card, col++, row);
+                            } catch (IOException e) {
+                                throw new RuntimeException(e);
                             }
-
-                            grid.add(card, col++, row);
                         }
 
                     }
