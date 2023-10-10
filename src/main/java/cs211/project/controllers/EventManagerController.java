@@ -18,6 +18,8 @@ import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.image.Image;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Rectangle;
@@ -205,6 +207,7 @@ public class EventManagerController extends FXController {
                 FXTextField startTimeRegisTextFieldView = (FXTextField) getRoot().lookup("#start-time-regis-text-field-view");
                 FXTextField endTimeRegisTextField = (FXTextField) getRoot().lookup("#end-time-regis-text-field-view");
                 FXButton editPhoto = (FXButton) getRoot().lookup("#editPhotoButton");
+                FXButton deletedButton = (FXButton) getRoot().lookup("#deletedButton");
                 photo = (Rectangle) getRoot().lookup("#photo");
                 photo.setFill(null);
 
@@ -280,6 +283,55 @@ public class EventManagerController extends FXController {
                 setSaveButton(event, saveButton,eventName,location,maxMemberTextField,startTimeRegisTextFieldView,endTimeRegisTextField,startRegis,endRegis,description,eventCollection,"event");
                 setSaveButton(event, goToSchedule,eventName,location,maxMemberTextField,startTimeRegisTextFieldView,endTimeRegisTextField,startRegis,endRegis,description,eventCollection,"eventScheduleManager");
                 setSaveButton(event, goToCoTeam,eventName,location,maxMemberTextField,startTimeRegisTextFieldView,endTimeRegisTextField,startRegis,endRegis,description,eventCollection,"coTeamManager");
+
+                deletedButton.setOnMouseClicked(mouseEvent -> {
+                    VBox warning = new VBox();
+                    warning.setId("warningPopInEventManager");
+                    VBox warningBox = new VBox();
+                    VBox.setVgrow(warningBox, Priority.ALWAYS);
+                    warningBox.setSpacing(30);
+                    warning.getProperties().put("completed", true);
+
+                    warningBox.setAlignment(Pos.CENTER);
+
+                    HBox confirmButtonBox = new HBox();
+                    confirmButtonBox.setSpacing(60);
+
+                    confirmButtonBox.setAlignment(Pos.CENTER);
+
+
+                    Label warningLabel = new Label("Do you want to deleted this event?");
+                    warningLabel.setId("warningLabelEventManager");
+
+
+                    FXButton yesButton = new FXButton("Yes",Status.DEFAULT);
+                    yesButton.setId("yes-button-event-manager");
+
+                    FXButton noButton = new FXButton("No",Status.DANGER);
+                    noButton.setId("no-button-event-manager");
+
+                    confirmButtonBox.getChildren().add(yesButton);
+                    confirmButtonBox.getChildren().add(noButton);
+
+                    warningBox.getChildren().add(warningLabel);
+
+                    warningBox.getChildren().add(confirmButtonBox);
+
+
+                    warning.getChildren().add(warningBox);
+
+                    yesButton.setOnMouseClicked(mouseEvent1 -> {
+
+                    });
+
+                    noButton.setOnMouseClicked(mouseEvent1 -> {
+                        FXComponentRouter.pop();
+                    });
+
+                    FXComponentRouter.push(warning);
+
+                });
+
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
