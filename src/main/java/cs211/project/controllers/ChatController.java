@@ -1,6 +1,7 @@
 package cs211.project.controllers;
 
 import cs211.project.component.FXController;
+import cs211.project.controls.FXButton;
 import cs211.project.cs211661project.BVent;
 import cs211.project.models.CoTeam;
 import cs211.project.models.Message;
@@ -52,6 +53,7 @@ public class ChatController extends FXController {
     private PseudoClass startRightPseudoClass = PseudoClass.getPseudoClass("startRight");
     private PseudoClass beginRightPseudoClass = PseudoClass.getPseudoClass("beginRight");
     private PseudoClass endRightPseudoClass = PseudoClass.getPseudoClass("endRight");
+    private FXButton backButton;
     
     private int index = 1;
     private int row = 0;
@@ -104,6 +106,11 @@ public class ChatController extends FXController {
                 textArea = (TextArea) getRoot().lookup("#textArea");
                 sendBt = (Pane) getRoot().lookup("#sentBt");
                 groupMembers = (VBox) getRoot().lookup("#groupMembers");
+                backButton = (FXButton) getRoot().lookup("#backButton");
+
+                backButton.setOnMouseClicked(mouseEvent -> {
+
+                });
 
                 groupMembers.getChildren().clear();
 

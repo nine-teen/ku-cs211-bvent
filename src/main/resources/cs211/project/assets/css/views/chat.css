@@ -141,3 +141,23 @@
     -fx-background-radius: 100%;
 
 }
+
+#mainChat #backButton{
+    -fx-cursor: hand;
+    -fx-text-fill: black;
+    -fx-font-weight: bold;
+    -fx-background-color: white;
+    -fx-font-size: 1.5em;
+
+    -fx-padding: 0;
+}
+
+#mainChat #backButton:hover{
+    -fx-text-fill: grey;
+    -fx-font-weight: bold;
+    -fx-background-color: white;
+    -fx-font-size: 1.5em;
+
+    -fx-padding: 0;
+}
+
