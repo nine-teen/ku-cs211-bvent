@@ -66,8 +66,21 @@ public class AccountSettingController extends FXController {
             userCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getUserCSVFields());
             userCSVReader.exportAll(User::new, userCollection);
             if (BVent.getProperty().getUsername() != null) {
+                boolean check = true;
                 User user = userCollection.find(BVent.getProperty().getUsername());
                 if (user != null) {
+                    DirectoryStream<Path> initial = Files.newDirectoryStream(Path.of(FXUtils.getDefaultImagePath().getUser()));
+                    for(Path path:initial){
+                        if (path.getFileName().toString().split("\\.")[0].equals(user.getId())){
+                            Image image = new Image(path.toUri().toString());
+                            icon.setFill(new ImagePattern(image));
+                            check = false;
+                        }
+                        if(check){
+                            icon.setFill(null);
+                        }
+                    }
+
                     editPhoto.setOnMouseClicked(mouseEvent -> {
                         FileChooser fileChooser = new FileChooser();
                         fileChooser.setTitle("Photo");

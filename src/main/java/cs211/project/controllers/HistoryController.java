@@ -23,8 +23,10 @@ import javafx.geometry.Pos;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextField;
+import javafx.scene.image.Image;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
+import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.shape.SVGPath;
 import javafx.scene.text.Text;
@@ -33,6 +35,9 @@ import javafx.util.Duration;
 
 import java.io.FileReader;
 import java.io.IOException;
+import java.nio.file.DirectoryStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.time.LocalDateTime;
 import java.util.Comparator;
 import java.util.List;
@@ -82,6 +87,20 @@ public class HistoryController extends FXController {
                     icon.setArcWidth(10);
                     icon.setArcHeight(10);
                     icon.setWidth(283);
+
+                    Boolean check = true;
+
+                    DirectoryStream<Path> initial = Files.newDirectoryStream(Path.of(FXUtils.getDefaultImagePath().getEvent()));
+                    for(Path path:initial){
+                        if (path.getFileName().toString().split("\\.")[0].equals(model.getId())){
+                            Image image = new Image(path.toUri().toString());
+                            icon.setFill(new ImagePattern(image));
+                            check = false;
+                        }
+                        if(check){
+                            icon.setFill(null);
+                        }
+                    }
 
                     VBox pane = new VBox(5);
                     VBox vbox = new VBox(5);
@@ -254,6 +273,25 @@ public class HistoryController extends FXController {
                             icon.setArcWidth(10);
                             icon.setArcHeight(10);
                             icon.setWidth(283);
+
+                            Boolean check = true;
+
+                            DirectoryStream<Path> initial = null;
+                            try {
+                                initial = Files.newDirectoryStream(Path.of(FXUtils.getDefaultImagePath().getEvent()));
+                            } catch (IOException e) {
+                                throw new RuntimeException(e);
+                            }
+                            for(Path path:initial){
+                                if (path.getFileName().toString().split("\\.")[0].equals(model.getId())){
+                                    Image image = new Image(path.toUri().toString());
+                                    icon.setFill(new ImagePattern(image));
+                                    check = false;
+                                }
+                                if(check){
+                                    icon.setFill(null);
+                                }
+                            }
 
 
                             VBox pane = new VBox(5);

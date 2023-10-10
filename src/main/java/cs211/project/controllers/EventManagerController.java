@@ -25,6 +25,7 @@ import javafx.stage.FileChooser;
 
 import java.io.File;
 import java.io.IOException;
+import java.nio.file.DirectoryStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
@@ -182,6 +183,7 @@ public class EventManagerController extends FXController {
                 FXButton editPhoto = (FXButton) getRoot().lookup("#editPhotoButton");
                 Rectangle photo = (Rectangle) getRoot().lookup("#photo");
 
+
                 eventName.reset();
                 location.reset();
                 maxMemberTextField.reset();
@@ -209,7 +211,21 @@ public class EventManagerController extends FXController {
                 if (getData() == null || !(getData() instanceof String) || eventCollection.find((String) getData()) == null) {
                     event = null;
                 } else {
+                    Boolean check = true;
                     event = eventCollection.find((String) getData());
+
+                    DirectoryStream<Path> initial = Files.newDirectoryStream(Path.of(FXUtils.getDefaultImagePath().getEvent()));
+                    for(Path path:initial){
+                        if (path.getFileName().toString().split("\\.")[0].equals(event.getId())){
+                            Image image = new Image(path.toUri().toString());
+                            photo.setFill(new ImagePattern(image));
+                            check = false;
+                        }
+                        if(check){
+                            photo.setFill(null);
+                        }
+                    }
+
 
                     editPhoto.setOnMouseClicked(mouseEvent -> {
                         FileChooser fileChooser = new FileChooser();
@@ -224,9 +240,15 @@ public class EventManagerController extends FXController {
 
                             String[] path = file.getPath().split("\\.");
 
-                            File output = new File("img/"+event.getId()+"."+path[1]);
+                            File output = new File(FXUtils.getDefaultImagePath().getEvent()+event.getId()+"."+path[1]);
                             output.getParentFile().mkdirs();
                             try {
+                                DirectoryStream<Path> stream = Files.newDirectoryStream(Path.of(FXUtils.getDefaultImagePath().getEvent()));
+                                for (Path entry : stream) {
+                                    if (entry.getFileName().toString().split("\\.")[0].equals(event.getId()))
+                                        Files.delete(entry);
+                                }
+
                                 Files.copy(file.toPath(),output.toPath(), StandardCopyOption.REPLACE_EXISTING);
                             } catch (IOException e) {
                                 throw new RuntimeException(e);

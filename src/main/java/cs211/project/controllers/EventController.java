@@ -24,8 +24,10 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextField;
+import javafx.scene.image.Image;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
+import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.shape.SVGPath;
 import javafx.scene.text.Text;
@@ -34,6 +36,9 @@ import javafx.util.Duration;
 
 import java.io.FileReader;
 import java.io.IOException;
+import java.nio.file.DirectoryStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
@@ -99,12 +104,31 @@ public class EventController extends FXController {
                     userEventCSVReader.close();
                     List<UserEvent> userEvents = userEventCollection.getModelUnmodifiable().stream().filter(userEvent -> userEvent.getId().getEventId().equals(model.getId())).toList();
 
+
+
                     Rectangle icon = new Rectangle();
                     icon.setId("icon");
                     icon.setHeight(150);
                     icon.setArcWidth(10);
                     icon.setArcHeight(10);
                     icon.setWidth(283);
+
+                    Boolean check = true;
+
+                    DirectoryStream<Path> initial = Files.newDirectoryStream(Path.of(FXUtils.getDefaultImagePath().getEvent()));
+                    for(Path path:initial){
+                        if (path.getFileName().toString().split("\\.")[0].equals(model.getId())){
+                            Image image = new Image(path.toUri().toString());
+                            icon.setFill(new ImagePattern(image));
+                            check = false;
+                        }
+                        if(check){
+                            icon.setFill(null);
+                        }
+                    }
+
+
+
                     VBox pane = new VBox(5);
                     VBox vbox = new VBox(5);
                     vbox.setPadding(new Insets(15));
@@ -358,6 +382,7 @@ public class EventController extends FXController {
 
                         for (Event model : modelCollection.getModelUnmodifiable().stream().filter(event -> event.getName().toLowerCase().contains(t1.toLowerCase())).toList()) {
                             try {
+
                                 CSVReader<UserEvent> userEventCSVReader = null;
                                 userEventCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getUserEvent());
                                 userEventCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getUserEventCSVFields());
@@ -367,11 +392,28 @@ public class EventController extends FXController {
 
                                 List<UserEvent> userEvents = userEventCollection.getModelUnmodifiable().stream().filter(userEvent -> userEvent.getId().getEventId().equals(model.getId())).toList();
                                 Rectangle icon = new Rectangle();
+
+
+
                                 icon.setId("icon");
                                 icon.setHeight(150);
                                 icon.setArcWidth(10);
                                 icon.setArcHeight(10);
                                 icon.setWidth(283);
+
+                                boolean check = true;
+
+                                DirectoryStream<Path> initial = Files.newDirectoryStream(Path.of(FXUtils.getDefaultImagePath().getEvent()));
+                                for(Path path:initial){
+                                    if (path.getFileName().toString().split("\\.")[0].equals(model.getId())){
+                                        Image image = new Image(path.toUri().toString());
+                                        icon.setFill(new ImagePattern(image));
+                                        check = false;
+                                    }
+                                    if(check){
+                                        icon.setFill(null);
+                                    }
+                                }
 
                                 VBox pane = new VBox(5);
                                 VBox vbox = new VBox(5);
