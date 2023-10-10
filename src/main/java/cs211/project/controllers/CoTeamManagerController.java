@@ -5,13 +5,11 @@ import cs211.project.controls.FXButton;
 import cs211.project.controls.FXCard;
 import cs211.project.controls.FXTextField;
 import cs211.project.controls.Status;
-import cs211.project.models.Activity;
-import cs211.project.models.CoTeam;
-import cs211.project.models.Event;
-import cs211.project.models.Interval;
+import cs211.project.models.*;
 import cs211.project.models.collection.ActivityCollection;
 import cs211.project.models.collection.CoTeamCollection;
 import cs211.project.models.collection.EventCollection;
+import cs211.project.models.collection.UserCoTeamCollection;
 import cs211.project.services.CSVReader;
 import cs211.project.services.CSVWriter;
 import cs211.project.services.FXComponentRouter;
@@ -56,133 +54,144 @@ public class CoTeamManagerController extends FXController {
         HBox.setHgrow(maxNumAndEditBox,Priority.ALWAYS);
         Label nameCoTeam = new Label(coTeam.getName());
         Integer maxNum = coTeam.getMaxMember();
-        Integer currentMember = coTeam.getMembers().getModelUnmodifiable().size();
-        String maxNumString = maxNum.toString();
-        String currentMemberString = currentMember.toString();
-        Label maxNumAndEdit = new Label(currentMemberString + "/" + maxNumString);
-        Label dateAndTimeLabel = new Label(coTeam.getTime().getStart().format(FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter())+ " - " +coTeam.getTime().getEnd().format(FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter()));
-        dateAndTimeBox.getChildren().add(dateAndTimeLabel);
 
-        nameCoTeamBox.getChildren().add(nameCoTeam);
-        maxNumAndEditBox.getChildren().add(maxNumAndEdit);
-        baseCard.getChildren().add(nameCoTeamBox);
-        baseCard.getChildren().add(dateAndTimeBox);
-        baseCard.getChildren().add(maxNumAndEditBox);
+        CSVReader<UserCoTeam> userCoTeamCSVReader = null;
+        try {
+            userCoTeamCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getUserCoTeam());
+            userCoTeamCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getUserCoTeamCSVFields());
+            UserCoTeamCollection userCoTeamCollection = new UserCoTeamCollection();
+            userCoTeamCSVReader.exportAll(UserCoTeam::new, userCoTeamCollection);
+            userCoTeamCSVReader.close();
+            Integer currentMember = userCoTeamCollection.getModelUnmodifiable().stream().filter(userCoTeam -> userCoTeam.getId().getCoTeamId().equals(coTeam.getId())).toArray().length;
+            String maxNumString = maxNum.toString();
+            String currentMemberString = currentMember.toString();
+            Label maxNumAndEdit = new Label(currentMemberString + "/" + maxNumString);
+            Label dateAndTimeLabel = new Label(coTeam.getTime().getStart().format(FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter())+ " - " +coTeam.getTime().getEnd().format(FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter()));
+            dateAndTimeBox.getChildren().add(dateAndTimeLabel);
 
-        card.getChildren().add(baseCard);
-        card.getStyleClass().add("team-card");
+            nameCoTeamBox.getChildren().add(nameCoTeam);
+            maxNumAndEditBox.getChildren().add(maxNumAndEdit);
+            baseCard.getChildren().add(nameCoTeamBox);
+            baseCard.getChildren().add(dateAndTimeBox);
+            baseCard.getChildren().add(maxNumAndEditBox);
 
-        card.setOnMouseClicked(mouseEvent -> {
-            try {
-                CSVWriter<CoTeam> coTeamCSVWriter = new CSVWriter<>(FXUtils.getDefaultDataSourcePath().getCoTeam());
-                coTeamCSVWriter.getFields().addAll(FXUtils.getDefaultModelCsvField().getCoTeamCSVFields());
-                coTeamCSVWriter.writeAll(coTeamCollection);
-                coTeamCSVWriter.close();
+            card.getChildren().add(baseCard);
+            card.getStyleClass().add("team-card");
 
-                VBox dateMain = new VBox();
-                dateMain.setId("dateMainInCoTeam");
-                dateMain.setAlignment(Pos.TOP_CENTER);
-                dateMain.setSpacing(10);
-                dateMain.setStyle("-fx-background-color: #EEEEEE;" +
-                        "-fx-padding: 10px;" +
-                        "-fx-background-radius: 10;" +
-                        "-fx-border-radius: 10;" +
-                        "-fx-pref-width: 400px;" +
-                        "-fx-min-width: 400px;" +
-                        "-fx-max-width: 400px;" +
-                        "-fx-min-height: 250px;" +
-                        "-fx-pref-height: 250px;" +
-                        "-fx-max-height: 250px;");
-
-                Label label = new Label("Please fill start and end date for this co-team.");
-                label.setId("inPopLabelInCoTeam");
-
-                label.setStyle("-fx-font-weight: bold;");
-
-                FXButton doneButton = new FXButton("Done");
-
-                dateMain.getProperties().put("completed", true);
-
-                VBox startDateBox = new VBox();
-                startDateBox.setAlignment(Pos.CENTER);
-
-
-                VBox endDateBox = new VBox();
-                endDateBox.setAlignment(Pos.CENTER);
-
-
-                Label startDateLabel = new Label("Start");
-                Label endDateLabel = new Label("End");
-
-                DatePicker startDate = new DatePicker();
-                startDate.setId("start-date-in-co-team");
-                startDate.setStyle("-fx-pref-width: 135px;" +
-                        "    -fx-min-width: 135px;" +
-                        "    -fx-max-width: 135px;");
-
-                DatePicker endDate = new DatePicker();
-                endDate.setId("end-date-in-coTeam");
-                endDate.setStyle("-fx-pref-width: 135px;\n" +
-                        "    -fx-min-width: 135px;\n" +
-                        "    -fx-max-width: 135px;");
-
-                ActivityCollection tmp = new ActivityCollection();
+            card.setOnMouseClicked(mouseEvent -> {
                 try {
-                    CSVReader<Activity> activityCSVReader = null;
-                    activityCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getActivity());
-                    activityCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getActivityCSVFields());
-                    activityCSVReader.exportAll(Activity::new, tmp);
-                    activityCSVReader.close();
+                    CSVWriter<CoTeam> coTeamCSVWriter = new CSVWriter<>(FXUtils.getDefaultDataSourcePath().getCoTeam());
+                    coTeamCSVWriter.getFields().addAll(FXUtils.getDefaultModelCsvField().getCoTeamCSVFields());
+                    coTeamCSVWriter.writeAll(coTeamCollection);
+                    coTeamCSVWriter.close();
 
-                } catch (IOException ex) {
-                    throw new RuntimeException(ex);
-                }
-                ActivityCollection activityCollection = new ActivityCollection();
-                activityCollection.addAll(tmp.getModelUnmodifiable().stream().filter(activity -> activity.getParentId().equals(coTeam.getId())).toList());
+                    VBox dateMain = new VBox();
+                    dateMain.setId("dateMainInCoTeam");
+                    dateMain.setAlignment(Pos.TOP_CENTER);
+                    dateMain.setSpacing(10);
+                    dateMain.setStyle("-fx-background-color: #EEEEEE;" +
+                            "-fx-padding: 10px;" +
+                            "-fx-background-radius: 10;" +
+                            "-fx-border-radius: 10;" +
+                            "-fx-pref-width: 400px;" +
+                            "-fx-min-width: 400px;" +
+                            "-fx-max-width: 400px;" +
+                            "-fx-min-height: 250px;" +
+                            "-fx-pref-height: 250px;" +
+                            "-fx-max-height: 250px;");
 
-                if (!activityCollection.getTime().getStart().isEqual(LocalDateTime.MAX) && !activityCollection.getTime().getEnd().isEqual(LocalDateTime.MAX)) {
-                    startDate.setValue(activityCollection.getTime().getStart().toLocalDate());
-                    endDate.setValue(activityCollection.getTime().getEnd().toLocalDate());
-                }
+                    Label label = new Label("Please fill start and end date for this co-team.");
+                    label.setId("inPopLabelInCoTeam");
 
-                startDateBox.getChildren().add(startDateLabel);
-                startDateBox.getChildren().add(startDate);
+                    label.setStyle("-fx-font-weight: bold;");
 
-                endDateBox.getChildren().add(endDateLabel);
-                endDateBox.getChildren().add(endDate);
+                    FXButton doneButton = new FXButton("Done");
 
-                dateMain.getChildren().add(label);
-                dateMain.getChildren().add(startDateBox);
-                dateMain.getChildren().add(endDateBox);
-                dateMain.getChildren().add(doneButton);
+                    dateMain.getProperties().put("completed", true);
+
+                    VBox startDateBox = new VBox();
+                    startDateBox.setAlignment(Pos.CENTER);
 
 
-                doneButton.setOnMouseClicked(mouseEvent1 -> {
+                    VBox endDateBox = new VBox();
+                    endDateBox.setAlignment(Pos.CENTER);
 
-                    if(startDate.getValue() == null || endDate.getValue() == null || startDate.getValue().toString().isEmpty() || endDate.getValue().toString().isEmpty()){
-                        doneButton.setStatus(Status.DANGER);
-                    }else{
-                        LocalDateTime endRegisTemp = coTeam.getTime().getEnd();
-                        LocalDateTime start = tranToLocalDateTime(startDate.getValue().toString(),"23:59");
-                        LocalDateTime end = tranToLocalDateTime(endDate.getValue().toString(),"23:59");
-                        if(start.isBefore(endRegisTemp) || start.isAfter(end)){
-                            doneButton.setStatus(Status.DANGER);
-                        }else{
-                            FXComponentRouter.pop();
-                            FXComponentRouter.set("coTeamScheduleManager", FXComponentRouter.Layout.CENTER, new Data(event.getId(), coTeam.getId(), new Interval<>(start, end)));
 
-                        }
+                    Label startDateLabel = new Label("Start");
+                    Label endDateLabel = new Label("End");
+
+                    DatePicker startDate = new DatePicker();
+                    startDate.setId("start-date-in-co-team");
+                    startDate.setStyle("-fx-pref-width: 135px;" +
+                            "    -fx-min-width: 135px;" +
+                            "    -fx-max-width: 135px;");
+
+                    DatePicker endDate = new DatePicker();
+                    endDate.setId("end-date-in-coTeam");
+                    endDate.setStyle("-fx-pref-width: 135px;\n" +
+                            "    -fx-min-width: 135px;\n" +
+                            "    -fx-max-width: 135px;");
+
+                    ActivityCollection tmp = new ActivityCollection();
+                    try {
+                        CSVReader<Activity> activityCSVReader = null;
+                        activityCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getActivity());
+                        activityCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getActivityCSVFields());
+                        activityCSVReader.exportAll(Activity::new, tmp);
+                        activityCSVReader.close();
+
+                    } catch (IOException ex) {
+                        throw new RuntimeException(ex);
+                    }
+                    ActivityCollection activityCollection = new ActivityCollection();
+                    activityCollection.addAll(tmp.getModelUnmodifiable().stream().filter(activity -> activity.getParentId().equals(coTeam.getId())).toList());
+
+                    if (!activityCollection.getTime().getStart().isEqual(LocalDateTime.MAX) && !activityCollection.getTime().getEnd().isEqual(LocalDateTime.MAX)) {
+                        startDate.setValue(activityCollection.getTime().getStart().toLocalDate());
+                        endDate.setValue(activityCollection.getTime().getEnd().toLocalDate());
                     }
 
-                });
+                    startDateBox.getChildren().add(startDateLabel);
+                    startDateBox.getChildren().add(startDate);
 
-                FXComponentRouter.push(dateMain);
+                    endDateBox.getChildren().add(endDateLabel);
+                    endDateBox.getChildren().add(endDate);
+
+                    dateMain.getChildren().add(label);
+                    dateMain.getChildren().add(startDateBox);
+                    dateMain.getChildren().add(endDateBox);
+                    dateMain.getChildren().add(doneButton);
 
 
-            } catch (IOException e) {
-                throw new RuntimeException(e);
-            }
-        });
+                    doneButton.setOnMouseClicked(mouseEvent1 -> {
+
+                        if(startDate.getValue() == null || endDate.getValue() == null || startDate.getValue().toString().isEmpty() || endDate.getValue().toString().isEmpty()){
+                            doneButton.setStatus(Status.DANGER);
+                        }else{
+                            LocalDateTime endRegisTemp = coTeam.getTime().getEnd();
+                            LocalDateTime start = tranToLocalDateTime(startDate.getValue().toString(),"23:59");
+                            LocalDateTime end = tranToLocalDateTime(endDate.getValue().toString(),"23:59");
+                            if(start.isBefore(endRegisTemp) || start.isAfter(end)){
+                                doneButton.setStatus(Status.DANGER);
+                            }else{
+                                FXComponentRouter.pop();
+                                FXComponentRouter.set("coTeamScheduleManager", FXComponentRouter.Layout.CENTER, new Data(event.getId(), coTeam.getId(), new Interval<>(start, end)));
+
+                            }
+                        }
+
+                    });
+
+                    FXComponentRouter.push(dateMain);
+
+
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
+            });
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
 
         return  card;
 
@@ -206,90 +215,102 @@ public class CoTeamManagerController extends FXController {
         TextField textFieldName = new TextField();
         textFieldName.setText(coTeam.getName());
         Integer maxNum = coTeam.getMaxMember();
-        Integer currentMember = coTeam.getMembers().getModelUnmodifiable().size();
-        String maxNumString = maxNum.toString();
-        String currentMemberString = currentMember.toString();
-        Label maxNumAndEdit = new Label(currentMemberString + "/" + maxNumString);
+
+        CSVReader<UserCoTeam> userCoTeamCSVReader = null;
+        try {
+            userCoTeamCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getUserCoTeam());
+            userCoTeamCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getUserCoTeamCSVFields());
+            UserCoTeamCollection userCoTeamCollection = new UserCoTeamCollection();
+            userCoTeamCSVReader.exportAll(UserCoTeam::new, userCoTeamCollection);
+            userCoTeamCSVReader.close();
+            Integer currentMember = userCoTeamCollection.getModelUnmodifiable().stream().filter(userCoTeam -> userCoTeam.getId().getCoTeamId().equals(coTeam.getId())).toArray().length;
+            String maxNumString = maxNum.toString();
+            String currentMemberString = currentMember.toString();
+            Label maxNumAndEdit = new Label(currentMemberString + "/" + maxNumString);
 
 
-        nameCoTeamBox.getChildren().add(textFieldName);
-        nameCoTeamBox.getChildren().add(saveButton);
-        maxNumAndEditBox.getChildren().add(maxNumAndEdit);
-        baseCard.getChildren().add(nameCoTeamBox);
-        baseCard.getChildren().add(maxNumAndEditBox);
-        baseCard.getChildren().add(deleted);
+            nameCoTeamBox.getChildren().add(textFieldName);
+            nameCoTeamBox.getChildren().add(saveButton);
+            maxNumAndEditBox.getChildren().add(maxNumAndEdit);
+            baseCard.getChildren().add(nameCoTeamBox);
+            baseCard.getChildren().add(maxNumAndEditBox);
+            baseCard.getChildren().add(deleted);
 
-        card.getChildren().add(baseCard);
-        card.getStyleClass().add("team-card");
+            card.getChildren().add(baseCard);
+            card.getStyleClass().add("team-card");
 
 
 
-        saveButton.setOnMouseClicked(mouseEvent -> {
-            coTeam.setName(textFieldName.getText());
-            saveButton.setStatus(Status.SUCCESS);
-        });
-
-        deleted.setOnMouseClicked(mouseEvent -> {
-            VBox warning = new VBox();
-            warning.setId("warningPop");
-            HBox exitBar = new HBox();
-            exitBar.getStyleClass().add("exit-bar");
-            VBox warningBox = new VBox();
-            VBox.setVgrow(warningBox,Priority.ALWAYS);
-            warningBox.setSpacing(30);
-            warning.getProperties().put("completed", true);
-
-            warningBox.setAlignment(Pos.CENTER);
-            HBox.setHgrow(exitBar,Priority.ALWAYS);
-            exitBar.setAlignment(Pos.BASELINE_RIGHT);
-
-            HBox confirmButtonBox = new HBox();
-            confirmButtonBox.setSpacing(60);
-
-            confirmButtonBox.setAlignment(Pos.CENTER);
-
-            String nameCoTeam = coTeam.getName();
-
-            Label warningLabel = new Label("Do you want to deleted " + nameCoTeam +" team?");
-
-            FXButton exitButton = new FXButton("x");
-            exitButton.getStyleClass().add("exit-button");
-
-            FXButton yesButton = new FXButton("Yes",Status.DEFAULT);
-            yesButton.setId("yes-button");
-
-            FXButton noButton = new FXButton("No",Status.DANGER);
-            noButton.setId("no-button");
-
-            confirmButtonBox.getChildren().add(yesButton);
-            confirmButtonBox.getChildren().add(noButton);
-
-            warningBox.getChildren().add(warningLabel);
-
-            warningBox.getChildren().add(confirmButtonBox);
-
-            exitBar.getChildren().add(exitButton);
-            warning.getChildren().add(exitBar);
-            warning.getChildren().add(warningBox);
-
-            exitButton.setOnMouseClicked(mouseEvent1 -> {
-                FXComponentRouter.pop();
+            saveButton.setOnMouseClicked(mouseEvent -> {
+                coTeam.setName(textFieldName.getText());
+                saveButton.setStatus(Status.SUCCESS);
             });
 
-            yesButton.setOnMouseClicked(mouseEvent1 -> {
-                showTeam.getChildren().remove(card);
-                coTeamCollection.remove(coTeam);
-                FXComponentRouter.pop();
+            deleted.setOnMouseClicked(mouseEvent -> {
+                VBox warning = new VBox();
+                warning.setId("warningPop");
+                HBox exitBar = new HBox();
+                exitBar.getStyleClass().add("exit-bar");
+                VBox warningBox = new VBox();
+                VBox.setVgrow(warningBox,Priority.ALWAYS);
+                warningBox.setSpacing(30);
+                warning.getProperties().put("completed", true);
+
+                warningBox.setAlignment(Pos.CENTER);
+                HBox.setHgrow(exitBar,Priority.ALWAYS);
+                exitBar.setAlignment(Pos.BASELINE_RIGHT);
+
+                HBox confirmButtonBox = new HBox();
+                confirmButtonBox.setSpacing(60);
+
+                confirmButtonBox.setAlignment(Pos.CENTER);
+
+                String nameCoTeam = coTeam.getName();
+
+                Label warningLabel = new Label("Do you want to deleted " + nameCoTeam +" team?");
+
+                FXButton exitButton = new FXButton("x");
+                exitButton.getStyleClass().add("exit-button");
+
+                FXButton yesButton = new FXButton("Yes",Status.DEFAULT);
+                yesButton.setId("yes-button");
+
+                FXButton noButton = new FXButton("No",Status.DANGER);
+                noButton.setId("no-button");
+
+                confirmButtonBox.getChildren().add(yesButton);
+                confirmButtonBox.getChildren().add(noButton);
+
+                warningBox.getChildren().add(warningLabel);
+
+                warningBox.getChildren().add(confirmButtonBox);
+
+                exitBar.getChildren().add(exitButton);
+                warning.getChildren().add(exitBar);
+                warning.getChildren().add(warningBox);
+
+                exitButton.setOnMouseClicked(mouseEvent1 -> {
+                    FXComponentRouter.pop();
+                });
+
+                yesButton.setOnMouseClicked(mouseEvent1 -> {
+                    showTeam.getChildren().remove(card);
+                    coTeamCollection.remove(coTeam);
+                    FXComponentRouter.pop();
+
+                });
+
+                noButton.setOnMouseClicked(mouseEvent1 -> {
+                    FXComponentRouter.pop();
+                });
+
+                FXComponentRouter.push(warning);
 
             });
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
 
-            noButton.setOnMouseClicked(mouseEvent1 -> {
-                FXComponentRouter.pop();
-            });
-
-            FXComponentRouter.push(warning);
-
-        });
 
         return  card;
 

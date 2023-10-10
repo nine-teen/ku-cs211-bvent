@@ -306,7 +306,7 @@ public class CoTeamScheduleManagerController extends FXController {
                     activityCSVReader.exportAll(Activity::new, activityCollection);
                     activityCSVReader.close();
 
-                    CSVReader<UserCoTeam> userCoTeamCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getCoTeam());
+                    CSVReader<UserCoTeam> userCoTeamCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getUserCoTeam());
                     userCoTeamCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getUserCoTeamCSVFields());
                     UserCoTeamCollection userCoTeamCollection = new UserCoTeamCollection();
                     userCoTeamCSVReader.exportAll(UserCoTeam::new, userCoTeamCollection);
