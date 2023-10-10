@@ -32,6 +32,9 @@ import java.nio.file.StandardCopyOption;
 import java.time.LocalDateTime;
 
 public class EventManagerController extends FXController {
+    private File file;
+    private Rectangle photo;
+
     public LocalDateTime tranToLocalDateTime(String date, String time) {
         return LocalDateTime.parse(date + " " + time, FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter());
 
@@ -68,6 +71,27 @@ public class EventManagerController extends FXController {
                     throw new RuntimeException(ioException);
                 }
                 saveButton.setStatus(Status.SUCCESS);
+
+
+                if(file != null){
+                    String[] p = file.getPath().split("\\.");
+
+                    File output = new File(FXUtils.getDefaultImagePath().getEvent()+event.getId()+"."+p[1]);
+                    output.getParentFile().mkdirs();
+                    try {
+                        DirectoryStream<Path> stream = Files.newDirectoryStream(Path.of(FXUtils.getDefaultImagePath().getEvent()));
+                        for (Path entry : stream) {
+                            if (entry.getFileName().toString().split("\\.")[0].equals(event.getId()))
+                                Files.delete(entry);
+                        }
+
+                        Files.copy(file.toPath(),output.toPath(), StandardCopyOption.REPLACE_EXISTING);
+                    } catch (IOException ee) {
+                        throw new RuntimeException(ee);
+                    }
+
+                }
+
                 if(path != null){
                     if (path.equals("eventScheduleManager")) {
                         VBox dateMain = new VBox();
@@ -181,9 +205,11 @@ public class EventManagerController extends FXController {
                 FXTextField startTimeRegisTextFieldView = (FXTextField) getRoot().lookup("#start-time-regis-text-field-view");
                 FXTextField endTimeRegisTextField = (FXTextField) getRoot().lookup("#end-time-regis-text-field-view");
                 FXButton editPhoto = (FXButton) getRoot().lookup("#editPhotoButton");
-                Rectangle photo = (Rectangle) getRoot().lookup("#photo");
+                photo = (Rectangle) getRoot().lookup("#photo");
+                photo.setFill(null);
 
 
+                file = null;
                 eventName.reset();
                 location.reset();
                 maxMemberTextField.reset();
@@ -208,6 +234,18 @@ public class EventManagerController extends FXController {
 
                 Event event;
 
+                editPhoto.setOnMouseClicked(mouseEvent -> {
+                    FileChooser fileChooser = new FileChooser();
+                    fileChooser.setTitle("Photo");
+                    fileChooser.setInitialDirectory(new File("C:\\"));
+                    fileChooser.getExtensionFilters().addAll((new FileChooser.ExtensionFilter("GIF image","*.gif")),(new FileChooser.ExtensionFilter("JPG image","*.jpg")),(new FileChooser.ExtensionFilter("PNG image","*.png")));
+                    file = fileChooser.showOpenDialog(FXComponentRouter.getStage());
+                    Image image = new Image(file.getPath());
+                    photo.setFill(new ImagePattern(image));
+
+
+                });
+
                 if (getData() == null || !(getData() instanceof String) || eventCollection.find((String) getData()) == null) {
                     event = null;
                 } else {
@@ -226,37 +264,6 @@ public class EventManagerController extends FXController {
                         }
                     }
 
-
-                    editPhoto.setOnMouseClicked(mouseEvent -> {
-                        FileChooser fileChooser = new FileChooser();
-                        fileChooser.setTitle("Photo");
-                        fileChooser.setInitialDirectory(new File("C:\\"));
-                        fileChooser.getExtensionFilters().addAll((new FileChooser.ExtensionFilter("GIF image","*.gif")),(new FileChooser.ExtensionFilter("JPG image","*.jpg")),(new FileChooser.ExtensionFilter("PNG image","*.png")));
-                        File file = fileChooser.showOpenDialog(FXComponentRouter.getStage());
-                        if(file != null){
-                            Image image = new Image(file.getPath());
-                            photo.setFill(new ImagePattern(image));
-
-
-                            String[] path = file.getPath().split("\\.");
-
-                            File output = new File(FXUtils.getDefaultImagePath().getEvent()+event.getId()+"."+path[1]);
-                            output.getParentFile().mkdirs();
-                            try {
-                                DirectoryStream<Path> stream = Files.newDirectoryStream(Path.of(FXUtils.getDefaultImagePath().getEvent()));
-                                for (Path entry : stream) {
-                                    if (entry.getFileName().toString().split("\\.")[0].equals(event.getId()))
-                                        Files.delete(entry);
-                                }
-
-                                Files.copy(file.toPath(),output.toPath(), StandardCopyOption.REPLACE_EXISTING);
-                            } catch (IOException e) {
-                                throw new RuntimeException(e);
-                            }
-
-                        }
-
-                    });
 
 
                     Integer maxMember = event.getMaxMember();

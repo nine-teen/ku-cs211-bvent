@@ -74,9 +74,9 @@ public class CoTeam extends FXView {
         col2.setHalignment(HPos.CENTER);
         col3.setHalignment(HPos.CENTER);
 
-        col1.setPercentWidth(33);
-        col2.setPercentWidth(33);
-        col3.setPercentWidth(33);
+        col1.setPercentWidth(32);
+        col2.setPercentWidth(32);
+        col3.setPercentWidth(32);
 
         return Arrays.asList(col1, col2, col3);
     }
