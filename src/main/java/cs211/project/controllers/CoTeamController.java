@@ -29,12 +29,17 @@ import javafx.scene.text.TextFlow;
 import javafx.util.Duration;
 
 import java.io.IOException;
+import java.time.LocalDateTime;
 import java.util.List;
 
 public class CoTeamController extends FXController {
 
     private EventCollection modelCollection;
     private GridPane grid;
+
+
+    public record Data(String eventId, String coTeamId) {
+    }
 
     @Override
     public void initialize() {
@@ -94,7 +99,7 @@ public class CoTeamController extends FXController {
                         card.setPrefHeight(380);
                         card.setFxCardId(coTeam.getId());
 
-                        card.setOnMouseClicked(mouseEvent -> FXComponentRouter.set("coTeamInformation", FXComponentRouter.Layout.CENTER, coTeam.getId()));
+                        card.setOnMouseClicked(mouseEvent -> FXComponentRouter.set("coTeamInformation", FXComponentRouter.Layout.CENTER, new CoTeamController.Data(eventId, coTeam.getId())));
 
                         if (col == 3) {
                             col = 0;
@@ -156,7 +161,7 @@ public class CoTeamController extends FXController {
                                 card.setPrefHeight(380);
                                 card.setFxCardId(coTeam.getId());
 
-                                card.setOnMouseClicked(mouseEvent -> FXComponentRouter.set("coTeamInformation", FXComponentRouter.Layout.CENTER, coTeam.getId()));
+                                card.setOnMouseClicked(mouseEvent -> FXComponentRouter.set("coTeamInformation", FXComponentRouter.Layout.CENTER, new CoTeamController.Data(eventId, coTeam.getId())));
 
                                 if (col1 == 3) {
                                     col1 = 0;

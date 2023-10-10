@@ -41,7 +41,6 @@ import java.util.UUID;
 
 public class EventScheduleManagerController extends FXController {
 
-    private DateTimeFormatter format = FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter();
 
     public FXCard createUserCard(User user, VBox box, Event event, UserEventCollection userEventCollection){
 
@@ -142,7 +141,7 @@ public class EventScheduleManagerController extends FXController {
     }
 
     public LocalDateTime tranToLocalDateTime(String date,String time){
-        return LocalDateTime.parse(date + " "+ time,format);
+        return LocalDateTime.parse(date + " "+ time,FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter());
 
     }
 

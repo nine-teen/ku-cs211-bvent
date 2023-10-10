@@ -2,35 +2,34 @@ package cs211.project.controllers;
 
 import cs211.project.component.FXController;
 import cs211.project.controls.*;
+import cs211.project.cs211661project.BVent;
 import cs211.project.models.*;
+import cs211.project.models.collection.ActivityCollection;
+import cs211.project.models.collection.CoTeamCollection;
+import cs211.project.models.collection.UserCoTeamCollection;
+import cs211.project.models.collection.UserCollection;
+import cs211.project.services.CSVReader;
+import cs211.project.services.CSVWriter;
 import cs211.project.services.FXComponentRouter;
-import de.jensd.fx.glyphs.GlyphsDude;
-import de.jensd.fx.glyphs.fontawesome.FontAwesomeIcon;
+import cs211.project.services.FXUtils;
 import javafx.application.Platform;
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
-import javafx.scene.control.TextArea;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 import javafx.scene.shape.Circle;
-import javafx.scene.text.Text;
 
+import java.io.IOException;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.time.LocalTime;
-import java.time.Month;
 import java.time.format.DateTimeFormatter;
-import java.util.Comparator;
-import java.util.List;
-import java.util.UUID;
 
 public class CoTeamInformationController extends FXController {
 
-    private DateTimeFormatter format = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
 
-    public FXCard createUserCard(User user, VBox box, cs211.project.models.CoTeam coTeam){
+    public FXCard createUserCard(User user){
 
         HBox base = new HBox();
         base.setSpacing(10);
@@ -64,14 +63,12 @@ public class CoTeamInformationController extends FXController {
     }
 
     public LocalDateTime tranToLocalDateTime(String date, String time){
-        return LocalDateTime.parse(date + " "+ time,format);
+        return LocalDateTime.parse(date + " "+ time, FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter());
 
     }
 
-    public FXDateCard crateActCard(Activity activity, cs211.project.models.CoTeam coTeam, VBox box){
+    public FXDateCard crateActCard(Activity activity){
         HBox base = new HBox();
-
-        Text iconDeleted = GlyphsDude.createIcon(FontAwesomeIcon.TRASH, "0.8em");
 
         HBox nameBase = new HBox();
         HBox.setHgrow(nameBase, Priority.ALWAYS);
@@ -147,6 +144,8 @@ public class CoTeamInformationController extends FXController {
             description.getChildren().add(exitBar);
             description.getChildren().add(descriptionBoxLabel);
 
+            exitButton.setOnAction(actionEvent -> FXComponentRouter.pop());
+
 
 
             FXComponentRouter.push(description);
@@ -167,126 +166,149 @@ public class CoTeamInformationController extends FXController {
             Label scheduleLabel = new Label("Schedule");
             scheduleLabel.setId("schedule-label");
 
-            //chat or join
 
-            Label joinLabel = new Label("Join");
-            joinLabel.setId("join-label");
-            Label chatLabel = new Label("Chat");
-            chatLabel.setId("chat-label");
+            if (getData() != null && getData() instanceof CoTeamController.Data data) {
+                CSVReader<Activity> activityCSVReader = null;
+                try {
+                    activityCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getActivity());
+                    activityCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getActivityCSVFields());
+                    ActivityCollection activityCollection2 = new ActivityCollection();
+                    activityCSVReader.exportAll(Activity::new, activityCollection2);
+                    activityCSVReader.close();
 
-            showSchedule.getChildren().add(scheduleLabel);
+                    CSVReader<UserCoTeam> userCoTeamCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getUserCoTeam());
+                    userCoTeamCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getUserCoTeamCSVFields());
+                    UserCoTeamCollection tmp2 = new UserCoTeamCollection();
+                    userCoTeamCSVReader.exportAll(UserCoTeam::new, tmp2);
+                    userCoTeamCSVReader.close();
+                    UserCoTeamCollection userCoTeamCollection = new UserCoTeamCollection();
+                    userCoTeamCollection.addAll(tmp2.getModelUnmodifiable().stream().filter(userCoTeam -> userCoTeam.getId().getCoTeamId().equals(data.coTeamId())).toList());
 
-            VBox joinOrChatBox = (VBox)  getRoot().lookup("#join-or-chat-vbox");
+                    CoTeamCollection coTeamCollection = new CoTeamCollection();
+                    CSVReader<CoTeam> coTeamCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getCoTeam());
+                    coTeamCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getCoTeamCSVFields());
+                    coTeamCSVReader.exportAll(CoTeam::new, coTeamCollection);
+                    coTeamCSVReader.close();
 
+                    CoTeam coTeam = coTeamCollection.find(data.coTeamId());
 
-            VBox showMember = (VBox) getRoot().lookup("#show-member");
-            showMember.getChildren().clear();
+                    Label joinLabel = new Label("Join");
+                    joinLabel.setId("join-label");
+                    Label chatLabel = new Label("Chat");
+                    chatLabel.setId("chat-label");
 
-            joinOrChatBox.getChildren().add(chatLabel);
+                    showSchedule.getChildren().add(scheduleLabel);
 
-
-            LocalDateTime x = LocalDateTime.of(2000, Month.JANUARY, 5, 12, 30);
-            LocalDateTime y = LocalDateTime.of(2000,Month.JANUARY,8,12,40);
-            LocalDateTime x2 = LocalDateTime.of(2000, Month.JANUARY, 6, 12, 30);
-            LocalDateTime x3 = LocalDateTime.of(2000, Month.JANUARY, 7, 12, 30);
-            LocalDateTime x4 = LocalDateTime.of(2000, Month.JANUARY, 8, 12, 30);
-
-
-            Activity act1 = new Activity("1","PoPo","play","asdf",new Interval<>(x,y));
-            Activity act2 = new Activity("2","PoPo","sleep","asdf",new Interval<>(x,y));
-            Activity act3 = new Activity("3","PoPo","eat","asdf",new Interval<>(x,y));
-            Activity act4 = new Activity("4","PoPo","dance","asdf",new Interval<>(x,y));
-            Activity act5 = new Activity("5","PoPo","dance","asdf",new Interval<>(x,y));
-            Activity act6 = new Activity("6","PoPo","dance","asdf",new Interval<>(x,y));
-
-
-            CoTeam coTeam = (new CoTeam("010","","asd",5,new Interval<>(x,y)));
-
-            coTeam.getActivities().add(act1);
-            coTeam.getActivities().add(act2);
-            coTeam.getActivities().add(act3);
-            coTeam.getActivities().add(act4);
-            coTeam.getActivities().add(act5);
-            coTeam.getActivities().add(act6);
+                    VBox joinOrChatBox = (VBox)  getRoot().lookup("#join-or-chat-vbox");
 
 
-//
-            coTeam.getMembers().add(new User("somsark","pornchai","1234555","pass"));
-            coTeam.getMembers().add(new User("somsark","pornchai","1234556","pass"));
-            coTeam.getMembers().add(new User("somsark","pornchai","1234557","pass"));
-//            coTeam.getMembers().add(new User("somsark","pornchai","1234550","pass"));
-//            coTeam.getMembers().add(new User("somsark","pornchai","1234566","pass"));
-//            coTeam.getMembers().add(new User("somsark","pornchai","12345w56","pass"));
-//            coTeam.getMembers().add(new User("somsark","pornchai","12345d57","pass"));
-//            coTeam.getMembers().add(new User("somsark","pornchai","1234v558","pass"));
-//            coTeam.getMembers().add(new User("somsark","pornchai","1234s555","pass"));
-//            coTeam.getMembers().add(new User("somsark","pornchai","123e4556","pass"));
-//            coTeam.getMembers().add(new User("somsark","pornchai","1234d557","pass"));
-//            coTeam.getMembers().add(new User("somsark","pornchai","123a4558","pass"));
+                    VBox showMember = (VBox) getRoot().lookup("#show-member");
+                    showMember.getChildren().clear();
 
-
-
-
-            LocalDateTime temp = x;
-
-            DateTimeFormatter format = DateTimeFormatter.ISO_DATE;
-
-            while(!(temp.isAfter(y))){
-                VBox mainVBox = new VBox();
-                mainVBox.setId("main-vbox");
-                mainVBox.setAlignment(Pos.CENTER);
-
-                mainVBox.setSpacing(5);
-
-                Label date = new Label(temp.format(format) +" "+ temp.getDayOfWeek());
-
-                VBox vbox = new VBox();
-                vbox.setId("vbox");
-                vbox.setAlignment(Pos.CENTER);
-                vbox.setSpacing(10);
-
-                vbox.getChildren().add(date);
-
-                VBox scheduleBox = new VBox();
-
-                scheduleBox.setId("schedule-box");
-                scheduleBox.setSpacing(10);
-                scheduleBox.setAlignment(Pos.TOP_CENTER);
-
-
-                ScrollPane scheduleBoxScrollPane = new ScrollPane();
-                scheduleBoxScrollPane.setContent(scheduleBox);
-                scheduleBoxScrollPane.setId("scheduleBoxScrollPane");
-
-                vbox.getChildren().add(scheduleBoxScrollPane);
-
-                showSchedule.getChildren().add(mainVBox);
-                showSchedule.getChildren().add(vbox);
-                for(Activity act: coTeam.getActivities().getModelUnmodifiable()){
-                    LocalDate localDateAct = LocalDate.parse(act.getTime().getStart().format(format));
-                    LocalDate localDateTemp = LocalDate.parse(temp.format(format));
-                    if(localDateAct.equals(localDateTemp)){
-                        FXDateCard dateCard = crateActCard(act,coTeam,scheduleBox);
-                        scheduleBox.getChildren().add(dateCard);
+                    joinOrChatBox.getChildren().clear();
+                    if (userCoTeamCollection.find(new UserCoTeam.UserCoTeamId(BVent.getProperty().getUsername(), data.coTeamId())) != null) {
+                        joinOrChatBox.getChildren().add(chatLabel);
+                        joinOrChatBox.setOnMouseClicked(mouseEvent -> FXComponentRouter.set("chat", FXComponentRouter.Layout.CENTER, data.coTeamId()));
                     }
+                    else {
+                        joinOrChatBox.getChildren().add(joinLabel);
+                        joinOrChatBox.setOnMouseClicked(mouseEvent -> {
+                            if (userCoTeamCollection.getModelUnmodifiable().size() >= coTeam.getMaxMember()) {
+                                System.out.println("full");
+                            } else {
+                                CSVWriter<UserCoTeam> userCoTeamCSVWriter = null;
+                                try {
+                                    userCoTeamCSVWriter = new CSVWriter<>(FXUtils.getDefaultDataSourcePath().getUserCoTeam());
+                                    userCoTeamCSVWriter.getFields().addAll(FXUtils.getDefaultModelCsvField().getUserCoTeamCSVFields());
+                                    tmp2.add(new UserCoTeam(new UserCoTeam.UserCoTeamId(BVent.getProperty().getUsername(), coTeam.getId())));
+                                    userCoTeamCSVWriter.writeAll(tmp2);
+                                    userCoTeamCSVWriter.close();
+
+                                    FXComponentRouter.set("", FXComponentRouter.Layout.CENTER);
+                                    FXComponentRouter.set("coTeamInformation", FXComponentRouter.Layout.CENTER, new CoTeamController.Data(data.eventId(), data.coTeamId()));
+                                } catch (IOException e) {
+                                    throw new RuntimeException(e);
+                                }
+
+                            }
+                        });
+                    }
+
+                    ActivityCollection activityCollection = new ActivityCollection();
+                    activityCollection.addAll(activityCollection2.getModelUnmodifiable().stream().filter(activity -> activity.getParentId().equals(data.coTeamId())).toList());
+                    if (!activityCollection.getTime().getStart().equals(LocalDateTime.MIN) && !activityCollection.getTime().getEnd().equals(LocalDateTime.MAX)) {
+                        LocalDateTime temp = activityCollection.getTime().getStart();
+
+                        DateTimeFormatter format = DateTimeFormatter.ISO_DATE;
+
+                        while(!(temp.toLocalDate().isAfter(activityCollection.getTime().getEnd().toLocalDate()))){
+                            VBox mainVBox = new VBox();
+                            mainVBox.setId("main-vbox");
+                            mainVBox.setAlignment(Pos.CENTER);
+
+                            mainVBox.setSpacing(5);
+
+                            Label date = new Label(temp.format(format) +" "+ temp.getDayOfWeek());
+
+                            VBox vbox = new VBox();
+                            vbox.setId("vbox");
+                            vbox.setAlignment(Pos.CENTER);
+                            vbox.setSpacing(10);
+
+                            vbox.getChildren().add(date);
+
+                            VBox scheduleBox = new VBox();
+
+                            scheduleBox.setId("schedule-box");
+                            scheduleBox.setSpacing(10);
+                            scheduleBox.setAlignment(Pos.TOP_CENTER);
+
+
+                            ScrollPane scheduleBoxScrollPane = new ScrollPane();
+                            scheduleBoxScrollPane.setContent(scheduleBox);
+                            scheduleBoxScrollPane.setId("scheduleBoxScrollPane");
+
+                            vbox.getChildren().add(scheduleBoxScrollPane);
+
+                            showSchedule.getChildren().add(mainVBox);
+                            showSchedule.getChildren().add(vbox);
+                            for(Activity act: activityCollection.getModelUnmodifiable()){
+                                LocalDate localDateAct = LocalDate.parse(act.getTime().getStart().format(format));
+                                LocalDate localDateTemp = LocalDate.parse(temp.format(format));
+                                if(localDateAct.equals(localDateTemp)){
+                                    FXDateCard dateCard = crateActCard(act);
+                                    scheduleBox.getChildren().add(dateCard);
+                                }
+                            }
+
+
+
+                            temp = temp.plusDays(1);
+
+                        }
+                    }
+
+                    showMember.setSpacing(5);
+
+                    VBox mainMemberVbox = new VBox();
+                    mainMemberVbox.setId("main-member-vbox");
+
+
+
+                    CSVReader<User> userCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getUser());
+                    userCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getUserCSVFields());
+                    UserCollection userCollection = new UserCollection();
+                    userCSVReader.exportAll(User::new, userCollection);
+                    userCSVReader.close();
+                    for(User user:userCoTeamCollection.getModelUnmodifiable().stream().map(userCoTeam -> userCollection.find(userCoTeam.getId().getUsername())).toList()){
+                        FXCard userCard = createUserCard(user);
+                        showMember.getChildren().add(userCard);
+                    }
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
                 }
-
-
-
-                temp = temp.plusDays(1);
-
             }
 
-            showMember.setSpacing(5);
-
-            VBox mainMemberVbox = new VBox();
-            mainMemberVbox.setId("main-member-vbox");
-
-
-            for(User user:coTeam.getMembers().getModelUnmodifiable()){
-                FXCard userCard = createUserCard(user,showMember,coTeam);
-                showMember.getChildren().add(userCard);
-            }
 
         });
 
