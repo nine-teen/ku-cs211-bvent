@@ -125,7 +125,6 @@ public class ChatController extends FXController {
                         double newHeight = newValue.getHeight();
                         double currentWriteBoxHeight = writeBox.getPrefHeight();
                         double change = (newHeight - oldHeight);
-                        System.out.println(change);
                         if (oldHeight < newHeight && currentWriteBoxHeight <= 150) {
                             change = Math.min(change, 150);
                             double newWriteBoxHeight = currentWriteBoxHeight + change;
@@ -149,6 +148,7 @@ public class ChatController extends FXController {
                 groupMembers.getChildren().clear();
                 
                 gridPane.getChildren().clear();
+                gridPane.getRowConstraints().clear();
                 
                 index = 1;
                 row = 0;
