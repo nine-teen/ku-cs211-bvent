@@ -83,6 +83,12 @@
             <artifactId>bcrypt</artifactId>
             <version>0.10.2</version>
         </dependency>
+
+        <dependency>
+            <groupId>org.glavo</groupId>
+            <artifactId>simple-png-javafx</artifactId>
+            <version>0.3.0</version>
+        </dependency>
     </dependencies>
 
     <build>

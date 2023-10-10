@@ -7,6 +7,7 @@ module cs211.project.cs211661project {
     requires org.reflections;
     requires bcrypt;
     requires commons.text;
+    requires org.glavo.png.javafx;
     
     
     opens cs211.project.cs211661project to javafx.fxml;
