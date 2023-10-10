@@ -3,6 +3,7 @@ package cs211.project.controllers;
 import cs211.project.component.FXController;
 import cs211.project.controls.*;
 import cs211.project.cs211661project.BVent;
+import cs211.project.cs211661project.Role;
 import cs211.project.models.Event;
 import cs211.project.models.User;
 import cs211.project.models.collection.EventCollection;
@@ -116,6 +117,14 @@ public class SideNavMenuController extends FXController {
         navBox.getChildren().clear();
         navBox.getChildren().addAll(event, profile);
 
+        FXIconTitledPane admin = new FXIconTitledPane("Admin", GlyphsDude.createIcon(FontAwesomeIcon.DOWNLOAD));
+        VBox adminBox = new VBox();
+        admin.setContent(adminBox);
+
+        FXNavigator accountManagement = new FXNavigator("Account Management");
+        adminBox.getChildren().add(accountManagement.getRoot());
+        accountManagement.getRoot().setOnMouseClicked(mouseEvent -> FXComponentRouter.set("accountManagement", FXComponentRouter.Layout.CENTER));
+
         if (BVent.getProperty().getUsername() != null) {
             try {
                 CSVReader<User> userCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getUser());
@@ -126,30 +135,33 @@ public class SideNavMenuController extends FXController {
 
                 User user = userCollection.find(BVent.getProperty().getUsername());
 
-                switch (user.getRole()) {
-                    case AUTHOR, ADMIN -> {
-                        profileBox.getChildren().clear();
-                        profileBox.getChildren().addAll(
-                                personalDetail.getRoot(),
-                                password.getRoot(),
-                                history,
-                                logout.getRoot()
-                        );
+                if (user.getRole() == Role.AUTHOR || user.getRole() == Role.ADMIN) {
 
-                        navBox.getChildren().add(myEvent);
+                    profileBox.getChildren().clear();
+                    profileBox.getChildren().addAll(
+                            personalDetail.getRoot(),
+                            password.getRoot(),
+                            history,
+                            logout.getRoot()
+                    );
 
-                        CSVReader<Event> eventCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getEvent());
-                        eventCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getEventCSVFields());
-                        EventCollection eventCollection = new EventCollection();
-                        eventCSVReader.exportAll(Event::new, eventCollection);
-                        eventCSVReader.close();
+                    navBox.getChildren().add(myEvent);
 
-                        for (Event e : eventCollection.getModelUnmodifiable().stream().filter(ee -> ee.getUsername().equals(BVent.getProperty().getUsername())).toList()) {
-                            FXNavigator navigator = new FXNavigator(e.getName());
-                            myEventBox.getChildren().add(navigator.getRoot());
-                            navigator.getRoot().setOnMouseClicked(mouseEvent -> FXComponentRouter.set("eventManager", FXComponentRouter.Layout.CENTER, e.getId()));
-                        }
+                    CSVReader<Event> eventCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getEvent());
+                    eventCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getEventCSVFields());
+                    EventCollection eventCollection = new EventCollection();
+                    eventCSVReader.exportAll(Event::new, eventCollection);
+                    eventCSVReader.close();
+
+                    for (Event e : eventCollection.getModelUnmodifiable().stream().filter(ee -> ee.getUsername().equals(BVent.getProperty().getUsername())).toList()) {
+                        FXNavigator navigator = new FXNavigator(e.getName());
+                        myEventBox.getChildren().add(navigator.getRoot());
+                        navigator.getRoot().setOnMouseClicked(mouseEvent -> FXComponentRouter.set("eventManager", FXComponentRouter.Layout.CENTER, e.getId()));
                     }
+                }
+
+                if (user.getRole() == Role.ADMIN) {
+                    navBox.getChildren().add(admin);
                 }
 
                 navBox.getChildren().add(contact);
