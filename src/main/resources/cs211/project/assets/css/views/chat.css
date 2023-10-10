@@ -3,23 +3,33 @@
     -fx-pref-height: 60;
     -fx-background-color: -background;
 }
+
 #lbltitle {
     -fx-font-size: 1.5em;
     -fx-font-weight: bold;
 }
+
 #scrollPane {
     -fx-min-width: 500;
 }
+
 #scrollPane .scroll-bar:vertical {
     -fx-pref-width: 0.3em;
     -fx-translate-x: 0;
 }
+
+#groupScroll .scroll-bar:vertical {
+    -fx-pref-width: 0.3em;
+    -fx-translate-x: 0;
+}
+
 #gridPane {
     -fx-padding: 14 14 14 14;
     -fx-hgap: 7;
-    -fx-vgap: 4;
+    -fx-vgap: 2;
     -fx-min-width: 450;
 }
+
 #messageBox {
     -fx-spacing: 20;
     -fx-alignment: BOTTOM_CENTER;
@@ -37,38 +47,97 @@
 #textArea {
     -fx-background-color: transparent;
 }
-#textArea .content{
+
+#textArea .content {
     -fx-background-color: transparent;
 }
-#textArea .scroll-pane:fitToWidth .viewport{
+
+#textArea .scroll-pane:fitToWidth .viewport {
 
     -fx-background-color: transparent;
 }
-#textArea .scroll-pane:fitToWidth .viewport .content{
+
+#textArea .scroll-pane:fitToWidth .viewport .content {
     -fx-background-color: transparent;
 }
+
 #textArea .scroll-pane:fitToWidth .scroll-bar:vertical {
     -fx-background-color: transparent;
     -fx-translate-x: 0;
 }
 
-#textArea .scroll-pane:fitToWidth .scroll-bar:vertical .thumb{
+#textArea .scroll-pane:fitToWidth .scroll-bar:vertical .thumb {
     -fx-background-color: transparent;
 }
 
-.sent-svg {
+.send-svg {
     -fx-fill: #00adb5;
 }
 
+.member-svg {
+    -fx-fill: #00adb5;
+}
+.textChat{
+    -fx-fill: -white;
+}
 .textFlow {
-    -fx-background-color: -background;
+    -fx-background-color: -primary;
     -fx-padding: 5 10 5 10;
+}
+
+.textFlow:default{
+    -fx-background-radius: 60 60 60 60;
+}
+.textFlow:startLeft {
+    -fx-background-radius: 60 60 60 15;
+}
+
+.textFlow:beginLeft {
+    -fx-background-radius: 15 60 60 15;
+}
+
+.textFlow:endLeft {
+    -fx-background-radius: 15 60 60 60;
+}
+
+.textFlow:startRight {
+    -fx-background-radius: 60 60 15 60;
+}
+
+.textFlow:beginRight {
+    -fx-background-radius: 60 15 15 60;
+}
+
+.textFlow:endRight {
+    -fx-background-radius: 60 15 60 60;
 }
 
 .tooltip {
     -fx-background-color: -background;
     -fx-text-fill: -text-fill;
 }
-.lbluser{
+
+.lbluser {
     -fx-font-size: 0.8em;
+}
+
+#groupMembers {
+    -fx-padding: 10 10 10 10;
+    -fx-pref-width: 225;
+    -fx-spacing: 10;
+}
+
+.boxUser {
+    -fx-spacing: 15;
+    -fx-alignment: BOTTOM_LEFT;
+}
+
+.iconPane {
+    -fx-background-color: grey;
+    -fx-max-width: 30;
+    -fx-max-height: 30;
+    -fx-pref-width: 30;
+    -fx-pref-height: 30;
+    -fx-background-radius: 100%;
+
 }
