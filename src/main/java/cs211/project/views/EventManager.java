@@ -57,6 +57,7 @@ public class EventManager extends FXView {
         saveVBox.setId("save-vbox");
 
         HBox deletedHBox = new HBox();
+        deletedHBox.setId("deleteHBox");
         deletedHBox.setAlignment(Pos.BASELINE_LEFT);
         HBox.setHgrow(deletedHBox,Priority.ALWAYS);
 
@@ -77,11 +78,6 @@ public class EventManager extends FXView {
 
         FXButton goToSchedule = new FXButton("Schedule and member");
         goToSchedule.setId("go-to-schedule");
-
-        FXButton deletedButton = new FXButton("Delete");
-        deletedButton.setId("deletedButton");
-        deletedButton.setStatus(Status.DANGER);
-
 
         TextArea descriptionTextField = new TextArea();
         descriptionTextField.setId("description-text-field");
@@ -170,8 +166,6 @@ public class EventManager extends FXView {
 
         manageBar.getChildren().add(textFieldVBox);
         manageBar.getChildren().add(startEndDateRegisTime);
-
-        deletedHBox.getChildren().add(deletedButton);
 
         saveVBox.getChildren().add(deletedHBox);
         saveVBox.getChildren().add(saveButton);

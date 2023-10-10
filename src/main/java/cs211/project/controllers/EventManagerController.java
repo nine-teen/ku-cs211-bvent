@@ -6,8 +6,7 @@ import cs211.project.controls.FXTextField;
 import cs211.project.controls.Status;
 import cs211.project.cs211661project.BVent;
 import cs211.project.models.*;
-import cs211.project.models.collection.ActivityCollection;
-import cs211.project.models.collection.EventCollection;
+import cs211.project.models.collection.*;
 import cs211.project.services.CSVReader;
 import cs211.project.services.CSVWriter;
 import cs211.project.services.FXComponentRouter;
@@ -207,7 +206,8 @@ public class EventManagerController extends FXController {
                 FXTextField startTimeRegisTextFieldView = (FXTextField) getRoot().lookup("#start-time-regis-text-field-view");
                 FXTextField endTimeRegisTextField = (FXTextField) getRoot().lookup("#end-time-regis-text-field-view");
                 FXButton editPhoto = (FXButton) getRoot().lookup("#editPhotoButton");
-                FXButton deletedButton = (FXButton) getRoot().lookup("#deletedButton");
+                HBox deleteHBox = (HBox) getRoot().lookup("#deleteHBox");
+                deleteHBox.getChildren().clear();
                 photo = (Rectangle) getRoot().lookup("#photo");
                 photo.setFill(null);
 
@@ -284,53 +284,158 @@ public class EventManagerController extends FXController {
                 setSaveButton(event, goToSchedule,eventName,location,maxMemberTextField,startTimeRegisTextFieldView,endTimeRegisTextField,startRegis,endRegis,description,eventCollection,"eventScheduleManager");
                 setSaveButton(event, goToCoTeam,eventName,location,maxMemberTextField,startTimeRegisTextFieldView,endTimeRegisTextField,startRegis,endRegis,description,eventCollection,"coTeamManager");
 
-                deletedButton.setOnMouseClicked(mouseEvent -> {
-                    VBox warning = new VBox();
-                    warning.setId("warningPopInEventManager");
-                    VBox warningBox = new VBox();
-                    VBox.setVgrow(warningBox, Priority.ALWAYS);
-                    warningBox.setSpacing(30);
-                    warning.getProperties().put("completed", true);
+                if (event != null) {
+                    FXButton deletedButton = new FXButton("Delete", Status.DANGER);
+                    deleteHBox.getChildren().add(deletedButton);
 
-                    warningBox.setAlignment(Pos.CENTER);
+                    deletedButton.setOnMouseClicked(mouseEvent -> {
+                        VBox warning = new VBox();
+                        warning.setId("warningPopInEventManager");
+                        VBox warningBox = new VBox();
+                        VBox.setVgrow(warningBox, Priority.ALWAYS);
+                        warningBox.setSpacing(30);
+                        warning.getProperties().put("completed", true);
 
-                    HBox confirmButtonBox = new HBox();
-                    confirmButtonBox.setSpacing(60);
+                        warningBox.setAlignment(Pos.CENTER);
 
-                    confirmButtonBox.setAlignment(Pos.CENTER);
+                        HBox confirmButtonBox = new HBox();
+                        confirmButtonBox.setSpacing(60);
 
-
-                    Label warningLabel = new Label("Do you want to deleted this event?");
-                    warningLabel.setId("warningLabelEventManager");
-
-
-                    FXButton yesButton = new FXButton("Yes",Status.DEFAULT);
-                    yesButton.setId("yes-button-event-manager");
-
-                    FXButton noButton = new FXButton("No",Status.DANGER);
-                    noButton.setId("no-button-event-manager");
-
-                    confirmButtonBox.getChildren().add(yesButton);
-                    confirmButtonBox.getChildren().add(noButton);
-
-                    warningBox.getChildren().add(warningLabel);
-
-                    warningBox.getChildren().add(confirmButtonBox);
+                        confirmButtonBox.setAlignment(Pos.CENTER);
 
 
-                    warning.getChildren().add(warningBox);
+                        Label warningLabel = new Label("Do you want to deleted this event?");
+                        warningLabel.setId("warningLabelEventManager");
 
-                    yesButton.setOnMouseClicked(mouseEvent1 -> {
+
+                        FXButton yesButton = new FXButton("Yes",Status.DEFAULT);
+                        yesButton.setId("yes-button-event-manager");
+
+                        FXButton noButton = new FXButton("No",Status.DANGER);
+                        noButton.setId("no-button-event-manager");
+
+                        confirmButtonBox.getChildren().add(yesButton);
+                        confirmButtonBox.getChildren().add(noButton);
+
+                        warningBox.getChildren().add(warningLabel);
+
+                        warningBox.getChildren().add(confirmButtonBox);
+
+
+                        warning.getChildren().add(warningBox);
+
+                        yesButton.setOnMouseClicked(mouseEvent1 -> {
+                            try {
+                                eventCollection.remove(event.getId());
+                                CSVWriter<Event> eventCSVWriter = new CSVWriter<>(FXUtils.getDefaultDataSourcePath().getEvent());
+                                eventCSVWriter.getFields().addAll(FXUtils.getDefaultModelCsvField().getEventCSVFields());
+                                eventCSVWriter.writeAll(eventCollection);
+                                eventCSVWriter.close();
+
+                                CSVReader<UserEvent> userEventCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getUserEvent());
+                                userEventCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getUserEventCSVFields());
+                                UserEventCollection userEventCollection = new UserEventCollection();
+                                userEventCSVReader.exportAll(UserEvent::new, userEventCollection);
+                                userEventCSVReader.close();
+
+                                CSVWriter<UserEvent> userEventCSVWriter = new CSVWriter<>(FXUtils.getDefaultDataSourcePath().getUserEvent());
+                                userEventCSVWriter.getFields().addAll(FXUtils.getDefaultModelCsvField().getUserEventCSVFields());
+                                UserEventCollection forWrite = new UserEventCollection();
+                                forWrite.addAll(userEventCollection.getModelUnmodifiable().stream().filter(userEvent -> !userEvent.getId().getEventId().equals(event.getId())).toList());
+                                userEventCSVWriter.writeAll(forWrite);
+                                userEventCSVWriter.close();
+
+                                CSVReader<CoTeam> coTeamCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getCoTeam());
+                                coTeamCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getCoTeamCSVFields());
+                                CoTeamCollection coTeamCollection = new CoTeamCollection();
+                                coTeamCSVReader.exportAll(CoTeam::new, coTeamCollection);
+                                coTeamCSVReader.close();
+
+                                CSVWriter<CoTeam> coTeamCSVWriter = new CSVWriter<>(FXUtils.getDefaultDataSourcePath().getCoTeam());
+                                coTeamCSVWriter.getFields().addAll(FXUtils.getDefaultModelCsvField().getCoTeamCSVFields());
+                                CoTeamCollection forWrite2 = new CoTeamCollection();
+                                forWrite2.addAll(coTeamCollection.getModelUnmodifiable().stream().filter(coTeam -> !coTeam.getEventId().equals(event.getId())).toList());
+                                coTeamCSVWriter.writeAll(forWrite2);
+                                coTeamCSVWriter.close();
+
+                                CSVReader<UserCoTeam> userCoTeamCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getUserCoTeam());
+                                userCoTeamCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getUserCoTeamCSVFields());
+                                UserCoTeamCollection userCoTeamCollection = new UserCoTeamCollection();
+                                userCoTeamCSVReader.exportAll(UserCoTeam::new, userCoTeamCollection);
+                                userCoTeamCSVReader.close();
+
+                                UserCoTeamCollection forWrite3 = new UserCoTeamCollection();
+                                for (CoTeam coTeam : forWrite2.getModelUnmodifiable()) {
+                                    forWrite3.addAll(userCoTeamCollection.getModelUnmodifiable().stream().filter(userCoTeam -> userCoTeam.getId().getCoTeamId().equals(coTeam.getId())).toList());
+                                }
+                                CSVWriter<UserCoTeam> userCoTeamCSVWriter = new CSVWriter<>(FXUtils.getDefaultDataSourcePath().getUserCoTeam());
+                                userCoTeamCSVWriter.getFields().addAll(FXUtils.getDefaultModelCsvField().getUserCoTeamCSVFields());
+                                userCoTeamCSVWriter.writeAll(forWrite3);
+                                userCoTeamCSVWriter.close();
+
+                                CSVReader<Activity> activityCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getActivity());
+                                activityCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getActivityCSVFields());
+                                ActivityCollection activityCollection = new ActivityCollection();
+                                activityCSVReader.exportAll(Activity::new, activityCollection);
+                                activityCSVReader.close();
+
+                                ActivityCollection forWrite4 = new ActivityCollection();
+                                forWrite4.addAll(activityCollection.getModelUnmodifiable().stream().filter(activity -> activity.getParentId().equals(event.getId())).toList());
+                                ActivityCollection forWrite5 = new ActivityCollection();
+                                CoTeamCollection tmp = new CoTeamCollection();
+                                tmp.addAll(coTeamCollection.getModelUnmodifiable().stream().filter(coTeam -> coTeam.getEventId().equals(event.getId())).toList());
+                                for(CoTeam coTeam : tmp.getModelUnmodifiable()) {
+                                    forWrite5.addAll(activityCollection.getModelUnmodifiable().stream().filter(activity -> activity.getParentId().equals(coTeam.getId())).toList());
+                                }
+                                forWrite5.addAll(forWrite4.getModelUnmodifiable());
+                                ActivityCollection forWrite6 = new ActivityCollection();
+                                forWrite6.addAll(activityCollection.getModelUnmodifiable());
+                                for(Activity activity : forWrite5.getModelUnmodifiable()) {
+                                    forWrite6.remove(activity.getId());
+                                }
+                                CSVWriter<Activity> activityCSVWriter = new CSVWriter<>(FXUtils.getDefaultDataSourcePath().getActivity());
+                                activityCSVWriter.getFields().addAll(FXUtils.getDefaultModelCsvField().getActivityCSVFields());
+                                activityCSVWriter.writeAll(forWrite6);
+                                activityCSVWriter.close();
+
+                                MessageCollection messageCollection = new MessageCollection();
+                                CSVReader<Message> messageCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getMessage());
+                                messageCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getMessageCSVFields());
+                                messageCSVReader.exportAll(Message::new, messageCollection);
+                                messageCSVReader.close();
+
+                                MessageCollection forWrite10 = new MessageCollection();
+                                for (CoTeam coTeam : tmp.getModelUnmodifiable()) {
+                                    forWrite10.addAll(messageCollection.getModelUnmodifiable().stream().filter(message -> message.getId().getCoTeamId().equals(coTeam.getId())).toList());
+                                }
+                                MessageCollection forWrite11 = new MessageCollection();
+                                forWrite11.addAll(messageCollection.getModelUnmodifiable());
+                                for(Message message : forWrite10.getModelUnmodifiable()) {
+                                    forWrite11.remove(message);
+                                }
+                                CSVWriter<Message> messageCSVWriter = null;
+                                messageCSVWriter = new CSVWriter<>(FXUtils.getDefaultDataSourcePath().getMessage());
+                                messageCSVWriter.getFields().addAll(FXUtils.getDefaultModelCsvField().getMessageCSVFields());
+                                messageCSVWriter.writeAll(forWrite11);
+                                messageCSVWriter.close();
+
+                                FXComponentRouter.pop();
+                                FXComponentRouter.set("", FXComponentRouter.Layout.LEFT);
+                                FXComponentRouter.set("sideNavMenu", FXComponentRouter.Layout.LEFT);
+                                FXComponentRouter.set("event", FXComponentRouter.Layout.CENTER);
+                            } catch (IOException e) {
+                                throw new RuntimeException(e);
+                            }
+                        });
+
+                        noButton.setOnMouseClicked(mouseEvent1 -> {
+                            FXComponentRouter.pop();
+                        });
+
+                        FXComponentRouter.push(warning);
 
                     });
-
-                    noButton.setOnMouseClicked(mouseEvent1 -> {
-                        FXComponentRouter.pop();
-                    });
-
-                    FXComponentRouter.push(warning);
-
-                });
+                }
 
             } catch (IOException e) {
                 throw new RuntimeException(e);
