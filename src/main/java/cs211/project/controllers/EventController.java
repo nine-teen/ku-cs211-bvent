@@ -326,9 +326,10 @@ public class EventController extends FXController {
 
                         });
 
-
-                        // go to CoTeam View (like Event View)
-//                        joinCoTeam.setOnAction(actionEvent -> FXComponentRouter.set("------------------", FXComponentRouter.Layout.CENTER));
+                        joinCoTeam.setOnAction(actionEvent -> {
+                            FXComponentRouter.pop();
+                            FXComponentRouter.set("coTeam", FXComponentRouter.Layout.CENTER, model.getId());
+                        });
 
 
                         if (activityCollectionByEventId.getModelUnmodifiable().isEmpty())
@@ -611,6 +612,12 @@ public class EventController extends FXController {
                                             FXComponentRouter.push(joinBody);
                                         }
 
+                                    });
+
+
+                                    joinCoTeam.setOnAction(actionEvent -> {
+                                        FXComponentRouter.pop();
+                                        FXComponentRouter.set("coTeam", FXComponentRouter.Layout.CENTER, model.getId());
                                     });
 
                                     if (activityCollectionByEventId.getModelUnmodifiable().isEmpty())
