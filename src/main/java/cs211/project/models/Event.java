@@ -20,7 +20,7 @@ public class Event implements StringIdentifiable {
     private final StringProperty description = new SimpleStringProperty(this, "description");
     private final StringProperty location = new SimpleStringProperty(this, "location");
     private final IntegerProperty maxMember = new SimpleIntegerProperty(this, "maxMember");
-    private BooleanProperty cancelled = new SimpleBooleanProperty(this, "cancelled");
+    private final BooleanProperty cancelled = new SimpleBooleanProperty(this, "cancelled");
 
     private final ObjectProperty<Interval<LocalDateTime>> time = new SimpleObjectProperty<>(this, "time");
     private final ObjectProperty<Status> status = new SimpleObjectProperty<>(this, "status");

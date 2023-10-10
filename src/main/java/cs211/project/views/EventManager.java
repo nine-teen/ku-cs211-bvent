@@ -3,6 +3,7 @@ package cs211.project.views;
 import cs211.project.component.FXView;
 import cs211.project.controls.FXButton;
 import cs211.project.controls.FXTextField;
+import cs211.project.controls.Status;
 import javafx.geometry.Pos;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
@@ -51,9 +52,13 @@ public class EventManager extends FXView {
         VBox descriptionBox = new VBox();
         descriptionBox.setId("description-box");
 
-        VBox saveVBox = new VBox();
-        saveVBox.setAlignment(Pos.CENTER);
+        HBox saveVBox = new HBox();
+        saveVBox.setAlignment(Pos.BASELINE_RIGHT);
         saveVBox.setId("save-vbox");
+
+        HBox deletedHBox = new HBox();
+        deletedHBox.setAlignment(Pos.BASELINE_LEFT);
+        HBox.setHgrow(deletedHBox,Priority.ALWAYS);
 
         VBox descriptionHeadBox = new VBox();
         descriptionHeadBox.setAlignment(Pos.BASELINE_LEFT);
@@ -73,6 +78,11 @@ public class EventManager extends FXView {
         FXButton goToSchedule = new FXButton("Schedule and member");
         goToSchedule.setId("go-to-schedule");
 
+        FXButton deletedButton = new FXButton("Delete");
+        deletedButton.setId("deletedButton");
+        deletedButton.setStatus(Status.DANGER);
+
+
         TextArea descriptionTextField = new TextArea();
         descriptionTextField.setId("description-text-field");
 
@@ -91,6 +101,7 @@ public class EventManager extends FXView {
         photo.setArcHeight(10);
         photo.setArcWidth(10);
         photo.setId("photo");
+        photo.setFill(null);
 
         Label startDateRegis = new Label("Start register");
         Label endDateRegis = new Label("End register");
@@ -160,7 +171,11 @@ public class EventManager extends FXView {
         manageBar.getChildren().add(textFieldVBox);
         manageBar.getChildren().add(startEndDateRegisTime);
 
+        deletedHBox.getChildren().add(deletedButton);
+
+        saveVBox.getChildren().add(deletedHBox);
         saveVBox.getChildren().add(saveButton);
+
 
 
         manageEventInformationVBox.getChildren().add(photoBox);

@@ -16,12 +16,17 @@ import javafx.application.Platform;
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
+import javafx.scene.image.Image;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
+import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Circle;
 
 import java.io.IOException;
+import java.nio.file.DirectoryStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -34,6 +39,26 @@ public class CoTeamInformationController extends FXController {
         HBox base = new HBox();
         base.setSpacing(10);
         Circle photo = new Circle(15);
+
+        boolean check = true;
+
+        DirectoryStream<Path> initial = null;
+        try {
+            initial = Files.newDirectoryStream(Path.of(FXUtils.getDefaultImagePath().getUser()));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        for(Path path:initial){
+            if (path.getFileName().toString().split("\\.")[0].equals(user.getId())){
+                Image image = new Image(path.toUri().toString());
+                photo.setFill(new ImagePattern(image));
+                check = false;
+            }
+            if(check){
+                photo.setFill(null);
+            }
+        }
+
 
 
         photo.getStyleClass().add("user-photo");
@@ -181,13 +206,14 @@ public class CoTeamInformationController extends FXController {
 
             showSchedule.getChildren().add(buttonAndLabelBox);
 
-            backButton.setOnMouseClicked(mouseEvent -> {
-
-            });
 
 
 
             if (getData() != null && getData() instanceof CoTeamController.Data data) {
+                backButton.setOnMouseClicked(mouseEvent -> {
+                    FXComponentRouter.set("coTeam", FXComponentRouter.Layout.CENTER, data.eventId());
+                });
+
                 CSVReader<Activity> activityCSVReader = null;
                 try {
                     activityCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getActivity());

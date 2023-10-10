@@ -1,6 +1,7 @@
 package cs211.project.controllers;
 
 import cs211.project.component.FXController;
+import cs211.project.controls.FXButton;
 import cs211.project.cs211661project.BVent;
 import cs211.project.models.CoTeam;
 import cs211.project.models.Message;
@@ -14,6 +15,7 @@ import cs211.project.services.CSVReader;
 import cs211.project.services.CSVWriter;
 import cs211.project.services.FXUtils;
 import javafx.animation.PauseTransition;
+import javafx.application.Platform;
 import javafx.collections.ObservableList;
 import javafx.css.PseudoClass;
 import javafx.geometry.VPos;
@@ -22,8 +24,10 @@ import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.Tooltip;
+import javafx.scene.image.Image;
 import javafx.scene.input.KeyCode;
 import javafx.scene.layout.*;
+import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Circle;
 import javafx.scene.text.Text;
 import javafx.scene.text.TextFlow;
@@ -31,6 +35,9 @@ import javafx.util.Duration;
 import org.apache.commons.text.WordUtils;
 
 import java.io.IOException;
+import java.nio.file.DirectoryStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
@@ -40,6 +47,7 @@ public class ChatController extends FXController {
     private User user;
     private CoTeam coTeam;
     private Label lbltitle;
+    private HBox writeBox;
     private ScrollPane scrollPane;
     private GridPane gridPane;
     private TextArea textArea;
@@ -52,6 +60,7 @@ public class ChatController extends FXController {
     private PseudoClass startRightPseudoClass = PseudoClass.getPseudoClass("startRight");
     private PseudoClass beginRightPseudoClass = PseudoClass.getPseudoClass("beginRight");
     private PseudoClass endRightPseudoClass = PseudoClass.getPseudoClass("endRight");
+    private FXButton backButton;
     
     private int index = 1;
     private int row = 0;
@@ -59,7 +68,6 @@ public class ChatController extends FXController {
     @Override
     public void initialize() {
         super.initialize();
-        
         
         if (BVent.getProperty().getUsername() != null && getData() instanceof String coTeamId) {
             try {
@@ -94,21 +102,54 @@ public class ChatController extends FXController {
                 
                 UserCollection allUser = new UserCollection();
                 allUser.addAll(userCoTeamCollection.getModelUnmodifiable().stream().filter(userCoTeam -> userCoTeam.getId().getCoTeamId().equals(coTeamId)).map(userCoTeam -> userCollection.find(userCoTeam.getId().getUsername())).toList());
-
+                
                 model = new MessageCollection();
                 model.addAll(messageCollection.getModelUnmodifiable().stream().filter(message -> message.getId().getCoTeamId().equals(coTeamId)).toList());
-
+                
                 lbltitle = (Label) getRoot().lookup("#lbltitle");
                 scrollPane = (ScrollPane) getRoot().lookup("#scrollPane");
                 gridPane = (GridPane) getRoot().lookup("#gridPane");
                 textArea = (TextArea) getRoot().lookup("#textArea");
                 sendBt = (Pane) getRoot().lookup("#sentBt");
                 groupMembers = (VBox) getRoot().lookup("#groupMembers");
-
+                backButton = (FXButton) getRoot().lookup("#backButton");
+                writeBox = (HBox) getRoot().lookup("#writeBox");
+                
+                textArea.clear();
+                writeBox.setPrefHeight(45);
+                
+                Platform.runLater(() -> {
+                    Text text = (Text) textArea.lookup(".text");
+                    text.layoutBoundsProperty().addListener((observable, oldValue, newValue) -> {
+                        double oldHeight = oldValue.getHeight();
+                        double newHeight = newValue.getHeight();
+                        double currentWriteBoxHeight = writeBox.getPrefHeight();
+                        double change = (newHeight - oldHeight);
+                        System.out.println(change);
+                        if (oldHeight < newHeight && currentWriteBoxHeight <= 150) {
+                            change = Math.min(change, 150);
+                            double newWriteBoxHeight = currentWriteBoxHeight + change;
+                            writeBox.setPrefHeight(newWriteBoxHeight);
+                            scrollPane.setPrefHeight(scrollPane.getHeight() - change);
+                        } else if (oldHeight > newHeight && newHeight <= 125) {
+                            double newWriteBoxHeight = currentWriteBoxHeight + change;
+                            writeBox.setPrefHeight(newWriteBoxHeight);
+                            scrollPane.setPrefHeight(scrollPane.getHeight() + change);
+                            if (text.getText().isEmpty()) {
+                                writeBox.setPrefHeight(45);
+                            }
+                        }
+                    });
+                });
+                
+                backButton.setOnMouseClicked(mouseEvent -> {
+                
+                });
+                
                 groupMembers.getChildren().clear();
-
+                
                 gridPane.getChildren().clear();
-
+                
                 index = 1;
                 row = 0;
                 
@@ -141,9 +182,28 @@ public class ChatController extends FXController {
                     HBox boxUser = new HBox();
                     boxUser.getStyleClass().add("boxUser");
                     
-                    Pane iconPane = new Pane();
+                    Circle iconPane = new Circle(18);
                     iconPane.getStyleClass().add("iconPane");
                     boxUser.getChildren().add(iconPane);
+                    
+                    Boolean check = true;
+                    
+                    DirectoryStream<Path> initial = null;
+                    try {
+                        initial = Files.newDirectoryStream(Path.of(FXUtils.getDefaultImagePath().getUser()));
+                    } catch (IOException e) {
+                        throw new RuntimeException(e);
+                    }
+                    for (Path path : initial) {
+                        if (path.getFileName().toString().split("\\.")[0].equals(user.getId())) {
+                            Image image = new Image(path.toUri().toString());
+                            iconPane.setFill(new ImagePattern(image));
+                            check = false;
+                        }
+                        if (check) {
+                            iconPane.setFill(null);
+                        }
+                    }
                     
                     String str = u.getFirstName() + " " + u.getLastName();
                     Label lbluser = new Label(str);
@@ -268,11 +328,30 @@ public class ChatController extends FXController {
                 
             }
         } else {
-
-            Pane iconPane = new Pane();
+            
+            Circle iconPane = new Circle(16);
             iconPane.getStyleClass().add("iconPane");
             
             textFlow.pseudoClassStateChanged(defaultPseudoClass, true);
+            
+            Boolean check = true;
+            
+            DirectoryStream<Path> initial = null;
+            try {
+                initial = Files.newDirectoryStream(Path.of(FXUtils.getDefaultImagePath().getUser()));
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+            for (Path path : initial) {
+                if (path.getFileName().toString().split("\\.")[0].equals(user.getId())) {
+                    Image image = new Image(path.toUri().toString());
+                    iconPane.setFill(new ImagePattern(image));
+                    check = false;
+                }
+                if (check) {
+                    iconPane.setFill(null);
+                }
+            }
             
             
             GridPane.setValignment(iconPane, VPos.BOTTOM);

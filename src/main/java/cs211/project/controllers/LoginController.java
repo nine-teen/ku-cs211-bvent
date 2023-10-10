@@ -9,12 +9,14 @@ import cs211.project.cs211661project.BVent;
 import cs211.project.models.User;
 import cs211.project.models.collection.UserCollection;
 import cs211.project.services.CSVReader;
+import cs211.project.services.CSVWriter;
 import cs211.project.services.FXComponentRouter;
 import cs211.project.services.FXUtils;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
 import java.io.FileReader;
 import java.io.IOException;
+import java.time.LocalDateTime;
 
 public class LoginController extends FXController {
     @Override
@@ -49,8 +51,17 @@ public class LoginController extends FXController {
                     FXComponentRouter.push(warningLogin);
                 } else {
                     BVent.getProperty().setUsername(user.getUsername());
-                    FXComponentRouter.set("sideNavMenu", FXComponentRouter.Layout.LEFT);
-                    FXComponentRouter.set("event", FXComponentRouter.Layout.CENTER);
+                    user.setLastLogon(LocalDateTime.now());
+                    try {
+                        CSVWriter<User> userCSVWriter = new CSVWriter<>(FXUtils.getDefaultDataSourcePath().getUser());
+                        userCSVWriter.getFields().addAll(FXUtils.getDefaultModelCsvField().getUserCSVFields());
+                        userCSVWriter.writeAll(users);
+                        userCSVWriter.close();
+                        FXComponentRouter.set("sideNavMenu", FXComponentRouter.Layout.LEFT);
+                        FXComponentRouter.set("event", FXComponentRouter.Layout.CENTER);
+                    } catch (IOException e) {
+                        throw new RuntimeException(e);
+                    }
                 }
             });
 

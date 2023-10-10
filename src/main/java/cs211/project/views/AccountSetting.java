@@ -115,10 +115,8 @@ public class AccountSetting extends FXView {
         iconVBox.setHeight(180);
         iconVBox.setArcHeight(10);
         iconVBox.setArcWidth(10);
-//        iconVBox.setPrefSize(220,180);
-//        iconVBox.setMinSize(Region.USE_PREF_SIZE,Region.USE_PREF_SIZE);
-//        iconVBox.setMaxSize(Region.USE_PREF_SIZE,Region.USE_PREF_SIZE);
         iconVBox.setId("icon");
+        iconVBox.setFill(null);
 
         editPhoto.getChildren().add(iconVBox);
         editPhoto.getChildren().add(editButtonBar);
