@@ -329,7 +329,6 @@ public class EventScheduleManagerController extends FXController {
                         FXButton addButton = new FXButton("Add");
                         addButton.setId("add-button");
 
-                        showSchedule.setAlignment(Pos.CENTER);
 
                         ScrollPane scheduleBoxScrollPane = new ScrollPane();
                         scheduleBoxScrollPane.setContent(scheduleBox);

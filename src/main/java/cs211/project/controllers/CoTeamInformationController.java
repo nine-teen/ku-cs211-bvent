@@ -9,6 +9,7 @@ import de.jensd.fx.glyphs.fontawesome.FontAwesomeIcon;
 import javafx.application.Platform;
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextArea;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
@@ -166,6 +167,8 @@ public class CoTeamInformationController extends FXController {
             Label scheduleLabel = new Label("Schedule");
             scheduleLabel.setId("schedule-label");
 
+            //chat or join
+
             Label joinLabel = new Label("Join");
             joinLabel.setId("join-label");
             Label chatLabel = new Label("Chat");
@@ -188,24 +191,25 @@ public class CoTeamInformationController extends FXController {
             LocalDateTime x3 = LocalDateTime.of(2000, Month.JANUARY, 7, 12, 30);
             LocalDateTime x4 = LocalDateTime.of(2000, Month.JANUARY, 8, 12, 30);
 
-//
-//            Activity act1 = new Activity("1","play","asdf",new Interval<>(x,y));
-//            Activity act2 = new Activity("2","sleep","asdf",new Interval<>(x2,y));
-//            Activity act3 = new Activity("3","eat","asdf",new Interval<>(x3,y));
-//            Activity act4 = new Activity("4","dance","asdf",new Interval<>(x4,y));
+
+            Activity act1 = new Activity("1","PoPo","play","asdf",new Interval<>(x,y));
+            Activity act2 = new Activity("2","PoPo","sleep","asdf",new Interval<>(x,y));
+            Activity act3 = new Activity("3","PoPo","eat","asdf",new Interval<>(x,y));
+            Activity act4 = new Activity("4","PoPo","dance","asdf",new Interval<>(x,y));
+            Activity act5 = new Activity("5","PoPo","dance","asdf",new Interval<>(x,y));
+            Activity act6 = new Activity("6","PoPo","dance","asdf",new Interval<>(x,y));
 
 
             CoTeam coTeam = (new CoTeam("010","","asd",5,new Interval<>(x,y)));
 
-//            coTeam.getActivities().add(act1);
-//            coTeam.getActivities().add(act2);
-//            coTeam.getActivities().add(act3);
-//            coTeam.getActivities().add(act4);
-//
-//        event.getActivities().getModels().add(act1);
-//        event.getActivities().getModels().add(act2);
-//        event.getActivities().getModels().add(act3);
-//        event.getActivities().getModels().add(act4);
+            coTeam.getActivities().add(act1);
+            coTeam.getActivities().add(act2);
+            coTeam.getActivities().add(act3);
+            coTeam.getActivities().add(act4);
+            coTeam.getActivities().add(act5);
+            coTeam.getActivities().add(act6);
+
+
 //
             coTeam.getMembers().add(new User("somsark","pornchai","1234555","pass"));
             coTeam.getMembers().add(new User("somsark","pornchai","1234556","pass"));
@@ -249,8 +253,12 @@ public class CoTeamInformationController extends FXController {
                 scheduleBox.setSpacing(10);
                 scheduleBox.setAlignment(Pos.TOP_CENTER);
 
-                vbox.getChildren().add(scheduleBox);
-                showSchedule.setAlignment(Pos.CENTER);
+
+                ScrollPane scheduleBoxScrollPane = new ScrollPane();
+                scheduleBoxScrollPane.setContent(scheduleBox);
+                scheduleBoxScrollPane.setId("scheduleBoxScrollPane");
+
+                vbox.getChildren().add(scheduleBoxScrollPane);
 
                 showSchedule.getChildren().add(mainVBox);
                 showSchedule.getChildren().add(vbox);

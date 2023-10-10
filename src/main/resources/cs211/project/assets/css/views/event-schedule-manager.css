@@ -127,17 +127,6 @@
 }
 
 
-#event-schedule-manager #schedule-box{
-    -fx-background-radius: 5;
-    -fx-border-radius: 5;
-
-    -fx-pref-width: 400px;
-    -fx-min-width: 400px;
-    -fx-max-width: 400px;
-
-
-}
-
 #event-schedule-manager #main-vbox{
     -fx-pref-width: 650px;
     -fx-min-width: 650px;

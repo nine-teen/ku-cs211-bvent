@@ -19,6 +19,8 @@ public class EventScheduleManager extends FXView {
         headMemberBox.setAlignment(Pos.CENTER);
 
         VBox scheduleManage = new VBox();
+        scheduleManage.setAlignment(Pos.TOP_CENTER);
+
         VBox memberManage = new VBox();
 
 
@@ -51,7 +53,7 @@ public class EventScheduleManager extends FXView {
         showMember.setAlignment(Pos.TOP_CENTER);
 
         VBox showSchedule = new VBox();
-        showSchedule.setAlignment(Pos.CENTER);
+        showSchedule.setAlignment(Pos.TOP_CENTER);
         showSchedule.setId("show-schedule");
 
         scheduleManageScrollPane.setContent(showSchedule);
