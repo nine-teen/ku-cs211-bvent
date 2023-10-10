@@ -13,7 +13,7 @@ import at.favre.lib.crypto.bcrypt.BCrypt;
 
 import cs211.project.cs211661project.Role;
 
-public class User extends Person implements Identifiable<String> {
+public class User extends Person implements StringIdentifiable {
     private final StringProperty username = new SimpleStringProperty(this, "username");
     private final StringProperty password = new SimpleStringProperty(this, "password");
 

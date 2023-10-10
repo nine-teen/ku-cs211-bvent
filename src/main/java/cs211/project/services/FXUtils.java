@@ -1,5 +1,6 @@
 package cs211.project.services;
 
+import java.nio.file.Path;
 import java.time.LocalDateTime;
 
 import java.util.Arrays;
@@ -9,6 +10,7 @@ import java.util.Collections;
 import java.util.function.Function;
 
 import cs211.project.models.*;
+import javafx.scene.image.Image;
 import javafx.util.StringConverter;
 
 import cs211.project.cs211661project.Role;
@@ -17,6 +19,7 @@ public class FXUtils {
     public enum TextFormat { SNAKE_CASE, LOWER_CAMEL_CASE, UPPER_CAMEL_CASE, KEBAB_CASE, SCREAMING_SNAKE_CASE }
 
     private static final DateTimeFormatter DEFAULT_DATE_TIME_FORMATTER = new DateTimeFormatter();
+    private static final ImagePath DEFAULT_IMAGE_PATH = new ImagePath();
     private static final DataSourcePath DEFAULT_DATA_SOURCE_PATH = new DataSourcePath();
     private static final CSVFieldConverter DEFAULT_CSV_FIELD_CONVERTER = new CSVFieldConverter();
     private static final ModelCSVField DEFAULT_MODEL_CSV_FIELD = new ModelCSVField();
@@ -58,6 +61,20 @@ public class FXUtils {
 
         public java.time.format.DateTimeFormatter getDateTimeFormatter() {
             return dateTimeFormatter;
+        }
+    }
+
+    public static class ImagePath {
+        private final String directory = "img/";
+
+        private ImagePath() { }
+
+        public String getUser() {
+            return directory + "user/";
+        }
+
+        public String getEvent() {
+            return directory + "event/";
         }
     }
 
@@ -477,6 +494,10 @@ public class FXUtils {
 
     public static DateTimeFormatter getDefaultDateTimeFormatter() {
         return DEFAULT_DATE_TIME_FORMATTER;
+    }
+
+    public static ImagePath getDefaultImagePath() {
+        return DEFAULT_IMAGE_PATH;
     }
 
     public static DataSourcePath getDefaultDataSourcePath() {

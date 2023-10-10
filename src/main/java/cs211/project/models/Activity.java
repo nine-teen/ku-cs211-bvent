@@ -6,7 +6,7 @@ import java.util.Objects;
 
 import javafx.beans.property.*;
 
-public class Activity implements Identifiable<String> ,Comparable<Activity>{
+public class Activity implements StringIdentifiable ,Comparable<Activity>{
     private final StringProperty id = new SimpleStringProperty(this, "id");
     private final StringProperty parentId = new SimpleStringProperty(this, "parentId");
 

@@ -10,7 +10,7 @@ import cs211.project.models.collection.UserCollection;
 import cs211.project.models.collection.CoTeamCollection;
 import cs211.project.models.collection.ActivityCollection;
 
-public class Event implements Identifiable<String> {
+public class Event implements StringIdentifiable {
     public enum Status { UPCOMING, ONGOING, COMPLETED}
 
     private final StringProperty id = new SimpleStringProperty(this, "id");

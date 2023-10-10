@@ -9,7 +9,7 @@ import javafx.beans.property.*;
 import cs211.project.models.collection.UserCollection;
 import cs211.project.models.collection.ActivityCollection;
 
-public class CoTeam implements Identifiable<String> {
+public class CoTeam implements StringIdentifiable {
     private final StringProperty id = new SimpleStringProperty(this, "id");
     private final StringProperty eventId = new SimpleStringProperty(this, "eventId");
 
