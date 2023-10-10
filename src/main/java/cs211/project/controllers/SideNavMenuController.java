@@ -1,10 +1,7 @@
 package cs211.project.controllers;
 
 import cs211.project.component.FXController;
-import cs211.project.controls.FXButton;
-import cs211.project.controls.FXIconTitledPane;
-import cs211.project.controls.FXNavigator;
-import cs211.project.controls.Status;
+import cs211.project.controls.*;
 import cs211.project.cs211661project.BVent;
 import cs211.project.models.Event;
 import cs211.project.models.User;
@@ -51,8 +48,17 @@ public class SideNavMenuController extends FXController {
         FXNavigator password = new FXNavigator("Password");
         password.getRoot().setOnMouseClicked(mouseEvent -> FXComponentRouter.set("passwordSetting", FXComponentRouter.Layout.CENTER));
 
-        FXNavigator history = new FXNavigator("History");
-        history.getRoot().setOnMouseClicked(mouseEvent -> FXComponentRouter.set("history", FXComponentRouter.Layout.CENTER));
+        FXTitledPane history = new FXTitledPane("History");
+        VBox historyBox = new VBox();
+        history.setContent(historyBox);
+
+        FXNavigator eventHistory = new FXNavigator("Event");
+        eventHistory.getRoot().setOnMouseClicked(mouseEvent -> FXComponentRouter.set("history", FXComponentRouter.Layout.CENTER));
+        historyBox.getChildren().add(eventHistory.getRoot());
+
+        FXNavigator coTeamHistory = new FXNavigator("CoTeam");
+        coTeamHistory.getRoot().setOnMouseClicked(mouseEvent -> System.out.println("CoTeamHistory"));
+        historyBox.getChildren().add(coTeamHistory.getRoot());
 
         FXNavigator logout = new FXNavigator("Logout");
         logout.getRoot().setOnMouseClicked(mouseEvent -> {
@@ -94,8 +100,22 @@ public class SideNavMenuController extends FXController {
         myEventBox.getChildren().add(newEvent.getRoot());
         newEvent.getRoot().setOnMouseClicked(mouseEvent -> FXComponentRouter.set("eventManager", FXComponentRouter.Layout.CENTER));
 
+
+        FXIconTitledPane contact = new FXIconTitledPane("Contact", GlyphsDude.createIcon(FontAwesomeIcon.TOGGLE_ON));
+        VBox contactBox = new VBox();
+        contact.setContent(contactBox);
+
+        FXNavigator aboutUs = new FXNavigator("About Us");
+        contactBox.getChildren().addAll(aboutUs.getRoot());
+        aboutUs.getRoot().setOnMouseClicked(mouseEvent -> FXComponentRouter.set("about", FXComponentRouter.Layout.CENTER));
+
+        FXNavigator tutorial = new FXNavigator("Tutorial");
+        contactBox.getChildren().add(tutorial.getRoot());
+        tutorial.getRoot().setOnMouseClicked(mouseEvent -> System.out.println("Tutorial!!!"));
+
         navBox.getChildren().clear();
         navBox.getChildren().addAll(event, profile);
+
         if (BVent.getProperty().getUsername() != null) {
             try {
                 CSVReader<User> userCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getUser());
@@ -112,7 +132,7 @@ public class SideNavMenuController extends FXController {
                         profileBox.getChildren().addAll(
                                 personalDetail.getRoot(),
                                 password.getRoot(),
-                                history.getRoot(),
+                                history,
                                 logout.getRoot()
                         );
 
@@ -131,6 +151,8 @@ public class SideNavMenuController extends FXController {
                         }
                     }
                 }
+
+                navBox.getChildren().add(contact);
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }

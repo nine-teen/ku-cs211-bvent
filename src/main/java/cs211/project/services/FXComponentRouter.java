@@ -267,6 +267,10 @@ public class FXComponentRouter {
         return height;
     }
 
+    public static Stage getStage() {
+        return stage;
+    }
+
     public static class CSSManager {
         private record Component(String path, boolean sync) { }
 

@@ -46,6 +46,7 @@ public class Event extends FXView {
         ScrollPane scrollPane = new ScrollPane();
         main.getChildren().add(searchBarHBox);
         main.getChildren().add(scrollPane);
+        VBox.setVgrow(scrollPane, Priority.ALWAYS);
         scrollPane.setId("scrollPane");
         scrollPane.setFitToWidth(true);
         scrollPane.setPadding(new Insets(20));
@@ -73,6 +74,10 @@ public class Event extends FXView {
         col1.setHalignment(HPos.CENTER);
         col2.setHalignment(HPos.CENTER);
         col3.setHalignment(HPos.CENTER);
+
+        col1.setPercentWidth(33);
+        col2.setPercentWidth(33);
+        col3.setPercentWidth(33);
         
         return Arrays.asList(col1, col2, col3);
     }

@@ -68,6 +68,8 @@ public class EventController extends FXController {
                 boxNewEvent.getChildren().addAll(newSVG,new Label("New Event"));
                 newEventCard.setBody(boxNewEvent);
                 newEventCard.setDropShadow();
+
+                newEventCard.setMinHeight(400);
                 
                 newEventCard.setOnMouseClicked(mouseEvent -> {
                     if (BVent.getProperty().getUsername() == null) {
@@ -338,6 +340,7 @@ public class EventController extends FXController {
                         newEventCard.setBody(boxNewEvent);
                         newEventCard.setDropShadow();
 
+                        newEventCard.setMinHeight(400);
                         newEventCard.setOnMouseClicked(mouseEvent -> {
                             if (BVent.getProperty().getUsername() == null) {
                                 FXComponentRouter.set("", FXComponentRouter.Layout.LEFT);
