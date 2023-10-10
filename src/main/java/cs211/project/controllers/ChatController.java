@@ -23,8 +23,10 @@ import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.Tooltip;
+import javafx.scene.image.Image;
 import javafx.scene.input.KeyCode;
 import javafx.scene.layout.*;
+import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Circle;
 import javafx.scene.text.Text;
 import javafx.scene.text.TextFlow;
@@ -32,6 +34,9 @@ import javafx.util.Duration;
 import org.apache.commons.text.WordUtils;
 
 import java.io.IOException;
+import java.nio.file.DirectoryStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
@@ -148,9 +153,28 @@ public class ChatController extends FXController {
                     HBox boxUser = new HBox();
                     boxUser.getStyleClass().add("boxUser");
                     
-                    Pane iconPane = new Pane();
+                    Circle iconPane = new Circle(18);
                     iconPane.getStyleClass().add("iconPane");
                     boxUser.getChildren().add(iconPane);
+
+                    Boolean check = true;
+
+                    DirectoryStream<Path> initial = null;
+                    try {
+                        initial = Files.newDirectoryStream(Path.of(FXUtils.getDefaultImagePath().getUser()));
+                    } catch (IOException e) {
+                        throw new RuntimeException(e);
+                    }
+                    for(Path path:initial){
+                        if (path.getFileName().toString().split("\\.")[0].equals(user.getId())){
+                            Image image = new Image(path.toUri().toString());
+                            iconPane.setFill(new ImagePattern(image));
+                            check = false;
+                        }
+                        if(check){
+                            iconPane.setFill(null);
+                        }
+                    }
                     
                     String str = u.getFirstName() + " " + u.getLastName();
                     Label lbluser = new Label(str);
@@ -276,10 +300,29 @@ public class ChatController extends FXController {
             }
         } else {
 
-            Pane iconPane = new Pane();
+            Circle iconPane = new Circle(16);
             iconPane.getStyleClass().add("iconPane");
             
             textFlow.pseudoClassStateChanged(defaultPseudoClass, true);
+
+            Boolean check = true;
+
+            DirectoryStream<Path> initial = null;
+            try {
+                initial = Files.newDirectoryStream(Path.of(FXUtils.getDefaultImagePath().getUser()));
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+            for(Path path:initial){
+                if (path.getFileName().toString().split("\\.")[0].equals(user.getId())){
+                    Image image = new Image(path.toUri().toString());
+                    iconPane.setFill(new ImagePattern(image));
+                    check = false;
+                }
+                if(check){
+                    iconPane.setFill(null);
+                }
+            }
             
             
             GridPane.setValignment(iconPane, VPos.BOTTOM);
