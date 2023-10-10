@@ -26,6 +26,7 @@ import java.io.File;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.nio.file.DirectoryStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
@@ -80,9 +81,14 @@ public class AccountSettingController extends FXController {
 
                             String[] path = file.getPath().split("\\.");
 
-                            File output = new File("img/"+user.getId()+"."+path[1]);
+                            File output = new File(FXUtils.getDefaultImagePath().getUser()+user.getId()+"."+path[1]);
                             output.getParentFile().mkdirs();
                             try {
+                                DirectoryStream<Path> stream = Files.newDirectoryStream(Path.of(FXUtils.getDefaultImagePath().getUser()));
+                                for (Path entry : stream) {
+                                    if (entry.getFileName().toString().split("\\.")[0].equals(user.getId()))
+                                        Files.delete(entry);
+                                }
                                 Files.copy(file.toPath(),output.toPath(), StandardCopyOption.REPLACE_EXISTING);
                             } catch (IOException e) {
                                 throw new RuntimeException(e);
