@@ -14,8 +14,8 @@ import cs211.project.services.CSVReader;
 import cs211.project.services.CSVWriter;
 import cs211.project.services.FXUtils;
 import javafx.animation.PauseTransition;
-import javafx.application.Platform;
 import javafx.collections.ObservableList;
+import javafx.css.PseudoClass;
 import javafx.geometry.VPos;
 import javafx.scene.Node;
 import javafx.scene.control.Label;
@@ -43,12 +43,22 @@ public class ChatController extends FXController {
     private GridPane gridPane;
     private TextArea textArea;
     private Pane sendBt;
+    private VBox groupMembers;
+    private PseudoClass defaultPseudoClass = PseudoClass.getPseudoClass("default");
+    private PseudoClass startLeftPseudoClass = PseudoClass.getPseudoClass("startLeft");
+    private PseudoClass beginLeftPseudoClass = PseudoClass.getPseudoClass("beginLeft");
+    private PseudoClass endLeftPseudoClass = PseudoClass.getPseudoClass("endLeft");
+    private PseudoClass startRightPseudoClass = PseudoClass.getPseudoClass("startRight");
+    private PseudoClass beginRightPseudoClass = PseudoClass.getPseudoClass("beginRight");
+    private PseudoClass endRightPseudoClass = PseudoClass.getPseudoClass("endRight");
+    
     private int index = 1;
     private int row = 0;
     
     @Override
     public void initialize() {
         super.initialize();
+        
         
         if (BVent.getProperty().getUsername() != null && getData() instanceof String coTeamId) {
             try {
@@ -60,70 +70,98 @@ public class ChatController extends FXController {
                 userCSVReader.close();
                 
                 user = userCollection.find(BVent.getProperty().getUsername());
-
+                
                 CSVReader<Message> messageCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getMessage());
                 messageCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getMessageCSVFields());
                 messageCollection = new MessageCollection();
                 messageCSVReader.exportAll(Message::new, messageCollection);
                 messageCSVReader.close();
-
+                
                 CSVReader<CoTeam> coTeamCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getCoTeam());
                 coTeamCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getCoTeamCSVFields());
                 CoTeamCollection coTeamCollection = new CoTeamCollection();
                 coTeamCSVReader.exportAll(CoTeam::new, coTeamCollection);
                 coTeamCSVReader.close();
-
+                
                 coTeam = coTeamCollection.find(coTeamId);
-
+                
                 CSVReader<UserCoTeam> userCoTeamCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getUserCoTeam());
                 userCoTeamCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getUserCoTeamCSVFields());
                 UserCoTeamCollection userCoTeamCollection = new UserCoTeamCollection();
                 userCoTeamCSVReader.exportAll(UserCoTeam::new, userCoTeamCollection);
                 userCoTeamCSVReader.close();
-
+                
                 UserCollection allUser = new UserCollection();
                 allUser.addAll(userCoTeamCollection.getModelUnmodifiable().stream().filter(userCoTeam -> userCoTeam.getId().getCoTeamId().equals(coTeamId)).map(userCoTeam -> userCollection.find(userCoTeam.getId().getUsername())).toList());
-
-
+                User user1 = new User("User1", "user", "test1", "123456");
+                User user2 = new User("User2", "user", "test2", "123456");
+                User user3 = new User("User3", "user", "test3", "123456");
+                User user4 = new User("User4", "user", "test4", "123456");
+                User user5 = new User("User5", "user", "test5", "123456");
+                
+                allUser.add(user1);
+                allUser.add(user2);
+                allUser.add(user3);
+                allUser.add(user4);
+                allUser.add(user5);
+                
+                
                 model = new MessageCollection();
                 model.addAll(messageCollection.getModelUnmodifiable().stream().filter(message -> message.getId().getCoTeamId().equals(coTeamId)).toList());
-
-                    lbltitle = (Label) getRoot().lookup("#lbltitle");
-                    scrollPane = (ScrollPane) getRoot().lookup("#scrollPane");
-                    gridPane = (GridPane) getRoot().lookup("#gridPane");
-                    textArea = (TextArea) getRoot().lookup("#textArea");
-                    sendBt = (Pane) getRoot().lookup("#sentBt");
-
-                    lbltitle.setText(coTeam.getName());
-
-                    for (Message message : model.getModelUnmodifiable()) {
-                        updateChat(message);
-                    }
-
-
-                    sendBt.setOnMouseClicked(event -> {
-                        if (!textArea.getText().isEmpty()) sendFunction();
-                    });
-
-                    textArea.setOnKeyPressed(event -> {
-                        if (event.getCode() == KeyCode.ENTER) {
-                            event.consume();
-                            if (event.isShiftDown()) {
-                                textArea.appendText(System.getProperty("line.separator"));
-                            } else {
-                                if (!textArea.getText().isEmpty()) {
-                                    sendFunction();
-                                }
+                
+                lbltitle = (Label) getRoot().lookup("#lbltitle");
+                scrollPane = (ScrollPane) getRoot().lookup("#scrollPane");
+                gridPane = (GridPane) getRoot().lookup("#gridPane");
+                textArea = (TextArea) getRoot().lookup("#textArea");
+                sendBt = (Pane) getRoot().lookup("#sentBt");
+                groupMembers = (VBox) getRoot().lookup("#groupMembers");
+                
+                scrollPane.vvalueProperty().bind(gridPane.heightProperty());
+                
+                lbltitle.setText(coTeam.getName());
+                
+                for (Message message : model.getModelUnmodifiable()) {
+                    updateChat(message);
+                }
+                
+                sendBt.setOnMouseClicked(event -> {
+                    if (!textArea.getText().isEmpty()) sendFunction();
+                });
+                
+                textArea.setOnKeyPressed(event -> {
+                    if (event.getCode() == KeyCode.ENTER) {
+                        event.consume();
+                        if (event.isShiftDown()) {
+                            textArea.appendText(System.getProperty("line.separator"));
+                        } else {
+                            if (!textArea.getText().isEmpty()) {
+                                sendFunction();
                             }
                         }
-                    });
-
-
+                    }
+                });
+                
+                for (User u : allUser.getModelUnmodifiable()) {
+                    HBox boxUser = new HBox();
+                    boxUser.getStyleClass().add("boxUser");
+                    
+                    Pane iconPane = new Pane();
+                    iconPane.getStyleClass().add("iconPane");
+                    boxUser.getChildren().add(iconPane);
+                    
+                    String str = u.getFirstName() + " " + u.getLastName();
+                    Label lbluser = new Label(str);
+                    boxUser.getChildren().add(lbluser);
+                    
+                    groupMembers.getChildren().add(boxUser);
+                }
+                
+                
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
         }
-
+        
     }
     
     public void sendFunction() {
@@ -134,15 +172,15 @@ public class ChatController extends FXController {
             textArea.clear();
             return;
         }
-
+        
         Message message = new Message(new Message.MessageId(user.getUsername(), coTeam.getId(), LocalDateTime.now()), text);
         
         this.textArea.clear();
         updateChat(message);
-
+        
         model.add(message);
         messageCollection.add(message);
-
+        
         try {
             CSVWriter<Message> messageCSVWriter = null;
             messageCSVWriter = new CSVWriter<>(FXUtils.getDefaultDataSourcePath().getMessage());
@@ -152,13 +190,14 @@ public class ChatController extends FXController {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
+        
     }
     
     public void updateChat(Message message) {
         int col = message.getId().getSender().equals(user.getId()) ? 2 : 1;
-
+        
         Text text = new Text(message.getText());
+        text.getStyleClass().add("textChat");
         TextFlow textFlow = new TextFlow(text);
         GridPane.setColumnSpan(textFlow, 2);
         textFlow.setPrefWidth(Region.USE_COMPUTED_SIZE);
@@ -186,20 +225,60 @@ public class ChatController extends FXController {
         
         
         if (!gridPane.getChildren().isEmpty() && message.getId().getSender().equals(messages.get(index++ - 1).getId().getSender())) {
+            if (col == 1) {
+                textFlow.pseudoClassStateChanged(endLeftPseudoClass, true);
+            } else {
+                textFlow.pseudoClassStateChanged(endRightPseudoClass, true);
+            }
+            
+            Node nodeToMove = null;
+            Node nodeToChange = null;
             for (Node node : gridPane.getChildren()) {
-                if (GridPane.getColumnIndex(node) != null && GridPane.getColumnIndex(node) == (col - 1) * 4 &&
-                        GridPane.getRowIndex(node) != null && GridPane.getRowIndex(node) == row - 1) {
-                    gridPane.getChildren().remove(node);
-                    gridPane.add(node, (col - 1) * 4, row);
-                    break;
+                Integer nodeCol = GridPane.getColumnIndex(node);
+                Integer nodeRow = GridPane.getRowIndex(node);
+                
+                if (nodeCol != null && nodeRow != null) {
+                    if (nodeCol == (col - 1) * 4 && nodeRow == row - 1) {
+                        nodeToMove = node;
+                    } else if (nodeCol == col && nodeRow == row - 1) {
+                        if (!node.getPseudoClassStates().contains(startLeftPseudoClass) && !node.getPseudoClassStates().contains(startRightPseudoClass) && !node.getPseudoClassStates().contains(defaultPseudoClass)) {
+                            nodeToChange = node;
+                        }
+                        if (node.getPseudoClassStates().contains(defaultPseudoClass)) {
+                            node.pseudoClassStateChanged(defaultPseudoClass, false);
+                            if (col == 1) {
+                                node.pseudoClassStateChanged(startLeftPseudoClass, true);
+                            } else {
+                                node.pseudoClassStateChanged(startRightPseudoClass, true);
+                            }
+                        }
+                    }
                 }
+            }
+            
+            if (nodeToMove != null) {
+                gridPane.getChildren().remove(nodeToMove);
+                gridPane.add(nodeToMove, (col - 1) * 4, row);
+            }
+            
+            if (nodeToChange != null) {
+                if (col == 1) {
+                    nodeToChange.pseudoClassStateChanged(endLeftPseudoClass, false);
+                    nodeToChange.pseudoClassStateChanged(beginLeftPseudoClass, true);
+                } else {
+                    nodeToChange.pseudoClassStateChanged(endRightPseudoClass, false);
+                    nodeToChange.pseudoClassStateChanged(beginRightPseudoClass, true);
+                }
+                
             }
         } else {
             Pane iconPane = new Pane();
+            iconPane.getStyleClass().add("iconPane");
+            
+            textFlow.pseudoClassStateChanged(defaultPseudoClass, true);
+            
+            
             GridPane.setValignment(iconPane, VPos.BOTTOM);
-            iconPane.setPrefSize(30, 30);
-            iconPane.setMaxSize(30, 30);
-            iconPane.setStyle("-fx-background-color: grey");
             Label lbluser = new Label(message.getId().getSender());
             lbluser.getStyleClass().add("lbluser");
             GridPane.setColumnSpan(lbluser, 2);
