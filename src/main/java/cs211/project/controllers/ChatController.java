@@ -2,11 +2,14 @@ package cs211.project.controllers;
 
 import cs211.project.component.FXController;
 import cs211.project.cs211661project.BVent;
+import cs211.project.models.CoTeam;
 import cs211.project.models.Message;
 import cs211.project.models.User;
+import cs211.project.models.collection.CoTeamCollection;
 import cs211.project.models.collection.MessageCollection;
 import cs211.project.models.collection.UserCollection;
 import cs211.project.services.CSVReader;
+import cs211.project.services.CSVWriter;
 import cs211.project.services.FXUtils;
 import javafx.animation.PauseTransition;
 import javafx.application.Platform;
@@ -29,8 +32,10 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
 public class ChatController extends FXController {
+    private MessageCollection messageCollection;
     private MessageCollection model;
     private User user;
+    private CoTeam coTeam;
     private Label lbltitle;
     private ScrollPane scrollPane;
     private GridPane gridPane;
@@ -43,92 +48,70 @@ public class ChatController extends FXController {
     public void initialize() {
         super.initialize();
         
-        if (BVent.getProperty().getUsername() != null) {
+        if (BVent.getProperty().getUsername() != null && getData() instanceof String coTeamId) {
             try {
                 CSVReader<User> userCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getUser());
                 userCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getUserCSVFields());
                 
                 UserCollection userCollection = new UserCollection();
                 userCSVReader.exportAll(User::new, userCollection);
+                userCSVReader.close();
                 
                 user = userCollection.find(BVent.getProperty().getUsername());
-                if (user == null) {
-                    user = new User();
-                    user.setFirstName("Thanachote");
-                    user.setLastName("Ngamkana");
-                    user.setUsername("User2");
-                }
+
+                CSVReader<Message> messageCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getMessage());
+                messageCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getMessageCSVFields());
+                messageCollection = new MessageCollection();
+                messageCSVReader.exportAll(Message::new, messageCollection);
+                messageCSVReader.close();
+
+                CSVReader<CoTeam> coTeamCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getCoTeam());
+                coTeamCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getCoTeamCSVFields());
+                CoTeamCollection coTeamCollection = new CoTeamCollection();
+                coTeamCSVReader.exportAll(CoTeam::new, coTeamCollection);
+                coTeamCSVReader.close();
+
+                coTeam = coTeamCollection.find(coTeamId);
+
+                model = new MessageCollection();
+                model.addAll(messageCollection.getModelUnmodifiable().stream().filter(message -> message.getId().getCoTeamId().equals(coTeamId)).toList());
+
+                    lbltitle = (Label) getRoot().lookup("#lbltitle");
+                    scrollPane = (ScrollPane) getRoot().lookup("#scrollPane");
+                    gridPane = (GridPane) getRoot().lookup("#gridPane");
+                    textArea = (TextArea) getRoot().lookup("#textArea");
+                    sendBt = (Pane) getRoot().lookup("#sentBt");
+
+                    lbltitle.setText(coTeam.getName());
+
+                    for (Message message : model.getModelUnmodifiable()) {
+                        updateChat(message);
+                    }
+
+
+                    sendBt.setOnMouseClicked(event -> {
+                        if (!textArea.getText().isEmpty()) sendFunction();
+                    });
+
+                    textArea.setOnKeyPressed(event -> {
+                        if (event.getCode() == KeyCode.ENTER) {
+                            event.consume();
+                            if (event.isShiftDown()) {
+                                textArea.appendText(System.getProperty("line.separator"));
+                            } else {
+                                if (!textArea.getText().isEmpty()) {
+                                    sendFunction();
+                                }
+                            }
+                        }
+                    });
+
+
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
         }
-        LocalDateTime x1 = LocalDateTime.now().plusMinutes(1);
-        LocalDateTime x2 = LocalDateTime.now().plusMinutes(2);
-        LocalDateTime x3 = LocalDateTime.now().plusMinutes(3);
-        LocalDateTime x4 = LocalDateTime.now().plusMinutes(4);
-        LocalDateTime x5 = LocalDateTime.now().plusMinutes(5);
-        LocalDateTime x6 = LocalDateTime.now().plusMinutes(6);
-        LocalDateTime x7 = LocalDateTime.now().plusMinutes(7);
-        LocalDateTime x8 = LocalDateTime.now().plusMinutes(8);
-        LocalDateTime x9 = LocalDateTime.now().plusMinutes(9);
-        
-        model = new MessageCollection();
-        String str = "sdddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd" + "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd" + "dddddddddddddddddddddddddddddddddddddddddddddddddddddd";
-        
-        Message message1 = new Message("User1", "TeamA", x1, "Hello");
-        Message message2 = new Message("User1", "TeamA", x2, str);
-        Message message3 = new Message("User2", "TeamA", x3, "Hi");
-        Message message4 = new Message("User2", "TeamA", x4, str);
-        Message message5 = new Message("User1", "TeamA", x5, str);
-        Message message6 = new Message("User1", "TeamA", x6, str);
-        Message message7 = new Message("User2", "TeamA", x7, str);
-        Message message8 = new Message("User2", "TeamA", x8, str);
-        Message message9 = new Message("User1", "TeamA", x9, str);
-        
-        model.add(message1);
-        model.add(message2);
-        model.add(message3);
-        model.add(message4);
-        model.add(message5);
-        model.add(message6);
-        model.add(message7);
-        model.add(message8);
-        model.add(message9);
-        
-        
-        Platform.runLater(() -> {
-            lbltitle = (Label) getRoot().lookup("#lbltitle");
-            scrollPane = (ScrollPane) getRoot().lookup("#scrollPane");
-            gridPane = (GridPane) getRoot().lookup("#gridPane");
-            textArea = (TextArea) getRoot().lookup("#textArea");
-            sendBt = (Pane) getRoot().lookup("#sentBt");
-            
-            lbltitle.setText("Team A");
-            
-            for (Message message : model.getModelUnmodifiable()) {
-                updateChat(message);
-            }
-            
-            
-            sendBt.setOnMouseClicked(event -> {
-                if (!textArea.getText().isEmpty()) sendFunction();
-            });
-            
-            textArea.setOnKeyPressed(event -> {
-                if (event.getCode() == KeyCode.ENTER) {
-                    event.consume();
-                    if (event.isShiftDown()) {
-                        textArea.appendText(System.getProperty("line.separator"));
-                    } else {
-                        if (!textArea.getText().isEmpty()) {
-                            sendFunction();
-                        }
-                    }
-                }
-            });
-            
-            
-        });
+
     }
     
     public void sendFunction() {
@@ -139,15 +122,30 @@ public class ChatController extends FXController {
             textArea.clear();
             return;
         }
-        Message message = new Message("User2", "TeamA", LocalDateTime.now(), text);
+
+        Message message = new Message(new Message.MessageId(user.getUsername(), coTeam.getId(), LocalDateTime.now()), text);
         
         this.textArea.clear();
         updateChat(message);
+
+        model.add(message);
+        messageCollection.add(message);
+
+        try {
+            CSVWriter<Message> messageCSVWriter = null;
+            messageCSVWriter = new CSVWriter<>(FXUtils.getDefaultDataSourcePath().getMessage());
+            messageCSVWriter.getFields().addAll(FXUtils.getDefaultModelCsvField().getMessageCSVFields());
+            messageCSVWriter.writeAll(messageCollection);
+            messageCSVWriter.close();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+
     }
     
     public void updateChat(Message message) {
-        int col = message.getId().getSender().equals("User1") ? 1 : 2;
-        
+        int col = message.getId().getSender().equals(user.getId()) ? 2 : 1;
+
         Text text = new Text(message.getText());
         TextFlow textFlow = new TextFlow(text);
         GridPane.setColumnSpan(textFlow, 2);
@@ -208,7 +206,5 @@ public class ChatController extends FXController {
             scrollPane.setVvalue(1.0);
         });
         pause.play();
-        
-        model.add(message);
     }
 }

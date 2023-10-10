@@ -87,6 +87,10 @@ public class FXUtils {
         public String getActivity() {
             return "data/activity.csv";
         }
+
+        public String getMessage() {
+            return "data/message.csv";
+        }
     }
 
     public static class CSVFieldConverter {
@@ -158,6 +162,18 @@ public class FXUtils {
             }
         };
 
+        private final StringConverter<LocalDateTime> defaultFormatLocalDateTimeStringConverter = new StringConverter<LocalDateTime>() {
+            @Override
+            public String toString(LocalDateTime localDateTime) {
+                return localDateTime.toString();
+            }
+
+            @Override
+            public LocalDateTime fromString(String s) {
+                return LocalDateTime.parse(s);
+            }
+        };
+
         private final StringConverter<Interval<LocalDateTime>> localDateTimeIntervalStringConverter = new StringConverter<>() {
             @Override
             public String toString(Interval<LocalDateTime> timeInterval) {
@@ -205,6 +221,10 @@ public class FXUtils {
             return localDateTimeStringConverter;
         }
 
+        public StringConverter<LocalDateTime> getDefaultFormatLocalDateTimeStringConverter() {
+            return defaultFormatLocalDateTimeStringConverter;
+        }
+
         public StringConverter<Interval<LocalDateTime>> getLocalDateTimeIntervalStringConverter() {
             return localDateTimeIntervalStringConverter;
         }
@@ -220,6 +240,7 @@ public class FXUtils {
         private final Collection<CSVField<Event, ?>> eventCSVFields = new ArrayList<>();
         private final Collection<CSVField<UserCoTeam, ?>> userCoTeamCSVFields = new ArrayList<>();
         private final Collection<CSVField<CoTeam, ?>> coTeamCSVFields = new ArrayList<>();
+        private final Collection<CSVField<Message, ?>> messageCSVFields = new ArrayList<>();
         private final Collection<CSVField<Activity, ?>> activityCSVFields = new ArrayList<>();
 
         {
@@ -396,6 +417,31 @@ public class FXUtils {
                     setValueFactory(activityStringValueDataFeatures -> activityStringValueDataFeatures.model().timeProperty());
                 }
             });
+
+            messageCSVFields.add(new CSVField<Message, String>() {
+                {
+                    setConverter(FXUtils.getDefaultCsvFieldConverter().getStringStringConverter());
+                    setValueFactory(messageStringValueDataFeatures -> messageStringValueDataFeatures.model().getId().senderProperty());
+                }
+            });
+            messageCSVFields.add(new CSVField<Message, String>() {
+                {
+                    setConverter(FXUtils.getDefaultCsvFieldConverter().getStringStringConverter());
+                    setValueFactory(messageStringValueDataFeatures -> messageStringValueDataFeatures.model().getId().coTeamIdProperty());
+                }
+            });
+            messageCSVFields.add(new CSVField<Message, LocalDateTime>() {
+                {
+                    setConverter(FXUtils.getDefaultCsvFieldConverter().getDefaultFormatLocalDateTimeStringConverter());
+                    setValueFactory(messageStringValueDataFeatures -> messageStringValueDataFeatures.model().getId().timeStampProperty());
+                }
+            });
+            messageCSVFields.add(new CSVField<Message, String>() {
+                {
+                    setConverter(FXUtils.getDefaultCsvFieldConverter().getStringStringConverter());
+                    setValueFactory(messageStringValueDataFeatures -> messageStringValueDataFeatures.model().textProperty());
+                }
+            });
         }
 
         private ModelCSVField() { }
@@ -422,6 +468,10 @@ public class FXUtils {
 
         public Collection<CSVField<Activity, ?>> getActivityCSVFields() {
             return activityCSVFields;
+        }
+
+        public Collection<CSVField<Message, ?>> getMessageCSVFields() {
+            return messageCSVFields;
         }
     }
 

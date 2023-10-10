@@ -69,28 +69,35 @@ public class Chat extends FXView {
         TextArea textArea = new TextArea();
         textArea.setId("textArea");
         
-        
-        Platform.runLater(() -> {
-            Text text = (Text) textArea.lookup(".text");
-            text.layoutBoundsProperty().addListener((observable, oldValue, newValue) -> {
-                double oldHeight = oldValue.getHeight();
-                double newHeight = newValue.getHeight();
-                double currentWriteBoxHeight = writeBox.getPrefHeight();
-                double change = (newHeight - oldHeight);
-                if (oldHeight < newHeight && currentWriteBoxHeight <= 150) {
-                    change = Math.min(change,150);
-                    double newWriteBoxHeight = currentWriteBoxHeight + change;
-                    writeBox.setPrefHeight(newWriteBoxHeight);
-                } else if (oldHeight > newHeight && newHeight <= 125) {
-                    double newWriteBoxHeight = currentWriteBoxHeight + change;
-                    writeBox.setPrefHeight(newWriteBoxHeight);
-                    if(text.getText().isEmpty()){
-                        writeBox.setPrefHeight(45);
-                    }
-                }
-            });
-        });
-        
+       Thread thread = new Thread(() -> {
+           try {
+               Thread.sleep(100);
+               Platform.runLater(() -> {
+                   Text text = (Text) textArea.lookup(".text");
+                   text.layoutBoundsProperty().addListener((observable, oldValue, newValue) -> {
+                       double oldHeight = oldValue.getHeight();
+                       double newHeight = newValue.getHeight();
+                       double currentWriteBoxHeight = writeBox.getPrefHeight();
+                       double change = (newHeight - oldHeight);
+                       if (oldHeight < newHeight && currentWriteBoxHeight <= 150) {
+                           change = Math.min(change,150);
+                           double newWriteBoxHeight = currentWriteBoxHeight + change;
+                           writeBox.setPrefHeight(newWriteBoxHeight);
+                       } else if (oldHeight > newHeight && newHeight <= 125) {
+                           double newWriteBoxHeight = currentWriteBoxHeight + change;
+                           writeBox.setPrefHeight(newWriteBoxHeight);
+                           if(text.getText().isEmpty()){
+                               writeBox.setPrefHeight(45);
+                           }
+                       }
+                   });
+               });
+           } catch (InterruptedException e) {
+               throw new RuntimeException(e);
+           }
+
+       });
+
         HBox.setHgrow(textArea, Priority.ALWAYS);
         writeBox.getChildren().add(textArea);
         textArea.setWrapText(true);
