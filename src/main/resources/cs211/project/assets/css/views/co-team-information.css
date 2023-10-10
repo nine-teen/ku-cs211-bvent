@@ -357,3 +357,9 @@
 
 
 }
+
+#co-team-information #button-box{
+    -fx-pref-width: 275px;
+    -fx-min-width: 275px;
+    -fx-max-width: 275px;
+}

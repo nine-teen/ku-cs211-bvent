@@ -58,7 +58,7 @@ public class CoTeamInformation extends FXView {
         showMember.setAlignment(Pos.TOP_CENTER);
 
         VBox showSchedule = new VBox();
-        showSchedule.setAlignment(Pos.CENTER);
+        showSchedule.setAlignment(Pos.TOP_CENTER);
         showSchedule.setId("show-schedule");
 
         scheduleManageScrollPane.setContent(showSchedule);
