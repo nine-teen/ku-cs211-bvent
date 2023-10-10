@@ -69,15 +69,19 @@ public class FXUtils {
         }
 
         public String getUserEvent() {
-            return "data/user_event.csv";
+            return "data/user-event.csv";
         }
 
         public String getEvent() {
             return "data/event.csv";
         }
 
+        public String getUserCoTeam() {
+            return "data/user-co_team.csv";
+        }
+
         public String getCoTeam() {
-            return "data/co-team.csv";
+            return "data/co_team.csv";
         }
 
         public String getActivity() {
@@ -214,6 +218,7 @@ public class FXUtils {
         private final Collection<CSVField<User, ?>> userCSVFields = new ArrayList<>();
         private final Collection<CSVField<UserEvent, ?>> userEventCSVFields = new ArrayList<>();
         private final Collection<CSVField<Event, ?>> eventCSVFields = new ArrayList<>();
+        private final Collection<CSVField<UserCoTeam, ?>> userCoTeamCSVFields = new ArrayList<>();
         private final Collection<CSVField<CoTeam, ?>> coTeamCSVFields = new ArrayList<>();
         private final Collection<CSVField<Activity, ?>> activityCSVFields = new ArrayList<>();
 
@@ -317,6 +322,19 @@ public class FXUtils {
                 }
             });
 
+            userCoTeamCSVFields.add(new CSVField<UserCoTeam, String>() {
+                {
+                    setConverter(FXUtils.getDefaultCsvFieldConverter().getStringStringConverter());
+                    setValueFactory(userCoTeamStringValueDataFeatures -> userCoTeamStringValueDataFeatures.model().getId().usernameProperty());
+                }
+            });
+            userCoTeamCSVFields.add(new CSVField<UserCoTeam, String>() {
+                {
+                    setConverter(FXUtils.getDefaultCsvFieldConverter().getStringStringConverter());
+                    setValueFactory(userCoTeamStringValueDataFeatures -> userCoTeamStringValueDataFeatures.model().getId().coTeamIdProperty());
+                }
+            });
+
             coTeamCSVFields.add(new CSVField<CoTeam, String>() {
                 {
                     setConverter(FXUtils.getDefaultCsvFieldConverter().getStringStringConverter());
@@ -392,6 +410,10 @@ public class FXUtils {
 
         public Collection<CSVField<Event, ?>> getEventCSVFields() {
             return Collections.unmodifiableCollection(eventCSVFields);
+        }
+
+        public Collection<CSVField<UserCoTeam, ?>> getUserCoTeamCSVFields() {
+            return userCoTeamCSVFields;
         }
 
         public Collection<CSVField<CoTeam, ?>> getCoTeamCSVFields() {

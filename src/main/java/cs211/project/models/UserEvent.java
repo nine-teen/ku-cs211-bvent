@@ -62,7 +62,7 @@ public class UserEvent implements Identifiable<UserEvent.UserEventId> {
 
         @Override
         public int hashCode() {
-            return Objects.hash(username, eventId);
+            return Objects.hash(getUsername(), getEventId());
         }
     }
 }

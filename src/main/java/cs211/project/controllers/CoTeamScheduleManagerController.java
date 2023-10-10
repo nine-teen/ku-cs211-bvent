@@ -3,10 +3,7 @@ package cs211.project.controllers;
 import cs211.project.component.FXController;
 import cs211.project.controls.*;
 import cs211.project.models.*;
-import cs211.project.models.collection.ActivityCollection;
-import cs211.project.models.collection.EventCollection;
-import cs211.project.models.collection.UserCollection;
-import cs211.project.models.collection.UserEventCollection;
+import cs211.project.models.collection.*;
 import cs211.project.services.CSVReader;
 import cs211.project.services.CSVWriter;
 import cs211.project.services.FXComponentRouter;
@@ -38,7 +35,7 @@ public class CoTeamScheduleManagerController extends FXController {
 
     private DateTimeFormatter format = FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter();
 
-    public FXCard createUserCard(User user, VBox box, Event event, UserEventCollection userEventCollection){
+    public FXCard createUserCard(User user, VBox box, CoTeam coTeam, UserCoTeamCollection userCoTeamCollection){
 
         HBox base = new HBox();
         base.setSpacing(10);
@@ -120,7 +117,7 @@ public class CoTeamScheduleManagerController extends FXController {
 
             yesButton.setOnMouseClicked(mouseEvent1 -> {
                 box.getChildren().remove(card);
-                userEventCollection.remove(new UserEvent.UserEventId(user.getUsername(), event.getId()));
+                userCoTeamCollection.remove(new UserCoTeam.UserCoTeamId(user.getUsername(), coTeam.getId()));
                 FXComponentRouter.pop();
 
             });
@@ -270,14 +267,13 @@ public class CoTeamScheduleManagerController extends FXController {
 
 
 
-            if (getData() != null && getData() instanceof EventManagerController.Data data) {
+            if (getData() != null && getData() instanceof CoTeamManagerController.Data data) {
                 try {
-                    CSVReader<Event> eventCSVReader = null;
-                    eventCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getEvent());
-                    eventCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getEventCSVFields());
-                    EventCollection eventCollection = new EventCollection();
-                    eventCSVReader.exportAll(Event::new, eventCollection);
-                    eventCSVReader.close();
+                    CSVReader<CoTeam> coTeamCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getCoTeam());
+                    coTeamCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getCoTeamCSVFields());
+                    CoTeamCollection coTeamCollection = new CoTeamCollection();
+                    coTeamCSVReader.exportAll(CoTeam::new, coTeamCollection);
+                    coTeamCSVReader.close();
 
                     CSVReader<Activity> activityCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getActivity());
                     activityCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getActivityCSVFields());
@@ -285,13 +281,13 @@ public class CoTeamScheduleManagerController extends FXController {
                     activityCSVReader.exportAll(Activity::new, activityCollection);
                     activityCSVReader.close();
 
-                    CSVReader<UserEvent> userEventCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getUserEvent());
-                    userEventCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getUserEventCSVFields());
-                    UserEventCollection userEventCollection = new UserEventCollection();
-                    userEventCSVReader.exportAll(UserEvent::new, userEventCollection);
-                    userEventCSVReader.close();
+                    CSVReader<UserCoTeam> userCoTeamCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getCoTeam());
+                    userCoTeamCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getUserCoTeamCSVFields());
+                    UserCoTeamCollection userCoTeamCollection = new UserCoTeamCollection();
+                    userCoTeamCSVReader.exportAll(UserCoTeam::new, userCoTeamCollection);
+                    userCoTeamCSVReader.close();
 
-                    Event event = eventCollection.find(data.eventId());
+                    CoTeam coTeam = coTeamCollection.find(data.coTeamId());
 
                     LocalDateTime temp = data.interval().getStart();
 
@@ -334,7 +330,7 @@ public class CoTeamScheduleManagerController extends FXController {
 
                         showSchedule.getChildren().add(mainVBox);
                         showSchedule.getChildren().add(vbox);
-                        for(Activity act: activityCollection.getModelUnmodifiable().stream().filter(activity -> activity.getParentId().equals(data.eventId())).sorted((Comparator.comparing(o -> o.getTime().getStart()))).toList()){
+                        for(Activity act: activityCollection.getModelUnmodifiable().stream().filter(activity -> activity.getParentId().equals(data.coTeamId())).sorted((Comparator.comparing(o -> o.getTime().getStart()))).toList()){
                             LocalDate localDateAct = LocalDate.parse(act.getTime().getStart().format(format));
                             LocalDate localDateTemp = LocalDate.parse(temp.format(format));
                             if(localDateAct.equals(localDateTemp)){
@@ -416,10 +412,10 @@ public class CoTeamScheduleManagerController extends FXController {
                                     }else{
                                         LocalDateTime startAct = tranToLocalDateTime(finalTemp.format(format),startTimeTextField.getTextField().getText());
                                         LocalDateTime endAct = tranToLocalDateTime(finalTemp.format(format),endTimeTextField.getTextField().getText());
-                                        Activity activity = new Activity(activityCollection.generate(),data.eventId(),actNameTextField.getTextField().getText(),description.getText(), new Interval<>(startAct, endAct));
+                                        Activity activity = new Activity(activityCollection.generate(),data.coTeamId(),actNameTextField.getTextField().getText(),description.getText(), new Interval<>(startAct, endAct));
                                         activityCollection.add(activity);
                                         scheduleBox.getChildren().clear();
-                                        for(Activity activity1:activityCollection.getModelUnmodifiable().stream().filter(activity1 -> activity1.getParentId().equals(data.eventId()) && activity1.getTime().getStart().toLocalDate().equals(finalTemp.toLocalDate())).sorted(Comparator.comparing(o -> o.getTime().getStart())).toList()){
+                                        for(Activity activity1:activityCollection.getModelUnmodifiable().stream().filter(activity1 -> activity1.getParentId().equals(data.coTeamId()) && activity1.getTime().getStart().toLocalDate().equals(finalTemp.toLocalDate())).sorted(Comparator.comparing(o -> o.getTime().getStart())).toList()){
                                             LocalDate localDateAct2 = LocalDate.parse(activity1.getTime().getStart().format(format));
                                             if(localDateAct2.equals(finalTemp.toLocalDate())){
                                                 FXDateCard dateCard = crateActCard(activity1,activityCollection,scheduleBox);
@@ -448,13 +444,13 @@ public class CoTeamScheduleManagerController extends FXController {
                     mainMemberVbox.setId("main-member-vbox");
 
 
-                    for(UserEvent userEvent:userEventCollection.getModelUnmodifiable().stream().filter(userEvent -> userEvent.getId().getEventId().equals(event.getId())).toList()){
+                    for(UserCoTeam userCoTeam:userCoTeamCollection.getModelUnmodifiable().stream().filter(userCoTeam -> userCoTeam.getId().getCoTeamId().equals(coTeam.getId())).toList()){
                         CSVReader<User> userCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getUser());
                         userCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getUserCSVFields());
                         UserCollection userCollection = new UserCollection();
                         userCSVReader.exportAll(User::new, userCollection);
                         userCSVReader.close();
-                        FXCard userCard = createUserCard(userCollection.find(userEvent.getId().getUsername()),showMember,event, userEventCollection);
+                        FXCard userCard = createUserCard(userCollection.find(userCoTeam.getId().getUsername()),showMember,coTeam, userCoTeamCollection);
                         showMember.getChildren().add(userCard);
                     }
 
@@ -465,11 +461,12 @@ public class CoTeamScheduleManagerController extends FXController {
                             activityCSVWriter.writeAll(activityCollection);
                             activityCSVWriter.close();
 
-                            CSVWriter<UserEvent> userEventCSVWriter = new CSVWriter<>(FXUtils.getDefaultDataSourcePath().getUserEvent());
-                            userEventCSVWriter.getFields().addAll(FXUtils.getDefaultModelCsvField().getUserEventCSVFields());
-                            userEventCSVWriter.writeAll(userEventCollection);
-                            userEventCSVWriter.close();
-                            FXComponentRouter.set("eventManager",FXComponentRouter.Layout.CENTER,data.eventId());
+                            CSVWriter<UserCoTeam> userCoTeamCSVWriter = new CSVWriter<>(FXUtils.getDefaultDataSourcePath().getUserCoTeam());
+                            userCoTeamCSVWriter.getFields().addAll(FXUtils.getDefaultModelCsvField().getUserCoTeamCSVFields());
+                            userCoTeamCSVWriter.writeAll(userCoTeamCollection);
+                            userCoTeamCSVWriter.close();
+
+                            FXComponentRouter.set("coTeamManager",FXComponentRouter.Layout.CENTER,data.eventId());
                         } catch (IOException e) {
                             throw new RuntimeException(e);
                         }
