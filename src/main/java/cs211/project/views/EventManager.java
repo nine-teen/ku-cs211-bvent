@@ -91,6 +91,7 @@ public class EventManager extends FXView {
         photo.setArcHeight(10);
         photo.setArcWidth(10);
         photo.setId("photo");
+        photo.setFill(null);
 
         Label startDateRegis = new Label("Start register");
         Label endDateRegis = new Label("End register");

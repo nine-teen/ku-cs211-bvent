@@ -5,8 +5,14 @@ import cs211.project.controls.FXButton;
 import cs211.project.controls.FXTextField;
 import cs211.project.controls.Status;
 import cs211.project.cs211661project.BVent;
+import cs211.project.models.Event;
 import cs211.project.models.User;
+import cs211.project.models.UserCoTeam;
+import cs211.project.models.UserEvent;
+import cs211.project.models.collection.EventCollection;
+import cs211.project.models.collection.UserCoTeamCollection;
 import cs211.project.models.collection.UserCollection;
+import cs211.project.models.collection.UserEventCollection;
 import cs211.project.services.CSVReader;
 import cs211.project.services.CSVWriter;
 import cs211.project.services.FXComponentRouter;
@@ -153,6 +159,58 @@ public class AccountSettingController extends FXController {
                                 userCollection.remove(user);
                                 userCSVWriter.writeAll(userCollection);
                                 userCSVWriter.close();
+
+                                CSVReader<UserEvent> userEventCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getUserEvent());
+                                userEventCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getUserEventCSVFields());
+                                UserEventCollection userEventCollection = new UserEventCollection();
+                                userEventCSVReader.exportAll(UserEvent::new, userEventCollection);
+                                userEventCSVReader.close();
+
+                                CSVWriter<UserEvent> userEventCSVWriter = new CSVWriter<>(FXUtils.getDefaultDataSourcePath().getUserEvent());
+                                userEventCSVWriter.getFields().addAll(FXUtils.getDefaultModelCsvField().getUserEventCSVFields());
+                                UserEventCollection forWrite = new UserEventCollection();
+                                forWrite.addAll(userEventCollection.getModelUnmodifiable().stream().filter(userEvent -> !userEvent.getId().getUsername().equals(user.getUsername())).toList());
+                                userEventCSVWriter.writeAll(forWrite);
+                                userEventCSVWriter.close();
+
+
+                                CSVReader<UserCoTeam> userCoTeamCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getUserCoTeam());
+                                userCoTeamCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getUserCoTeamCSVFields());
+                                UserCoTeamCollection userCoTeamCollection = new UserCoTeamCollection();
+                                userCoTeamCSVReader.exportAll(UserCoTeam::new, userCoTeamCollection);
+                                userCoTeamCSVReader.close();
+
+                                CSVWriter<UserCoTeam> userCoTeamCSVWriter = new CSVWriter<>(FXUtils.getDefaultDataSourcePath().getUserCoTeam());
+                                userCoTeamCSVWriter.getFields().addAll(FXUtils.getDefaultModelCsvField().getUserCoTeamCSVFields());
+                                UserCoTeamCollection forWrite2 = new UserCoTeamCollection();
+                                forWrite2.addAll(userCoTeamCollection.getModelUnmodifiable().stream().filter(userCoTeam -> !userCoTeam.getId().getUsername().equals(user.getUsername())).toList());
+                                userCoTeamCSVWriter.writeAll(forWrite2);
+                                userCoTeamCSVWriter.close();
+
+
+                                CSVReader<Event> eventCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getEvent());
+                                eventCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getEventCSVFields());
+                                EventCollection eventCollection = new EventCollection();
+                                eventCSVReader.exportAll(Event::new, eventCollection);
+                                eventCSVReader.close();
+
+                                eventCollection.getModelUnmodifiable().stream().filter(event1 -> event1.getUsername().equals(user.getUsername())).forEach(event1 -> event1.setCancelled(true));
+                                CSVWriter<Event> eventCSVWriter = new CSVWriter<>(FXUtils.getDefaultDataSourcePath().getEvent());
+                                eventCSVWriter.getFields().addAll(FXUtils.getDefaultModelCsvField().getEventCSVFields());
+                                eventCSVWriter.writeAll(eventCollection);
+                                eventCSVWriter.close();
+
+
+                                try {
+                                    DirectoryStream<Path> stream = Files.newDirectoryStream(Path.of(FXUtils.getDefaultImagePath().getUser()));
+                                    for (Path entry : stream) {
+                                        if (entry.getFileName().toString().split("\\.")[0].equals(user.getId()))
+                                            Files.delete(entry);
+                                    }
+                                } catch (IOException ee) {
+                                    throw new RuntimeException(ee);
+                                }
+
                                 BVent.getProperty().setUsername(null);
                                 FXComponentRouter.pop();
                                 FXComponentRouter.set("sideNavMenu", FXComponentRouter.Layout.LEFT);
