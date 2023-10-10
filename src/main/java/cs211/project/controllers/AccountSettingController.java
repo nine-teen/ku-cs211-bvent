@@ -12,12 +12,23 @@ import cs211.project.services.CSVWriter;
 import cs211.project.services.FXComponentRouter;
 import cs211.project.services.FXUtils;
 import javafx.scene.control.Label;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
+import javafx.scene.paint.ImagePattern;
+import javafx.scene.shape.Circle;
+import javafx.scene.shape.Rectangle;
+import javafx.stage.FileChooser;
+import org.glavo.png.javafx.PNGJavaFXUtils;
 
+import java.io.File;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 
 public class AccountSettingController extends FXController {
     private Label idLabel;
@@ -26,6 +37,9 @@ public class AccountSettingController extends FXController {
     private FXTextField displayNameField;
     private FXTextField firstNameField;
     private FXTextField lastNameField;
+    private  FXButton editPhoto;
+    private Rectangle icon;
+
     @Override
     public void initialize() {
         super.initialize();
@@ -36,6 +50,8 @@ public class AccountSettingController extends FXController {
         lastNameField = (FXTextField) getRoot().lookup("#lastNameField");
         saveButton = (FXButton) getRoot().lookup("#saveButton");
         deleteButton = (FXButton) getRoot().lookup("#deleteButton");
+        editPhoto = (FXButton) getRoot().lookup("#editPhotoButton");
+        icon = (Rectangle) getRoot().lookup("#icon");
 
         displayNameField.reset();
         firstNameField.reset();
@@ -44,12 +60,39 @@ public class AccountSettingController extends FXController {
         UserCollection userCollection = new UserCollection();
         CSVReader<User> userCSVReader;
         try {
+
             userCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getUser());
             userCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getUserCSVFields());
             userCSVReader.exportAll(User::new, userCollection);
             if (BVent.getProperty().getUsername() != null) {
                 User user = userCollection.find(BVent.getProperty().getUsername());
                 if (user != null) {
+                    editPhoto.setOnMouseClicked(mouseEvent -> {
+                        FileChooser fileChooser = new FileChooser();
+                        fileChooser.setTitle("Photo");
+                        fileChooser.setInitialDirectory(new File("C:\\"));
+                        fileChooser.getExtensionFilters().addAll((new FileChooser.ExtensionFilter("GIF image","*.gif")),(new FileChooser.ExtensionFilter("JPG image","*.jpg")),(new FileChooser.ExtensionFilter("PNG image","*.png")));
+                        File file = fileChooser.showOpenDialog(FXComponentRouter.getStage());
+                        if(file != null){
+                            Image image = new Image(file.getPath());
+                            icon.setFill(new ImagePattern(image));
+
+
+                            String[] path = file.getPath().split("\\.");
+
+                            File output = new File("img/"+user.getId()+"."+path[1]);
+                            output.getParentFile().mkdirs();
+                            try {
+                                Files.delete(Path.of("img/"+user.getId()));
+                                Files.copy(file.toPath(),output.toPath(), StandardCopyOption.REPLACE_EXISTING);
+                            } catch (IOException e) {
+                                throw new RuntimeException(e);
+                            }
+
+                        }
+
+                    });
+
                     setPrompt(user);
                     saveButton.setOnAction(e ->{
                         user.setFirstName(firstNameField.getTextField().getText());

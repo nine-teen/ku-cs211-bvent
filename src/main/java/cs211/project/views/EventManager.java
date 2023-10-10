@@ -75,6 +75,9 @@ public class EventManager extends FXView {
         TextArea descriptionTextField = new TextArea();
         descriptionTextField.setId("description-text-field");
 
+        FXButton editPhotoButton = new FXButton("edit photo");
+        editPhotoButton.setId("editPhotoButton");
+
 
         VBox photoBox = new VBox();
         photoBox.setId("photo-box");
@@ -146,6 +149,8 @@ public class EventManager extends FXView {
         startEndDateRegisTime.setSpacing(10);
 
         photoBox.getChildren().add(photo);
+        photoBox.getChildren().add(editPhotoButton);
+        photoBox.setSpacing(10);
 
         manageBar.getChildren().add(textFieldVBox);
         manageBar.getChildren().add(startEndDateRegisTime);

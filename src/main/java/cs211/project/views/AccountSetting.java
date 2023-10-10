@@ -3,6 +3,8 @@ package cs211.project.views;
 import cs211.project.component.FXView;
 import cs211.project.controls.FXButton;
 import cs211.project.controls.Status;
+import de.jensd.fx.glyphs.GlyphsDude;
+import de.jensd.fx.glyphs.fontawesome.FontAwesomeIcon;
 import javafx.geometry.HPos;
 import javafx.geometry.Pos;
 import cs211.project.controls.FXTextField;
@@ -11,6 +13,8 @@ import javafx.geometry.VPos;
 import javafx.scene.control.Label;
 import javafx.scene.layout.*;
 import javafx.scene.layout.Priority;
+import javafx.scene.shape.Rectangle;
+import javafx.scene.text.Text;
 
 public class AccountSetting extends FXView {
     private Label idLabel = new Label();
@@ -94,15 +98,35 @@ public class AccountSetting extends FXView {
         FXTextField displayNameField = new FXTextField("Display Name");
         displayNameField.setId("displayNameField");
 
-        Pane iconPane = new Pane();
-        iconPane.setPrefSize(110,110);
-        iconPane.setMinSize(Region.USE_PREF_SIZE,Region.USE_PREF_SIZE);
-        iconPane.setMaxSize(Region.USE_PREF_SIZE,Region.USE_PREF_SIZE);
-        iconPane.setId("icon");
+        VBox editPhoto = new VBox();
+
+        FXButton editPhotoButton = new FXButton("edit photo");
+        editPhotoButton.setId("editPhotoButton");
+
+        VBox editButtonBar = new VBox();
+        VBox.setVgrow(editButtonBar,Priority.ALWAYS);
+        editButtonBar.setAlignment(Pos.BASELINE_RIGHT);
+
+        editButtonBar.getChildren().add(editPhotoButton);
+
+
+        Rectangle iconVBox = new Rectangle();
+        iconVBox.setWidth(220);
+        iconVBox.setHeight(180);
+        iconVBox.setArcHeight(10);
+        iconVBox.setArcWidth(10);
+//        iconVBox.setPrefSize(220,180);
+//        iconVBox.setMinSize(Region.USE_PREF_SIZE,Region.USE_PREF_SIZE);
+//        iconVBox.setMaxSize(Region.USE_PREF_SIZE,Region.USE_PREF_SIZE);
+        iconVBox.setId("icon");
+
+        editPhoto.getChildren().add(iconVBox);
+        editPhoto.getChildren().add(editButtonBar);
+        editPhoto.setAlignment(Pos.CENTER);
 
         accountInfoGrid.add(displayNameField, 0, 0);
         GridPane.setValignment(displayNameField, VPos.CENTER);
-        accountInfoGrid.add(iconPane, 1, 0);
+        accountInfoGrid.add(editPhoto, 1, 0);
 
         return accountInfoGrid;
     }

@@ -202,6 +202,8 @@ public class EventManagerController extends FXController {
                     event = eventCollection.find((String) getData());
 
 
+
+
                     Integer maxMember = event.getMaxMember();
                     eventName.setText(event.getName());
                     location.setText(event.getLocation());

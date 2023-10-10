@@ -198,5 +198,20 @@
     -fx-font-weight: bold;
 }
 
+#event-manager #editPhotoButton{
+    -fx-pref-width: 80;
+    -fx-min-width: 80;
+    -fx-max-width: 80;
+
+    -fx-pref-height: 25;
+    -fx-min-height: 25;
+    -fx-max-height: 25;
+
+    -fx-font-size: 0.7em;
+    -fx-font-weight: bold;
+    -fx-padding: 3;
+
+}
+
 
 

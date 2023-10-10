@@ -47,6 +47,8 @@
     -fx-text-fill: -text-fill;
 }
 #accountSettings #icon{
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
     -fx-background-color: -black;
 }
 
@@ -70,3 +72,28 @@
 #barButton{
     -fx-alignment: center;
 }
+
+#accountSettings #editPhotoButton{
+    -fx-pref-width: 80;
+    -fx-min-width: 80;
+    -fx-max-width: 80;
+
+    -fx-pref-height: 25;
+    -fx-min-height: 25;
+    -fx-max-height: 25;
+
+    -fx-font-size: 0.7em;
+    -fx-font-weight: bold;
+    -fx-padding: 3;
+
+}
+
+#accountSettings #imgView{
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+}
+
+
+
+
+
