@@ -94,28 +94,23 @@ public class ChatController extends FXController {
                 
                 UserCollection allUser = new UserCollection();
                 allUser.addAll(userCoTeamCollection.getModelUnmodifiable().stream().filter(userCoTeam -> userCoTeam.getId().getCoTeamId().equals(coTeamId)).map(userCoTeam -> userCollection.find(userCoTeam.getId().getUsername())).toList());
-                User user1 = new User("User1", "user", "test1", "123456");
-                User user2 = new User("User2", "user", "test2", "123456");
-                User user3 = new User("User3", "user", "test3", "123456");
-                User user4 = new User("User4", "user", "test4", "123456");
-                User user5 = new User("User5", "user", "test5", "123456");
-                
-                allUser.add(user1);
-                allUser.add(user2);
-                allUser.add(user3);
-                allUser.add(user4);
-                allUser.add(user5);
-                
-                
+
                 model = new MessageCollection();
                 model.addAll(messageCollection.getModelUnmodifiable().stream().filter(message -> message.getId().getCoTeamId().equals(coTeamId)).toList());
-                
+
                 lbltitle = (Label) getRoot().lookup("#lbltitle");
                 scrollPane = (ScrollPane) getRoot().lookup("#scrollPane");
                 gridPane = (GridPane) getRoot().lookup("#gridPane");
                 textArea = (TextArea) getRoot().lookup("#textArea");
                 sendBt = (Pane) getRoot().lookup("#sentBt");
                 groupMembers = (VBox) getRoot().lookup("#groupMembers");
+
+                groupMembers.getChildren().clear();
+
+                gridPane.getChildren().clear();
+
+                index = 1;
+                row = 0;
                 
                 scrollPane.vvalueProperty().bind(gridPane.heightProperty());
                 
