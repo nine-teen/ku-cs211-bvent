@@ -57,15 +57,9 @@
 
     -fx-spacing: 10;
 
-    -fx-pref-width: 300px;
-    -fx-min-width: 300px;
-    -fx-max-width: 300px;
-
-    -fx-pref-height: 300px;
-    -fx-min-height: 300px;
-    -fx-max-height: 300px;
-
-    -fx-background-color: #EEEEEE;
+    -fx-pref-width: 390px;
+    -fx-min-width: 390px;
+    -fx-max-width: 390px;
 
 }
 
@@ -156,6 +150,8 @@
     -fx-border-radius: 5;
     -fx-background-radius: 5;
 
+    -fx-border-color: grey;
+
     -fx-padding: 5;
 
     -fx-spacing: 10;
@@ -167,8 +163,6 @@
     -fx-pref-height: 410px;
     -fx-min-height: 410px;
     -fx-max-height: 410px;
-
-    -fx-background-color: #e7e7e7;
 }
 
 #co-team-schedule-manager .user-card{
@@ -329,3 +323,21 @@
     -fx-font-weight: bold;
     -fx-font-size: 2em;
 }
+
+#co-team-schedule-manager  #scheduleBoxScrollPane{
+    -fx-pref-width: 415px;
+    -fx-min-width: 415px;
+    -fx-max-width: 415px;
+
+    -fx-pref-height: 300px;
+    -fx-min-height: 300px;
+    -fx-max-height: 300px;
+
+
+}
+#co-team-schedule-manager #button-box{
+    -fx-pref-width: 275px;
+    -fx-min-width: 275px;
+    -fx-max-width: 275px;
+}
+
