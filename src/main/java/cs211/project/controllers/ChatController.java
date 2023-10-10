@@ -24,6 +24,7 @@ import javafx.scene.control.TextArea;
 import javafx.scene.control.Tooltip;
 import javafx.scene.input.KeyCode;
 import javafx.scene.layout.*;
+import javafx.scene.shape.Circle;
 import javafx.scene.text.Text;
 import javafx.scene.text.TextFlow;
 import javafx.util.Duration;
@@ -195,10 +196,8 @@ public class ChatController extends FXController {
                 }
             }
         } else {
-            Pane iconPane = new Pane();
+            Circle iconPane = new Circle(15);
             GridPane.setValignment(iconPane, VPos.BOTTOM);
-            iconPane.setPrefSize(30, 30);
-            iconPane.setMaxSize(30, 30);
             iconPane.setStyle("-fx-background-color: grey");
             Label lbluser = new Label(message.getId().getSender());
             lbluser.getStyleClass().add("lbluser");

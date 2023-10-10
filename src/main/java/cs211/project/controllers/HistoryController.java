@@ -25,6 +25,7 @@ import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
+import javafx.scene.shape.Rectangle;
 import javafx.scene.shape.SVGPath;
 import javafx.scene.text.Text;
 import javafx.scene.text.TextFlow;
@@ -75,10 +76,12 @@ public class HistoryController extends FXController {
                 for (Event model : modelCollection.getModelUnmodifiable().stream().filter(event -> userEventCollection.find(new UserEvent.UserEventId(BVent.getProperty().getUsername(), event.getId())) != null).sorted(((o1, o2) -> o2.getTime().getStart().compareTo(o1.getTime().getStart()))).toList()) {
                     List<UserEvent> userEvents = userEventCollection.getModelUnmodifiable().stream().filter(userEvent -> userEvent.getId().getEventId().equals(model.getId())).toList();
 
-                    Pane icon = new Pane();
-                    icon.setPrefHeight(150);
-                    icon.setStyle("-fx-background-color: #555453;" +
-                            "-fx-background-radius: 8 8 0 0");
+                    Rectangle icon = new Rectangle();
+                    icon.setId("icon");
+                    icon.setHeight(150);
+                    icon.setArcWidth(10);
+                    icon.setArcHeight(10);
+                    icon.setWidth(283);
 
                     VBox pane = new VBox(5);
                     VBox vbox = new VBox(5);
@@ -245,10 +248,13 @@ public class HistoryController extends FXController {
                                 return o1.getTime().getStart().compareTo(o2.getTime().getStart());
                             }
                         }).toList()) {
-                            Pane icon = new Pane();
-                            icon.setPrefHeight(150);
-                            icon.setStyle("-fx-background-color: #555453;" +
-                                    "-fx-background-radius: 8 8 0 0");
+                            Rectangle icon = new Rectangle();
+                            icon.setId("icon");
+                            icon.setHeight(150);
+                            icon.setArcWidth(10);
+                            icon.setArcHeight(10);
+                            icon.setWidth(283);
+
 
                             VBox pane = new VBox(5);
                             VBox vbox = new VBox(5);
