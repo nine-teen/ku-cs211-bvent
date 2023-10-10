@@ -17,9 +17,17 @@ import javafx.geometry.Pos;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
+import javafx.scene.image.Image;
 import javafx.scene.layout.VBox;
+import javafx.scene.paint.ImagePattern;
+import javafx.scene.shape.Rectangle;
+import javafx.stage.FileChooser;
 
+import java.io.File;
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import java.time.LocalDateTime;
 
 public class EventManagerController extends FXController {
@@ -171,6 +179,8 @@ public class EventManagerController extends FXController {
                 FXTextField maxMemberTextField = (FXTextField) getRoot().lookup("#max-member");
                 FXTextField startTimeRegisTextFieldView = (FXTextField) getRoot().lookup("#start-time-regis-text-field-view");
                 FXTextField endTimeRegisTextField = (FXTextField) getRoot().lookup("#end-time-regis-text-field-view");
+                FXButton editPhoto = (FXButton) getRoot().lookup("#editPhotoButton");
+                Rectangle photo = (Rectangle) getRoot().lookup("#photo");
 
                 eventName.reset();
                 location.reset();
@@ -201,7 +211,30 @@ public class EventManagerController extends FXController {
                 } else {
                     event = eventCollection.find((String) getData());
 
+                    editPhoto.setOnMouseClicked(mouseEvent -> {
+                        FileChooser fileChooser = new FileChooser();
+                        fileChooser.setTitle("Photo");
+                        fileChooser.setInitialDirectory(new File("C:\\"));
+                        fileChooser.getExtensionFilters().addAll((new FileChooser.ExtensionFilter("GIF image","*.gif")),(new FileChooser.ExtensionFilter("JPG image","*.jpg")),(new FileChooser.ExtensionFilter("PNG image","*.png")));
+                        File file = fileChooser.showOpenDialog(FXComponentRouter.getStage());
+                        if(file != null){
+                            Image image = new Image(file.getPath());
+                            photo.setFill(new ImagePattern(image));
 
+
+                            String[] path = file.getPath().split("\\.");
+
+                            File output = new File("img/"+event.getId()+"."+path[1]);
+                            output.getParentFile().mkdirs();
+                            try {
+                                Files.copy(file.toPath(),output.toPath(), StandardCopyOption.REPLACE_EXISTING);
+                            } catch (IOException e) {
+                                throw new RuntimeException(e);
+                            }
+
+                        }
+
+                    });
 
 
                     Integer maxMember = event.getMaxMember();

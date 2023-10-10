@@ -83,7 +83,6 @@ public class AccountSettingController extends FXController {
                             File output = new File("img/"+user.getId()+"."+path[1]);
                             output.getParentFile().mkdirs();
                             try {
-                                Files.delete(Path.of("img/"+user.getId()));
                                 Files.copy(file.toPath(),output.toPath(), StandardCopyOption.REPLACE_EXISTING);
                             } catch (IOException e) {
                                 throw new RuntimeException(e);

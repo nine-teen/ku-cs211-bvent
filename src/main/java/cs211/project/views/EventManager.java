@@ -10,6 +10,7 @@ import javafx.scene.control.TextArea;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
+import javafx.scene.shape.Rectangle;
 
 public class EventManager extends FXView {
 
@@ -84,7 +85,11 @@ public class EventManager extends FXView {
         VBox.setVgrow(photoBox,Priority.ALWAYS);
         photoBox.setAlignment(Pos.CENTER);
 
-        VBox photo = new VBox();
+        Rectangle photo = new Rectangle();
+        photo.setWidth(250);
+        photo.setHeight(150);
+        photo.setArcHeight(10);
+        photo.setArcWidth(10);
         photo.setId("photo");
 
         Label startDateRegis = new Label("Start register");
