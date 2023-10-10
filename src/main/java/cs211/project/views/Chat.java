@@ -1,6 +1,7 @@
 package cs211.project.views;
 
 import cs211.project.component.FXView;
+import cs211.project.controls.FXButton;
 import cs211.project.controls.FXCard;
 import javafx.animation.FillTransition;
 import javafx.application.Platform;
@@ -25,9 +26,16 @@ public class Chat extends FXView {
         HBox title = new HBox();
         borderPane.setTop(title);
         title.setId("title");
+
+        FXButton backButton = new FXButton("<");
+        backButton.setId("backButton");
+
+        title.setAlignment(Pos.CENTER_LEFT);
+        title.setSpacing(15);
         
         Label lbltitle = new Label();
         lbltitle.setId("lbltitle");
+        title.getChildren().add(backButton);
         title.getChildren().add(lbltitle);
         
         VBox main = new VBox();
