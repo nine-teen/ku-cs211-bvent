@@ -30,12 +30,11 @@ public class BVent extends Application {
         FXComponentRouter.add(VIEW_PKG, CONTROLLER_PKG, CSS_PATH+"views/");
 
         FXComponentRouter.set("sideNavMenu", FXComponentRouter.Layout.LEFT);
-//        FXComponentRouter.set("event", FXComponentRouter.Layout.CENTER);
-        FXComponentRouter.set("chat", FXComponentRouter.Layout.CENTER, "d3b95bc0-b665-40d4-a290-f7c867b40a07");
+        FXComponentRouter.set("event", FXComponentRouter.Layout.CENTER);
 
         FXComponentRouter.load();
 
-        getProperty().setUsername("ZerTeen");
+        getProperty().setUsername("admin");
     }
 
     public static void main(String[] args) {
