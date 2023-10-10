@@ -86,30 +86,30 @@
 }
 
 .textFlow:default{
-    -fx-background-radius: 60 60 60 60;
+    -fx-background-radius: 30 30 30 30;
 }
 .textFlow:startLeft {
-    -fx-background-radius: 60 60 60 15;
+    -fx-background-radius: 30 30 30 15;
 }
 
 .textFlow:beginLeft {
-    -fx-background-radius: 15 60 60 15;
+    -fx-background-radius: 15 30 30 15;
 }
 
 .textFlow:endLeft {
-    -fx-background-radius: 15 60 60 60;
+    -fx-background-radius: 15 30 30 30;
 }
 
 .textFlow:startRight {
-    -fx-background-radius: 60 60 15 60;
+    -fx-background-radius: 30 30 15 30;
 }
 
 .textFlow:beginRight {
-    -fx-background-radius: 60 15 15 60;
+    -fx-background-radius: 30 15 15 30;
 }
 
 .textFlow:endRight {
-    -fx-background-radius: 60 15 60 60;
+    -fx-background-radius: 30 15 30 30;
 }
 
 .tooltip {

@@ -4,7 +4,6 @@ import cs211.project.component.FXView;
 import cs211.project.controls.FXButton;
 import cs211.project.controls.FXCard;
 import javafx.animation.FillTransition;
-import javafx.application.Platform;
 import javafx.geometry.HPos;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -12,7 +11,6 @@ import javafx.scene.control.*;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.SVGPath;
-import javafx.scene.text.Text;
 import javafx.util.Duration;
 
 
@@ -47,17 +45,10 @@ public class Chat extends FXView {
         VBox.setVgrow(scrollPane, Priority.ALWAYS);
         scrollPane.setFitToWidth(true);
         
-        
-        StackPane stackPane = new StackPane();
-        scrollPane.setContent(stackPane);
-        stackPane.setId("stackPane");
-        
-        
         GridPane gridPane = new GridPane();
         
-        
         gridPane.setId("gridPane");
-        stackPane.getChildren().add(gridPane);
+        scrollPane.setContent(gridPane);
         
         ColumnConstraints col1 = createColumnConstraints(30, false, HPos.LEFT);
         ColumnConstraints col2 = createColumnConstraints(150, true, HPos.LEFT);
@@ -80,34 +71,7 @@ public class Chat extends FXView {
         TextArea textArea = new TextArea();
         textArea.setId("textArea");
         
-        Thread thread = new Thread(() -> {
-            try {
-                Thread.sleep(100);
-                Platform.runLater(() -> {
-                    Text text = (Text) textArea.lookup(".text");
-                    text.layoutBoundsProperty().addListener((observable, oldValue, newValue) -> {
-                        double oldHeight = oldValue.getHeight();
-                        double newHeight = newValue.getHeight();
-                        double currentWriteBoxHeight = writeBox.getPrefHeight();
-                        double change = (newHeight - oldHeight);
-                        if (oldHeight < newHeight && currentWriteBoxHeight <= 150) {
-                            change = Math.min(change, 150);
-                            double newWriteBoxHeight = currentWriteBoxHeight + change;
-                            writeBox.setPrefHeight(newWriteBoxHeight);
-                        } else if (oldHeight > newHeight && newHeight <= 125) {
-                            double newWriteBoxHeight = currentWriteBoxHeight + change;
-                            writeBox.setPrefHeight(newWriteBoxHeight);
-                            if (text.getText().isEmpty()) {
-                                writeBox.setPrefHeight(45);
-                            }
-                        }
-                    });
-                });
-            } catch (InterruptedException e) {
-                throw new RuntimeException(e);
-            }
-            
-        });
+
         
         HBox.setHgrow(textArea, Priority.ALWAYS);
         writeBox.getChildren().add(textArea);

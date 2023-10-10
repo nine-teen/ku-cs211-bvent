@@ -201,12 +201,32 @@ public class EventController extends FXController {
                             scrollPane.getProperties().put("completed", false);
                         });
 
-                        VBox iconDatail = new VBox();
-                        scIcon.getChildren().add(iconDatail);
+                        Rectangle iconDetail = new Rectangle();
+                        scIcon.getChildren().add(iconDetail);
                         scIcon.getChildren().add(closeBt);
-                        iconDatail.setPrefHeight(250);
-                        iconDatail.setStyle("-fx-background-color: #555453;" +
-                                "-fx-background-radius: 8 8 0 0");
+                        iconDetail.setHeight(400);
+                        iconDetail.setWidth(978);
+                        iconDetail.setArcWidth(10);
+                        iconDetail.setArcHeight(10);
+
+                        Boolean checkPop = true;
+
+                        DirectoryStream<Path> initialPop = null;
+                        try {
+                            initialPop = Files.newDirectoryStream(Path.of(FXUtils.getDefaultImagePath().getEvent()));
+                        } catch (IOException e) {
+                            throw new RuntimeException(e);
+                        }
+                        for(Path path:initialPop){
+                            if (path.getFileName().toString().split("\\.")[0].equals(model.getId())){
+                                Image image = new Image(path.toUri().toString());
+                                iconDetail.setFill(new ImagePattern(image));
+                                checkPop = false;
+                            }
+                            if(checkPop){
+                                iconDetail.setFill(null);
+                            }
+                        }
 
 
                         VBox deatils = new VBox(15);
@@ -488,12 +508,34 @@ public class EventController extends FXController {
                                         scrollPane.getProperties().put("completed", false);
                                     });
 
-                                    VBox iconDatail = new VBox();
-                                    scIcon.getChildren().add(iconDatail);
+                                    Rectangle iconDetail = new Rectangle();
+                                    scIcon.getChildren().add(iconDetail);
                                     scIcon.getChildren().add(closeBt);
-                                    iconDatail.setPrefHeight(250);
-                                    iconDatail.setStyle("-fx-background-color: #555453;" +
-                                            "-fx-background-radius: 8 8 0 0");
+                                    iconDetail.setHeight(400);
+                                    iconDetail.setWidth(978);
+                                    iconDetail.setArcWidth(10);
+                                    iconDetail.setArcHeight(10);
+
+                                    Boolean checkPop = true;
+
+                                    DirectoryStream<Path> initialPop = null;
+                                    try {
+                                        initialPop = Files.newDirectoryStream(Path.of(FXUtils.getDefaultImagePath().getEvent()));
+                                    } catch (IOException e) {
+                                        throw new RuntimeException(e);
+                                    }
+                                    for(Path path:initialPop){
+                                        if (path.getFileName().toString().split("\\.")[0].equals(model.getId())){
+                                            Image image = new Image(path.toUri().toString());
+                                            iconDetail.setFill(new ImagePattern(image));
+                                            checkPop = false;
+                                        }
+                                        if(checkPop){
+                                            iconDetail.setFill(null);
+                                        }
+                                    }
+
+
 
 
                                     VBox deatils = new VBox(15);
