@@ -181,13 +181,14 @@ public class CoTeamInformationController extends FXController {
 
             showSchedule.getChildren().add(buttonAndLabelBox);
 
-            backButton.setOnMouseClicked(mouseEvent -> {
-
-            });
 
 
 
             if (getData() != null && getData() instanceof CoTeamController.Data data) {
+                backButton.setOnMouseClicked(mouseEvent -> {
+                    FXComponentRouter.set("coTeam", FXComponentRouter.Layout.CENTER, data.eventId());
+                });
+
                 CSVReader<Activity> activityCSVReader = null;
                 try {
                     activityCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getActivity());
