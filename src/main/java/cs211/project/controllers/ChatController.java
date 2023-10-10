@@ -5,8 +5,10 @@ import cs211.project.cs211661project.BVent;
 import cs211.project.models.CoTeam;
 import cs211.project.models.Message;
 import cs211.project.models.User;
+import cs211.project.models.UserCoTeam;
 import cs211.project.models.collection.CoTeamCollection;
 import cs211.project.models.collection.MessageCollection;
+import cs211.project.models.collection.UserCoTeamCollection;
 import cs211.project.models.collection.UserCollection;
 import cs211.project.services.CSVReader;
 import cs211.project.services.CSVWriter;
@@ -72,6 +74,16 @@ public class ChatController extends FXController {
                 coTeamCSVReader.close();
 
                 coTeam = coTeamCollection.find(coTeamId);
+
+                CSVReader<UserCoTeam> userCoTeamCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getUserCoTeam());
+                userCoTeamCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getUserCoTeamCSVFields());
+                UserCoTeamCollection userCoTeamCollection = new UserCoTeamCollection();
+                userCoTeamCSVReader.exportAll(UserCoTeam::new, userCoTeamCollection);
+                userCoTeamCSVReader.close();
+
+                UserCollection allUser = new UserCollection();
+                allUser.addAll(userCoTeamCollection.getModelUnmodifiable().stream().filter(userCoTeam -> userCoTeam.getId().getCoTeamId().equals(coTeamId)).map(userCoTeam -> userCollection.find(userCoTeam.getId().getUsername())).toList());
+
 
                 model = new MessageCollection();
                 model.addAll(messageCollection.getModelUnmodifiable().stream().filter(message -> message.getId().getCoTeamId().equals(coTeamId)).toList());
