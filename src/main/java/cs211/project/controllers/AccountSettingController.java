@@ -32,7 +32,6 @@ import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 
 public class AccountSettingController extends FXController {
-    private Label idLabel;
     private FXButton saveButton;
     private FXButton deleteButton;
     private FXTextField displayNameField;
@@ -44,8 +43,6 @@ public class AccountSettingController extends FXController {
     @Override
     public void initialize() {
         super.initialize();
-        idLabel = (Label) getRoot().lookup("#idLabel");
-        idLabel.setText("Test");
         displayNameField = (FXTextField) getRoot().lookup("#displayNameField");
         firstNameField = (FXTextField) getRoot().lookup("#firstNameField");
         lastNameField = (FXTextField) getRoot().lookup("#lastNameField");
