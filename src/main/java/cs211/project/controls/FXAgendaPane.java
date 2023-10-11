@@ -126,7 +126,7 @@ public class FXAgendaPane extends ScrollPane {
         String timeDateStart = activityStart.getTime().getStart().format(DateTimeFormatter.ofPattern("HH:mm"));
         
         String timeDateEnd = activities.get(activities.size() - 1).getTime().getEnd().format(DateTimeFormatter.ofPattern("HH:mm"));
-        lbMain.setText(day + " " + dayOfMonth + " " + month + "·" + timeDateStart + " - " + timeDateEnd);
+        lbMain.setText(day + " " + dayOfMonth + " " + month + " | " + timeDateStart + " - " + timeDateEnd);
         agendaBox.getChildren().clear();
         
         for (Activity activity : activities) {

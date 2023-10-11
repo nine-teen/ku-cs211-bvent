@@ -219,7 +219,7 @@ public class CoTeamInformationController extends FXController {
 
                     CoTeam coTeam = coTeamCollection.find(data.coTeamId());
 
-                    FXButton backButton = new FXButton("< Save and back to "+coTeam.getName() + ".");
+                    FXButton backButton = new FXButton("< Back");
                     backButton.setId("backButton");
 
                     VBox buttonAndLabelBox = new VBox();
@@ -232,7 +232,7 @@ public class CoTeamInformationController extends FXController {
 
                     buttonAndLabelBox.getChildren().add(buttonBox);
 
-                    Label scheduleLabel = new Label("Schedule");
+                    Label scheduleLabel = new Label(coTeam.getName() + "'s Schedule");
                     scheduleLabel.setId("schedule-label");
 
                     VBox labelBox = new VBox(scheduleLabel);
