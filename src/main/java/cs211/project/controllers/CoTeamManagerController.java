@@ -505,6 +505,7 @@ public class CoTeamManagerController extends FXController {
                                 
                                 FXTextField teamNameTextField = new FXTextField("Name");
                                 teamNameTextField.setId("team-name-text-field");
+                                teamNameTextField.setRegex(".+","Contain at least 1 letter");
                                 FXTextField maxMemberTextField = new FXTextField("Max member");
                                 maxMemberTextField.setRegex("\\d+", "Number only");
                                 maxMemberTextField.setId("max-member-text-field");
@@ -550,14 +551,18 @@ public class CoTeamManagerController extends FXController {
                                     else {
                                         LocalDateTime startDateTimeRegis = tranToLocalDateTime(startDateRegisPicker.getValue().toString(), startTimeRegisTextField.getTextField().getText());
                                         LocalDateTime endDateTimeRegis = tranToLocalDateTime(endDateRegisPicker.getValue().toString(), endTimeRegisTextField.getTextField().getText());
-                                        int maxMem = Integer.parseInt(maxMemberTextField.getTextField().getText());
-                                        
-                                        CoTeam coTeam = new CoTeam(eventCollection.generate(), event.getId(), teamNameTextField.getTextField().getText(), maxMem, new Interval<>(startDateTimeRegis, endDateTimeRegis));
-                                        FXCard card = createFXCard(coTeam, event, coTeamCollection);
-                                        coTeamCollection.add(coTeam);
-                                        showTeam.getChildren().add(card);
-                                        
-                                        FXComponentRouter.pop();
+                                        try {
+                                            int maxMem = Integer.parseInt(maxMemberTextField.getTextField().getText());
+
+                                            CoTeam coTeam = new CoTeam(eventCollection.generate(), event.getId(), teamNameTextField.getTextField().getText(), maxMem, new Interval<>(startDateTimeRegis, endDateTimeRegis));
+                                            FXCard card = createFXCard(coTeam, event, coTeamCollection);
+                                            coTeamCollection.add(coTeam);
+                                            showTeam.getChildren().add(card);
+
+                                            FXComponentRouter.pop();
+                                        } catch (NumberFormatException numberFormatException) {
+                                            doneButtonInPop.setStatus(Status.DANGER);
+                                        }
                                     }
                                     
                                 });

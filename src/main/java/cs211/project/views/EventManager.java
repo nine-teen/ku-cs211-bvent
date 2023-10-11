@@ -104,7 +104,7 @@ public class EventManager extends FXView {
         Label descriptionHead = new Label("Description");
 
         FXTextField eventNameTextField = new FXTextField("Event name");
-        eventNameTextField.setRegex("\\w+","Not allow special characters.");
+        eventNameTextField.setRegex(".+","Contain at least 1 letter");
         eventNameTextField.setId("event-name");
 
         FXTextField maxMemberTextField = new FXTextField("Max member");
@@ -112,6 +112,7 @@ public class EventManager extends FXView {
         maxMemberTextField.setId("max-member");
 
         FXTextField locationTextField = new FXTextField("Location");
+        locationTextField.setRegex(".+","Contain at least 1 letter");
         locationTextField.setId("location");
 
         FXTextField startTimeRegisTextField = new FXTextField("Start");
@@ -124,7 +125,6 @@ public class EventManager extends FXView {
         endTimeRegisTextField.setId("end-time-regis-text-field-view");
         endTimeRegisTextField.setBoxWidth(120);
 
-        locationTextField.setRegex("\\w+","Not allow special characters.");
 
         DatePicker startRegisDate = new DatePicker();
         startRegisDate.setId("start-regis-date");

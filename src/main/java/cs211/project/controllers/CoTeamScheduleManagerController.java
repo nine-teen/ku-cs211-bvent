@@ -541,17 +541,18 @@ public class CoTeamScheduleManagerController extends FXController {
                             FXButton saveButton = new FXButton("Save");
 
                             FXTextField actNameTextField = new FXTextField("Activity name");
+                            actNameTextField.setRegex(".+","Contain at least 1 letter");
                             actNameTextField.setId("act-name-text-field");
 
 
                             FXTextField startTimeTextField = new FXTextField("Start Time");
-                            startTimeTextField.setRegex("\\d{1,2}:\\d{1,2}","not allow this format");
+                            startTimeTextField.setRegex("\\d{1,2}:\\d{1,2}","ex.00:00");
                             startTimeTextField.setId("start-time-text-field");
                             startTimeTextField.setBoxWidth(140);
 
 
                             FXTextField endTimeTextField = new FXTextField("End Time");
-                            endTimeTextField.setRegex("\\d{1,2}:\\d{1,2}","not allow this format");
+                            endTimeTextField.setRegex("\\d{1,2}:\\d{1,2}","ex.00:00");
                             endTimeTextField.setId("end-time-text-field");
                             endTimeTextField.setBoxWidth(140);
 

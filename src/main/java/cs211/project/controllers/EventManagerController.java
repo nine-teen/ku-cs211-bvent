@@ -49,135 +49,140 @@ public class EventManagerController extends FXController {
             } else {
                 LocalDateTime startDateTimeRegis = tranToLocalDateTime(startRegis.getValue().toString(),startTimeRegisTextFieldView.getTextField().getText());
                 LocalDateTime endDateTimeRegis = tranToLocalDateTime(endRegis.getValue().toString(),endTimeRegisTextField.getTextField().getText());
-                Integer maxMemberTemp = Integer.parseInt(maxMemberTextField.getTextField().getText());
-                Event event = null;
-                if (e == null) {
-                    event = new Event(eventCollection.generate(), BVent.getProperty().getUsername(), eventName.getTextField().getText(), description.getText(), location.getTextField().getText(), maxMemberTemp, new Interval<>(startDateTimeRegis, endDateTimeRegis));
-                } else {
-                    event = e;
-                    event.setName(eventName.getTextField().getText());
-                    event.setDescription(description.getText());
-                    event.setLocation(location.getTextField().getText());
-                    event.setMaxMember(maxMemberTemp);
-                    event.setTime(new Interval<>(startDateTimeRegis, endDateTimeRegis));
-                }
-
                 try {
-                    CSVWriter<Event> writer = new CSVWriter<>(FXUtils.getDefaultDataSourcePath().getEvent());
-                    writer.getFields().addAll(FXUtils.getDefaultModelCsvField().getEventCSVFields());
-                    eventCollection.add(event);
-                    writer.writeAll(eventCollection);
-                    writer.close();
-                } catch (IOException ioException) {
-                    throw new RuntimeException(ioException);
-                }
-                saveButton.setStatus(Status.SUCCESS);
 
-
-                if(file != null){
-                    String[] p = file.getPath().split("\\.");
-
-                    File output = new File(FXUtils.getDefaultImagePath().getEvent()+event.getId()+"."+p[1]);
-                    output.getParentFile().mkdirs();
-                    try {
-                        DirectoryStream<Path> stream = Files.newDirectoryStream(Path.of(FXUtils.getDefaultImagePath().getEvent()));
-                        for (Path entry : stream) {
-                            if (entry.getFileName().toString().split("\\.")[0].equals(event.getId()))
-                                Files.delete(entry);
-                        }
-
-                        Files.copy(file.toPath(),output.toPath(), StandardCopyOption.REPLACE_EXISTING);
-                    } catch (IOException ee) {
-                        throw new RuntimeException(ee);
+                    Integer maxMemberTemp = Integer.parseInt(maxMemberTextField.getTextField().getText());
+                    Event event = null;
+                    if (e == null) {
+                        event = new Event(eventCollection.generate(), BVent.getProperty().getUsername(), eventName.getTextField().getText(), description.getText(), location.getTextField().getText(), maxMemberTemp, new Interval<>(startDateTimeRegis, endDateTimeRegis));
+                    } else {
+                        event = e;
+                        event.setName(eventName.getTextField().getText());
+                        event.setDescription(description.getText());
+                        event.setLocation(location.getTextField().getText());
+                        event.setMaxMember(maxMemberTemp);
+                        event.setTime(new Interval<>(startDateTimeRegis, endDateTimeRegis));
                     }
 
-                }
+                    try {
+                        CSVWriter<Event> writer = new CSVWriter<>(FXUtils.getDefaultDataSourcePath().getEvent());
+                        writer.getFields().addAll(FXUtils.getDefaultModelCsvField().getEventCSVFields());
+                        eventCollection.add(event);
+                        writer.writeAll(eventCollection);
+                        writer.close();
+                    } catch (IOException ioException) {
+                        throw new RuntimeException(ioException);
+                    }
+                    saveButton.setStatus(Status.SUCCESS);
 
-                if(path != null){
-                    if (path.equals("eventScheduleManager")) {
-                        VBox dateMain = new VBox();
-                        dateMain.setId("dateMain");
-                        dateMain.setAlignment(Pos.TOP_CENTER);
-                        dateMain.setSpacing(10);
 
-                        Label label = new Label("Please fill start and end date for this co-team.");
-                        label.setId("inPopLabel");
+                    if(file != null){
+                        String[] p = file.getPath().split("\\.");
 
-                        FXButton doneButton = new FXButton("Done");
-
-                        dateMain.getProperties().put("completed", true);
-
-                        VBox startDateBox = new VBox();
-                        startDateBox.setAlignment(Pos.CENTER);
-
-                        VBox endDateBox = new VBox();
-                        endDateBox.setAlignment(Pos.CENTER);
-
-                        Label startDateLabel = new Label("Start");
-                        Label endDateLabel = new Label("End");
-
-                        DatePicker startDate = new DatePicker();
-                        startDate.setId("start-date");
-
-                        DatePicker endDate = new DatePicker();
-                        endDate.setId("end-date");
-
-                        ActivityCollection tmp = new ActivityCollection();
+                        File output = new File(FXUtils.getDefaultImagePath().getEvent()+event.getId()+"."+p[1]);
+                        output.getParentFile().mkdirs();
                         try {
-                            CSVReader<Activity> activityCSVReader = null;
-                            activityCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getActivity());
-                            activityCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getActivityCSVFields());
-                            activityCSVReader.exportAll(Activity::new, tmp);
-                            activityCSVReader.close();
-
-                        } catch (IOException ex) {
-                            throw new RuntimeException(ex);
-                        }
-                        ActivityCollection activityCollection = new ActivityCollection();
-                        Event finalEvent = event;
-                        activityCollection.addAll(tmp.getModelUnmodifiable().stream().filter(activity -> activity.getParentId().equals(finalEvent.getId())).toList());
-
-                        if (!activityCollection.getTime().getStart().isEqual(LocalDateTime.MAX) && !activityCollection.getTime().getEnd().isEqual(LocalDateTime.MAX)) {
-                            startDate.setValue(activityCollection.getTime().getStart().toLocalDate());
-                            endDate.setValue(activityCollection.getTime().getEnd().toLocalDate());
-                        }
-
-                        startDateBox.getChildren().add(startDateLabel);
-                        startDateBox.getChildren().add(startDate);
-
-                        endDateBox.getChildren().add(endDateLabel);
-                        endDateBox.getChildren().add(endDate);
-
-                        dateMain.getChildren().add(label);
-                        dateMain.getChildren().add(startDateBox);
-                        dateMain.getChildren().add(endDateBox);
-                        dateMain.getChildren().add(doneButton);
-
-                        Event ee = event;
-
-                        doneButton.setOnMouseClicked(mouseEvent1 -> {
-
-                            if(startDate.getValue() == null || endDate.getValue() == null || startDate.getValue().toString().isEmpty() || endDate.getValue().toString().isEmpty()){
-                                doneButton.setStatus(Status.DANGER);
-                            }else{
-                                LocalDateTime endRegisTemp = ee.getTime().getEnd();
-                                LocalDateTime start = tranToLocalDateTime(startDate.getValue().toString(),"23:59");
-                                LocalDateTime end = tranToLocalDateTime(endDate.getValue().toString(),"23:59");
-                                if(start.isBefore(endRegisTemp) || start.isAfter(end)){
-                                    doneButton.setStatus(Status.DANGER);
-                                }else{
-                                    FXComponentRouter.pop();
-                                    FXComponentRouter.set("eventScheduleManager",FXComponentRouter.Layout.CENTER, new Data(ee.getId(), new Interval<>(start, end)));
-                                }
+                            DirectoryStream<Path> stream = Files.newDirectoryStream(Path.of(FXUtils.getDefaultImagePath().getEvent()));
+                            for (Path entry : stream) {
+                                if (entry.getFileName().toString().split("\\.")[0].equals(event.getId()))
+                                    Files.delete(entry);
                             }
 
-                        });
+                            Files.copy(file.toPath(),output.toPath(), StandardCopyOption.REPLACE_EXISTING);
+                        } catch (IOException ee) {
+                            throw new RuntimeException(ee);
+                        }
 
-                        FXComponentRouter.push(dateMain);
-                    } else {
-                        FXComponentRouter.set("sideNavMenu", FXComponentRouter.Layout.LEFT);
-                        FXComponentRouter.set(path,FXComponentRouter.Layout.CENTER, event.getId());
                     }
+
+                    if(path != null){
+                        if (path.equals("eventScheduleManager")) {
+                            VBox dateMain = new VBox();
+                            dateMain.setId("dateMain");
+                            dateMain.setAlignment(Pos.TOP_CENTER);
+                            dateMain.setSpacing(10);
+
+                            Label label = new Label("Please fill start and end date for this co-team.");
+                            label.setId("inPopLabel");
+
+                            FXButton doneButton = new FXButton("Done");
+
+                            dateMain.getProperties().put("completed", true);
+
+                            VBox startDateBox = new VBox();
+                            startDateBox.setAlignment(Pos.CENTER);
+
+                            VBox endDateBox = new VBox();
+                            endDateBox.setAlignment(Pos.CENTER);
+
+                            Label startDateLabel = new Label("Start");
+                            Label endDateLabel = new Label("End");
+
+                            DatePicker startDate = new DatePicker();
+                            startDate.setId("start-date");
+
+                            DatePicker endDate = new DatePicker();
+                            endDate.setId("end-date");
+
+                            ActivityCollection tmp = new ActivityCollection();
+                            try {
+                                CSVReader<Activity> activityCSVReader = null;
+                                activityCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getActivity());
+                                activityCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getActivityCSVFields());
+                                activityCSVReader.exportAll(Activity::new, tmp);
+                                activityCSVReader.close();
+
+                            } catch (IOException ex) {
+                                throw new RuntimeException(ex);
+                            }
+                            ActivityCollection activityCollection = new ActivityCollection();
+                            Event finalEvent = event;
+                            activityCollection.addAll(tmp.getModelUnmodifiable().stream().filter(activity -> activity.getParentId().equals(finalEvent.getId())).toList());
+
+                            if (!activityCollection.getTime().getStart().isEqual(LocalDateTime.MAX) && !activityCollection.getTime().getEnd().isEqual(LocalDateTime.MAX)) {
+                                startDate.setValue(activityCollection.getTime().getStart().toLocalDate());
+                                endDate.setValue(activityCollection.getTime().getEnd().toLocalDate());
+                            }
+
+                            startDateBox.getChildren().add(startDateLabel);
+                            startDateBox.getChildren().add(startDate);
+
+                            endDateBox.getChildren().add(endDateLabel);
+                            endDateBox.getChildren().add(endDate);
+
+                            dateMain.getChildren().add(label);
+                            dateMain.getChildren().add(startDateBox);
+                            dateMain.getChildren().add(endDateBox);
+                            dateMain.getChildren().add(doneButton);
+
+                            Event ee = event;
+
+                            doneButton.setOnMouseClicked(mouseEvent1 -> {
+
+                                if(startDate.getValue() == null || endDate.getValue() == null || startDate.getValue().toString().isEmpty() || endDate.getValue().toString().isEmpty()){
+                                    doneButton.setStatus(Status.DANGER);
+                                }else{
+                                    LocalDateTime endRegisTemp = ee.getTime().getEnd();
+                                    LocalDateTime start = tranToLocalDateTime(startDate.getValue().toString(),"23:59");
+                                    LocalDateTime end = tranToLocalDateTime(endDate.getValue().toString(),"23:59");
+                                    if(start.isBefore(endRegisTemp) || start.isAfter(end)){
+                                        doneButton.setStatus(Status.DANGER);
+                                    }else{
+                                        FXComponentRouter.pop();
+                                        FXComponentRouter.set("eventScheduleManager",FXComponentRouter.Layout.CENTER, new Data(ee.getId(), new Interval<>(start, end)));
+                                    }
+                                }
+
+                            });
+
+                            FXComponentRouter.push(dateMain);
+                        } else {
+                            FXComponentRouter.set("sideNavMenu", FXComponentRouter.Layout.LEFT);
+                            FXComponentRouter.set(path,FXComponentRouter.Layout.CENTER, event.getId());
+                        }
+                    }
+                } catch (NumberFormatException numberFormatException) {
+                    saveButton.setStatus(Status.DANGER);
                 }
             }
         });
