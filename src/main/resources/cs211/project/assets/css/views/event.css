@@ -126,3 +126,8 @@
     -fx-text-fill: white;
 
 }
+
+#event .cancel{
+    -fx-background-color: #cecece;
+    -fx-opacity: 0.6;
+}
