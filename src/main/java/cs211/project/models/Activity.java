@@ -43,6 +43,10 @@ public class Activity implements StringIdentifiable ,Comparable<Activity>{
         this.time.set(time);
     }
 
+    public void setFinished(boolean finished) {
+        this.finished.set(finished);
+    }
+
     @Override
     public String getId() {
         return id.get();
@@ -100,10 +104,7 @@ public class Activity implements StringIdentifiable ,Comparable<Activity>{
         return Objects.equals(id, activity.id);
     }
 
-    public void update() {
-        LocalDateTime now = LocalDateTime.now();
-        this.finished.set(now.isAfter(getTime().getEnd()));
-    }
+
 
     @Override
     public int hashCode() {
