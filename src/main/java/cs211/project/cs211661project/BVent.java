@@ -33,9 +33,6 @@ public class BVent extends Application {
         FXComponentRouter.set("event", FXComponentRouter.Layout.CENTER);
 
         FXComponentRouter.load();
-
-//        getProperty().setUsername("admin");
-        getProperty().setUsername("ZerTeen");
     }
 
     public static void main(String[] args) {
