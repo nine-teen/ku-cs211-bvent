@@ -138,7 +138,12 @@ public class HistoryController extends FXController {
             organizerText.getStyleClass().add("organizerText");
             TextFlow organizerFlow = new TextFlow(organizerText);
 
-            Label startDate = new Label(model.getTime().getStart().format(FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter()));
+            Label startDate = new Label();
+            if (forCalc.getTime().getStart() == LocalDateTime.MIN || forCalc.getTime().getEnd() == LocalDateTime.MAX) {
+                startDate.setText("No Activity Found");
+            } else {
+                startDate.setText(forCalc.getTime().getStart().toLocalDate().toString() + " -> " + forCalc.getTime().getEnd().toLocalDate());
+            }
             startDate.getStyleClass().add("startDate");
             Label location = new Label(model.getLocation());
             location.getStyleClass().add("location");
@@ -259,11 +264,23 @@ public class HistoryController extends FXController {
                 aboutBox.getChildren().addAll(lblabout, aboutEventFlow);
 
                 VBox dateBox = new VBox();
-                Label lbldate = new Label("Date");
+                dateBox.setSpacing(10);
+                Label lbldate = new Label("Registration Time");
                 lbldate.getStyleClass().add("lbldate");
-                Label startDateDeatil = new Label(model.getTime().getStart().format(FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter()));
+                Label startDateDeatil = new Label(FXUtils.getDefaultCsvFieldConverter().getLocalDateTimeStringConverter().toString(model.getTime().getStart()) + " -> " + FXUtils.getDefaultCsvFieldConverter().getLocalDateTimeStringConverter().toString(model.getTime().getEnd()));
                 startDateDeatil.getStyleClass().add("startDateDetail");
                 dateBox.getChildren().addAll(lbldate, startDateDeatil);
+
+                Label lbldate2 = new Label("Activity Time");
+                lbldate2.getStyleClass().add("lbldate");
+                Label startDateDeatil2 = new Label();
+                if (forCalc.getTime().getStart() == LocalDateTime.MIN || forCalc.getTime().getEnd() == LocalDateTime.MAX) {
+                    startDateDeatil2.setText("No Activity Found");
+                } else {
+                    startDateDeatil2.setText(FXUtils.getDefaultCsvFieldConverter().getLocalDateTimeStringConverter().toString(forCalc.getTime().getStart()) + " -> " + FXUtils.getDefaultCsvFieldConverter().getLocalDateTimeStringConverter().toString(forCalc.getTime().getEnd()));
+                }
+                startDateDeatil2.getStyleClass().add("startDateDetail");
+                dateBox.getChildren().addAll(lbldate2, startDateDeatil2);
 
                 VBox locationBox = new VBox();
                 Label lbllocation = new Label("Location");
