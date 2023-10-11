@@ -426,7 +426,7 @@ public class CoTeamManagerController extends FXController {
                     
                     Event event = eventCollection.find((String) getData());
                     
-                    CoTeamCollection coTeamCollection = new CoTeamCollection(); // <<<<<<<<<<<<<<<<<
+                    CoTeamCollection coTeamCollection = new CoTeamCollection();
                     CSVReader<CoTeam> coTeamCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getCoTeam());
                     coTeamCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getCoTeamCSVFields());
                     coTeamCSVReader.exportAll(CoTeam::new, coTeamCollection);
@@ -460,7 +460,7 @@ public class CoTeamManagerController extends FXController {
                                 exitButton.getStyleClass().add("exit-button");
                                 exitBar.setAlignment(Pos.BASELINE_RIGHT);
                                 
-                                FXButton doneButtonInPop = new FXButton("Add"); // <<<<<<<<<<<<<<<<<
+                                FXButton doneButtonInPop = new FXButton("Add");
                                 
                                 HBox dateTimePickerBox = new HBox();
                                 dateTimePickerBox.setAlignment(Pos.CENTER);
@@ -503,7 +503,7 @@ public class CoTeamManagerController extends FXController {
                                 exitBar.getChildren().add(exitButton);
                                 
                                 
-                                FXTextField teamNameTextField = new FXTextField("Name"); // <<<<<<<<<<<<<<<
+                                FXTextField teamNameTextField = new FXTextField("Name");
                                 teamNameTextField.setId("team-name-text-field");
                                 FXTextField maxMemberTextField = new FXTextField("Max member");
                                 maxMemberTextField.setRegex("\\d+", "Number only");
@@ -546,7 +546,7 @@ public class CoTeamManagerController extends FXController {
                                     }
                                     if (teamNameTextField.getTextField().getText().isEmpty() || nameDuplicate || maxMemberTextField.getTextField().getText().isEmpty() || startDateRegisPicker.getValue().toString().isEmpty() || endDateRegisPicker.getValue().toString().isEmpty() || startTimeRegisTextField.getTextField().getText().isEmpty() || endTimeRegisTextField.getTextField().getText().isEmpty()) {
                                         doneButtonInPop.setStatus(Status.DANGER);
-                                    } // <<<<<<<<<<<<<<<<<<<<
+                                    }
                                     else {
                                         LocalDateTime startDateTimeRegis = tranToLocalDateTime(startDateRegisPicker.getValue().toString(), startTimeRegisTextField.getTextField().getText());
                                         LocalDateTime endDateTimeRegis = tranToLocalDateTime(endDateRegisPicker.getValue().toString(), endTimeRegisTextField.getTextField().getText());
