@@ -196,14 +196,16 @@ public class ChatController extends FXController {
                         throw new RuntimeException(e);
                     }
                     for (Path path : initial) {
-                        if (path.getFileName().toString().split("\\.")[0].equals(user.getId())) {
+                        if (path.getFileName().toString().split("\\.")[0].equals(u.getId())) {
                             Image image = new Image(path.toUri().toString());
                             iconPane.setFill(new ImagePattern(image));
                             check = false;
                         }
-                        if (check) {
-                            iconPane.setFill(null);
-                        }
+                    }
+
+                    if(check){
+                        Image image = new Image(FXUtils.getDefaultImagePath().getDefaultUser());
+                        iconPane.setFill(new ImagePattern(image));
                     }
                     
                     String str = u.getFirstName() + " " + u.getLastName();
@@ -344,14 +346,16 @@ public class ChatController extends FXController {
                 throw new RuntimeException(e);
             }
             for (Path path : initial) {
-                if (path.getFileName().toString().split("\\.")[0].equals(user.getId())) {
+                if (path.getFileName().toString().split("\\.")[0].equals(message.getId().getSender())) {
                     Image image = new Image(path.toUri().toString());
                     iconPane.setFill(new ImagePattern(image));
                     check = false;
                 }
-                if (check) {
-                    iconPane.setFill(null);
-                }
+            }
+
+            if(check){
+                Image image = new Image(FXUtils.getDefaultImagePath().getDefaultUser());
+                iconPane.setFill(new ImagePattern(image));
             }
             
             

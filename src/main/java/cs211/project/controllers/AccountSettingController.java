@@ -82,9 +82,10 @@ public class AccountSettingController extends FXController {
                             icon.setFill(new ImagePattern(image));
                             check = false;
                         }
-                        if(check){
-                            icon.setFill(null);
-                        }
+                    }
+                    if(check){
+                        Image image = new Image(FXUtils.getDefaultImagePath().getDefaultUser());
+                        icon.setFill(new ImagePattern(image));
                     }
 
                     editPhoto.setOnMouseClicked(mouseEvent -> {
@@ -96,8 +97,6 @@ public class AccountSettingController extends FXController {
                         if(file != null){
                             Image image = new Image(file.getPath());
                             icon.setFill(new ImagePattern(image));
-
-
                             String[] path = file.getPath().split("\\.");
 
                             File output = new File(FXUtils.getDefaultImagePath().getUser()+user.getId()+"."+path[1]);
@@ -173,7 +172,7 @@ public class AccountSettingController extends FXController {
                                 userEventCSVWriter.writeAll(forWrite);
                                 userEventCSVWriter.close();
 
-
+//
                                 CSVReader<UserCoTeam> userCoTeamCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getUserCoTeam());
                                 userCoTeamCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getUserCoTeamCSVFields());
                                 UserCoTeamCollection userCoTeamCollection = new UserCoTeamCollection();

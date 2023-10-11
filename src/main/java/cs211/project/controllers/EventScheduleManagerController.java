@@ -67,9 +67,11 @@ public class EventScheduleManagerController extends FXController {
                 photo.setFill(new ImagePattern(image));
                 check = false;
             }
-            if(check){
-                photo.setFill(null);
-            }
+        }
+
+        if(check){
+            Image image = new Image(FXUtils.getDefaultImagePath().getDefaultUser());
+            photo.setFill(new ImagePattern(image));
         }
 
 

@@ -113,10 +113,6 @@
     -fx-max-height: 170px;
 }
 
-#co-team-schedule-manager #show-schedule{
-    /*-fx-background-color: red;*/
-}
-
 #co-team-schedule-manager #schedule-box{
     -fx-background-radius: 5;
     -fx-border-radius: 5;
@@ -126,7 +122,6 @@
     -fx-max-width: 400px;
 
 
-    /*-fx-background-color: blue;*/
 }
 
 #co-team-schedule-manager #main-vbox{

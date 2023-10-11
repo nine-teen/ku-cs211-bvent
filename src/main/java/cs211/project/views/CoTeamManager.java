@@ -20,7 +20,6 @@ public class CoTeamManager extends FXView {
 
         setRoot(root);
 
-        //box
 
         HBox editTeamBar = new HBox();
         editTeamBar.setId("edit-team-bar");
@@ -55,7 +54,6 @@ public class CoTeamManager extends FXView {
         editBar.setId("edit-bar");
 
 
-        //button
 
         FXButton backButton = new FXButton("Back to event manager");
         backButton.setId("back-to-event-manager");
@@ -68,14 +66,12 @@ public class CoTeamManager extends FXView {
         doneButton.setId("done-button");
         backButtonBar.getChildren().add(backButton);
 
-        //textField
 
         FXTextField teamNameTextField = new FXTextField("Name");
         teamNameTextField.setId("team-name-text-field");
         FXTextField maxMemberTextField = new FXTextField("Max Member");
         maxMemberTextField.setId("max-member-text-field");
 
-        //scrollPane
 
         ScrollPane showTeamScrollPane = new ScrollPane();
         showTeamScrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
@@ -86,12 +82,10 @@ public class CoTeamManager extends FXView {
 
         showTeamScrollPane.setContent(showTeam);
 
-        //label
 
         Label headCoTeamManager = new Label("Co-team");
         headCoTeamManager.setId("co-team-label");
 
-        //add
 
 
         showTeamBox.getChildren().add(showTeamScrollPane);

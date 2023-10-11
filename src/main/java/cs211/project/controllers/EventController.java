@@ -124,9 +124,11 @@ public class EventController extends FXController {
                             icon.setFill(new ImagePattern(image));
                             check = false;
                         }
-                        if(check){
-                            icon.setFill(null);
-                        }
+                    }
+
+                    if(check){
+                        Image image = new Image(FXUtils.getDefaultImagePath().getDefaultEvent());
+                        icon.setFill(new ImagePattern(image));
                     }
 
 
@@ -227,9 +229,11 @@ public class EventController extends FXController {
                                 iconDetail.setFill(new ImagePattern(image));
                                 checkPop = false;
                             }
-                            if(checkPop){
-                                iconDetail.setFill(null);
-                            }
+                        }
+
+                        if(checkPop){
+                            Image image = new Image(FXUtils.getDefaultImagePath().getDefaultEvent());
+                            iconDetail.setFill(new ImagePattern(image));
                         }
 
 
@@ -453,10 +457,13 @@ public class EventController extends FXController {
                                         icon.setFill(new ImagePattern(image));
                                         check = false;
                                     }
-                                    if(check){
-                                        icon.setFill(null);
-                                    }
                                 }
+
+                                if(check){
+                                    Image image = new Image(FXUtils.getDefaultImagePath().getDefaultEvent());
+                                    icon.setFill(new ImagePattern(image));
+                                }
+
 
                                 VBox pane = new VBox(5);
                                 VBox vbox = new VBox(5);
@@ -554,9 +561,11 @@ public class EventController extends FXController {
                                             iconDetail.setFill(new ImagePattern(image));
                                             checkPop = false;
                                         }
-                                        if(checkPop){
-                                            iconDetail.setFill(null);
-                                        }
+                                    }
+
+                                    if(checkPop){
+                                        Image image = new Image(FXUtils.getDefaultImagePath().getDefaultEvent());
+                                        iconDetail.setFill(new ImagePattern(image));
                                     }
 
 
