@@ -165,6 +165,127 @@ public class CoTeamScheduleManagerController extends FXController {
 
     }
 
+    public FXCard createUserCardBan(User user, VBox box, CoTeam coTeam, UserEventCollection userEventCollection){
+
+        HBox base = new HBox();
+        base.setSpacing(10);
+        Circle photo = new Circle(15);
+
+        Boolean check = true;
+
+        DirectoryStream<Path> initial = null;
+        try {
+            initial = Files.newDirectoryStream(Path.of(FXUtils.getDefaultImagePath().getUser()));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        for(Path path:initial){
+            if (path.getFileName().toString().split("\\.")[0].equals(user.getId())){
+                Image image = new Image(path.toUri().toString());
+                photo.setFill(new ImagePattern(image));
+                check = false;
+            }
+        }
+
+        if(check){
+            Image image = new Image(FXUtils.getDefaultImagePath().getDefaultUser());
+            photo.setFill(new ImagePattern(image));
+        }
+
+
+
+        Text iconUnBan = GlyphsDude.createIcon(FontAwesomeIcon.ARROW_CIRCLE_ALT_RIGHT, "0.8em");
+        FXButton banButton = new FXButton("",iconUnBan, Status.SUCCESS);
+        banButton.getStyleClass().add("deleted-button-card");
+
+        photo.getStyleClass().add("user-photo");
+
+        VBox firstNameBox = new VBox();
+        VBox.setVgrow(firstNameBox,Priority.ALWAYS);
+        firstNameBox.setId("username-box");
+
+
+        Label firstName = new Label(user.getFirstName());
+        firstName.getStyleClass().add("username-label");
+
+        firstName.setAlignment(Pos.BASELINE_LEFT);
+
+        firstNameBox.getChildren().add(firstName);
+
+        base.getChildren().add(photo);
+        base.getChildren().add(firstNameBox);
+        base.getChildren().add(banButton);
+
+        base.setAlignment(Pos.CENTER);
+
+        FXCard card = new FXCard(base);
+        card.getStyleClass().add("user-card");
+
+        banButton.setOnMouseClicked(mouseEvent -> {
+            VBox warning = new VBox();
+            warning.setId("warningPop");
+            HBox exitBar = new HBox();
+            exitBar.setId("exit-bar");
+            VBox warningBox = new VBox();
+            VBox.setVgrow(warningBox,Priority.ALWAYS);
+            warningBox.setSpacing(30);
+            warning.getProperties().put("completed", true);
+
+            warningBox.setAlignment(Pos.CENTER);
+            HBox.setHgrow(exitBar,Priority.ALWAYS);
+            exitBar.setAlignment(Pos.BASELINE_RIGHT);
+
+            HBox confirmButtonBox = new HBox();
+            confirmButtonBox.setSpacing(60);
+
+            confirmButtonBox.setAlignment(Pos.CENTER);
+
+            String nameCoTeam = user.getFirstName();
+
+            Label warningLabel = new Label("Do you want to unban " + nameCoTeam +"?");
+
+            FXButton exitButton = new FXButton("x");
+            exitButton.setId("exit-button");
+
+            FXButton yesButton = new FXButton("Yes",Status.DEFAULT);
+            yesButton.setId("yes-button");
+
+            FXButton noButton = new FXButton("No",Status.DANGER);
+            noButton.setId("no-button");
+
+            confirmButtonBox.getChildren().add(yesButton);
+            confirmButtonBox.getChildren().add(noButton);
+
+            warningBox.getChildren().add(warningLabel);
+
+            warningBox.getChildren().add(confirmButtonBox);
+
+            exitBar.getChildren().add(exitButton);
+            warning.getChildren().add(exitBar);
+            warning.getChildren().add(warningBox);
+
+            exitButton.setOnMouseClicked(mouseEvent1 -> {
+                FXComponentRouter.pop();
+            });
+
+            yesButton.setOnMouseClicked(mouseEvent1 -> {
+//                box.getChildren().remove(card);
+//                userEventCollection.remove(new UserEvent.UserEventId(user.getUsername(), event.getId()));
+                FXComponentRouter.pop();
+
+            });
+
+            noButton.setOnMouseClicked(mouseEvent1 -> {
+                FXComponentRouter.pop();
+            });
+
+            FXComponentRouter.push(warning);
+
+        });
+
+        return card;
+    }
+
     public FXDateCard crateActCard(Activity activity, ActivityCollection activityCollection, VBox box){
         HBox base = new HBox();
 
@@ -479,6 +600,17 @@ public class CoTeamScheduleManagerController extends FXController {
 
                     VBox mainMemberVbox = new VBox();
                     mainMemberVbox.setId("main-member-vbox");
+
+
+                    UserCollection banUserCollection = new UserCollection();
+                    banUserCollection.add(new User("Pip","pepe","12345","popo"));
+                    banUserCollection.add(new User("Pipo","pepe","123456","popo"));
+
+                    for(User user:banUserCollection.getModelUnmodifiable()){
+                        FXCard userBanCard = createUserCardBan(user,showMember,coTeam,new UserEventCollection());
+                        showMember.getChildren().add(userBanCard);
+
+                    }
 
 
                     for(UserCoTeam userCoTeam:userCoTeamCollection.getModelUnmodifiable().stream().filter(userCoTeam -> userCoTeam.getId().getCoTeamId().equals(coTeam.getId())).toList()){
