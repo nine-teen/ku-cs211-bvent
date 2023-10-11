@@ -13,6 +13,7 @@ import de.jensd.fx.glyphs.fontawesome.FontAwesomeIcon;
 import javafx.geometry.HPos;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
+import javafx.scene.control.CheckBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextField;
@@ -47,12 +48,21 @@ public class History extends FXView {
 
         VBox upComing = new VBox();
         upComing.setId("upComing");
+        CheckBox upComingCheck = new CheckBox();
+        upComingCheck.setId("upComingCheck");
+        upComing.getChildren().add(upComingCheck);
 
         VBox onGoing = new VBox();
         onGoing.setId("onGoing");
+        CheckBox onGoingCheck = new CheckBox();
+        onGoingCheck.setId("onGoingCheck");
+        onGoing.getChildren().add(onGoingCheck);
 
         VBox completed = new VBox();
         completed.setId("completed");
+        CheckBox completedCheck = new CheckBox();
+        completedCheck.setId("completedCheck");
+        completed.getChildren().add(completedCheck);
 
         Label upComingLabel = new Label("Up-coming");
         upComingLabel.setId("upComingLabel");
@@ -107,6 +117,7 @@ public class History extends FXView {
         VBox.setVgrow(scrollPane, Priority.ALWAYS);
         scrollPane.setId("scrollPane");
         scrollPane.setFitToWidth(true);
+        scrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
         scrollPane.setPadding(new Insets(20));
 
         GridPane gp = new GridPane();

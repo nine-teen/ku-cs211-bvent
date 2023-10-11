@@ -118,3 +118,7 @@
 #event-history #searchBarHBox{
     -fx-padding: 0 0 0 30;
 }
+
+#event-history .check-box .box {
+    -fx-background-color: transparent;
+}
