@@ -6,10 +6,7 @@ import cs211.project.controls.FXCard;
 import cs211.project.controls.FXTextField;
 import cs211.project.controls.Status;
 import cs211.project.models.*;
-import cs211.project.models.collection.ActivityCollection;
-import cs211.project.models.collection.CoTeamCollection;
-import cs211.project.models.collection.EventCollection;
-import cs211.project.models.collection.UserCoTeamCollection;
+import cs211.project.models.collection.*;
 import cs211.project.services.CSVReader;
 import cs211.project.services.CSVWriter;
 import cs211.project.services.FXComponentRouter;
@@ -40,6 +37,75 @@ public class CoTeamManagerController extends FXController {
 
     public LocalDateTime tranToLocalDateTime(String date,String time){
         return LocalDateTime.parse(date + " "+ time,FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter());
+    }
+
+    private void save(CoTeamCollection coTeamCollection) throws IOException {
+
+        CSVWriter<CoTeam> coTeamCSVWriter = new CSVWriter<>(FXUtils.getDefaultDataSourcePath().getCoTeam());
+        coTeamCSVWriter.getFields().addAll(FXUtils.getDefaultModelCsvField().getCoTeamCSVFields());
+        coTeamCSVWriter.writeAll(coTeamCollection);
+        coTeamCSVWriter.close();
+
+        CSVReader<Event> eventCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getEvent());
+        eventCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getEventCSVFields());
+        EventCollection eventCollection = new EventCollection();
+        eventCSVReader.exportAll(Event::new, eventCollection);
+        eventCSVReader.close();
+
+        ActivityCollection tmp = new ActivityCollection();
+        CSVReader<Activity> activityCSVReader = null;
+        activityCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getActivity());
+        activityCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getActivityCSVFields());
+        activityCSVReader.exportAll(Activity::new, tmp);
+        activityCSVReader.close();
+
+        ActivityCollection forWrite = new ActivityCollection();
+        for (Event event : eventCollection.getModelUnmodifiable()) {
+            forWrite.addAll(tmp.getModelUnmodifiable().stream().filter(activity -> activity.getParentId().equals(event.getId())).toList());
+        }
+        for (CoTeam coTeam : coTeamCollection.getModelUnmodifiable()) {
+            forWrite.addAll(tmp.getModelUnmodifiable().stream().filter(activity -> activity.getParentId().equals(coTeam.getId())).toList());
+        }
+
+        CSVWriter<Activity> activityCSVWriter = new CSVWriter<>(FXUtils.getDefaultDataSourcePath().getActivity());
+        activityCSVWriter.getFields().addAll(FXUtils.getDefaultModelCsvField().getActivityCSVFields());
+        activityCSVWriter.writeAll(forWrite);
+        activityCSVWriter.close();
+
+
+        CSVReader<UserCoTeam> userCoTeamCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getUserCoTeam());
+        userCoTeamCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getUserCoTeamCSVFields());
+        UserCoTeamCollection userCoTeamCollection = new UserCoTeamCollection();
+        userCoTeamCSVReader.exportAll(UserCoTeam::new, userCoTeamCollection);
+        userCoTeamCSVReader.close();
+
+        UserCoTeamCollection forWrite3 = new UserCoTeamCollection();
+        for (CoTeam coTeam : coTeamCollection.getModelUnmodifiable()) {
+            forWrite3.addAll(userCoTeamCollection.getModelUnmodifiable().stream().filter(userCoTeam -> userCoTeam.getId().getCoTeamId().equals(coTeam.getId())).toList());
+        }
+
+        CSVWriter<UserCoTeam> userCoTeamCSVWriter = new CSVWriter<>(FXUtils.getDefaultDataSourcePath().getUserCoTeam());
+        userCoTeamCSVWriter.getFields().addAll(FXUtils.getDefaultModelCsvField().getUserCoTeamCSVFields());
+        userCoTeamCSVWriter.writeAll(forWrite3);
+        userCoTeamCSVWriter.close();
+
+
+        MessageCollection messageCollection = new MessageCollection();
+        CSVReader<Message> messageCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getMessage());
+        messageCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getMessageCSVFields());
+        messageCSVReader.exportAll(Message::new, messageCollection);
+        messageCSVReader.close();
+
+        MessageCollection forWrite11 = new MessageCollection();
+        for (CoTeam coTeam : coTeamCollection.getModelUnmodifiable()) {
+            forWrite11.addAll(messageCollection.getModelUnmodifiable().stream().filter(message -> message.getId().getCoTeamId().equals(coTeam.getId())).toList());
+        }
+
+        CSVWriter<Message> messageCSVWriter = null;
+        messageCSVWriter = new CSVWriter<>(FXUtils.getDefaultDataSourcePath().getMessage());
+        messageCSVWriter.getFields().addAll(FXUtils.getDefaultModelCsvField().getMessageCSVFields());
+        messageCSVWriter.writeAll(forWrite11);
+        messageCSVWriter.close();
     }
 
     public FXCard createFXCard(CoTeam coTeam, Event event, CoTeamCollection coTeamCollection){
@@ -80,10 +146,7 @@ public class CoTeamManagerController extends FXController {
 
             card.setOnMouseClicked(mouseEvent -> {
                 try {
-                    CSVWriter<CoTeam> coTeamCSVWriter = new CSVWriter<>(FXUtils.getDefaultDataSourcePath().getCoTeam());
-                    coTeamCSVWriter.getFields().addAll(FXUtils.getDefaultModelCsvField().getCoTeamCSVFields());
-                    coTeamCSVWriter.writeAll(coTeamCollection);
-                    coTeamCSVWriter.close();
+                    save(coTeamCollection);
 
                     VBox dateMain = new VBox();
                     dateMain.setId("dateMainInCoTeam");
@@ -132,17 +195,13 @@ public class CoTeamManagerController extends FXController {
                             "    -fx-min-width: 135px;\n" +
                             "    -fx-max-width: 135px;");
 
-                    ActivityCollection tmp = new ActivityCollection();
-                    try {
-                        CSVReader<Activity> activityCSVReader = null;
-                        activityCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getActivity());
-                        activityCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getActivityCSVFields());
-                        activityCSVReader.exportAll(Activity::new, tmp);
-                        activityCSVReader.close();
 
-                    } catch (IOException ex) {
-                        throw new RuntimeException(ex);
-                    }
+                    ActivityCollection tmp = new ActivityCollection();
+                    CSVReader<Activity> activityCSVReader = null;
+                    activityCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getActivity());
+                    activityCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getActivityCSVFields());
+                    activityCSVReader.exportAll(Activity::new, tmp);
+                    activityCSVReader.close();
                     ActivityCollection activityCollection = new ActivityCollection();
                     activityCollection.addAll(tmp.getModelUnmodifiable().stream().filter(activity -> activity.getParentId().equals(coTeam.getId())).toList());
 
@@ -511,10 +570,7 @@ public class CoTeamManagerController extends FXController {
 
                         backToEventManager.setOnMouseClicked(mouseEvent -> {
                             try {
-                                CSVWriter<CoTeam> coTeamCSVWriter = new CSVWriter<>(FXUtils.getDefaultDataSourcePath().getCoTeam());
-                                coTeamCSVWriter.getFields().addAll(FXUtils.getDefaultModelCsvField().getCoTeamCSVFields());
-                                coTeamCSVWriter.writeAll(coTeamCollection);
-                                coTeamCSVWriter.close();
+                                save(coTeamCollection);
                             } catch (IOException e) {
                                 throw new RuntimeException(e);
                             }
