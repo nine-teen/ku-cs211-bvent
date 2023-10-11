@@ -1,6 +1,7 @@
 .fx-date-card {
     -fx-background-color:-background;
     -fx-background-radius: 4;
+    -fx-cursor: hand;
 }
 .fx-date-card.monday {
     -fx-background-color:-yellow;

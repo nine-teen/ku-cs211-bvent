@@ -190,31 +190,10 @@ public class CoTeamInformationController extends FXController {
             showSchedule.getChildren().clear();
             showSchedule.setSpacing(5);
 
-            FXButton backButton = new FXButton("< Back");
-
-            HBox buttonAndLabelBox = new HBox();
-            HBox buttonBox = new HBox();
-            buttonBox.setAlignment(Pos.BASELINE_LEFT);
-            buttonBox.setId("button-box");
-
-            buttonBox.getChildren().add(backButton);
-
-            buttonAndLabelBox.getChildren().add(buttonBox);
-
-            Label scheduleLabel = new Label("Schedule");
-            scheduleLabel.setId("schedule-label");
-
-            buttonAndLabelBox.getChildren().add(scheduleLabel);
-
-            showSchedule.getChildren().add(buttonAndLabelBox);
-
 
 
 
             if (getData() != null && getData() instanceof CoTeamController.Data data) {
-                backButton.setOnMouseClicked(mouseEvent -> {
-                    FXComponentRouter.set("coTeam", FXComponentRouter.Layout.CENTER, data.eventId());
-                });
 
                 CSVReader<Activity> activityCSVReader = null;
                 try {
@@ -240,12 +219,42 @@ public class CoTeamInformationController extends FXController {
 
                     CoTeam coTeam = coTeamCollection.find(data.coTeamId());
 
+                    FXButton backButton = new FXButton("< Save and back to "+coTeam.getName() + ".");
+                    backButton.setId("backButton");
+
+                    VBox buttonAndLabelBox = new VBox();
+                    VBox buttonBox = new VBox();
+                    buttonBox.setId("button-box");
+                    VBox.setVgrow(buttonBox,Priority.ALWAYS);
+                    buttonBox.setAlignment(Pos.BASELINE_LEFT);
+
+                    buttonBox.getChildren().add(backButton);
+
+                    buttonAndLabelBox.getChildren().add(buttonBox);
+
+                    Label scheduleLabel = new Label("Schedule");
+                    scheduleLabel.setId("schedule-label");
+
+                    VBox labelBox = new VBox(scheduleLabel);
+                    VBox.setVgrow(labelBox,Priority.ALWAYS);
+                    labelBox.setAlignment(Pos.CENTER);
+
+                    buttonAndLabelBox.getChildren().add(labelBox);
+
+                    showSchedule.getChildren().add(buttonAndLabelBox);
+
+                    backButton.setOnMouseClicked(mouseEvent -> {
+                        FXComponentRouter.set("coTeam", FXComponentRouter.Layout.CENTER, data.eventId());
+                    });
+
+
+
+
                     Label joinLabel = new Label("Join");
                     joinLabel.setId("join-label");
                     Label chatLabel = new Label("Chat");
                     chatLabel.setId("chat-label");
 
-                    showSchedule.getChildren().add(scheduleLabel);
 
                     VBox joinOrChatBox = (VBox)  getRoot().lookup("#join-or-chat-vbox");
 
