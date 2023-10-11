@@ -157,6 +157,10 @@ public class EventController extends FXController {
             card.setPrefHeight(380);
             card.setFxCardId(model.getId());
 
+            if(model.isCancelled()){
+                card.getStyleClass().add("cancel");
+            }
+
             card.setOnCardClicked(event -> {
                 BooleanProperty cardPop = new SimpleBooleanProperty(card, "cardPop");
 

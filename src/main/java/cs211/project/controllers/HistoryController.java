@@ -161,6 +161,10 @@ public class HistoryController extends FXController {
             card.setPrefHeight(380);
             card.setFxCardId(model.getId());
 
+            if(model.isCancelled()){
+                card.getStyleClass().add("cancel");
+            }
+
             card.setOnCardClicked(event -> {
                 ScrollPane scrollPane = new ScrollPane();
                 scrollPane.setFitToWidth(true);
