@@ -133,7 +133,8 @@ public class CoTeamHistoryController extends FXController {
                 card.getStyleClass().add("cancel");
             }
 
-//            card.setOnMouseClicked(mouseEvent -> FXComponentRouter.set("coTeamInformation", FXComponentRouter.Layout.CENTER, new CoTeamController.Data(eventId, coTeam.getId())));
+            if (!eventCollection.find(coTeam.getEventId()).isCancelled())
+                card.setOnMouseClicked(mouseEvent -> FXComponentRouter.set("coTeamInformation", FXComponentRouter.Layout.CENTER, new CoTeamController.Data(coTeam.getEventId(), coTeam.getId())));
 
             if (col == 3) {
                 col = 0;
