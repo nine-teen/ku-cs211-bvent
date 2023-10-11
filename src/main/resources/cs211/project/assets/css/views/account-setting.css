@@ -1,10 +1,6 @@
 #accountSettings #main{
     -fx-background-color: -background;
 }
-#accountSettings .idLabel{
-    -fx-text-fill: -text-fill;
-    -fx-font-size: .8em;
-}
 #accountSettings #accountSettingsLabel{
     -fx-font-size: 2em;
     -fx-text-fill: -text-fill;
