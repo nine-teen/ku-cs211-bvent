@@ -17,6 +17,7 @@ public class CoTeam implements StringIdentifiable {
     private final IntegerProperty maxMember = new SimpleIntegerProperty(this, "maxMember");
 
     private final ObjectProperty<Interval<LocalDateTime>> time = new SimpleObjectProperty<>(this, "time");
+    private final ObjectProperty<Event.Status> status = new SimpleObjectProperty<>(this, "status");
 
     private final ActivityCollection activities = new ActivityCollection();
     private final UserCollection members = new UserCollection();
@@ -40,6 +41,10 @@ public class CoTeam implements StringIdentifiable {
         this.maxMember.set(maxMember);
     }
 
+    public void setStatus(Event.Status status) {
+        this.status.set(status);
+    }
+
     public void setTime(Interval<LocalDateTime> time) {
         this.time.set(time);
     }
@@ -59,6 +64,10 @@ public class CoTeam implements StringIdentifiable {
 
     public int getMaxMember() {
         return maxMember.get();
+    }
+
+    public Event.Status getStatus() {
+        return status.get();
     }
 
     public Interval<LocalDateTime> getTime() {
@@ -87,6 +96,10 @@ public class CoTeam implements StringIdentifiable {
 
     public IntegerProperty maxMemberProperty() {
         return maxMember;
+    }
+
+    public ObjectProperty<Event.Status> statusProperty() {
+        return status;
     }
 
     public ObjectProperty<Interval<LocalDateTime>> timeProperty() {

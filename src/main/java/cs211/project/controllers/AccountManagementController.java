@@ -29,6 +29,8 @@ public class AccountManagementController extends FXController {
 
         final VBox userCollectionBox = (VBox) getRoot().lookup("#userCollectionBox");
 
+        userCollectionBox.getChildren().clear();
+
         CSVReader<User> userCSVReader = null;
         try {
             userCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getUser());
