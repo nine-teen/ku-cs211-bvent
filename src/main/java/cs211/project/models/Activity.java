@@ -35,10 +35,6 @@ public class Activity implements StringIdentifiable ,Comparable<Activity>{
         this.description.set(description);
     }
 
-    public void setFinished(boolean finished) {
-        this.finished.set(finished);
-    }
-
     public void setTime(Interval<LocalDateTime> time) {
         this.time.set(time);
     }
