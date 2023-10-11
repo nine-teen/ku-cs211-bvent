@@ -66,7 +66,9 @@ public class AccountSettingController extends FXController {
                 boolean check = true;
                 User user = userCollection.find(BVent.getProperty().getUsername());
                 if (user != null) {
-                    DirectoryStream<Path> initial = Files.newDirectoryStream(Path.of(FXUtils.getDefaultImagePath().getUser()));
+                    File input = new File(FXUtils.getDefaultImagePath().getUser());
+                    input.mkdirs();
+                    DirectoryStream<Path> initial = Files.newDirectoryStream(input.toPath());
                     for(Path path:initial){
                         if (path.getFileName().toString().split("\\.")[0].equals(user.getId())){
                             Image image = new Image(path.toUri().toString());
