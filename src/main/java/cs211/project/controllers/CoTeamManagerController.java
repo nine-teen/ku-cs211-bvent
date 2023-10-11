@@ -540,7 +540,7 @@ public class CoTeamManagerController extends FXController {
                                 
                                 doneButtonInPop.setOnMouseClicked(mouseEvent1 -> {
                                     boolean nameDuplicate = false;
-                                    if (teamNames.contains(teamNameTextField.getTextField().getText())) {
+                                    if (teamNames.contains(teamNameTextField.getTextField().getText().trim())) {
                                         nameDuplicate = true;
                                         teamNameTextField.setErrorText("Name duplicate");
                                         teamNameTextField.setStatus(Status.DANGER);
@@ -554,7 +554,7 @@ public class CoTeamManagerController extends FXController {
                                         try {
                                             int maxMem = Integer.parseInt(maxMemberTextField.getTextField().getText());
 
-                                            CoTeam coTeam = new CoTeam(eventCollection.generate(), event.getId(), teamNameTextField.getTextField().getText(), maxMem, new Interval<>(startDateTimeRegis, endDateTimeRegis));
+                                            CoTeam coTeam = new CoTeam(eventCollection.generate(), event.getId(), teamNameTextField.getTextField().getText().trim(), maxMem, new Interval<>(startDateTimeRegis, endDateTimeRegis));
                                             FXCard card = createFXCard(coTeam, event, coTeamCollection);
                                             coTeamCollection.add(coTeam);
                                             showTeam.getChildren().add(card);
