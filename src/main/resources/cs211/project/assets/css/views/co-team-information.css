@@ -393,3 +393,23 @@
 
     -fx-padding: 0;
 }
+
+#co-team-information .finish-act{
+    -fx-padding: 10;
+
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+
+    -fx-font-weight: bold;
+    -fx-alignment: center;
+
+    -fx-pref-width: 380px;
+    -fx-min-width: 380px;
+    -fx-max-width: 380px;
+
+    -fx-min-height: 50px;
+    -fx-pref-height: 50px;
+    -fx-max-height: 50px;
+    -fx-background-color: grey;
+}
+

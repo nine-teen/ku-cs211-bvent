@@ -338,6 +338,17 @@ public class CoTeamScheduleManagerController extends FXController {
             card.setDateState(FXDateCard.State.SATURDAY);
         }
 
+
+
+        LocalDateTime now = LocalDateTime.now();
+        activity.setFinished(now.isAfter(activity.getTime().getEnd()));
+
+        if(activity.isFinished()){
+            card.getStyleClass().clear();
+            card.getStyleClass().add("finish-act");
+        }
+
+
         deletedButton.setOnMouseClicked(mouseEvent -> {
             box.getChildren().remove(card);
             activityCollection.remove(activity);

@@ -99,6 +99,8 @@ public class CoTeamInformationController extends FXController {
         nameBase.getChildren().add(new Label(activity.getName()));
         base.getChildren().add(nameBase);
 
+        LocalDateTime now = LocalDateTime.now();
+        activity.setFinished(now.isAfter(activity.getTime().getEnd()));
 
         LocalDateTime startTime = activity.getTime().getStart();
         LocalDateTime endTime = activity.getTime().getEnd();
@@ -128,6 +130,10 @@ public class CoTeamInformationController extends FXController {
             card.setDateState(FXDateCard.State.FRIDAY);
         }else if(activity.getTime().getStart().getDayOfWeek().toString() == "SATURDAY"){
             card.setDateState(FXDateCard.State.SATURDAY);
+        }
+        if(activity.isFinished()){
+            card.getStyleClass().clear();
+            card.getStyleClass().add("finish-act");
         }
 
 
