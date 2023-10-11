@@ -181,6 +181,10 @@ public class CoTeamInformationController extends FXController {
         return card;
     }
 
+
+    public record Data(String eventId, String coTeamId) {
+    }
+
     @Override
     public void initialize() {
         Platform.runLater(()->{
@@ -254,7 +258,7 @@ public class CoTeamInformationController extends FXController {
                     joinOrChatBox.getChildren().clear();
                     if (userCoTeamCollection.find(new UserCoTeam.UserCoTeamId(BVent.getProperty().getUsername(), data.coTeamId())) != null) {
                         joinOrChatBox.getChildren().add(chatLabel);
-                        joinOrChatBox.setOnMouseClicked(mouseEvent -> FXComponentRouter.set("chat", FXComponentRouter.Layout.CENTER, data.coTeamId()));
+                        joinOrChatBox.setOnMouseClicked(mouseEvent -> FXComponentRouter.set("chat", FXComponentRouter.Layout.CENTER, new CoTeamInformationController.Data(data.eventId(), data.coTeamId())));
                     }
                     else {
                         joinOrChatBox.getChildren().add(joinLabel);

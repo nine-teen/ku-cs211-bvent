@@ -13,6 +13,7 @@ import cs211.project.models.collection.UserCoTeamCollection;
 import cs211.project.models.collection.UserCollection;
 import cs211.project.services.CSVReader;
 import cs211.project.services.CSVWriter;
+import cs211.project.services.FXComponentRouter;
 import cs211.project.services.FXUtils;
 import javafx.animation.PauseTransition;
 import javafx.application.Platform;
@@ -69,7 +70,7 @@ public class ChatController extends FXController {
     public void initialize() {
         super.initialize();
         
-        if (BVent.getProperty().getUsername() != null && getData() instanceof String coTeamId) {
+        if (BVent.getProperty().getUsername() != null && getData() instanceof CoTeamInformationController.Data data) {
             try {
                 CSVReader<User> userCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getUser());
                 userCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getUserCSVFields());
@@ -92,7 +93,7 @@ public class ChatController extends FXController {
                 coTeamCSVReader.exportAll(CoTeam::new, coTeamCollection);
                 coTeamCSVReader.close();
                 
-                coTeam = coTeamCollection.find(coTeamId);
+                coTeam = coTeamCollection.find(data.coTeamId());
                 
                 CSVReader<UserCoTeam> userCoTeamCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getUserCoTeam());
                 userCoTeamCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getUserCoTeamCSVFields());
@@ -101,10 +102,10 @@ public class ChatController extends FXController {
                 userCoTeamCSVReader.close();
                 
                 UserCollection allUser = new UserCollection();
-                allUser.addAll(userCoTeamCollection.getModelUnmodifiable().stream().filter(userCoTeam -> userCoTeam.getId().getCoTeamId().equals(coTeamId)).map(userCoTeam -> userCollection.find(userCoTeam.getId().getUsername())).toList());
+                allUser.addAll(userCoTeamCollection.getModelUnmodifiable().stream().filter(userCoTeam -> userCoTeam.getId().getCoTeamId().equals(data.coTeamId())).map(userCoTeam -> userCollection.find(userCoTeam.getId().getUsername())).toList());
                 
                 model = new MessageCollection();
-                model.addAll(messageCollection.getModelUnmodifiable().stream().filter(message -> message.getId().getCoTeamId().equals(coTeamId)).toList());
+                model.addAll(messageCollection.getModelUnmodifiable().stream().filter(message -> message.getId().getCoTeamId().equals(data.coTeamId())).toList());
                 
                 lbltitle = (Label) getRoot().lookup("#lbltitle");
                 scrollPane = (ScrollPane) getRoot().lookup("#scrollPane");
@@ -142,7 +143,7 @@ public class ChatController extends FXController {
                 });
                 
                 backButton.setOnMouseClicked(mouseEvent -> {
-                
+                    FXComponentRouter.set("coTeamInformation", FXComponentRouter.Layout.CENTER, new CoTeamController.Data(data.eventId(), data.coTeamId()));
                 });
                 
                 groupMembers.getChildren().clear();

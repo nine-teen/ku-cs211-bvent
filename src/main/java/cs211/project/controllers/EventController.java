@@ -16,6 +16,8 @@ import cs211.project.services.FXComponentRouter;
 import cs211.project.services.FXUtils;
 import javafx.animation.FillTransition;
 import javafx.application.Platform;
+import javafx.beans.property.BooleanProperty;
+import javafx.beans.property.SimpleBooleanProperty;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.geometry.Insets;
@@ -158,6 +160,8 @@ public class EventController extends FXController {
                     card.setFxCardId(model.getId());
 
                     card.setOnCardClicked(event -> {
+                        BooleanProperty cardPop = new SimpleBooleanProperty(card, "cardPop");
+
                         ScrollPane scrollPane = new ScrollPane();
                         scrollPane.setFitToWidth(true);
                         scrollPane.getProperties().put("completed", true);
@@ -282,6 +286,24 @@ public class EventController extends FXController {
                         joinCoTeam.setFocusTraversable(false);
                         buttonBar.getChildren().addAll(joinEvent, joinCoTeam);
 
+
+                        cardPop.addListener(new ChangeListener<Boolean>() {
+                            @Override
+                            public void changed(ObservableValue<? extends Boolean> observableValue, Boolean aBoolean, Boolean t1) {
+                                if (t1) {
+                                    Thread thread = new Thread(() -> {
+                                        try {
+                                            Thread.sleep(1000);
+                                        } catch (InterruptedException e) {
+                                            throw new RuntimeException(e);
+                                        }
+                                        FXComponentRouter.pop();
+                                    });
+                                    thread.start();
+                                }
+                            }
+                        });
+
                         joinEvent.setOnAction(actionEvent -> {
                             if (userEvents.size() >= model.getMaxMember()) {
 
@@ -352,7 +374,7 @@ public class EventController extends FXController {
                         });
 
 
-                        if (activityCollectionByEventId.getModelUnmodifiable().isEmpty())
+                        if (activityCollectionByEventId.getModelUnmodifiable().isEmpty() || userEventCollection.find(new UserEvent.UserEventId(BVent.getProperty().getUsername(), model.getId())) == null)
                             deatils.getChildren().addAll(nameDetailFlow, dateBox, locationBox, aboutBox, contactBox);
                         else
                             deatils.getChildren().addAll(nameDetailFlow, dateBox, locationBox, aboutBox, contactBox, scrollAgenda);
@@ -465,6 +487,8 @@ public class EventController extends FXController {
                                 card.setFxCardId(model.getId());
 
                                 card.setOnCardClicked(event -> {
+                                    BooleanProperty cardPop = new SimpleBooleanProperty(card, "cardPop");
+
                                     ScrollPane scrollPane = new ScrollPane();
                                     scrollPane.setFitToWidth(true);
                                     scrollPane.getProperties().put("completed", true);
@@ -592,6 +616,23 @@ public class EventController extends FXController {
                                     joinCoTeam.setFocusTraversable(false);
                                     buttonBar.getChildren().addAll(joinEvent, joinCoTeam);
 
+                                    cardPop.addListener(new ChangeListener<Boolean>() {
+                                        @Override
+                                        public void changed(ObservableValue<? extends Boolean> observableValue, Boolean aBoolean, Boolean t1) {
+                                            if (t1) {
+                                                Thread thread = new Thread(() -> {
+                                                    try {
+                                                        Thread.sleep(1000);
+                                                    } catch (InterruptedException e) {
+                                                        throw new RuntimeException(e);
+                                                    }
+                                                    FXComponentRouter.pop();
+                                                });
+                                                thread.start();
+                                            }
+                                        }
+                                    });
+
                                     joinEvent.setOnAction(actionEvent -> {
                                         if (userEvents.size() >= model.getMaxMember()) {
 
@@ -641,6 +682,7 @@ public class EventController extends FXController {
                                                     userEventCSVWriter.close();
                                                     FXComponentRouter.set("", FXComponentRouter.Layout.CENTER);
                                                     FXComponentRouter.set("event", FXComponentRouter.Layout.CENTER);
+                                                    cardPop.set(true);
                                                     FXComponentRouter.pop();
                                                 } catch (IOException e) {
                                                     throw new RuntimeException(e);
@@ -662,7 +704,7 @@ public class EventController extends FXController {
                                         FXComponentRouter.set("coTeam", FXComponentRouter.Layout.CENTER, model.getId());
                                     });
 
-                                    if (activityCollectionByEventId.getModelUnmodifiable().isEmpty())
+                                    if (activityCollectionByEventId.getModelUnmodifiable().isEmpty() || userEventCollection.find(new UserEvent.UserEventId(BVent.getProperty().getUsername(), model.getId())) == null)
                                         deatils.getChildren().addAll(nameDetailFlow, dateBox, locationBox, aboutBox, contactBox);
                                     else
                                         deatils.getChildren().addAll(nameDetailFlow, dateBox, locationBox, aboutBox, contactBox, scrollAgenda);
