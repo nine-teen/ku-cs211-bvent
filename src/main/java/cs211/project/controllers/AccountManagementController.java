@@ -1,6 +1,7 @@
 package cs211.project.controllers;
 
 import cs211.project.services.CSVReader;
+import javafx.scene.image.Image;
 import javafx.scene.layout.*;
 import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
@@ -13,8 +14,13 @@ import cs211.project.controls.FXCard;
 import cs211.project.component.FXController;
 
 import cs211.project.services.FXUtils;
+import javafx.scene.paint.ImagePattern;
+import javafx.scene.shape.Circle;
 
 import java.io.IOException;
+import java.nio.file.DirectoryStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
 
 public class AccountManagementController extends FXController {
     @Override
@@ -39,14 +45,28 @@ public class AccountManagementController extends FXController {
                 card.getColumnConstraints().add(new ColumnConstraints() {{ setPercentWidth(20); }});
                 card.getColumnConstraints().add(new ColumnConstraints() {{ setPercentWidth(30); }});
 
-                final ImageView imageView = new ImageView();
-                final StackPane imageBox = new StackPane(imageView);
+                final Circle imageCircle = new Circle(19);
+                final StackPane imageBox = new StackPane(imageCircle);
 
                 final Label usernameLabel = new Label(user.getUsername());
                 final Label firstNameLabel = new Label(user.getFirstName());
                 final Label lastNameLabel = new Label(user.getLastName());
 
                 final Label lastLogonLabel = new Label(user.getLastLogon().format(FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter()));
+
+                boolean check = true;
+
+                DirectoryStream<Path> initial = Files.newDirectoryStream(Path.of(FXUtils.getDefaultImagePath().getUser()));
+                for(Path path:initial){
+                    if (path.getFileName().toString().split("\\.")[0].equals(user.getId())){
+                        Image image = new Image(path.toUri().toString());
+                        imageCircle.setFill(new ImagePattern(image));
+                        check = false;
+                    }
+                    if(check){
+                        imageCircle.setFill(null);
+                    }
+                }
 
                 card.add(imageBox, 0, 0);
                 card.add(usernameLabel, 1, 0);
