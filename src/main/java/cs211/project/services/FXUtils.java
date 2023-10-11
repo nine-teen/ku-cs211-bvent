@@ -66,6 +66,7 @@ public class FXUtils {
 
     public static class ImagePath {
         private final String directory = "img/";
+        private final String resource = "/cs211/project/img/default/";
 
         private ImagePath() { }
 
@@ -75,6 +76,14 @@ public class FXUtils {
 
         public String getEvent() {
             return directory + "event/";
+        }
+
+        public String getDefaultUser() {
+            return resource + "profile.jpg";
+        }
+
+        public String getDefaultEvent() {
+            return resource + "event.png";
         }
     }
 
