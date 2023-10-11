@@ -35,6 +35,8 @@ import java.util.UUID;
 public class CoTeamManagerController extends FXController {
     private boolean state = true;
 
+    private CoTeamCollection deletedCoTeams;
+
     public LocalDateTime tranToLocalDateTime(String date,String time){
         return LocalDateTime.parse(date + " "+ time,FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter());
     }
@@ -88,6 +90,26 @@ public class CoTeamManagerController extends FXController {
         userCoTeamCSVWriter.getFields().addAll(FXUtils.getDefaultModelCsvField().getUserCoTeamCSVFields());
         userCoTeamCSVWriter.writeAll(forWrite3);
         userCoTeamCSVWriter.close();
+
+        UserBlackListCollection userBlackListCollection = new UserBlackListCollection();
+        CSVReader<UserBlackList> userBlackListCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getUserBlackList());
+        userBlackListCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getUserBlackListCSVFields());
+        userBlackListCSVReader.exportAll(UserBlackList::new, userBlackListCollection);
+        userBlackListCSVReader.close();
+
+        UserBlackListCollection forRemove = new UserBlackListCollection();
+        for(CoTeam coTeam : deletedCoTeams.getModelUnmodifiable()) {
+            forRemove.addAll(userBlackListCollection.getModelUnmodifiable().stream().filter(userBlackList -> userBlackList.getId().getRefId().equals(coTeam.getId())).toList());
+        }
+        UserBlackListCollection forWrite19 = new UserBlackListCollection();
+        forWrite19.addAll(userBlackListCollection.getModelUnmodifiable());
+        forRemove.getModelUnmodifiable().forEach(userBlackList -> forWrite19.remove(userBlackList.getId()));
+
+
+        CSVWriter<UserBlackList> userBlackListCSVWriter = new CSVWriter<>(FXUtils.getDefaultDataSourcePath().getUserBlackList());
+        userBlackListCSVWriter.getFields().addAll(FXUtils.getDefaultModelCsvField().getUserBlackListCSVFields());
+        userBlackListCSVWriter.writeAll(forWrite19);
+        userBlackListCSVWriter.close();
 
 
         MessageCollection messageCollection = new MessageCollection();
@@ -355,6 +377,7 @@ public class CoTeamManagerController extends FXController {
                 yesButton.setOnMouseClicked(mouseEvent1 -> {
                     showTeam.getChildren().remove(card);
                     coTeamCollection.remove(coTeam);
+                    deletedCoTeams.add(coTeam);
                     FXComponentRouter.pop();
 
                 });
@@ -387,6 +410,8 @@ public class CoTeamManagerController extends FXController {
             editButton.setStatus(Status.DEFAULT);
             done.setStatus(Status.DEFAULT);
             state=true;
+
+            deletedCoTeams = new CoTeamCollection();
 
             FXButton backToEventManager = (FXButton) getRoot().lookup("#back-to-event-manager");
 
