@@ -243,8 +243,11 @@ public class EventManagerController extends FXController {
                     fileChooser.setInitialDirectory(new File("C:\\"));
                     fileChooser.getExtensionFilters().addAll((new FileChooser.ExtensionFilter("GIF image","*.gif")),(new FileChooser.ExtensionFilter("JPG image","*.jpg")),(new FileChooser.ExtensionFilter("PNG image","*.png")));
                     file = fileChooser.showOpenDialog(FXComponentRouter.getStage());
-                    Image image = new Image(file.getPath());
-                    photo.setFill(new ImagePattern(image));
+                    if(file != null){
+                        Image image = new Image(file.getPath());
+                        photo.setFill(new ImagePattern(image));
+                    }
+
 
 
                 });
@@ -262,9 +265,11 @@ public class EventManagerController extends FXController {
                             photo.setFill(new ImagePattern(image));
                             check = false;
                         }
-                        if(check){
-                            photo.setFill(null);
-                        }
+                    }
+
+                    if(check){
+                        Image image = new Image(FXUtils.getDefaultImagePath().getDefaultEvent());
+                        photo.setFill(new ImagePattern(image));
                     }
 
 

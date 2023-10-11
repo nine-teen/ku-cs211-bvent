@@ -66,7 +66,7 @@ public class FXUtils {
 
     public static class ImagePath {
         private final String directory = "img/";
-        private final String resource = "/cs211/project/img/default/";
+        private final String resource = "/cs211/project/assets/img/default/";
 
         private ImagePath() { }
 

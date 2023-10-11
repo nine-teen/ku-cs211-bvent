@@ -54,13 +54,11 @@ public class CoTeamInformationController extends FXController {
                 photo.setFill(new ImagePattern(image));
                 check = false;
             }
-            if(check){
-                photo.setFill(null);
-            }
         }
-
-
-
+        if(check){
+            Image image = new Image(FXUtils.getDefaultImagePath().getDefaultUser());
+            photo.setFill(new ImagePattern(image));
+        }
         photo.getStyleClass().add("user-photo");
 
         VBox firstNameBox = new VBox();

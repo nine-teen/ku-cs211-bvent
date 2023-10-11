@@ -120,10 +120,13 @@ public class HistoryController extends FXController {
                     icon.setFill(new ImagePattern(image));
                     check = false;
                 }
-                if(check){
-                    icon.setFill(null);
-                }
             }
+
+            if(check){
+                Image image = new Image(FXUtils.getDefaultImagePath().getDefaultEvent());
+                icon.setFill(new ImagePattern(image));
+            }
+
 
             VBox pane = new VBox(5);
             VBox vbox = new VBox(5);
@@ -219,10 +222,13 @@ public class HistoryController extends FXController {
                         iconDetail.setFill(new ImagePattern(image));
                         checkPop = false;
                     }
-                    if(checkPop){
-                        iconDetail.setFill(null);
-                    }
                 }
+
+                if(checkPop){
+                    Image image = new Image(FXUtils.getDefaultImagePath().getDefaultEvent());
+                    iconDetail.setFill(new ImagePattern(image));
+                }
+
 
 
                 VBox deatils = new VBox(15);
@@ -348,6 +354,7 @@ public class HistoryController extends FXController {
                 searchTextField.textProperty().addListener(new ChangeListener<String>() {
                     @Override
                     public void changed(ObservableValue<? extends String> observableValue, String string, String t1) {
+
                         search = t1;
                         try {
                             load();

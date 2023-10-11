@@ -63,9 +63,10 @@ public class AccountManagementController extends FXController {
                         imageCircle.setFill(new ImagePattern(image));
                         check = false;
                     }
-                    if(check){
-                        imageCircle.setFill(null);
-                    }
+                }
+                if(check){
+                    Image image = new Image(FXUtils.getDefaultImagePath().getDefaultUser());
+                    imageCircle.setFill(new ImagePattern(image));
                 }
 
                 card.add(imageBox, 0, 0);
