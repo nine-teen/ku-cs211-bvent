@@ -38,11 +38,14 @@ import java.util.UUID;
 
 public class CoTeamScheduleManagerController extends FXController {
 
-    private final UserBlackListCollection userBlackListCollection = new UserBlackListCollection();
+    private UserBlackListCollection userBlackListCollection;
+    private UserBlackListCollection newBlackListCollection;
+    private UserBlackListCollection userForUnban;
+    private VBox showMember;
 
     private DateTimeFormatter format = FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter();
 
-    public FXCard createUserCard(User user, VBox box, CoTeam coTeam, UserCoTeamCollection userCoTeamCollection){
+    public FXCard createUserCard(User user, VBox box, CoTeam coTeam){
 
         HBox base = new HBox();
         base.setSpacing(10);
@@ -146,10 +149,10 @@ public class CoTeamScheduleManagerController extends FXController {
 
             yesButton.setOnMouseClicked(mouseEvent1 -> {
                 box.getChildren().remove(card);
-                userCoTeamCollection.remove(new UserCoTeam.UserCoTeamId(user.getUsername(), coTeam.getId()));
-                userBlackListCollection.add(new UserBlackList(new UserBlackList.UserBlackListId(user.getUsername(), coTeam.getId())));
+                newBlackListCollection.add(new UserBlackList(new UserBlackList.UserBlackListId(user.getUsername(), coTeam.getId())));
+                userForUnban.remove(new UserBlackList.UserBlackListId(user.getUsername(), coTeam.getId()));
+                showMember.getChildren().add(createUserCardBan(user, box, coTeam));
                 FXComponentRouter.pop();
-
             });
 
             noButton.setOnMouseClicked(mouseEvent1 -> {
@@ -168,7 +171,7 @@ public class CoTeamScheduleManagerController extends FXController {
 
     }
 
-    public FXCard createUserCardBan(User user, VBox box, CoTeam coTeam, UserEventCollection userEventCollection){
+    public FXCard createUserCardBan(User user, VBox box, CoTeam coTeam){
 
         HBox base = new HBox();
         base.setSpacing(10);
@@ -272,10 +275,11 @@ public class CoTeamScheduleManagerController extends FXController {
             });
 
             yesButton.setOnMouseClicked(mouseEvent1 -> {
-//                box.getChildren().remove(card);
-//                userEventCollection.remove(new UserEvent.UserEventId(user.getUsername(), event.getId()));
+                box.getChildren().remove(card);
+                newBlackListCollection.remove(new UserBlackList.UserBlackListId(user.getUsername(), coTeam.getId()));
+                userForUnban.add(new UserBlackList(new UserBlackList.UserBlackListId(user.getUsername(), coTeam.getId())));
+                showMember.getChildren().add(createUserCard(user, box, coTeam));
                 FXComponentRouter.pop();
-
             });
 
             noButton.setOnMouseClicked(mouseEvent1 -> {
@@ -393,15 +397,16 @@ public class CoTeamScheduleManagerController extends FXController {
             showSchedule.getChildren().clear();
             showSchedule.setSpacing(5);
 
-
-            VBox showMember = (VBox) getRoot().lookup("#show-member");
+            showMember = (VBox) getRoot().lookup("#show-member");
             showMember.getChildren().clear();
 
 
 
             if (getData() != null && getData() instanceof CoTeamManagerController.Data data) {
                 try {
-
+                    userBlackListCollection = new UserBlackListCollection();
+                    newBlackListCollection = new UserBlackListCollection();
+                    userForUnban = new UserBlackListCollection();
 
                     CSVReader<CoTeam> coTeamCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getCoTeam());
                     coTeamCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getCoTeamCSVFields());
@@ -610,16 +615,6 @@ public class CoTeamScheduleManagerController extends FXController {
                     mainMemberVbox.setId("main-member-vbox");
 
 
-                    UserCollection banUserCollection = new UserCollection();
-                    banUserCollection.add(new User("Pip","pepe","12345","popo"));
-                    banUserCollection.add(new User("Pipo","pepe","123456","popo"));
-
-                    for(User user:banUserCollection.getModelUnmodifiable()){
-                        FXCard userBanCard = createUserCardBan(user,showMember,coTeam,new UserEventCollection());
-                        showMember.getChildren().add(userBanCard);
-
-                    }
-
 
                     for(UserCoTeam userCoTeam:userCoTeamCollection.getModelUnmodifiable().stream().filter(userCoTeam -> userCoTeam.getId().getCoTeamId().equals(coTeam.getId())).toList()){
                         CSVReader<User> userCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getUser());
@@ -627,8 +622,20 @@ public class CoTeamScheduleManagerController extends FXController {
                         UserCollection userCollection = new UserCollection();
                         userCSVReader.exportAll(User::new, userCollection);
                         userCSVReader.close();
-                        FXCard userCard = createUserCard(userCollection.find(userCoTeam.getId().getUsername()),showMember,coTeam, userCoTeamCollection);
+                        FXCard userCard = createUserCard(userCollection.find(userCoTeam.getId().getUsername()),showMember,coTeam);
                         showMember.getChildren().add(userCard);
+                    }
+
+
+                    CSVReader<User> userCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getUser());
+                    userCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getUserCSVFields());
+                    UserCollection userCollection = new UserCollection();
+                    userCSVReader.exportAll(User::new, userCollection);
+                    userCSVReader.close();
+
+                    for(User user:userBlackListCollection.getModelUnmodifiable().stream().filter(userBlackList -> userBlackList.getId().getRefId().equals(coTeam.getId())).map(userBlackList -> userCollection.find(userBlackList.getId().getUsername())).toList()){
+                        FXCard userBanCard = createUserCardBan(user,showMember,coTeam);
+                        showMember.getChildren().add(userBanCard);
                     }
 
                     saveAllButton.setOnMouseClicked(mouseEvent -> {
@@ -638,12 +645,17 @@ public class CoTeamScheduleManagerController extends FXController {
                             activityCSVWriter.writeAll(activityCollection);
                             activityCSVWriter.close();
 
+                            for (UserBlackList userBlackList : newBlackListCollection.getModelUnmodifiable()) {
+                                userCoTeamCollection.remove(new UserCoTeam.UserCoTeamId(userBlackList.getId().getUsername(), userBlackList.getId().getRefId()));
+                            }
                             CSVWriter<UserCoTeam> userCoTeamCSVWriter = new CSVWriter<>(FXUtils.getDefaultDataSourcePath().getUserCoTeam());
                             userCoTeamCSVWriter.getFields().addAll(FXUtils.getDefaultModelCsvField().getUserCoTeamCSVFields());
                             userCoTeamCSVWriter.writeAll(userCoTeamCollection);
                             userCoTeamCSVWriter.close();
 
 
+                            userBlackListCollection.addAll(newBlackListCollection.getModelUnmodifiable());
+                            userForUnban.getModelUnmodifiable().forEach(userBlackList -> userBlackListCollection.remove(userBlackList.getId()));
                             CSVWriter<UserBlackList> userBlackListCSVWriter = new CSVWriter<>(FXUtils.getDefaultDataSourcePath().getUserBlackList());
                             userBlackListCSVWriter.getFields().addAll(FXUtils.getDefaultModelCsvField().getUserBlackListCSVFields());
                             userBlackListCSVWriter.writeAll(userBlackListCollection);

@@ -676,7 +676,7 @@ public class EventScheduleManagerController extends FXController {
                             forRemove.getModelUnmodifiable().forEach(userBlackList -> userBlackListCollection.remove(userBlackList.getId()));
 
                             userBlackListCollection.addAll(newBlackListCollection.getModelUnmodifiable());
-                            userForUnban.getModelUnmodifiable().stream().forEach(userBlackList -> userBlackListCollection.remove(userBlackList.getId()));
+                            userForUnban.getModelUnmodifiable().forEach(userBlackList -> userBlackListCollection.remove(userBlackList.getId()));
                             CSVWriter<UserBlackList> userBlackListCSVWriter = new CSVWriter<>(FXUtils.getDefaultDataSourcePath().getUserBlackList());
                             userBlackListCSVWriter.getFields().addAll(FXUtils.getDefaultModelCsvField().getUserBlackListCSVFields());
                             userBlackListCSVWriter.writeAll(userBlackListCollection);
