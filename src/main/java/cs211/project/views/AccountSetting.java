@@ -173,12 +173,6 @@ public class AccountSetting extends FXView {
         vboxLabelGroup.setPadding(new Insets(0,0,20,0));
         vboxLabelGroup.setSpacing(20);
 
-        HBox idHbox = new HBox();
-        Label idShow = new Label("ID: ");
-        idShow.getStyleClass().add("idLabel");
-        idLabel.getStyleClass().add("idLabel");
-        idHbox.getChildren().addAll(idShow, idLabel);
-
         Label accountSettingsLabel = new Label("Account Settings");
         accountSettingsLabel.setId("accountSettingsLabel");
 
@@ -191,8 +185,7 @@ public class AccountSetting extends FXView {
         vboxLabelGroup.getChildren().addAll(
                 accountSettingsLabel,
                 discriptionLabel,
-                accountInformationLabel,
-                idHbox
+                accountInformationLabel
         );
 
         return vboxLabelGroup;

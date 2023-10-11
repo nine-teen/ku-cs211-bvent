@@ -64,7 +64,7 @@ public class About extends FXView {
         memberHeadLabelBox.getChildren().add(headLabel);
 
         getRoot().getChildren().add(memberHeadLabelBox);
-        getRoot().getChildren().add(creatMemberCard("Thanachote Ngamkana","Gift","6510450xxx","photo.jpg"));
+        getRoot().getChildren().add(creatMemberCard("Thanachote Ngamkana","Gift","6510450411","photo.jpg"));
         getRoot().getChildren().add(creatMemberCard("Watcharaporn Puvanasuksuntorn","Pin","6510450933","photo.jpg"));
         getRoot().getChildren().add(creatMemberCard("Supakrit Pamakama","Teen","6510450968","photo.jpg"));
 
