@@ -52,6 +52,7 @@ public class HistoryController extends FXController {
     private boolean upCom;
     private boolean onGo;
     private boolean complete;
+    private boolean cancel;
 
     private void load() throws IOException {
 
@@ -76,16 +77,19 @@ public class HistoryController extends FXController {
         filter.addAll(modelCollection.getModelUnmodifiable());
         EventCollection tmp = new EventCollection();
         tmp.addAll(filter.getModelUnmodifiable());
-        if (onGo || upCom || complete) {
+        if (onGo || upCom || complete || cancel) {
             tmp.clear();
             if (onGo) {
-                tmp.addAll(filter.getModelUnmodifiable().stream().filter(event -> event.getStatus() == Event.Status.ONGOING).toList());
+                tmp.addAll(filter.getModelUnmodifiable().stream().filter(event -> event.getStatus() == Event.Status.ONGOING && !event.isCancelled()).toList());
             }
             if (upCom) {
-                tmp.addAll(filter.getModelUnmodifiable().stream().filter(event -> event.getStatus() == Event.Status.UPCOMING).toList());
+                tmp.addAll(filter.getModelUnmodifiable().stream().filter(event -> event.getStatus() == Event.Status.UPCOMING && !event.isCancelled()).toList());
             }
             if (complete) {
-                tmp.addAll(filter.getModelUnmodifiable().stream().filter(event -> event.getStatus() == Event.Status.COMPLETED).toList());
+                tmp.addAll(filter.getModelUnmodifiable().stream().filter(event -> event.getStatus() == Event.Status.COMPLETED && !event.isCancelled()).toList());
+            }
+            if (cancel) {
+                tmp.addAll(filter.getModelUnmodifiable().stream().filter(Event::isCancelled).toList());
             }
         }
 
@@ -331,6 +335,12 @@ public class HistoryController extends FXController {
                 CheckBox upComing = (CheckBox) getRoot().lookup("#upComingCheck");
                 CheckBox onGoing = (CheckBox) getRoot().lookup("#onGoingCheck");
                 CheckBox completed = (CheckBox) getRoot().lookup("#completedCheck");
+                CheckBox cancelled = (CheckBox) getRoot().lookup("#cancelledCheck");
+
+                upComing.setSelected(false);
+                onGoing.setSelected(false);
+                completed.setSelected(false);
+                cancelled.setSelected(false);
 
                 upComing.selectedProperty().addListener(new ChangeListener<Boolean>() {
                     @Override
@@ -360,6 +370,18 @@ public class HistoryController extends FXController {
                     @Override
                     public void changed(ObservableValue<? extends Boolean> observableValue, Boolean aBoolean, Boolean t1) {
                         complete = t1;
+                        try {
+                            load();
+                        } catch (IOException e) {
+                            throw new RuntimeException(e);
+                        }
+                    }
+                });
+
+                cancelled.selectedProperty().addListener(new ChangeListener<Boolean>() {
+                    @Override
+                    public void changed(ObservableValue<? extends Boolean> observableValue, Boolean aBoolean, Boolean t1) {
+                        cancel = t1;
                         try {
                             load();
                         } catch (IOException e) {

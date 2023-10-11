@@ -102,6 +102,22 @@
 
 }
 
+#event-history #cancelled{
+    -fx-background-color: -gray;
+
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+
+    -fx-pref-width: 20px;
+    -fx-min-width: 20px;
+    -fx-max-width: 20px;
+
+    -fx-min-height: 20px;
+    -fx-pref-height: 20px;
+    -fx-max-height: 20px;
+
+}
+
 #event-history #searchTextField{
     -fx-background-color: white;
 
@@ -121,4 +137,10 @@
 
 #event-history .check-box .box {
     -fx-background-color: transparent;
+}
+
+
+#event-history .cancel{
+    -fx-background-color: #cecece;
+    -fx-opacity: 0.6;
 }

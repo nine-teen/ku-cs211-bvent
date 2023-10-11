@@ -58,7 +58,7 @@ public class SideNavMenuController extends FXController {
         historyBox.getChildren().add(eventHistory.getRoot());
 
         FXNavigator coTeamHistory = new FXNavigator("CoTeam");
-        coTeamHistory.getRoot().setOnMouseClicked(mouseEvent -> System.out.println("CoTeamHistory"));
+        coTeamHistory.getRoot().setOnMouseClicked(mouseEvent -> FXComponentRouter.set("coTeamHistory", FXComponentRouter.Layout.CENTER));
         historyBox.getChildren().add(coTeamHistory.getRoot());
 
         FXNavigator logout = new FXNavigator("Logout");

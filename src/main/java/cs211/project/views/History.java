@@ -46,6 +46,9 @@ public class History extends FXView {
         HBox completedHBox = new HBox();
         completedHBox.setId("completedVBox");
 
+        HBox cancelledHBox = new HBox();
+        cancelledHBox.setId("cancelledHBox");
+
         VBox upComing = new VBox();
         upComing.setId("upComing");
         CheckBox upComingCheck = new CheckBox();
@@ -64,6 +67,12 @@ public class History extends FXView {
         completedCheck.setId("completedCheck");
         completed.getChildren().add(completedCheck);
 
+        VBox cancelled = new VBox();
+        cancelled.setId("cancelled");
+        CheckBox cancelledCheck = new CheckBox();
+        cancelledCheck.setId("cancelledCheck");
+        cancelled.getChildren().add(cancelledCheck);
+
         Label upComingLabel = new Label("Up-coming");
         upComingLabel.setId("upComingLabel");
 
@@ -72,6 +81,9 @@ public class History extends FXView {
 
         Label completedLabel = new Label("Completed");
         completedLabel.setId("completedLabel");
+
+        Label cancelledLabel = new Label("Cancelled");
+        cancelledLabel.setId("cancelledLabel");
 
         HBox searchBarHBox = new HBox();
         searchBarHBox.setId("searchBarHBox");
@@ -103,9 +115,14 @@ public class History extends FXView {
         completedHBox.getChildren().add(completedLabel);
         completedHBox.setSpacing(5);
 
+        cancelledHBox.getChildren().add(cancelled);
+        cancelledHBox.getChildren().add(cancelledLabel);
+        cancelledHBox.setSpacing(5);
+
         statusBox.getChildren().add(upComingHbox);
         statusBox.getChildren().add(onGoinHBox);
         statusBox.getChildren().add(completedHBox);
+        statusBox.getChildren().add(cancelledHBox);
 
         statusBox.setSpacing(10);
 
