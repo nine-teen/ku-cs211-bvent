@@ -102,7 +102,6 @@ public class Event implements StringIdentifiable {
     }
 
     public Status getStatus() {
-        update();
         return status.get();
     }
 
@@ -148,17 +147,6 @@ public class Event implements StringIdentifiable {
 
     public ObjectProperty<Status> statusProperty() {
         return status;
-    }
-
-    public void update() {
-        LocalDateTime now = LocalDateTime.now();
-
-        if (now.isBefore(getTime().getStart()))
-            setStatus(Status.UPCOMING);
-        else if (now.isAfter(getTime().getEnd()))
-            setStatus(Status.COMPLETED);
-        else
-            setStatus(Status.ONGOING);
     }
 
     @Override

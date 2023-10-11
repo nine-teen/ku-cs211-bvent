@@ -72,8 +72,37 @@ public class HistoryController extends FXController {
         userEventCSVReader.exportAll(UserEvent::new, userEventCollection);
         userEventCSVReader.close();
 
-        for (Event model : modelCollection.getModelUnmodifiable().stream().filter(event -> userEventCollection.find(new UserEvent.UserEventId(BVent.getProperty().getUsername(), event.getId())) != null && event.getName().toLowerCase().contains(search.toLowerCase()) && (!onGo || event.getStatus() == Event.Status.ONGOING) && (!upCom || event.getStatus() == Event.Status.UPCOMING) && (!complete || event.getStatus() == Event.Status.COMPLETED)).sorted(((o1, o2) -> o2.getTime().getStart().compareTo(o1.getTime().getStart()))).toList()) {
+        EventCollection filter = new EventCollection();
+        filter.addAll(modelCollection.getModelUnmodifiable());
+        EventCollection tmp = new EventCollection();
+        tmp.addAll(filter.getModelUnmodifiable());
+        if (onGo || upCom || complete) {
+            tmp.clear();
+            if (onGo) {
+                tmp.addAll(filter.getModelUnmodifiable().stream().filter(event -> event.getStatus() == Event.Status.ONGOING).toList());
+            }
+            if (upCom) {
+                tmp.addAll(filter.getModelUnmodifiable().stream().filter(event -> event.getStatus() == Event.Status.UPCOMING).toList());
+            }
+            if (complete) {
+                tmp.addAll(filter.getModelUnmodifiable().stream().filter(event -> event.getStatus() == Event.Status.COMPLETED).toList());
+            }
+        }
+
+        for (Event model : tmp.getModelUnmodifiable().stream().filter(event -> userEventCollection.find(new UserEvent.UserEventId(BVent.getProperty().getUsername(), event.getId())) != null && event.getName().toLowerCase().contains(search.toLowerCase())).sorted(((o1, o2) -> o2.getTime().getStart().compareTo(o1.getTime().getStart()))).toList()) {
             List<UserEvent> userEvents = userEventCollection.getModelUnmodifiable().stream().filter(userEvent -> userEvent.getId().getEventId().equals(model.getId())).toList();
+
+            ActivityCollection forCalc = new ActivityCollection();
+            forCalc.addAll(activityCollection.getModelUnmodifiable().stream().filter(activity -> activity.getParentId().equals(model.getId())).toList());
+
+            LocalDateTime now = LocalDateTime.now();
+            if (now.isBefore(forCalc.getTime().getStart()))
+                model.setStatus(Event.Status.UPCOMING);
+            else if (now.isAfter(forCalc.getTime().getEnd())) {
+                model.setStatus(Event.Status.COMPLETED);
+            } else {
+                model.setStatus(Event.Status.ONGOING);
+            }
 
             Rectangle icon = new Rectangle();
             icon.setId("icon");
