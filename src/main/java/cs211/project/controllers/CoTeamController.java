@@ -158,7 +158,7 @@ public class CoTeamController extends FXController {
 
                                 FXCard card = new FXCard(pane, true);
                                 card.setDropShadow();
-                                card.setPrefHeight(380);
+                                card.setPrefHeight(180);
                                 card.setFxCardId(coTeam.getId());
 
                                 card.setOnMouseClicked(mouseEvent -> FXComponentRouter.set("coTeamInformation", FXComponentRouter.Layout.CENTER, new CoTeamController.Data(eventId, coTeam.getId())));
