@@ -36,6 +36,8 @@ import java.util.Comparator;
 public class EventScheduleManagerController extends FXController {
     private UserBlackListCollection userBlackListCollection;
     private UserBlackListCollection newBlackListCollection;
+    private UserBlackListCollection userForUnban;
+    private VBox showMember;
 
 
     public FXCard createUserCard(User user, VBox box, Event event){
@@ -144,6 +146,8 @@ public class EventScheduleManagerController extends FXController {
             yesButton.setOnMouseClicked(mouseEvent1 -> {
                 box.getChildren().remove(card);
                 newBlackListCollection.add(new UserBlackList(new UserBlackList.UserBlackListId(user.getUsername(), event.getId())));
+                userForUnban.remove(new UserBlackList.UserBlackListId(user.getUsername(), event.getId()));
+                showMember.getChildren().add(createUserCardBan(user, box, event));
                 FXComponentRouter.pop();
 
             });
@@ -159,7 +163,7 @@ public class EventScheduleManagerController extends FXController {
         return card;
     }
 
-    public FXCard createUserCardBan(User user, VBox box, Event event, UserEventCollection userEventCollection){
+    public FXCard createUserCardBan(User user, VBox box, Event event){
 
         HBox base = new HBox();
         base.setSpacing(10);
@@ -263,8 +267,10 @@ public class EventScheduleManagerController extends FXController {
             });
 
             yesButton.setOnMouseClicked(mouseEvent1 -> {
-//                box.getChildren().remove(card);
-//                userEventCollection.remove(new UserEvent.UserEventId(user.getUsername(), event.getId()));
+                box.getChildren().remove(card);
+                newBlackListCollection.remove(new UserBlackList.UserBlackListId(user.getUsername(), event.getId()));
+                userForUnban.add(new UserBlackList(new UserBlackList.UserBlackListId(user.getUsername(), event.getId())));
+                showMember.getChildren().add(createUserCard(user, box, event));
                 FXComponentRouter.pop();
 
             });
@@ -389,7 +395,7 @@ public class EventScheduleManagerController extends FXController {
             showSchedule.getChildren().clear();
             showSchedule.setSpacing(5);
 
-            VBox showMember = (VBox) getRoot().lookup("#show-member");
+            showMember = (VBox) getRoot().lookup("#show-member");
             showMember.getChildren().clear();
 
 
@@ -397,6 +403,7 @@ public class EventScheduleManagerController extends FXController {
                 try {
                     userBlackListCollection = new UserBlackListCollection();
                     newBlackListCollection = new UserBlackListCollection();
+                    userForUnban = new UserBlackListCollection();
 
                     CSVReader<Event> eventCSVReader = null;
                     eventCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getEvent());
@@ -605,15 +612,6 @@ public class EventScheduleManagerController extends FXController {
                     VBox mainMemberVbox = new VBox();
                     mainMemberVbox.setId("main-member-vbox");
 
-                    UserCollection banUserCollection = new UserCollection();
-                    banUserCollection.add(new User("Pip","pepe","12345","popo"));
-                    banUserCollection.add(new User("Pipo","pepe","123456","popo"));
-
-                    for(User user:banUserCollection.getModelUnmodifiable()){
-                        FXCard userBanCard = createUserCardBan(user,showMember,event,new UserEventCollection());
-                        showMember.getChildren().add(userBanCard);
-
-                    }
 
 
                     for(UserEvent userEvent:userEventCollection.getModelUnmodifiable().stream().filter(userEvent -> userEvent.getId().getEventId().equals(event.getId())).toList()){
@@ -628,9 +626,19 @@ public class EventScheduleManagerController extends FXController {
 
                         FXCard userCard = createUserCard(user,showMember,event);
                         showMember.getChildren().add(userCard);
-                        }
+                    }
 
 
+                    CSVReader<User> userCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getUser());
+                    userCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getUserCSVFields());
+                    UserCollection userCollection = new UserCollection();
+                    userCSVReader.exportAll(User::new, userCollection);
+                    userCSVReader.close();
+
+                    for(User user:userBlackListCollection.getModelUnmodifiable().stream().filter(userBlackList -> userBlackList.getId().getRefId().equals(event.getId())).map(userBlackList -> userCollection.find(userBlackList.getId().getUsername())).toList()){
+                        FXCard userBanCard = createUserCardBan(user,showMember,event);
+                        showMember.getChildren().add(userBanCard);
+                    }
 
 
 
@@ -668,6 +676,7 @@ public class EventScheduleManagerController extends FXController {
                             forRemove.getModelUnmodifiable().forEach(userBlackList -> userBlackListCollection.remove(userBlackList.getId()));
 
                             userBlackListCollection.addAll(newBlackListCollection.getModelUnmodifiable());
+                            userForUnban.getModelUnmodifiable().stream().forEach(userBlackList -> userBlackListCollection.remove(userBlackList.getId()));
                             CSVWriter<UserBlackList> userBlackListCSVWriter = new CSVWriter<>(FXUtils.getDefaultDataSourcePath().getUserBlackList());
                             userBlackListCSVWriter.getFields().addAll(FXUtils.getDefaultModelCsvField().getUserBlackListCSVFields());
                             userBlackListCSVWriter.writeAll(userBlackListCollection);
