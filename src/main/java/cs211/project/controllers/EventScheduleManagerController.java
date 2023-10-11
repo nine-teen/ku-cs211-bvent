@@ -277,23 +277,23 @@ public class EventScheduleManagerController extends FXController {
             showSchedule.getChildren().clear();
             showSchedule.setSpacing(5);
 
-            FXButton saveAllButton = new FXButton("Save");
-
-            HBox buttonAndLabelBox = new HBox();
-            HBox buttonBox = new HBox();
-            buttonBox.setAlignment(Pos.BASELINE_LEFT);
-            buttonBox.setId("button-box");
-
-            buttonBox.getChildren().add(saveAllButton);
-
-            buttonAndLabelBox.getChildren().add(buttonBox);
-
-            Label scheduleLabel = new Label("Schedule");
-            scheduleLabel.setId("schedule-label");
-
-            buttonAndLabelBox.getChildren().add(scheduleLabel);
-
-            showSchedule.getChildren().add(buttonAndLabelBox);
+//            FXButton saveAllButton = new FXButton("Save");
+//
+//            HBox buttonAndLabelBox = new HBox();
+//            HBox buttonBox = new HBox();
+//            buttonBox.setAlignment(Pos.BASELINE_LEFT);
+//            buttonBox.setId("button-box");
+//
+//            buttonBox.getChildren().add(saveAllButton);
+//
+//            buttonAndLabelBox.getChildren().add(buttonBox);
+//
+//            Label scheduleLabel = new Label("Schedule");
+//            scheduleLabel.setId("schedule-label");
+//
+//            buttonAndLabelBox.getChildren().add(scheduleLabel);
+//
+//            showSchedule.getChildren().add(buttonAndLabelBox);
 
 
 
@@ -324,6 +324,34 @@ public class EventScheduleManagerController extends FXController {
                     userEventCSVReader.close();
 
                     Event event = eventCollection.find(data.eventId());
+
+
+
+                    FXButton saveAllButton = new FXButton("< Save and back to "+event.getName() + ".");
+                    saveAllButton.setId("saveAllButton");
+
+                    VBox buttonAndLabelBox = new VBox();
+                    VBox buttonBox = new VBox();
+                    buttonBox.setId("button-box");
+                    VBox.setVgrow(buttonBox,Priority.ALWAYS);
+                    buttonBox.setAlignment(Pos.BASELINE_LEFT);
+
+
+
+                    buttonBox.getChildren().add(saveAllButton);
+
+                    buttonAndLabelBox.getChildren().add(buttonBox);
+
+                    Label scheduleLabel = new Label("Schedule");
+                    scheduleLabel.setId("schedule-label");
+
+                    VBox labelBox = new VBox(scheduleLabel);
+                    VBox.setVgrow(labelBox,Priority.ALWAYS);
+                    labelBox.setAlignment(Pos.CENTER);
+
+                    buttonAndLabelBox.getChildren().add(labelBox);
+
+                    showSchedule.getChildren().add(buttonAndLabelBox);
 
                     LocalDateTime temp = data.interval().getStart();
 

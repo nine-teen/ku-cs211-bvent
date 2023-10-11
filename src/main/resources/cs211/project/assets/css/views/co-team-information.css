@@ -363,3 +363,33 @@
     -fx-min-width: 275px;
     -fx-max-width: 275px;
 }
+
+#co-team-information #backButton{
+    -fx-cursor: hand;
+    -fx-text-fill: black;
+    -fx-font-weight: bold;
+    -fx-background-color: #f3f3f3;
+    -fx-font-size: 1em;
+
+    -fx-padding: 0;
+}
+
+#co-team-information #backButton:hover{
+    -fx-cursor: hand;
+    -fx-text-fill: grey;
+    -fx-font-weight: bold;
+    -fx-background-color: #f3f3f3;
+    -fx-font-size: 1em;
+
+    -fx-padding: 0;
+}
+
+#co-team-information #backButton:pressed{
+    -fx-cursor: hand;
+    -fx-text-fill: -primary;
+    -fx-font-weight: bold;
+    -fx-background-color: #f3f3f3;
+    -fx-font-size: 1em;
+
+    -fx-padding: 0;
+}

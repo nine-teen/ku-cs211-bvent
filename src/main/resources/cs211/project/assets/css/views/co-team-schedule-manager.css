@@ -336,3 +336,34 @@
     -fx-max-width: 275px;
 }
 
+#co-team-schedule-manager #saveAllButton{
+    -fx-cursor: hand;
+    -fx-text-fill: black;
+    -fx-font-weight: bold;
+    -fx-background-color: #f3f3f3;
+    -fx-font-size: 1em;
+
+    -fx-padding: 0;
+}
+
+#co-team-schedule-manager #saveAllButton:hover{
+    -fx-cursor: hand;
+    -fx-text-fill: grey;
+    -fx-font-weight: bold;
+    -fx-background-color: #f3f3f3;
+    -fx-font-size: 1em;
+
+    -fx-padding: 0;
+}
+
+#co-team-schedule-manager #saveAllButton:pressed{
+    -fx-cursor: hand;
+    -fx-text-fill: -primary;
+    -fx-font-weight: bold;
+    -fx-background-color: #f3f3f3;
+    -fx-font-size: 1em;
+
+    -fx-padding: 0;
+}
+
+

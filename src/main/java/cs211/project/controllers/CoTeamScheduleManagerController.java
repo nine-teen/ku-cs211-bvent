@@ -269,25 +269,6 @@ public class CoTeamScheduleManagerController extends FXController {
             showSchedule.getChildren().clear();
             showSchedule.setSpacing(5);
 
-            FXButton saveAllButton = new FXButton("Save");
-
-            HBox buttonAndLabelBox = new HBox();
-            HBox buttonBox = new HBox();
-            buttonBox.setAlignment(Pos.BASELINE_LEFT);
-            buttonBox.setId("button-box");
-
-            buttonBox.getChildren().add(saveAllButton);
-
-            buttonAndLabelBox.getChildren().add(buttonBox);
-
-            Label scheduleLabel = new Label("Schedule");
-            scheduleLabel.setId("schedule-label");
-
-            buttonAndLabelBox.getChildren().add(scheduleLabel);
-
-            showSchedule.getChildren().add(buttonAndLabelBox);
-
-
 
             VBox showMember = (VBox) getRoot().lookup("#show-member");
             showMember.getChildren().clear();
@@ -296,11 +277,14 @@ public class CoTeamScheduleManagerController extends FXController {
 
             if (getData() != null && getData() instanceof CoTeamManagerController.Data data) {
                 try {
+
+
                     CSVReader<CoTeam> coTeamCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getCoTeam());
                     coTeamCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getCoTeamCSVFields());
                     CoTeamCollection coTeamCollection = new CoTeamCollection();
                     coTeamCSVReader.exportAll(CoTeam::new, coTeamCollection);
                     coTeamCSVReader.close();
+
 
                     CSVReader<Activity> activityCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getActivity());
                     activityCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getActivityCSVFields());
@@ -315,6 +299,33 @@ public class CoTeamScheduleManagerController extends FXController {
                     userCoTeamCSVReader.close();
 
                     CoTeam coTeam = coTeamCollection.find(data.coTeamId());
+
+
+                    FXButton saveAllButton = new FXButton("< Save and back to "+coTeam.getName() + ".");
+                    saveAllButton.setId("saveAllButton");
+
+                    VBox buttonAndLabelBox = new VBox();
+                    VBox buttonBox = new VBox();
+                    buttonBox.setId("button-box");
+                    VBox.setVgrow(buttonBox,Priority.ALWAYS);
+                    buttonBox.setAlignment(Pos.BASELINE_LEFT);
+
+
+
+                    buttonBox.getChildren().add(saveAllButton);
+
+                    buttonAndLabelBox.getChildren().add(buttonBox);
+
+                    Label scheduleLabel = new Label("Schedule");
+                    scheduleLabel.setId("schedule-label");
+
+                    VBox labelBox = new VBox(scheduleLabel);
+                    VBox.setVgrow(labelBox,Priority.ALWAYS);
+                    labelBox.setAlignment(Pos.CENTER);
+
+                    buttonAndLabelBox.getChildren().add(labelBox);
+
+                    showSchedule.getChildren().add(buttonAndLabelBox);
 
                     LocalDateTime temp = data.interval().getStart();
 

@@ -122,6 +122,8 @@
 }
 
 #co-team-manager .team-card{
+
+    -fx-cursor: hand;
     -fx-padding: 10;
     -fx-font-size: 1.2em;
     -fx-min-height: 60px;
@@ -264,6 +266,8 @@
     -fx-text-fill: white;
 
 }
+
+
 
 
 
