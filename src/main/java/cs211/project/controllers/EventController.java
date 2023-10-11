@@ -9,6 +9,7 @@ import cs211.project.cs211661project.BVent;
 import cs211.project.models.*;
 import cs211.project.models.collection.ActivityCollection;
 import cs211.project.models.collection.EventCollection;
+import cs211.project.models.collection.UserBlackListCollection;
 import cs211.project.models.collection.UserEventCollection;
 import cs211.project.services.CSVReader;
 import cs211.project.services.CSVWriter;
@@ -395,7 +396,7 @@ public class EventController extends FXController {
                 else
                     deatils.getChildren().addAll(nameDetailFlow, dateBox, dateBox2, locationBox, aboutBox, contactBox, scrollAgenda);
 
-                if (BVent.getProperty().getUsername() != null && !BVent.getProperty().getUsername().equals(model.getUsername()))
+                if (BVent.getProperty().getUsername() != null && !model.isCancelled() && !BVent.getProperty().getUsername().equals(model.getUsername()))
                     deatils.getChildren().add(buttonBar);
 
 
@@ -420,11 +421,22 @@ public class EventController extends FXController {
                 TextField searchTextField = (TextField) getRoot().lookup("#searchTextField");
                 searchTextField.clear();
 
+                UserBlackListCollection userBlackListCollection = new UserBlackListCollection();
+                CSVReader<UserBlackList> userBlackListCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getUserBlackList());
+                userBlackListCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getUserBlackListCSVFields());
+                userBlackListCSVReader.exportAll(UserBlackList::new, userBlackListCollection);
+                userBlackListCSVReader.close();
+
                 CSVReader<Event> csvReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getEvent());
                 csvReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getEventCSVFields());
 
                 modelCollection = new EventCollection();
-                csvReader.exportAll(Event::new, modelCollection);
+                EventCollection eventCollection = new EventCollection();
+                csvReader.exportAll(Event::new, eventCollection);
+                csvReader.close();
+
+                modelCollection.addAll(eventCollection.getModelUnmodifiable().stream().filter(event -> userBlackListCollection.find(new UserBlackList.UserBlackListId(BVent.getProperty().getUsername(), event.getId())) == null).toList());
+
 
                 grid = (GridPane) getRoot().lookup("#gridCard");
 

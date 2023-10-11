@@ -40,6 +40,10 @@ public class Event implements StringIdentifiable {
         setTime(time);
     }
 
+    public void setUsername(String username) {
+        this.username.set(username);
+    }
+
     public void setName(String name) {
         this.name.set(name);
     }

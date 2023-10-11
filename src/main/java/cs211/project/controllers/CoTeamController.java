@@ -49,11 +49,20 @@ public class CoTeamController extends FXController {
         int col = 0;
         int row = 0;
 
+
+        UserBlackListCollection userBlackListCollection = new UserBlackListCollection();
+        CSVReader<UserBlackList> userBlackListCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getUserBlackList());
+        userBlackListCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getUserBlackListCSVFields());
+        userBlackListCSVReader.exportAll(UserBlackList::new, userBlackListCollection);
+        userBlackListCSVReader.close();
+
         CSVReader<CoTeam> coTeamCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getCoTeam());
-        CoTeamCollection coTeamCollection = new CoTeamCollection();
+        CoTeamCollection tmp = new CoTeamCollection();
         coTeamCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getCoTeamCSVFields());
-        coTeamCSVReader.exportAll(CoTeam::new, coTeamCollection);
+        coTeamCSVReader.exportAll(CoTeam::new, tmp);
         coTeamCSVReader.close();
+        CoTeamCollection coTeamCollection = new CoTeamCollection();
+        coTeamCollection.addAll(tmp.getModelUnmodifiable().stream().filter(coTeam -> userBlackListCollection.find(new UserBlackList.UserBlackListId(BVent.getProperty().getUsername(), coTeam.getId())) == null).toList());
 
         CSVReader<Activity> activityCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getActivity());
         activityCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getActivityCSVFields());

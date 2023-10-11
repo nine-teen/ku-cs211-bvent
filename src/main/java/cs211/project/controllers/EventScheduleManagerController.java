@@ -3,10 +3,7 @@ package cs211.project.controllers;
 import cs211.project.component.FXController;
 import cs211.project.controls.*;
 import cs211.project.models.*;
-import cs211.project.models.collection.ActivityCollection;
-import cs211.project.models.collection.EventCollection;
-import cs211.project.models.collection.UserCollection;
-import cs211.project.models.collection.UserEventCollection;
+import cs211.project.models.collection.*;
 import cs211.project.services.CSVReader;
 import cs211.project.services.CSVWriter;
 import cs211.project.services.FXComponentRouter;
@@ -15,13 +12,10 @@ import de.jensd.fx.glyphs.GlyphsDude;
 import de.jensd.fx.glyphs.fontawesome.FontAwesomeIcon;
 import javafx.application.Platform;
 import javafx.geometry.Pos;
-import javafx.scene.Node;
-import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextArea;
 import javafx.scene.image.Image;
-import javafx.scene.input.DataFormat;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
@@ -36,18 +30,15 @@ import java.nio.file.Path;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
-import java.time.Month;
 import java.time.format.DateTimeFormatter;
-import java.time.temporal.ChronoUnit;
-import java.util.ArrayList;
 import java.util.Comparator;
-import java.util.List;
-import java.util.UUID;
 
 public class EventScheduleManagerController extends FXController {
+    private UserBlackListCollection userBlackListCollection;
+    private UserBlackListCollection newBlackListCollection;
 
 
-    public FXCard createUserCard(User user, VBox box, Event event, UserEventCollection userEventCollection){
+    public FXCard createUserCard(User user, VBox box, Event event){
 
         HBox base = new HBox();
         base.setSpacing(10);
@@ -152,7 +143,7 @@ public class EventScheduleManagerController extends FXController {
 
             yesButton.setOnMouseClicked(mouseEvent1 -> {
                 box.getChildren().remove(card);
-                userEventCollection.remove(new UserEvent.UserEventId(user.getUsername(), event.getId()));
+                newBlackListCollection.add(new UserBlackList(new UserBlackList.UserBlackListId(user.getUsername(), event.getId())));
                 FXComponentRouter.pop();
 
             });
@@ -283,6 +274,9 @@ public class EventScheduleManagerController extends FXController {
 
             if (getData() != null && getData() instanceof EventManagerController.Data data) {
                 try {
+                    userBlackListCollection = new UserBlackListCollection();
+                    newBlackListCollection = new UserBlackListCollection();
+
                     CSVReader<Event> eventCSVReader = null;
                     eventCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getEvent());
                     eventCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getEventCSVFields());
@@ -301,6 +295,11 @@ public class EventScheduleManagerController extends FXController {
                     UserEventCollection userEventCollection = new UserEventCollection();
                     userEventCSVReader.exportAll(UserEvent::new, userEventCollection);
                     userEventCSVReader.close();
+
+                    CSVReader<UserBlackList> userBlackListCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getUserBlackList());
+                    userBlackListCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getUserBlackListCSVFields());
+                    userBlackListCSVReader.exportAll(UserBlackList::new, userBlackListCollection);
+                    userBlackListCSVReader.close();
 
                     Event event = eventCollection.find(data.eventId());
 
@@ -495,7 +494,7 @@ public class EventScheduleManagerController extends FXController {
 
                         User user = userCollection.find(userEvent.getId().getUsername());
 
-                        FXCard userCard = createUserCard(user,showMember,event, userEventCollection);
+                        FXCard userCard = createUserCard(user,showMember,event);
                         showMember.getChildren().add(userCard);
                         }
 
@@ -510,10 +509,60 @@ public class EventScheduleManagerController extends FXController {
                             activityCSVWriter.writeAll(activityCollection);
                             activityCSVWriter.close();
 
+                            for (UserBlackList userBlackList : newBlackListCollection.getModelUnmodifiable()) {
+                                userEventCollection.remove(new UserEvent.UserEventId(userBlackList.getId().getUsername(), userBlackList.getId().getRefId()));
+                            }
                             CSVWriter<UserEvent> userEventCSVWriter = new CSVWriter<>(FXUtils.getDefaultDataSourcePath().getUserEvent());
                             userEventCSVWriter.getFields().addAll(FXUtils.getDefaultModelCsvField().getUserEventCSVFields());
                             userEventCSVWriter.writeAll(userEventCollection);
                             userEventCSVWriter.close();
+
+                            CSVReader<CoTeam> coTeamCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getCoTeam());
+                            coTeamCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getCoTeamCSVFields());
+                            CoTeamCollection coTeamCollection = new CoTeamCollection();
+                            coTeamCSVReader.exportAll(CoTeam::new, coTeamCollection);
+                            coTeamCSVReader.close();
+
+                            UserBlackListCollection forRemove = new UserBlackListCollection();
+
+                            for (UserBlackList userBlackList : newBlackListCollection.getModelUnmodifiable()) {
+                                userBlackListCollection.getModelUnmodifiable().stream().filter(userBlackList1 -> userBlackList1.getId().getUsername().equals(userBlackList.getId().getUsername())).forEach(userBlackList1 -> {
+                                    CoTeam coTeam = coTeamCollection.find(userBlackList1.getId().getRefId());
+                                    if (coTeam != null && coTeam.getEventId().equals(event.getId()))
+                                        forRemove.add(new UserBlackList(new UserBlackList.UserBlackListId(userBlackList.getId().getUsername(), userBlackList1.getId().getRefId())));
+                                });
+                            }
+
+                            forRemove.getModelUnmodifiable().forEach(userBlackList -> userBlackListCollection.remove(userBlackList.getId()));
+
+                            userBlackListCollection.addAll(newBlackListCollection.getModelUnmodifiable());
+                            CSVWriter<UserBlackList> userBlackListCSVWriter = new CSVWriter<>(FXUtils.getDefaultDataSourcePath().getUserBlackList());
+                            userBlackListCSVWriter.getFields().addAll(FXUtils.getDefaultModelCsvField().getUserBlackListCSVFields());
+                            userBlackListCSVWriter.writeAll(userBlackListCollection);
+                            userBlackListCSVWriter.close();
+
+
+                            CSVReader<UserCoTeam> userCoTeamCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getUserCoTeam());
+                            userCoTeamCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getUserCoTeamCSVFields());
+                            UserCoTeamCollection userCoTeamCollection = new UserCoTeamCollection();
+                            userCoTeamCSVReader.exportAll(UserCoTeam::new, userCoTeamCollection);
+                            userCoTeamCSVReader.close();
+
+
+                            UserCoTeamCollection fowWrite = new UserCoTeamCollection();
+                            for (UserBlackList userBlackList : newBlackListCollection.getModelUnmodifiable()) {
+                                fowWrite.addAll(userCoTeamCollection.getModelUnmodifiable().stream().filter(userCoTeam -> userCoTeam.getId().getUsername().equals(userBlackList.getId().getUsername()) && coTeamCollection.find(userCoTeam.getId().getCoTeamId()).getEventId().equals(event.getId())).toList());
+                            }
+
+                            UserCoTeamCollection forWrite2 = new UserCoTeamCollection();
+                            forWrite2.addAll(userCoTeamCollection.getModelUnmodifiable());
+                            fowWrite.getModelUnmodifiable().forEach(userCoTeam -> forWrite2.remove(userCoTeam.getId()));
+
+                            CSVWriter<UserCoTeam> userCoTeamCSVWriter = new CSVWriter<>(FXUtils.getDefaultDataSourcePath().getUserCoTeam());
+                            userCoTeamCSVWriter.getFields().addAll(FXUtils.getDefaultModelCsvField().getUserCoTeamCSVFields());
+                            userCoTeamCSVWriter.writeAll(forWrite2);
+                            userCoTeamCSVWriter.close();
+
                             FXComponentRouter.set("eventManager",FXComponentRouter.Layout.CENTER,data.eventId());
                         } catch (IOException e) {
                             throw new RuntimeException(e);

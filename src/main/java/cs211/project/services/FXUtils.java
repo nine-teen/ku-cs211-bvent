@@ -117,6 +117,10 @@ public class FXUtils {
         public String getMessage() {
             return "data/message.csv";
         }
+
+        public String getUserBlackList() {
+            return "data/user-black_list.csv";
+        }
     }
 
     public static class CSVFieldConverter {
@@ -268,6 +272,7 @@ public class FXUtils {
         private final Collection<CSVField<CoTeam, ?>> coTeamCSVFields = new ArrayList<>();
         private final Collection<CSVField<Message, ?>> messageCSVFields = new ArrayList<>();
         private final Collection<CSVField<Activity, ?>> activityCSVFields = new ArrayList<>();
+        private final Collection<CSVField<UserBlackList, ?>> userBlackListCSVFields = new ArrayList<>();
 
         {
             userCSVFields.add(new CSVField<User, String>() {
@@ -468,6 +473,19 @@ public class FXUtils {
                     setValueFactory(messageStringValueDataFeatures -> messageStringValueDataFeatures.model().textProperty());
                 }
             });
+
+            userBlackListCSVFields.add(new CSVField<UserBlackList, String>() {
+                {
+                    setConverter(FXUtils.getDefaultCsvFieldConverter().getStringStringConverter());
+                    setValueFactory(userBlackListStringValueDataFeatures -> userBlackListStringValueDataFeatures.model().getId().usernameProperty());
+                }
+            });
+            userBlackListCSVFields.add(new CSVField<UserBlackList, String>() {
+                {
+                    setConverter(FXUtils.getDefaultCsvFieldConverter().getStringStringConverter());
+                    setValueFactory(userBlackListStringValueDataFeatures -> userBlackListStringValueDataFeatures.model().getId().refIdProperty());
+                }
+            });
         }
 
         private ModelCSVField() { }
@@ -498,6 +516,10 @@ public class FXUtils {
 
         public Collection<CSVField<Message, ?>> getMessageCSVFields() {
             return messageCSVFields;
+        }
+
+        public Collection<CSVField<UserBlackList, ?>> getUserBlackListCSVFields() {
+            return userBlackListCSVFields;
         }
     }
 

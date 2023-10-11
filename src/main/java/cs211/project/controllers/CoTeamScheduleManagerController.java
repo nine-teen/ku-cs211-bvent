@@ -38,6 +38,8 @@ import java.util.UUID;
 
 public class CoTeamScheduleManagerController extends FXController {
 
+    private final UserBlackListCollection userBlackListCollection = new UserBlackListCollection();
+
     private DateTimeFormatter format = FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter();
 
     public FXCard createUserCard(User user, VBox box, CoTeam coTeam, UserCoTeamCollection userCoTeamCollection){
@@ -145,6 +147,7 @@ public class CoTeamScheduleManagerController extends FXController {
             yesButton.setOnMouseClicked(mouseEvent1 -> {
                 box.getChildren().remove(card);
                 userCoTeamCollection.remove(new UserCoTeam.UserCoTeamId(user.getUsername(), coTeam.getId()));
+                userBlackListCollection.add(new UserBlackList(new UserBlackList.UserBlackListId(user.getUsername(), coTeam.getId())));
                 FXComponentRouter.pop();
 
             });
@@ -297,6 +300,11 @@ public class CoTeamScheduleManagerController extends FXController {
                     UserCoTeamCollection userCoTeamCollection = new UserCoTeamCollection();
                     userCoTeamCSVReader.exportAll(UserCoTeam::new, userCoTeamCollection);
                     userCoTeamCSVReader.close();
+
+                    CSVReader<UserBlackList> userBlackListCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getUserBlackList());
+                    userBlackListCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getUserBlackListCSVFields());
+                    userBlackListCSVReader.exportAll(UserBlackList::new, userBlackListCollection);
+                    userBlackListCSVReader.close();
 
                     CoTeam coTeam = coTeamCollection.find(data.coTeamId());
 
@@ -502,6 +510,12 @@ public class CoTeamScheduleManagerController extends FXController {
                             userCoTeamCSVWriter.getFields().addAll(FXUtils.getDefaultModelCsvField().getUserCoTeamCSVFields());
                             userCoTeamCSVWriter.writeAll(userCoTeamCollection);
                             userCoTeamCSVWriter.close();
+
+
+                            CSVWriter<UserBlackList> userBlackListCSVWriter = new CSVWriter<>(FXUtils.getDefaultDataSourcePath().getUserBlackList());
+                            userBlackListCSVWriter.getFields().addAll(FXUtils.getDefaultModelCsvField().getUserBlackListCSVFields());
+                            userBlackListCSVWriter.writeAll(userBlackListCollection);
+                            userBlackListCSVWriter.close();
 
                             FXComponentRouter.set("coTeamManager",FXComponentRouter.Layout.CENTER,data.eventId());
                         } catch (IOException e) {

@@ -403,6 +403,31 @@ public class EventManagerController extends FXController {
                                 activityCSVWriter.writeAll(forWrite6);
                                 activityCSVWriter.close();
 
+                                UserBlackListCollection userBlackListCollection = new UserBlackListCollection();
+                                CSVReader<UserBlackList> userBlackListCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getUserBlackList());
+                                userBlackListCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getUserBlackListCSVFields());
+                                userBlackListCSVReader.exportAll(UserBlackList::new, userBlackListCollection);
+                                userBlackListCSVReader.close();
+
+                                UserBlackListCollection aSet = new UserBlackListCollection();
+                                aSet.addAll(userBlackListCollection.getModelUnmodifiable().stream().filter(userBlackList -> userBlackList.getId().getRefId().equals(event.getId())).toList());
+                                UserBlackListCollection bSet = new UserBlackListCollection();
+                                for(CoTeam coTeam : tmp.getModelUnmodifiable()) {
+                                    bSet.addAll(userBlackListCollection.getModelUnmodifiable().stream().filter(userBlackList -> userBlackList.getId().getRefId().equals(coTeam.getId())).toList());
+                                }
+                                bSet.addAll(aSet.getModelUnmodifiable());
+
+                                UserBlackListCollection forWrite20 = new UserBlackListCollection();
+                                forWrite20.addAll(userBlackListCollection.getModelUnmodifiable());
+                                for (UserBlackList userBlackList : bSet.getModelUnmodifiable()) {
+                                    forWrite20.remove(userBlackList.getId());
+                                }
+
+                                CSVWriter<UserBlackList> userBlackListCSVWriter = new CSVWriter<>(FXUtils.getDefaultDataSourcePath().getUserBlackList());
+                                userBlackListCSVWriter.getFields().addAll(FXUtils.getDefaultModelCsvField().getUserBlackListCSVFields());
+                                userBlackListCSVWriter.writeAll(forWrite20);
+                                userBlackListCSVWriter.close();
+
                                 MessageCollection messageCollection = new MessageCollection();
                                 CSVReader<Message> messageCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getMessage());
                                 messageCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getMessageCSVFields());
