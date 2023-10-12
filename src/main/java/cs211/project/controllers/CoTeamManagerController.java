@@ -36,6 +36,8 @@ import java.util.UUID;
 
 public class CoTeamManagerController extends FXController {
     private boolean state = true;
+
+    private Set<String> teamNames;
     
     private CoTeamCollection deletedCoTeams;
     
@@ -324,7 +326,9 @@ public class CoTeamManagerController extends FXController {
             
             
             saveButton.setOnMouseClicked(mouseEvent -> {
+                teamNames.remove(coTeam.getName());
                 coTeam.setName(textFieldName.getText());
+                teamNames.add(coTeam.getName());
                 saveButton.setStatus(Status.SUCCESS);
             });
             
@@ -379,6 +383,7 @@ public class CoTeamManagerController extends FXController {
                     showTeam.getChildren().remove(card);
                     coTeamCollection.remove(coTeam);
                     deletedCoTeams.add(coTeam);
+                    teamNames.remove(coTeam.getName());
                     FXComponentRouter.pop();
                     
                 });
@@ -405,17 +410,18 @@ public class CoTeamManagerController extends FXController {
         Platform.runLater(() -> {
             VBox showTeam = (VBox) getRoot().lookup("#show-team");
             showTeam.getChildren().clear();
-            
+
             FXButton done = (FXButton) getRoot().lookup("#done-button");
             FXButton editButton = (FXButton) getRoot().lookup("#edit-button");
             editButton.setStatus(Status.DEFAULT);
             done.setStatus(Status.DEFAULT);
             state = true;
-            
+
+            teamNames = new HashSet<>();
             deletedCoTeams = new CoTeamCollection();
-            
+
             FXButton backToEventManager = (FXButton) getRoot().lookup("#back-to-event-manager");
-            
+
             if (getData() != null && getData() instanceof String) {
                 try {
                     CSVReader<Event> eventCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getEvent());
@@ -423,22 +429,19 @@ public class CoTeamManagerController extends FXController {
                     EventCollection eventCollection = new EventCollection();
                     eventCSVReader.exportAll(Event::new, eventCollection);
                     eventCSVReader.close();
-                    
+
                     Event event = eventCollection.find((String) getData());
-                    
+
                     CoTeamCollection coTeamCollection = new CoTeamCollection();
                     CSVReader<CoTeam> coTeamCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getCoTeam());
                     coTeamCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getCoTeamCSVFields());
                     coTeamCSVReader.exportAll(CoTeam::new, coTeamCollection);
                     coTeamCSVReader.close();
-                    
-                    Set<String> teamNames = new HashSet<>();
-                    for (CoTeam cm : coTeamCollection.getModelUnmodifiable()) {
-                        teamNames.add(cm.getName());
-                    }
-                    
+
+
                     if (event != null) {
                         for (CoTeam coTeam : coTeamCollection.getModelUnmodifiable().stream().filter(coTeam -> coTeam.getEventId().equals(event.getId())).toList()) {
+                            teamNames.add(coTeam.getName());
                             FXCard tempCard = createFXCard(coTeam, event, coTeamCollection);
                             showTeam.getChildren().add(tempCard);
                         }
@@ -539,13 +542,10 @@ public class CoTeamManagerController extends FXController {
                                 });
                                 
                                 doneButtonInPop.setOnMouseClicked(mouseEvent1 -> {
-                                    boolean nameDuplicate = false;
                                     if (teamNames.contains(teamNameTextField.getTextField().getText().trim())) {
-                                        nameDuplicate = true;
                                         teamNameTextField.setErrorText("Name duplicate");
                                         teamNameTextField.setStatus(Status.DANGER);
-                                    }
-                                    if (teamNameTextField.getTextField().getText().isEmpty() || nameDuplicate || maxMemberTextField.getTextField().getText().isEmpty() || startDateRegisPicker.getValue().toString().isEmpty() || endDateRegisPicker.getValue().toString().isEmpty() || startTimeRegisTextField.getTextField().getText().isEmpty() || endTimeRegisTextField.getTextField().getText().isEmpty()) {
+                                    } else if (teamNameTextField.getTextField().getText().isEmpty() || maxMemberTextField.getTextField().getText().isEmpty() || startDateRegisPicker.getValue().toString().isEmpty() || endDateRegisPicker.getValue().toString().isEmpty() || startTimeRegisTextField.getTextField().getText().isEmpty() || endTimeRegisTextField.getTextField().getText().isEmpty()) {
                                         doneButtonInPop.setStatus(Status.DANGER);
                                     }
                                     else {
@@ -558,6 +558,8 @@ public class CoTeamManagerController extends FXController {
                                             FXCard card = createFXCard(coTeam, event, coTeamCollection);
                                             coTeamCollection.add(coTeam);
                                             showTeam.getChildren().add(card);
+
+                                            teamNames.add(coTeam.getName());
 
                                             FXComponentRouter.pop();
                                         } catch (NumberFormatException numberFormatException) {
