@@ -166,18 +166,6 @@ public class CoTeamManagerController extends FXController {
             coTeamToChatBt.setOnMouseClicked(mouseEvent -> FXComponentRouter.set("chat", FXComponentRouter.Layout.CENTER, new CoTeamInformationController.Data(coTeam.getEventId(), coTeam.getId())));
             
             
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
             nameCoTeamBox.getChildren().add(nameCoTeam);
             maxNumAndEditBox.getChildren().add(maxNumAndEdit);
             baseCard.getChildren().add(nameCoTeamBox);
