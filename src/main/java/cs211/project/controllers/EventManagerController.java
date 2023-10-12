@@ -64,15 +64,6 @@ public class EventManagerController extends FXController {
                         event.setTime(new Interval<>(startDateTimeRegis, endDateTimeRegis));
                     }
 
-                    try {
-                        CSVWriter<Event> writer = new CSVWriter<>(FXUtils.getDefaultDataSourcePath().getEvent());
-                        writer.getFields().addAll(FXUtils.getDefaultModelCsvField().getEventCSVFields());
-                        eventCollection.add(event);
-                        writer.writeAll(eventCollection);
-                        writer.close();
-                    } catch (IOException ioException) {
-                        throw new RuntimeException(ioException);
-                    }
                     saveButton.setStatus(Status.SUCCESS);
 
 
