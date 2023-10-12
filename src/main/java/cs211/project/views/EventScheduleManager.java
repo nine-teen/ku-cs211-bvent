@@ -5,11 +5,9 @@ import javafx.geometry.Pos;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.HBox;
-import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 
 public class EventScheduleManager extends FXView {
-
     @Override
     public void initialize() {
         setRoot(new HBox());
@@ -62,6 +60,5 @@ public class EventScheduleManager extends FXView {
 
         getRoot().getChildren().add(scheduleManage);
         getRoot().getChildren().add(memberManage);
-
     }
 }

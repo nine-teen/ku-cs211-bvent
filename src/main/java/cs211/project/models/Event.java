@@ -6,10 +6,6 @@ import java.util.Objects;
 
 import javafx.beans.property.*;
 
-import cs211.project.models.collection.UserCollection;
-import cs211.project.models.collection.CoTeamCollection;
-import cs211.project.models.collection.ActivityCollection;
-
 public class Event implements StringIdentifiable {
     public enum Status { UPCOMING, ONGOING, COMPLETED}
 
@@ -24,8 +20,6 @@ public class Event implements StringIdentifiable {
 
     private final ObjectProperty<Interval<LocalDateTime>> time = new SimpleObjectProperty<>(this, "time");
     private final ObjectProperty<Status> status = new SimpleObjectProperty<>(this, "status");
-    private final ActivityCollection activities = new ActivityCollection();
-    private final UserCollection members = new UserCollection();
 
     public Event() { }
 
@@ -109,14 +103,6 @@ public class Event implements StringIdentifiable {
         return status.get();
     }
 
-    public ActivityCollection getActivities() {
-        return activities;
-    }
-
-    public UserCollection getMembers() {
-        return members;
-    }
-    
     public StringProperty idProperty() {
         return id;
     }
@@ -171,8 +157,6 @@ public class Event implements StringIdentifiable {
                 ", maxMember=" + maxMember +
                 ", time=" + time +
                 ", status=" + status +
-                ", activities=" + activities +
-                ", members=" + members +
                 '}';
     }
 

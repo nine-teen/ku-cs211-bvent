@@ -2,7 +2,6 @@ package cs211.project.controls;
 
 import cs211.project.models.Event;
 import javafx.scene.Node;
-import javafx.scene.layout.Pane;
 
 public class FXHistoryCard extends FXCard {
     protected Event.Status status;
