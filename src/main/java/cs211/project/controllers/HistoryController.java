@@ -244,9 +244,9 @@ public class HistoryController extends FXController {
 
 
 
-                VBox deatils = new VBox(15);
-                deatils.getStyleClass().add("details");
-                content.getChildren().add(deatils);
+                VBox details = new VBox(15);
+                details.getStyleClass().add("details");
+                content.getChildren().add(details);
 
 
                 Text nameDetailText = new Text(model.getName());
@@ -274,27 +274,27 @@ public class HistoryController extends FXController {
                 VBox dateBox = new VBox();
                 Label lbldate = new Label("Registration Time");
                 lbldate.getStyleClass().add("lbldate");
-                Label startDateDeatil = new Label(FXUtils.getDefaultCsvFieldConverter().getLocalDateTimeStringConverter().toString(model.getTime().getStart()) + " -> " + FXUtils.getDefaultCsvFieldConverter().getLocalDateTimeStringConverter().toString(model.getTime().getEnd()));
-                startDateDeatil.getStyleClass().add("startDateDetail");
-                dateBox.getChildren().addAll(lbldate, startDateDeatil);
+                Label startDateDetail = new Label(FXUtils.getDefaultCsvFieldConverter().getLocalDateTimeStringConverter().toString(model.getTime().getStart()) + " -> " + FXUtils.getDefaultCsvFieldConverter().getLocalDateTimeStringConverter().toString(model.getTime().getEnd()));
+                startDateDetail.getStyleClass().add("startDateDetail");
+                dateBox.getChildren().addAll(lbldate, startDateDetail);
 
                 VBox dateBox2 = new VBox();
                 Label lbldate2 = new Label("Activity Time");
                 lbldate2.getStyleClass().add("lbldate");
-                Label startDateDeatil2 = new Label();
+                Label startDateDetail2 = new Label();
                 if (forCalc.getTime().getStart() == LocalDateTime.MIN || forCalc.getTime().getEnd() == LocalDateTime.MAX) {
-                    startDateDeatil2.setText("No Activity Found");
+                    startDateDetail2.setText("No Activity Found");
                 } else {
-                    startDateDeatil2.setText(FXUtils.getDefaultCsvFieldConverter().getLocalDateTimeStringConverter().toString(forCalc.getTime().getStart()) + " -> " + FXUtils.getDefaultCsvFieldConverter().getLocalDateTimeStringConverter().toString(forCalc.getTime().getEnd()));
+                    startDateDetail2.setText(FXUtils.getDefaultCsvFieldConverter().getLocalDateTimeStringConverter().toString(forCalc.getTime().getStart()) + " -> " + FXUtils.getDefaultCsvFieldConverter().getLocalDateTimeStringConverter().toString(forCalc.getTime().getEnd()));
                 }
-                startDateDeatil2.getStyleClass().add("startDateDetail");
-                dateBox2.getChildren().addAll(lbldate2, startDateDeatil2);
+                startDateDetail2.getStyleClass().add("startDateDetail");
+                dateBox2.getChildren().addAll(lbldate2, startDateDetail2);
 
                 VBox locationBox = new VBox();
                 Label lbllocation = new Label("Location");
                 lbllocation.getStyleClass().add("lbllocation");
-                Label locationDeatil = new Label(model.getLocation());
-                locationBox.getChildren().addAll(lbllocation, locationDeatil);
+                Label locationDetail = new Label(model.getLocation());
+                locationBox.getChildren().addAll(lbllocation, locationDetail);
 
                 ActivityCollection activityCollectionByEventId = new ActivityCollection();
                 activityCollectionByEventId.addAll(activityCollection.getModelUnmodifiable().stream().filter(activity -> activity.getParentId().equals(model.getId())).toList());
@@ -302,9 +302,9 @@ public class HistoryController extends FXController {
                 FXAgendaPane scrollAgenda = new FXAgendaPane(activityCollectionByEventId);
 
                 if (activityCollectionByEventId.getModelUnmodifiable().isEmpty())
-                    deatils.getChildren().addAll(nameDetailFlow, dateBox, dateBox2, locationBox, aboutBox, contactBox);
+                    details.getChildren().addAll(nameDetailFlow, dateBox, dateBox2, locationBox, aboutBox, contactBox);
                 else
-                    deatils.getChildren().addAll(nameDetailFlow, dateBox, dateBox2, locationBox, aboutBox, contactBox, scrollAgenda);
+                    details.getChildren().addAll(nameDetailFlow, dateBox, dateBox2, locationBox, aboutBox, contactBox, scrollAgenda);
 
                 FXComponentRouter.push(scrollPane);
 
