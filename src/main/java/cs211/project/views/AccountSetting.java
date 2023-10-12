@@ -95,6 +95,7 @@ public class AccountSetting extends FXView {
 
         FXTextField displayNameField = new FXTextField("Display Name");
         displayNameField.setId("displayNameField");
+        displayNameField.getTextField().setEditable(false);
 
         VBox editPhoto = new VBox();
 
