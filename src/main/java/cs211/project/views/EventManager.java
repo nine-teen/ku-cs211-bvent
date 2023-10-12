@@ -3,7 +3,6 @@ package cs211.project.views;
 import cs211.project.component.FXView;
 import cs211.project.controls.FXButton;
 import cs211.project.controls.FXTextField;
-import cs211.project.controls.Status;
 import javafx.geometry.Pos;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
@@ -14,7 +13,6 @@ import javafx.scene.layout.VBox;
 import javafx.scene.shape.Rectangle;
 
 public class EventManager extends FXView {
-
     @Override
     public void initialize() {
         setRoot(new VBox());
@@ -181,10 +179,5 @@ public class EventManager extends FXView {
         getRoot().getChildren().add(manageEventInformationVBox);
         getRoot().getChildren().add(bottomBar);
         getRoot().getChildren().add(saveVBox);
-
-
-
-
-
     }
 }

@@ -13,9 +13,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
 
-
 public class Login extends FXView {
-
     @Override
     public void initialize() {
         super.initialize();
@@ -98,6 +96,5 @@ public class Login extends FXView {
 
         getRoot().getChildren().add(leftBar);
         getRoot().getChildren().add(logoBox);
-
     }
 }

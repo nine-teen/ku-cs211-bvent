@@ -13,7 +13,6 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.SVGPath;
 import javafx.util.Duration;
 
-
 public class Chat extends FXView {
     @Override
     public void initialize() {
@@ -176,7 +175,7 @@ public class Chat extends FXView {
         getRoot().getChildren().add(borderPane);
     }
     
-    public ColumnConstraints createColumnConstraints(double min, boolean maxWidth, HPos pos) {
+    private ColumnConstraints createColumnConstraints(double min, boolean maxWidth, HPos pos) {
         ColumnConstraints col = new ColumnConstraints();
         col.setFillWidth(false);
         col.setHgrow(Priority.SOMETIMES);

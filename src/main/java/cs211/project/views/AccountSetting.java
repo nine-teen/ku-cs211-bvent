@@ -3,8 +3,6 @@ package cs211.project.views;
 import cs211.project.component.FXView;
 import cs211.project.controls.FXButton;
 import cs211.project.controls.Status;
-import de.jensd.fx.glyphs.GlyphsDude;
-import de.jensd.fx.glyphs.fontawesome.FontAwesomeIcon;
 import javafx.geometry.HPos;
 import javafx.geometry.Pos;
 import cs211.project.controls.FXTextField;
@@ -14,10 +12,10 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.*;
 import javafx.scene.layout.Priority;
 import javafx.scene.shape.Rectangle;
-import javafx.scene.text.Text;
 
 public class AccountSetting extends FXView {
-    private Label idLabel = new Label();
+    private final Label idLabel = new Label();
+
     @Override
     public void initialize() {
         super.initialize();

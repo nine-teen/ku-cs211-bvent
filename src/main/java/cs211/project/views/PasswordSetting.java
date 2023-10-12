@@ -1,4 +1,5 @@
 package cs211.project.views;
+
 import cs211.project.component.FXView;
 import cs211.project.controls.FXButton;
 import cs211.project.controls.FXPasswordField;
@@ -7,13 +8,11 @@ import javafx.geometry.Insets;
 import javafx.scene.control.Label;
 import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
-import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 
 public class PasswordSetting extends FXView {
-
     @Override
     public void initialize() {
         super.initialize();
@@ -64,5 +63,4 @@ public class PasswordSetting extends FXView {
 
         getRoot().getChildren().add(mainVBox);
     }
-
 }
