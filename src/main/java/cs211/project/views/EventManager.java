@@ -114,12 +114,12 @@ public class EventManager extends FXView {
         locationTextField.setId("location");
 
         FXTextField startTimeRegisTextField = new FXTextField("Start");
-        startTimeRegisTextField.setRegex("\\d{1,2}:\\d{1,2}","ex.00:00");
+        startTimeRegisTextField.setRegex("\\d{2}:\\d{2}","ex.00:00");
         startTimeRegisTextField.setId("start-time-regis-text-field-view");
         startTimeRegisTextField.setBoxWidth(120);
 
         FXTextField endTimeRegisTextField = new FXTextField("End");
-        endTimeRegisTextField.setRegex("\\d{1,2}:\\d{1,2}","ex.00:00");
+        endTimeRegisTextField.setRegex("\\d{2}:\\d{2}","ex.00:00");
         endTimeRegisTextField.setId("end-time-regis-text-field-view");
         endTimeRegisTextField.setBoxWidth(120);
 

@@ -514,12 +514,12 @@ public class CoTeamManagerController extends FXController {
                                 maxMemberTextField.setId("max-member-text-field");
                                 
                                 FXTextField startTimeRegisTextField = new FXTextField("Start");
-                                startTimeRegisTextField.setRegex("\\d{1,2}:\\d{1,2}", "ex.00:00");
+                                startTimeRegisTextField.setRegex("\\d{2}:\\d{2}", "ex.00:00");
                                 startTimeRegisTextField.getStyleClass().add("start-time-text-field");
                                 startTimeRegisTextField.setBoxWidth(90);
                                 
                                 FXTextField endTimeRegisTextField = new FXTextField("End");
-                                endTimeRegisTextField.setRegex("\\d{1,2}:\\d{1,2}", "ex.00:00");
+                                endTimeRegisTextField.setRegex("\\d{2}:\\d{2}", "ex.00:00");
                                 endTimeRegisTextField.getStyleClass().add("end-time-text-field");
                                 endTimeRegisTextField.setBoxWidth(90);
                                 
