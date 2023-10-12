@@ -102,7 +102,7 @@ public class EventManagerController extends FXController {
                             dateMain.setAlignment(Pos.TOP_CENTER);
                             dateMain.setSpacing(10);
 
-                            Label label = new Label("Please fill start and end date for this co-team.");
+                            Label label = new Label("Please fill start and end date for this event.");
                             label.setId("inPopLabel");
 
                             FXButton doneButton = new FXButton("Done");

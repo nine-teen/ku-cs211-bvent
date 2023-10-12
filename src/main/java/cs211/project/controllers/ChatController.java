@@ -211,8 +211,6 @@ public class ChatController extends FXController {
                 }
                 
                 
-                System.out.println(BVent.getProperty().getUsername() + " " + organizer.getUsername());
-                
                 gridPane.getChildren().clear();
                 gridPane.getRowConstraints().clear();
                 
