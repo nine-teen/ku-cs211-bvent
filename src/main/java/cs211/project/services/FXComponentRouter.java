@@ -283,7 +283,7 @@ public class FXComponentRouter {
 
         private static void add(String path, boolean sync) {
             final Pattern pattern = Pattern.compile("\\b(?<label>[\\w-]+)(.\\w+)?\\b");
-            final List<Path> paths = new FXResourceLoader(application).load(path);
+            final List<Path> paths = new FXResourceLoader().load(path);
 
             paths.forEach(p -> {
                 final Matcher matcher = pattern.matcher(p.getFileName().toString());
