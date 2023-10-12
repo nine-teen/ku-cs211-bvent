@@ -1,14 +1,11 @@
 package cs211.project.controls;
 
 import javafx.scene.Node;
-import javafx.scene.layout.Pane;
 
 import java.time.DayOfWeek;
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 public class FXDateCard extends FXCard {
-
     public enum State {
         DEFAULT(""),
         MONDAY("monday"),

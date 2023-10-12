@@ -86,5 +86,4 @@ public class Message implements Identifiable<Message.MessageId> {
             return timeStamp;
         }
     }
-
 }

@@ -6,9 +6,6 @@ import java.util.Objects;
 
 import javafx.beans.property.*;
 
-import cs211.project.models.collection.UserCollection;
-import cs211.project.models.collection.ActivityCollection;
-
 public class CoTeam implements StringIdentifiable {
     private final StringProperty id = new SimpleStringProperty(this, "id");
     private final StringProperty eventId = new SimpleStringProperty(this, "eventId");
@@ -18,9 +15,6 @@ public class CoTeam implements StringIdentifiable {
 
     private final ObjectProperty<Interval<LocalDateTime>> time = new SimpleObjectProperty<>(this, "time");
     private final ObjectProperty<Event.Status> status = new SimpleObjectProperty<>(this, "status");
-
-    private final ActivityCollection activities = new ActivityCollection();
-    private final UserCollection members = new UserCollection();
 
     public CoTeam() { }
 
@@ -72,14 +66,6 @@ public class CoTeam implements StringIdentifiable {
 
     public Interval<LocalDateTime> getTime() {
         return time.get();
-    }
-
-    public ActivityCollection getActivities() {
-        return activities;
-    }
-
-    public UserCollection getMembers() {
-        return members;
     }
 
     public StringProperty idProperty() {

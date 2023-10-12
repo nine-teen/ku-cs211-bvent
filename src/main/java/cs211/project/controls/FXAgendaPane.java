@@ -15,18 +15,15 @@ import javafx.scene.text.TextFlow;
 import org.apache.commons.text.WordUtils;
 
 import java.time.format.DateTimeFormatter;
-import java.util.AbstractCollection;
 import java.util.List;
 
 public class FXAgendaPane extends ScrollPane {
-    private Label lbMain;
-    private VBox agendaBox;
+    private final Label lbMain;
+    private final VBox agendaBox;
     private FXCard dateSelected;
     private Separator sepSelected;
-    private ActivityCollection activityCollection;
-    
+
     public FXAgendaPane(ActivityCollection activityCollection) {
-        this.activityCollection = activityCollection;
         agendaBox = new VBox(15);
         agendaBox.getStyleClass().add("agendaBox");
         
