@@ -1,0 +1,12 @@
+#numPage {
+    -fx-background-color: -white;
+    -fx-pref-width: 20;
+}
+#lbltitle {
+    -fx-font-size: 2em;
+    -fx-font-weight: bold;
+}
+
+#titleBox {
+    -fx-background-color: -background;
+}
