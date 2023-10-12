@@ -161,10 +161,28 @@ public class CoTeamManagerController extends FXController {
             Label dateAndTimeLabel = new Label(coTeam.getTime().getStart().format(FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter()) + " - " + coTeam.getTime().getEnd().format(FXUtils.getDefaultDateTimeFormatter().getDateTimeFormatter()));
             dateAndTimeBox.getChildren().add(dateAndTimeLabel);
             
+            FXButton coTeamToChatBt = new FXButton("Chat");
+            
+            coTeamToChatBt.setOnMouseClicked(mouseEvent -> FXComponentRouter.set("chat", FXComponentRouter.Layout.CENTER, new CoTeamInformationController.Data(coTeam.getEventId(), coTeam.getId())));
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
             nameCoTeamBox.getChildren().add(nameCoTeam);
             maxNumAndEditBox.getChildren().add(maxNumAndEdit);
             baseCard.getChildren().add(nameCoTeamBox);
             baseCard.getChildren().add(dateAndTimeBox);
+            baseCard.getChildren().add(coTeamToChatBt);
             baseCard.getChildren().add(maxNumAndEditBox);
             
             card.getChildren().add(baseCard);

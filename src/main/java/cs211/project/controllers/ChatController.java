@@ -3,14 +3,8 @@ package cs211.project.controllers;
 import cs211.project.component.FXController;
 import cs211.project.controls.FXButton;
 import cs211.project.cs211661project.BVent;
-import cs211.project.models.CoTeam;
-import cs211.project.models.Message;
-import cs211.project.models.User;
-import cs211.project.models.UserCoTeam;
-import cs211.project.models.collection.CoTeamCollection;
-import cs211.project.models.collection.MessageCollection;
-import cs211.project.models.collection.UserCoTeamCollection;
-import cs211.project.models.collection.UserCollection;
+import cs211.project.models.*;
+import cs211.project.models.collection.*;
 import cs211.project.services.CSVReader;
 import cs211.project.services.CSVWriter;
 import cs211.project.services.FXComponentRouter;
@@ -69,6 +63,17 @@ public class ChatController extends FXController {
     @Override
     public void initialize() {
         super.initialize();
+        EventCollection eventCollection = new EventCollection();
+        
+        try {
+            CSVReader<Event> eventCSVReader = new CSVReader<>(FXUtils.getDefaultDataSourcePath().getEvent());
+            eventCSVReader.getFields().addAll(FXUtils.getDefaultModelCsvField().getEventCSVFields());
+            eventCSVReader.exportAll(Event::new, eventCollection);
+            eventCSVReader.close();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        
         
         if (BVent.getProperty().getUsername() != null && getData() instanceof CoTeamInformationController.Data data) {
             try {
@@ -100,6 +105,7 @@ public class ChatController extends FXController {
                 UserCoTeamCollection userCoTeamCollection = new UserCoTeamCollection();
                 userCoTeamCSVReader.exportAll(UserCoTeam::new, userCoTeamCollection);
                 userCoTeamCSVReader.close();
+                
                 
                 UserCollection allUser = new UserCollection();
                 allUser.addAll(userCoTeamCollection.getModelUnmodifiable().stream().filter(userCoTeam -> userCoTeam.getId().getCoTeamId().equals(data.coTeamId())).map(userCoTeam -> userCollection.find(userCoTeam.getId().getUsername())).toList());
@@ -142,11 +148,70 @@ public class ChatController extends FXController {
                     });
                 });
                 
-                backButton.setOnMouseClicked(mouseEvent -> {
-                    FXComponentRouter.set("coTeamInformation", FXComponentRouter.Layout.CENTER, new CoTeamController.Data(data.eventId(), data.coTeamId()));
-                });
-                
                 groupMembers.getChildren().clear();
+                User organizer = null;
+                groupMembers.getChildren().add(new Label("[Organizer]"));
+                Event mainEvent = null;
+                
+                for (Event event : eventCollection.getModelUnmodifiable()) {
+                    if (event.getId().equals(coTeam.getEventId())) {
+                        mainEvent = event;
+                        for (User u : userCollection.getModelUnmodifiable()) {
+                            if (u.getId().equals(event.getUsername())) {
+                                organizer = u;
+                                HBox boxUser = new HBox();
+                                boxUser.getStyleClass().add("boxUser");
+                                
+                                Circle iconPane = new Circle(18);
+                                iconPane.getStyleClass().add("iconPane");
+                                boxUser.getChildren().add(iconPane);
+                                
+                                Boolean check = true;
+                                
+                                DirectoryStream<Path> initial = null;
+                                try {
+                                    initial = Files.newDirectoryStream(Path.of(FXUtils.getDefaultImagePath().getUser()));
+                                } catch (IOException e) {
+                                    throw new RuntimeException(e);
+                                }
+                                for (Path path : initial) {
+                                    if (path.getFileName().toString().split("\\.")[0].equals(event.getUsername())) {
+                                        Image image = new Image(path.toUri().toString());
+                                        iconPane.setFill(new ImagePattern(image));
+                                        check = false;
+                                    }
+                                }
+                                
+                                if (check) {
+                                    Image image = new Image(FXUtils.getDefaultImagePath().getDefaultUser());
+                                    iconPane.setFill(new ImagePattern(image));
+                                }
+                                
+                                String str = u.getFirstName() + " " + u.getLastName();
+                                Label lbluser = new Label(str);
+                                boxUser.getChildren().add(lbluser);
+                                
+                                groupMembers.getChildren().add(boxUser);
+                                break;
+                            }
+                        }
+                    }
+                }
+                final Event finalMainEvent = mainEvent;
+                if (BVent.getProperty().getUsername().equals(organizer.getUsername())) {
+                    backButton.setOnMouseClicked(mouseEvent -> {
+                        
+                        FXComponentRouter.set("sideNavMenu", FXComponentRouter.Layout.LEFT);
+                        FXComponentRouter.set("coTeamManager", FXComponentRouter.Layout.CENTER, finalMainEvent.getId());
+                    });
+                } else {
+                    backButton.setOnMouseClicked(mouseEvent -> {
+                        FXComponentRouter.set("coTeamInformation", FXComponentRouter.Layout.CENTER, new CoTeamController.Data(data.eventId(), data.coTeamId()));
+                    });
+                }
+                
+                
+                System.out.println(BVent.getProperty().getUsername() + " " + organizer.getUsername());
                 
                 gridPane.getChildren().clear();
                 gridPane.getRowConstraints().clear();
@@ -179,6 +244,9 @@ public class ChatController extends FXController {
                     }
                 });
                 
+                groupMembers.getChildren().add(new Label("[Members]"));
+                
+                
                 for (User u : allUser.getModelUnmodifiable()) {
                     HBox boxUser = new HBox();
                     boxUser.getStyleClass().add("boxUser");
@@ -202,8 +270,8 @@ public class ChatController extends FXController {
                             check = false;
                         }
                     }
-
-                    if(check){
+                    
+                    if (check) {
                         Image image = new Image(FXUtils.getDefaultImagePath().getDefaultUser());
                         iconPane.setFill(new ImagePattern(image));
                     }
@@ -352,8 +420,8 @@ public class ChatController extends FXController {
                     check = false;
                 }
             }
-
-            if(check){
+            
+            if (check) {
                 Image image = new Image(FXUtils.getDefaultImagePath().getDefaultUser());
                 iconPane.setFill(new ImagePattern(image));
             }
