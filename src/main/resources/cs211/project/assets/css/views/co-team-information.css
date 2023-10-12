@@ -9,6 +9,21 @@
 
 }
 
+#warningMain{
+    -fx-padding: 5;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+
+    -fx-font-weight: bold;
+
+    -fx-background-color: -red;
+
+    -fx-min-height: 40px;
+    -fx-pref-height: 40px;
+    -fx-max-height: 40px;
+
+}
+
 #co-team-information .date-card{
     -fx-padding: 10;
 

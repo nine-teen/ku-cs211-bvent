@@ -277,7 +277,17 @@ public class CoTeamInformationController extends FXController {
                         joinOrChatBox.getChildren().add(joinLabel);
                         joinOrChatBox.setOnMouseClicked(mouseEvent -> {
                             if (userCoTeamCollection.getModelUnmodifiable().size() >= coTeam.getMaxMember()) {
-                                System.out.println("full");
+                                VBox warningMain = new VBox();
+                                warningMain.setAlignment(Pos.CENTER);
+                                warningMain.setId("warningMain");
+                                warningMain.getProperties().put("completed", true);
+
+                                Label warningFullLabel = new Label("This event is full.");
+                                warningFullLabel.setId("warningFullLabel");
+
+                                warningMain.getChildren().add(warningFullLabel);
+
+                                FXComponentRouter.push(warningMain);
                             } else {
                                 CSVWriter<UserCoTeam> userCoTeamCSVWriter = null;
                                 try {
