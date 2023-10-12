@@ -37,6 +37,7 @@ import javafx.scene.text.Text;
 import javafx.scene.text.TextFlow;
 import javafx.util.Duration;
 
+import java.io.File;
 import java.io.FileReader;
 import java.io.IOException;
 import java.nio.file.DirectoryStream;
@@ -114,7 +115,9 @@ public class EventController extends FXController {
 
             Boolean check = true;
 
-            DirectoryStream<Path> initial = Files.newDirectoryStream(Path.of(FXUtils.getDefaultImagePath().getEvent()));
+            File input = new File(FXUtils.getDefaultImagePath().getEvent());
+            input.mkdirs();
+            DirectoryStream<Path> initial = Files.newDirectoryStream(input.toPath());
             for(Path path:initial){
                 if (path.getFileName().toString().split("\\.")[0].equals(model.getId())){
                     Image image = new Image(path.toUri().toString());
@@ -322,7 +325,31 @@ public class EventController extends FXController {
                 });
 
                 joinEvent.setOnAction(actionEvent -> {
-                    if (userEvents.size() >= model.getMaxMember()) {
+                    LocalDateTime now = LocalDateTime.now();
+                    if (now.isBefore(model.getTime().getStart())) {
+                        VBox warningMain = new VBox();
+                        warningMain.setAlignment(Pos.CENTER);
+                        warningMain.getStyleClass().add("warningBox");
+                        warningMain.getProperties().put("completed", true);
+
+                        Label warningFullLabel = new Label("This event is not yet available to join.");
+
+                        warningMain.getChildren().add(warningFullLabel);
+
+                        FXComponentRouter.push(warningMain);
+                    } else if (now.isAfter(model.getTime().getEnd())){
+                        VBox warningMain = new VBox();
+                        warningMain.setAlignment(Pos.CENTER);
+                        warningMain.getStyleClass().add("warningBox");
+                        warningMain.getProperties().put("completed", true);
+
+                        Label warningFullLabel = new Label("This event registration time has ended");
+
+                        warningMain.getChildren().add(warningFullLabel);
+
+                        FXComponentRouter.push(warningMain);
+                    }
+                    else if (userEvents.size() >= model.getMaxMember()) {
 
                         VBox warningMain = new VBox();
                         warningMain.setAlignment(Pos.CENTER);

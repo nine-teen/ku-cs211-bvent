@@ -127,12 +127,12 @@ public class FXUtils {
         private final StringConverter<String> stringStringConverter = new StringConverter<>() {
             @Override
             public String toString(String s) {
-                return s;
+                return s.replaceAll("\n", "<endl>");
             }
 
             @Override
             public String fromString(String s) {
-                return s;
+                return s.replaceAll("<endl>", "\n");
             }
         };
 
