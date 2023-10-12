@@ -1,13 +1,9 @@
 package cs211.project.views;
 
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
 import cs211.project.component.FXView;
-import cs211.project.controls.FXCardGridView;
-import cs211.project.controls.FXHistoryCard;
-import cs211.project.models.collection.EventCollection;
 import de.jensd.fx.glyphs.GlyphsDude;
 import de.jensd.fx.glyphs.fontawesome.FontAwesomeIcon;
 import javafx.geometry.HPos;
@@ -21,9 +17,6 @@ import javafx.scene.layout.*;
 import javafx.scene.text.Text;
 
 public class History extends FXView {
-    private EventCollection modelCollection;
-    private GridPane grid;
-
     @Override
     public void initialize() {
         super.initialize();
@@ -148,7 +141,8 @@ public class History extends FXView {
 
         getRoot().getChildren().add(main);
     }
-    protected List<ColumnConstraints> createColumnConstraints() {
+
+    private List<ColumnConstraints> createColumnConstraints() {
         ColumnConstraints col1 = new ColumnConstraints();
         ColumnConstraints col2 = new ColumnConstraints();
         ColumnConstraints col3 = new ColumnConstraints();
@@ -167,5 +161,4 @@ public class History extends FXView {
 
         return Arrays.asList(col1, col2, col3);
     }
-
 }

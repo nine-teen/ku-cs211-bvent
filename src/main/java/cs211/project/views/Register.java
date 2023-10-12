@@ -95,10 +95,5 @@ public class Register extends FXView {
 
         getRoot().getChildren().add(leftBar);
         getRoot().getChildren().add(logoBox);
-
-
-
     }
-
-
 }

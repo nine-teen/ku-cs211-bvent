@@ -2,9 +2,7 @@ package cs211.project.views;
 
 import cs211.project.component.FXView;
 import cs211.project.controls.FXButton;
-import cs211.project.controls.FXCardUser;
 import cs211.project.controls.FXTextField;
-import cs211.project.models.User;
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
@@ -103,8 +101,5 @@ public class CoTeamManager extends FXView {
         root.getChildren().add(editBar);
         root.getChildren().add(showTeamHBox);
         root.getChildren().add(backButtonBar);
-
-
     }
-
 }

@@ -8,8 +8,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 
 public class About extends FXView {
-
-    public FXCard creatMemberCard(String name,String nickName,String id, String photoPath){
+    private FXCard creatMemberCard(String name,String nickName,String id){
         HBox base = new HBox();
         base.getStyleClass().add("base-card");
 
@@ -43,10 +42,6 @@ public class About extends FXView {
         FXCard card = new FXCard(base,true);
 
         return card;
-
-
-
-
     }
 
     @Override
@@ -64,13 +59,8 @@ public class About extends FXView {
         memberHeadLabelBox.getChildren().add(headLabel);
 
         getRoot().getChildren().add(memberHeadLabelBox);
-        getRoot().getChildren().add(creatMemberCard("Thanachote Ngamkana","Gift","6510450411","photo.jpg"));
-        getRoot().getChildren().add(creatMemberCard("Watcharaporn Puvanasuksuntorn","Pin","6510450933","photo.jpg"));
-        getRoot().getChildren().add(creatMemberCard("Supakrit Pamakama","Teen","6510450968","photo.jpg"));
-
+        getRoot().getChildren().add(creatMemberCard("Thanachote Ngamkana","Gift","6510450411"));
+        getRoot().getChildren().add(creatMemberCard("Watcharaporn Puvanasuksuntorn","Pin","6510450933"));
+        getRoot().getChildren().add(creatMemberCard("Supakrit Pamakama","Teen","6510450968"));
     }
-
-
-
-
 }

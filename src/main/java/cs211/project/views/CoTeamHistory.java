@@ -18,9 +18,6 @@ import java.util.Arrays;
 import java.util.List;
 
 public class CoTeamHistory extends FXView {
-    private EventCollection modelCollection;
-    private GridPane grid;
-
     @Override
     public void initialize() {
         super.initialize();
@@ -148,7 +145,8 @@ public class CoTeamHistory extends FXView {
 
         getRoot().getChildren().add(main);
     }
-    protected List<ColumnConstraints> createColumnConstraints() {
+
+    private List<ColumnConstraints> createColumnConstraints() {
         ColumnConstraints col1 = new ColumnConstraints();
         ColumnConstraints col2 = new ColumnConstraints();
         ColumnConstraints col3 = new ColumnConstraints();

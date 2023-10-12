@@ -1,8 +1,6 @@
 package cs211.project.views;
 
-
 import cs211.project.component.FXView;
-import cs211.project.controls.FXCard;
 import de.jensd.fx.glyphs.GlyphsDude;
 import de.jensd.fx.glyphs.fontawesome.FontAwesomeIcon;
 import javafx.geometry.HPos;
@@ -62,7 +60,8 @@ public class Event extends FXView {
         
         getRoot().getChildren().add(main);
     }
-    protected List<ColumnConstraints> createColumnConstraints() {
+
+    private List<ColumnConstraints> createColumnConstraints() {
         ColumnConstraints col1 = new ColumnConstraints();
         ColumnConstraints col2 = new ColumnConstraints();
         ColumnConstraints col3 = new ColumnConstraints();

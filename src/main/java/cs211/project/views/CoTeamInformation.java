@@ -67,6 +67,5 @@ public class CoTeamInformation extends FXView {
 
         getRoot().getChildren().add(scheduleManage);
         getRoot().getChildren().add(memberManage);
-
     }
 }
