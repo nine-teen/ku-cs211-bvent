@@ -200,8 +200,6 @@ public class ChatController extends FXController {
                 final Event finalMainEvent = mainEvent;
                 if (BVent.getProperty().getUsername().equals(organizer.getUsername())) {
                     backButton.setOnMouseClicked(mouseEvent -> {
-                        
-                        FXComponentRouter.set("sideNavMenu", FXComponentRouter.Layout.LEFT);
                         FXComponentRouter.set("coTeamManager", FXComponentRouter.Layout.CENTER, finalMainEvent.getId());
                     });
                 } else {
