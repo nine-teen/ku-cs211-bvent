@@ -85,6 +85,10 @@ public class FXUtils {
         public String getDefaultEvent() {
             return resource + "event.png";
         }
+
+        public String getProfile() {
+            return "/cs211/project/assets/img/";
+        }
     }
 
     public static class DataSourcePath {

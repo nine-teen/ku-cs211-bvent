@@ -276,7 +276,30 @@ public class CoTeamInformationController extends FXController {
                     else {
                         joinOrChatBox.getChildren().add(joinLabel);
                         joinOrChatBox.setOnMouseClicked(mouseEvent -> {
-                            if (userCoTeamCollection.getModelUnmodifiable().size() >= coTeam.getMaxMember()) {
+                            LocalDateTime now = LocalDateTime.now();
+                                if (now.isBefore(coTeam.getTime().getStart())) {
+                                    VBox warningMain = new VBox();
+                                    warningMain.setAlignment(Pos.CENTER);
+                                    warningMain.getStyleClass().add("warningBox");
+                                    warningMain.getProperties().put("completed", true);
+
+                                    Label warningFullLabel = new Label("This event is not yet available to join.");
+
+                                    warningMain.getChildren().add(warningFullLabel);
+
+                                    FXComponentRouter.push(warningMain);
+                                } else if (now.isAfter(coTeam.getTime().getEnd())){
+                                    VBox warningMain = new VBox();
+                                    warningMain.setAlignment(Pos.CENTER);
+                                    warningMain.getStyleClass().add("warningBox");
+                                    warningMain.getProperties().put("completed", true);
+
+                                    Label warningFullLabel = new Label("This event registration time has ended");
+
+                                    warningMain.getChildren().add(warningFullLabel);
+
+                                    FXComponentRouter.push(warningMain);
+                                } else if (userCoTeamCollection.getModelUnmodifiable().size() >= coTeam.getMaxMember()) {
                                 VBox warningMain = new VBox();
                                 warningMain.setAlignment(Pos.CENTER);
                                 warningMain.setId("warningMain");
