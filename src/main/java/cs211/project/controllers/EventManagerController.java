@@ -64,15 +64,6 @@ public class EventManagerController extends FXController {
                         event.setTime(new Interval<>(startDateTimeRegis, endDateTimeRegis));
                     }
 
-                    try {
-                        CSVWriter<Event> writer = new CSVWriter<>(FXUtils.getDefaultDataSourcePath().getEvent());
-                        writer.getFields().addAll(FXUtils.getDefaultModelCsvField().getEventCSVFields());
-                        eventCollection.add(event);
-                        writer.writeAll(eventCollection);
-                        writer.close();
-                    } catch (IOException ioException) {
-                        throw new RuntimeException(ioException);
-                    }
                     saveButton.setStatus(Status.SUCCESS);
 
 
@@ -103,6 +94,7 @@ public class EventManagerController extends FXController {
                             dateMain.setSpacing(10);
 
                             Label label = new Label("Please fill start and end date for this "+name+".");
+
                             label.setId("inPopLabel");
 
                             FXButton doneButton = new FXButton("Done");
@@ -168,6 +160,15 @@ public class EventManagerController extends FXController {
                                     if(start.isBefore(endRegisTemp) || start.isAfter(end)){
                                         doneButton.setStatus(Status.DANGER);
                                     }else{
+                                        try {
+                                            CSVWriter<Event> writer = new CSVWriter<>(FXUtils.getDefaultDataSourcePath().getEvent());
+                                            writer.getFields().addAll(FXUtils.getDefaultModelCsvField().getEventCSVFields());
+                                            eventCollection.add(ee);
+                                            writer.writeAll(eventCollection);
+                                            writer.close();
+                                        } catch (IOException ioException) {
+                                            throw new RuntimeException(ioException);
+                                        }
                                         FXComponentRouter.pop();
                                         FXComponentRouter.set("eventScheduleManager",FXComponentRouter.Layout.CENTER, new Data(ee.getId(), new Interval<>(start, end)));
                                     }
@@ -177,12 +178,19 @@ public class EventManagerController extends FXController {
 
                             FXComponentRouter.push(dateMain);
                         } else {
+                            CSVWriter<Event> writer = new CSVWriter<>(FXUtils.getDefaultDataSourcePath().getEvent());
+                            writer.getFields().addAll(FXUtils.getDefaultModelCsvField().getEventCSVFields());
+                            eventCollection.add(event);
+                            writer.writeAll(eventCollection);
+                            writer.close();
                             FXComponentRouter.set("sideNavMenu", FXComponentRouter.Layout.LEFT);
                             FXComponentRouter.set(path,FXComponentRouter.Layout.CENTER, event.getId());
                         }
                     }
                 } catch (NumberFormatException numberFormatException) {
                     saveButton.setStatus(Status.DANGER);
+                } catch (IOException ex) {
+                    throw new RuntimeException(ex);
                 }
             }
         });

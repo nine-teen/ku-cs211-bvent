@@ -112,7 +112,8 @@ public class SideNavMenuController extends FXController {
 
         FXNavigator tutorial = new FXNavigator("Tutorial");
         contactBox.getChildren().add(tutorial.getRoot());
-        tutorial.getRoot().setOnMouseClicked(mouseEvent -> System.out.println("Tutorial!!!"));
+        tutorial.getRoot().setOnMouseClicked(mouseEvent -> FXComponentRouter.set("tutorial", FXComponentRouter.Layout.CENTER));
+        
 
         navBox.getChildren().clear();
         navBox.getChildren().addAll(event, profile);
@@ -164,10 +165,10 @@ public class SideNavMenuController extends FXController {
                     navBox.getChildren().add(admin);
                 }
 
-                navBox.getChildren().add(contact);
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
         }
+        navBox.getChildren().add(contact);
     }
 }

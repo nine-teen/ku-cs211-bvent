@@ -8,6 +8,9 @@ module cs211.project {
     requires bcrypt;
     requires commons.text;
     requires org.glavo.png.javafx;
+    requires org.apache.pdfbox;
+    requires java.desktop;
+    requires javafx.swing;
     
     
     opens cs211.project.cs211661project to javafx.fxml;
