@@ -6,6 +6,27 @@ https://saacsos.notion.site/Project-CS211-2566-1c8e195c0ebd4071aea8f733692e3989?
 
 ---
 
+## การโหลดโปรแกรม
+ผู้ใช้สามารถติดตั้งโปรแกรมได้ โดยโหลดไฟล์ .zip ที่มี executable jar file และ data สำหรับการทดสอบโปรแกรมทาง release v1.0.0 ไฟล์ bvent.rar หรือ https://github.com/CS211-661/cs211-661-project-monkey-guys/releases/download/v1.0.0/bvent.rar
+
+## การติดตั้งโปรแกรม
+ระบบปฏิบัติการ windows 10 ขึ้นไป
+- นำไฟล์ bvent.rar ไปไว้ใน directory ที่ต้องการติดตั้งโปรแกรม โดยแนะนำให้มี folder สำหรับจัดเก็บไฟล์ bvent.rar
+- แตกไฟล์
+  - สำหรับโปรแกรม winrar สามารถคลิกขวา -> winrar -> extract here
+- เมื่อแตกไฟล์เสร็จจะได้ไฟล์ cs211-661-project-1.0-SNAPSHOT-shaded.jar และโฟลเดอร์ data และ img
+
+## การรันโปรแกรม
+- ผู้ใช้สามารถรันโปรแกรมได้ 2 วิธี ได้แก่
+  - ผู้ใช้สามารถ double click ที่ cs211-661-project-1.0-SNAPSHOT-shaded.jar โดยตรง โปรแกรมจะเริ่มทำงาน โดยเข้าสู่สถานะ guest user ทันที
+  - การรันผ่าน command line
+    - เปิด windows powershell
+    - change directory ไปยังโฟลเดอร์ที่มีไฟล์ cs211-661-project-1.0-SNAPSHOT-shaded.jar
+    - รันผ่านคำสั่ง
+    ```
+    java -jar .\cs211-661-project-1.0-SNAPSHOT-shaded.jar
+    ```
+
 ## ตัวอย่างข้อมูลผู้ใช้ระบบ : 
 
 1. Admin 
