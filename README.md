@@ -105,7 +105,7 @@ id_coTeam, id_event, name, max_member, start_time->end_time
 - id_event ใช้เพื่อระบุว่า coTeam นี้เป็นของ event ไหน ในการแสดงข้อมูล
 - name ชื่อของ CoTeam 
 - max_member จำนวนคนสูงสุดที่สามารถเข้าร่วมได้
-- start_time->end_time เป็นเวลาเริ่มและเวลาจบของ CoTeam ที่มีส่วนร่วม
+- start_time->end_time เป็นเวลาเริ่มและเวลาจบของการรับสมัคร CoTeam
 ### event.csv
 #### ตัวอย่างลักษณะการเก็บ:
 
@@ -124,7 +124,7 @@ id, organizer_name, event_name, event_description, event_location, max_member, s
 - event_location สถานที่ event
 - max_member จำนวนคนสูงสุดที่สามารถเข้าร่วมได้
 - status สถานะของ event นี้ว่าถูกยกเลิกหรือยัง
-- start_time->end_time เป็นเวลาเริ่มและเวลาจบของ event
+- start_time->end_time เป็นเวลาเริ่มและเวลาจบของการรับสมัคร event
 
 ### message.csv
 #### ตัวอย่างลักษณะการเก็บ:
@@ -153,14 +153,14 @@ UYardley,$2a$12$YmbV1uaq5fkfr.AyTWwKT.WyP6OC/rBzmPPoNRGHiWs2hlFZN/SPi,Yardley,Ta
 #### หน้าที่และการเก็บข้อมูลของไฟล์นี้
 
 เป็นข้อมูลที่เก็บข้อมูลของผู้ใช้ทั้งหมดในโปรแกรม
-username, password, first_name, last_name, role, last_logged_in_time
+username, password, first_name, last_name, role, last_logon
 มีหน้าที่ดังนี้
 - username คือ username ของผู้ใช้ที่จะใช้ล็อกอินเข้าโปรแกรม
 - password คือรหัสผ่านของผู้ใช้ที่ถูกเข้ารหัสแล้ว
 - first_name ชื่อจริงของผู้ใช้
 - last_name นามสกุลของผู้ใช้
 - role ลักษณะหรือประเภทของผู้ใช้
-- last_logged_in_time เวลาที่เข้าใช้ล่าสุดของผู้ใช้
+- last_logon เวลาที่เข้าใช้ล่าสุดของผู้ใช้
 
 ### user-black_list.csv
 #### ตัวอย่างลักษณะการเก็บ:
@@ -233,7 +233,77 @@ username, id_event
 	- ความก้าวหน้าของระบบครั้งที่ 4 (โครงงานที่สมบูรณ์) 
 		- -มีการเพิ่มหน้า view ในการแสดง GUI ที่มีข้อมูลของผู้จัดทำ -เพิ่มระบบการใส่รูปภาพใน user และ event -เพิ่มการโหลดภาพ Deafault ของทั้ง User และ Event -เพิ่มหน้า EventScheduleManager, เพิ่ม EventScheduleManagerController -เพิ่มหน้า CoTeamScheduleManager, เพิ่ม CoTeamScheduleManagerController -เพิ่มหน้า CoTeamInformation, เพิ่ม CoTeamInformationController -มีการเพิ่มระบบ ค้นหาได้จากชื่อบางส่วนของ event
 3. ศุภกฤต ปะมาคะมา รหัสนิสิต 6510450968 Git hub username: ZerTeens
-	- ความก้าวหน้าของระบบครั้งที่ 1 
-	- ความก้าวหน้าของระบบครั้งที่ 2 
+	- ความก้าวหน้าของระบบครั้งที่ 1
+      - design การเขียน view ของทั้ง project โดยเขียนผ่าน java class ทั้งหมด (ไม่มีการเขียนด้วย .fxml) เนื่องจากต้องการนำบางส่วนของ view ที่ใช้งานบ่อยๆ แยกออกมาเป็น control แยก (ภายใน .controls package)
+        - กำหนด convention การเขียน controls โดย
+          - controls จะ extend FXView นั่นหมายความว่าจะต้องมีการใช้ method .getRoot() ภายใน FXView ซึ่งเป็น super class เพื่อเข้าถึง instance ของ javafx จริงๆ เพื่อนำไปแสดงผลใน scene graph ต่อ
+      - design การทำงานของ application ตาม MVC architecture โดยปรับจากรูปแบบดั่งเดิมของ javafx เป็น
+        - 1 view จะถูกโหลดพร้อมกันกับ 1 controller และ 1 stylesheet สำหรับ view นั้นๆ
+        - ใน 1 scene จะสามารถแสดงผลได้หลาย view หมายความว่า จะสามารถมีหลาย view controller และ stylesheets ทำงานพร้อมกัน โดยทำงานแยกกันในลักษณะ 1 : 1 : 1
+      - กำหนด naming convention สำหรับการเขียน css เพื่อป้องกันการทำงานที่ผิดพลาด ไป selector component อื่นนอกเหนือจาก view ของตนเองที่กำลังแสดงผลอยู่ โดยกำหนดว่า
+        - view ของ css นั้นจะมี root ซึ่งกำหนด id selector ด้วยชื่อของ view นั้น
+          - เช่น LoginView จะมี root id เป็น login-view หรือ loginView อย่างใดอย่างหนึ่ง
+          - css สำหรับ view นั้นจะ selector ผ่าน id ของ root view นั้นเสมอ เช่น
+          - ภายใน view มี .button และ .text-field จะต้อง selector ผ่าน #loginView .buton และ #loginView .text-field ตามลำดับ
+      - พัฒนา service ที่จำเป็นสำหรับการแสดงผลตาม design ที่ได้กล่าวไป โดยแบ่งเป็น
+        - FXComponentLoader (ใน v1.0.0 แก้เป็น FXComponentRouter)
+          - ใช้สำหรับการเก็บ instance ของ view controller และ css uri สำหรับ view นั้นๆ โดยเก็บใน component record (nested record class ภายใน FXComponentLoader)
+          - จะนำ instance ที่กำหนดไปแสดงผลตามการเรียกใช้งาน method .load(label: str) โดยจะค้นหาจาก map table ภายใน class และนำไปแสดงผลใน scene graph ต่อไป
+          - รองรับการแสดงผลหลาย component พร้อมกัน สำหรับ layout ที่ต่างกัน ซึ่งจะแสดงผลใน javafx BorderPane class ซึ่งจะมีการแบ่ง layout เป็น TOP LEFT RIGHT CENTER BOTTOM ตามลำดับ
+        - StylesheetLoader
+          - เป็น nested class ภายใน FXComponentLoader
+            - ทำหน้าที่จัดการ load css จาก resource ของ project และนำมาเก็บไว้ใน map table ตาม label ที่ตั้งไว้ คู่กับ URI ของ file นั้น
+            - มีโหมดการโหลดเป็น direct load และ indirect load โดยแบ่งเป็น
+            	- direct load จะทำการ load css เข้ากับ scene graph ตลอด โดยไม่สนว่าในขณะนั้น view ใดกำลังแสดงผลอยู่ (ไม่ได้ผูกไว้กับ view ใด)
+                  - เช่นไฟล์ main.css, light-theme.css, black-theme.css, var-conf.css, etc.
+                  - หรือไฟล์ css สำหรับ controls ทั้งหมด เช่น
+                    - fx-text-field.css, fx-password-field.css, fx-card.css, etc. (StylesheetLoader ไม่ได้เช็คว่ามี control แยกใดที่ถูกใช้ใน view ที่กำลังแสดงผลบ้าง จึงโหลดทุก css สำหรับ control ทั้งหมดเตรียมไว้)
+                - indirect load จะ load css นั้นก็ต่อเมื่อหน้า view นั้นกำลังแสดงผลอยู่ใน scene graph ไม่ว่าจะใน layout ใดก็ตาม เช่น
+                  - login.css, register.css, side-nav-menu.css, etc.
+	- ความก้าวหน้าของระบบครั้งที่ 2
+      - พัฒนา control ย่อยตามที่ design ไว้ก่อนหน้า ซึ่งประกอบไปด้วย
+        - FXButton
+          - มีสถานะของ button โดยจะปรับเปลี่ยนไปตาม state ปัจจุบัน
+        - FXDropdownBox
+          - animation ตอนแสดงผล dropdown
+        - FXNavigator
+          - label ที่มี effect เมื่อ user ไปมี interact โดยจะ
+            - เปลี่ยน cursor เป็น hand (pointer)
+            - เปลี่ยนสีและ text style จาก normal เป็น bold
+		- FXIconNavigator extent FXNavigator
+          - มีคุณสมบัติเช่นเดียวกันกับ FXNavigator ทั้งหมด 
+          - บังคับให้ใส่ icon ตอนสร้าง navigator label
+		- FXTextField
+          - label สำหรับการบอกว่า text field นี้ต้องการข้อมูลประเภทใด
+          - animation เมื่อ user ทำการ focus โดยจะ slide label ไปข้างบน และลดขนาด font-size ให้เหมาะสม
+        - FXPasswordField extent FXTextField
+        และมีการสร้าง StateTransformable interface ซึ่ง implement โดย FXButton และ FXTextField ซึ่งจะมีสถานะเป็นของตัวเอง ซึ่งภายในจะมี static enum State ที่ประกอบไปด้วย
+          - DEFAULT
+          - SUCCESS
+          - WARNING
+          - DANGER
 	- ความก้าวหน้าของระบบครั้งที่ 3
+      - มีการ refactor ครั้งใหญ่ เพื่อแก้ไข design ที่ผิดพลาด เตรียมความพร้อมสำหรับการติดต่อไฟล์ csv ภายนอกโปรเจ็ค โดย
+        - มีการสร้าง Loader\<T> functional interface โดยมี method load ที่ใส่ path string และ reture เป็น Collection\<T> ที่โหลดได้
+        - สร้าง FXClassLoader\<T> implement Loader<Class<? extend T>> ที่ใส่ path string และจะ return เป็น Collection ของ Class<? extend T> ที่กำหนด
+        - สร้าง FXResourceLoader implement Loader<Path> ที่ใส่ path string และจะ return เป็น Collection ของ Path instance ที่ได้
+        - refactor FXComponentRouter ใหม่ (FXComponentLoader เดิม)
+          - ปรับมาเขียนด้วย JavaFX bean 2.0 แทน (เก็บข้อมูลผ่าน object property ทั้งหมด)
+          - upgrade การ map label เข้ากับ component (view+controller+css) ใหม่ โดยสามารถกำหนด package ที่เก็บ java class ของ component เหล่านั้นได้ และจะทำการ map ให้อัตโนมัติทั้งหมด โดยทำงานร่วมกันกับ FXClassLoader
+          - upgrade CSSManager (StylesheetLoader เดิม) ซึ่งเป็น nested class ภายใน FXComponentRouter ที่สามารถโหลด css files พร้อมกันได้ โดยใส่ directory ที่เก็บ file ของ css เหล่านั้นได้ โดยจะทำการ load ที่ depth ระดับ 1 จาก root directory ที่ใส่เข้ามา (ป้องกัน folder ย่อยภายในที่ไม่ต้องการ map เข้ากับ view แบบอัตโนมัติ)
+          - มีการใช้ regEx ในการ map ตาม convention ใหม่ เพื่อโหลดโดยอัตโนมัติดังนี้
+            - ชื่อ view class ใช้ naming convention ตามการตั้งชื่อ class ปกติ (UpperCamelCase)
+            - ชื่อ controller class ใช้ naming convention ตามการตั้งชื่อ class ปกติ โดยตามด้วยคำว่า controller (UpperCamelCaseController)
+            - ชื่อ ไฟล์ css ใช้ชื่อเดียวกันกับ view class โดยอยู่ใน kebab case
+            - ยกตัวอย่าง เช่น
+              - SideNavMenu (View)
+              - SideNavMenuController (Controller)
+              - side-nav-menu.css (Stylesheet, css)
+            โดย view และ controller จะถูกโหลดด้วยเทคนิค java reflex นำมาสร้าง instance รวมกับ css label กลายเป็น component เพื่อ map เก็บไว้ภายใน FXComponentRouter (component เป็น nested record class ภายใน FXComponentRouter)
+        - สร้าง FXUtils โดยภายในจะมี method
+          - textNormalize()
+            - รับ param 3 ตัวได้แก่ string ที่ต้องการ stringTokenizer interface และ TextFormat ซึ่งเป็น enum ภายในที่ระบุ text format ที่ต้องการ
+            - ใช้งานร่วมกันกับ FXComponentRouter เพื่อทำการโหลด controller และ css ที่ class/file name อยู่ใน format ที่ต่างกันตามที่ระบุไว้ข้างต้น เพื่อทำการนำมา map รวมกันไว้
+        - สร้าง Tokenizer\<T> functional interface extent Function\<T, T[]> functional interface (อยู่ใน java.util.function) ที่ reture เป็น array ของ type T ตามที่กำหนด
+        - สร้าง StringTokenizer extend Tokenizer\<String> สำหรับใช้ใน cs211.java.service.FXUtils.textNormalize()
 	- ความก้าวหน้าของระบบครั้งที่ 4 (โครงงานที่สมบูรณ์) 
