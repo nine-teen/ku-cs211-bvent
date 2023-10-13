@@ -3,6 +3,8 @@
     -fx-background-color: derive(-primary, 25%);
     -fx-background-radius: 4px;
 
+    -fx-cursor: hand;
+
     -fx-padding: 12px;
 }
 .fx-button:hover {

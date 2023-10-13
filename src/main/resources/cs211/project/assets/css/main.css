@@ -32,6 +32,12 @@
     -fx-pref-height: 0.6em;
 }
 
+.separator .line {
+    -fx-pref-height: 2;
+    -fx-pref-width: 2;
+    -fx-border-color: null ;
+}
+
 /* Remove arrow button */
 .scroll-pane  .scroll-bar:horizontal  .increment-button,
 .scroll-pane  .scroll-bar:horizontal  .decrement-button {

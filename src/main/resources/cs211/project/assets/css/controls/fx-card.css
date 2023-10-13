@@ -1,4 +1,5 @@
 .fx-card {
     -fx-background-color:-background;
     -fx-background-radius: 8;
+    -fx-cursor: hand;
 }

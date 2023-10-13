@@ -1,51 +1,31 @@
 package cs211.project.controls;
 
+import cs211.project.models.Event;
 import javafx.scene.Node;
-import javafx.scene.layout.Pane;
 
 public class FXHistoryCard extends FXCard {
-
-    public enum State {
-        DEFAULT(""),
-        DONE("done"),
-        IN_PROGRESS("in-progress"),
-        NOT_YET("not-yet"); 
-
-        private final String styleClass;
-
-        State(String styleClass) {
-            this.styleClass = styleClass;
-        }
-
-        public String getStyleClass() {
-            return styleClass;
-        }
-    }
-
-    protected State histortyState = State.DEFAULT;
+    protected Event.Status status;
     
-    public FXHistoryCard(Node body) {
-        this(body, false, State.DEFAULT);
-    }
-
-    public FXHistoryCard(Node body, Boolean clickAnimation) {
-        this(body, clickAnimation, State.DEFAULT);
-    }
-
-    public FXHistoryCard(Node body, Boolean clickAnimation, State historyState) {
+    public FXHistoryCard(Node body, Boolean clickAnimation, Event.Status status) {
         super(body, clickAnimation);
         getStyleClass().remove("fx-card");
         getStyleClass().add("fx-history-card");
-        setHistoryState(historyState);
+        setStatus(status);
     }
 
-    public void setHistoryState(State historyState) {
-        getStyleClass().remove(this.histortyState.getStyleClass());
-        this.histortyState = historyState;
-        getStyleClass().add(historyState.getStyleClass());
+    public void setStatus(Event.Status status) {
+        this.status = status;
+        this.getStyleClass().clear();
+
+        getStyleClass().add("fx-history-card");
+        switch (status) {
+            case UPCOMING -> getStyleClass().add("up-coming");
+            case ONGOING -> getStyleClass().add("on-going");
+            case COMPLETED -> getStyleClass().add("completed");
+        }
     }
 
-    public State getHistoryState() {
-        return histortyState;
+    public Event.Status getStatus() {
+        return status;
     }
 }

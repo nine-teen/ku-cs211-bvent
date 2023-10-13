@@ -18,7 +18,6 @@ public class CoTeamManager extends FXView {
 
         setRoot(root);
 
-        //box
 
         HBox editTeamBar = new HBox();
         editTeamBar.setId("edit-team-bar");
@@ -38,8 +37,10 @@ public class CoTeamManager extends FXView {
         showTeam.setId("show-team");
 
         HBox editButtonBar = new HBox();
-        editButtonBar.setAlignment(Pos.BASELINE_LEFT);
+        editButtonBar.setAlignment(Pos.CENTER);
         editButtonBar.setId("edit-button-bar");
+        HBox.setHgrow(editButtonBar,Priority.ALWAYS);
+
         HBox.setHgrow(editButtonBar,Priority.ALWAYS);
         editButtonBar.setSpacing(10);
 
@@ -51,7 +52,6 @@ public class CoTeamManager extends FXView {
         editBar.setId("edit-bar");
 
 
-        //button
 
         FXButton backButton = new FXButton("Back to event manager");
         backButton.setId("back-to-event-manager");
@@ -60,18 +60,16 @@ public class CoTeamManager extends FXView {
         editButton.setId("edit-button");
 
 
-        FXButton doneButton = new FXButton("Done");
+        FXButton doneButton = new FXButton("New CoTeam");
         doneButton.setId("done-button");
         backButtonBar.getChildren().add(backButton);
 
-        //textField
 
         FXTextField teamNameTextField = new FXTextField("Name");
         teamNameTextField.setId("team-name-text-field");
-        FXTextField maxMemberTextField = new FXTextField("Max member");
+        FXTextField maxMemberTextField = new FXTextField("Max Member");
         maxMemberTextField.setId("max-member-text-field");
 
-        //scrollPane
 
         ScrollPane showTeamScrollPane = new ScrollPane();
         showTeamScrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
@@ -82,24 +80,17 @@ public class CoTeamManager extends FXView {
 
         showTeamScrollPane.setContent(showTeam);
 
-        //label
 
         Label headCoTeamManager = new Label("Co-team");
         headCoTeamManager.setId("co-team-label");
 
-        //add
 
 
         showTeamBox.getChildren().add(showTeamScrollPane);
 
-        editTeamBar.getChildren().add(teamNameTextField);
-        editTeamBar.getChildren().add(maxMemberTextField);
-
-
         editButtonBar.getChildren().add(doneButton);
         editButtonBar.getChildren().add(editButton);
 
-        editBar.getChildren().add(editTeamBar);
         editBar.getChildren().add(editButtonBar);
 
         showTeamHBox.getChildren().add(showTeamBox);
@@ -110,8 +101,5 @@ public class CoTeamManager extends FXView {
         root.getChildren().add(editBar);
         root.getChildren().add(showTeamHBox);
         root.getChildren().add(backButtonBar);
-
-
     }
-
 }

@@ -37,7 +37,9 @@
 }
 
 #co-team-manager #edit-button-bar{
-    -fx-padding: 20;
+
+
+    -fx-padding: 0 150 0 0;
 }
 
 #co-team-manager #edit-bar{
@@ -53,9 +55,9 @@
     -fx-padding: 2;
 
 
-    -fx-pref-width: 80px;
-    -fx-min-width: 80px;
-    -fx-max-width: 80px;
+    -fx-pref-width: 350px;
+    -fx-min-width: 350px;
+    -fx-max-width: 350px;
 
     -fx-min-height: 40px;
     -fx-pref-height: 40px;
@@ -120,6 +122,8 @@
 }
 
 #co-team-manager .team-card{
+
+    -fx-cursor: hand;
     -fx-padding: 10;
     -fx-font-size: 1.2em;
     -fx-min-height: 60px;
@@ -144,14 +148,15 @@
 
 }
 
-#exit-bar{
+
+.exit-bar{
     -fx-border-radius: 7 7 0 0;
     -fx-background-radius: 7 7 0 0;
     -fx-background-color: #676767;
 }
 
-#exit-button{
-    -fx-padding: 8;
+.exit-button{
+    -fx-padding: 8!important;
 
 
     -fx-min-height: 35px;
@@ -159,9 +164,9 @@
     -fx-max-height: 35px;
 
 
-    -fx-background-color:  #676767;
-    -fx-font-size: 0.8em;
-    -fx-font-weight: bold;
+    -fx-background-color:  #676767!important;
+    -fx-font-size: 0.7em !important;
+    -fx-font-weight: bold !important;
 }
 
 #yes-button, #no-button{
@@ -197,6 +202,75 @@
 #co-team-manager #deleted-button *{
     -fx-fill: white;
 }
+
+#co-team-manage-pop{
+
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+
+    -fx-background-color:  #EEEEEE;
+
+    -fx-pref-width: 600px;
+    -fx-min-width: 600px;
+    -fx-max-width: 600px;
+
+    -fx-min-height: 400px;
+    -fx-pref-height: 400px;
+    -fx-max-height: 400px;
+
+}
+
+.start-date-time-picker{
+    -fx-pref-width: 100px;
+    -fx-min-width: 100px;
+    -fx-max-width: 100px;
+
+}
+
+.end-date-time-picker{
+    -fx-pref-width: 100px;
+    -fx-min-width: 100px;
+    -fx-max-width: 100px;
+}
+
+#co-team-manager #user-card{
+
+    -fx-padding: 10;
+
+    -fx-pref-width: 200px;
+    -fx-min-width: 200px;
+    -fx-max-width: 200px;
+    -fx-background-color: red;
+}
+
+#warningExitEditModeMain{
+    -fx-padding: 5;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+
+    -fx-font-weight: bold;
+
+    -fx-background-color: -red;
+
+    -fx-pref-width: 250px;
+    -fx-min-width: 250px;
+    -fx-max-width: 250px;
+
+    -fx-min-height: 40px;
+    -fx-pref-height: 40px;
+    -fx-max-height: 40px;
+
+}
+
+#warningExitEditModeLabel{
+    -fx-text-fill: white;
+
+}
+
+
+
+
+
 
 
 

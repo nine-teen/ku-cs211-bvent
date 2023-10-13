@@ -48,3 +48,92 @@
     -fx-font-weight: bold;
     -fx-font-size: 1.2em;
 }
+
+#event #searchTextField{
+    -fx-background-color: white;
+
+    -fx-pref-width: 800px;
+    -fx-min-width: 800px;
+    -fx-max-width: 800px;
+
+    -fx-min-height: 40px;
+    -fx-pref-height: 40px;
+    -fx-max-height: 40px;
+
+}
+
+#event #searchBarHBox{
+    -fx-padding: 0 0 0 30;
+}
+
+.event_join_body {
+    -fx-min-width: 320;
+    -fx-max-width: 320;
+    -fx-min-height: 180;
+    -fx-max-height: 180;
+
+    -fx-background-color: white;
+    -fx-background-radius: 4;
+
+    -fx-padding: 50;
+}
+
+#warningMain{
+    -fx-padding: 5;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+
+    -fx-font-weight: bold;
+
+    -fx-background-color: -red;
+
+    -fx-min-height: 40px;
+    -fx-pref-height: 40px;
+    -fx-max-height: 40px;
+
+}
+
+#warningFullLabel{
+    -fx-text-fill: white;
+
+}
+
+.warningBox {
+    -fx-padding: 5;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+
+    -fx-font-weight: bold;
+
+    -fx-background-color: -red;
+
+    -fx-min-height: 40px;
+    -fx-pref-height: 40px;
+    -fx-max-height: 40px;
+}
+
+#warningAlreadyJoinedMain{
+
+    -fx-padding: 5;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+
+    -fx-font-weight: bold;
+
+    -fx-background-color: -red;
+
+    -fx-min-height: 40px;
+    -fx-pref-height: 40px;
+    -fx-max-height: 40px;
+}
+
+
+#warningAlreadyJoinedLabel{
+    -fx-text-fill: white;
+
+}
+
+#event .cancel{
+    -fx-background-color: #cecece;
+    -fx-opacity: 0.6;
+}

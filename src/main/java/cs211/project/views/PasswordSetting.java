@@ -1,18 +1,18 @@
 package cs211.project.views;
+
 import cs211.project.component.FXView;
+import cs211.project.controls.FXButton;
 import cs211.project.controls.FXPasswordField;
 import javafx.geometry.HPos;
 import javafx.geometry.Insets;
 import javafx.scene.control.Label;
 import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
-import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 
 public class PasswordSetting extends FXView {
-
     @Override
     public void initialize() {
         super.initialize();
@@ -27,86 +27,40 @@ public class PasswordSetting extends FXView {
         Label titleLabel = new Label("Change Your Password");
         titleLabel.setId("titleLabel");
 
-        Label currentPasswordLabel = new Label("Current Password");
-        currentPasswordLabel.getStyleClass().add("passwordLabel");
-        currentPasswordLabel.setPadding(new Insets(30, 0, 0, 0));
+        GridPane mainGrid = new GridPane();
+        mainGrid.setVgap(20);
+        
+        ColumnConstraints col = new ColumnConstraints();
+        col.setPrefWidth(400);
+        col.setHalignment(HPos.CENTER);
+        
+        mainGrid.getColumnConstraints().add(col);
+        FXPasswordField currentPassword = new FXPasswordField("Current Password");
+        currentPassword.setErrorText("This password is invalid.");
+        currentPassword.setId("currentPassword");
+        FXPasswordField newPassword = new FXPasswordField("New Password");
+        newPassword.setRegex("^(?=.*[0-9])(?=.*[a-zA-Z]).{7,}$","Password must have 7+ characters, at least 1 number, at least 1 letter, and no whitespace");
+        newPassword.setId("newPassword");
+        FXPasswordField retypePassword = new FXPasswordField("Retype Password");
+        retypePassword.setErrorText("You must enter a matching password");
+        retypePassword.setId("retypePassword");
+        
+        
 
-        GridPane currentPasswordGrid = createPasswordGrid("Current Password");
-
-        Label newPasswordLabel = new Label("New Password");
-        newPasswordLabel.getStyleClass().add("passwordLabel");
-
-        GridPane newPasswordGrid = createPasswordGrid("New Password");
-
-        VBox passwordRulesVBox = createPasswordRulesVBox();
-
-        GridPane retypePasswordGrid = createPasswordGrid("Retype Password");
-
+        FXButton saveButton = new FXButton("SAVE CHANGES");
+        saveButton.setId("saveButton");
+        
+        mainGrid.add(currentPassword,0,0);
+        mainGrid.add(newPassword,0,1);
+        mainGrid.add(retypePassword,0,2);
+        mainGrid.add(saveButton,0,3);
+        
         mainVBox.getChildren().addAll(
                 titleLabel,
-                currentPasswordLabel,
-                currentPasswordGrid,
-                newPasswordLabel,
-                newPasswordGrid,
-                passwordRulesVBox,
-                retypePasswordGrid
+                mainGrid,
+                saveButton
         );
 
         getRoot().getChildren().add(mainVBox);
-    }
-
-    private GridPane createPasswordGrid(String labelText) {
-        GridPane passwordGrid = new GridPane();
-        passwordGrid.setHgap(20);
-        passwordGrid.setVgap(20);
-
-        ColumnConstraints password1ColConstraints = new ColumnConstraints(); 
-        ColumnConstraints password2ColConstraints = new ColumnConstraints(); 
-
-        password1ColConstraints.setHgrow(Priority.SOMETIMES);
-        password2ColConstraints.setHgrow(Priority.SOMETIMES);
-
-        password1ColConstraints.setMinWidth(100);
-        password2ColConstraints.setMinWidth(100);
-
-        password1ColConstraints.setPrefWidth(420);
-        password2ColConstraints.setPrefWidth(420);
-
-        password1ColConstraints.setHalignment(HPos.CENTER);
-        password1ColConstraints.setHalignment(HPos.CENTER);
-
-        passwordGrid.getColumnConstraints().addAll(
-                password1ColConstraints,
-                password2ColConstraints
-        );
-
-        FXPasswordField passwordField = new FXPasswordField(labelText);
-        passwordField.getStyleClass().add("textFieldPane");
-        passwordGrid.add(passwordField, 0, 0);
-
-        return passwordGrid;
-    }
-
-    private VBox createPasswordRulesVBox() {
-        VBox passwordRulesVBox = new VBox();
-        passwordRulesVBox.setMaxSize(Region.USE_PREF_SIZE, Region.USE_PREF_SIZE);
-        passwordRulesVBox.setId("passwordRulesVBox");
-        passwordRulesVBox.setPadding(new Insets(10));
-        passwordRulesVBox.setSpacing(10);
-
-        Label[] rulesLabels = new Label[] {
-            new Label("- Avoid using any of your last 5 passwords"),
-            new Label("- Use 7+ characters"),
-            new Label("- Use at least 1 letter"),
-            new Label("- Use at least 1 number"),
-            new Label("- No spaces")
-        };
-
-        for (Label label : rulesLabels) {
-            label.getStyleClass().add("passwordRulesLabel");
-            passwordRulesVBox.getChildren().add(label);
-        }
-
-        return passwordRulesVBox;
     }
 }

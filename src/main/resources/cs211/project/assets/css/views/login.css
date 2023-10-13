@@ -77,7 +77,12 @@
 }
 
 #login #signUp{
+    -fx-cursor: hand;
     -fx-text-fill: -primary;
+}
+
+#login #signUp:hover{
+    -fx-text-fill: #023d3d;
 }
 
 #login #signUpBar{
@@ -94,5 +99,28 @@
     -fx-font-size: 3em;
     -fx-font-weight: bold;
 
+
+}
+
+#warningLogin{
+    -fx-padding: 10;
+
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+
+    -fx-background-color: #d02e2e;
+
+    -fx-pref-width: 250px;
+    -fx-min-width: 250px;
+    -fx-max-width: 250px;
+
+    -fx-pref-height:50;
+    -fx-min-height: 50;
+    -fx-max-height: 50;
+
+}
+
+#warningLogin .label{
+    -fx-font-weight: bold;
 
 }

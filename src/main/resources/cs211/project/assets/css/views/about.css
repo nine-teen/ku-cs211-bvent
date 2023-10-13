@@ -1,0 +1,35 @@
+#about{
+    -fx-padding: 0 30 30 30;
+    -fx-spacing: 20;
+}
+
+#about .base-card {
+    -fx-padding: 20;
+}
+
+#about .photo-vbox{
+
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+
+    -fx-background-color: grey;
+
+    -fx-pref-width: 230px;
+    -fx-min-width: 230px;
+    -fx-max-width: 230px;
+
+    -fx-min-height: 150px;
+    -fx-pref-height: 150px;
+    -fx-max-height: 150px;
+
+}
+
+#about #head-label{
+    -fx-font-weight: bold;
+    -fx-font-size: 2em;
+
+    -fx-min-height: 70px;
+    -fx-pref-height: 70px;
+    -fx-max-height: 70px;
+}
+

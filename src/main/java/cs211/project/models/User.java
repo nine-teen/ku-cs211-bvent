@@ -1,83 +1,106 @@
 package cs211.project.models;
 
-import cs211.project.cs211661project.VarConf;
-
 import java.time.LocalDateTime;
-import java.util.ArrayList;
 
+import java.util.Objects;
 
-public class User {
+import javafx.beans.property.StringProperty;
+import javafx.beans.property.ObjectProperty;
+import javafx.beans.property.SimpleStringProperty;
+import javafx.beans.property.SimpleObjectProperty;
 
-    private final String username;
-    private String firstName;
-    private String lastName;
-    private String password;
-    private final VarConf.Role role;
-    private boolean status = true;
-    private LocalDateTime latestLogin = LocalDateTime.now();
-    private CoTeamList coTeamList;
+import at.favre.lib.crypto.bcrypt.BCrypt;
 
-    public User(String username, String password ,String firstName, String lastName){
-        this.username = username;
-        this.password = password;
-        this.firstName = firstName;
-        this.lastName = lastName;
-        this.role = VarConf.Role.USER;
+import cs211.project.cs211661project.Role;
+
+public class User extends Person implements StringIdentifiable {
+    private final StringProperty username = new SimpleStringProperty(this, "username");
+    private final StringProperty password = new SimpleStringProperty(this, "password");
+
+    private final ObjectProperty<Role> role = new SimpleObjectProperty<>(this, "role");
+    private final ObjectProperty<LocalDateTime> lastLogon = new SimpleObjectProperty<>(this, "lastLogon");
+
+    {
+        setLastLogon(LocalDateTime.now());
     }
 
-    public boolean isUsername(String username){
-        return  this.username.equals(username);
+    public User() { }
+
+    public User(String firstName, String lastName, String username, String password) {
+        super(firstName, lastName);
+
+        setUsername(username);
+        setPassword(password);
+        setRole(Role.AUTHOR);
     }
 
-    public boolean validatePassword(String password){
-        return this.password.equals(password);
+    public boolean verify(String password) {
+        return BCrypt.verifyer().verify(password.toCharArray(), getPassword()).verified;
     }
 
-    public String getUsername() {
-        return username;
-    }
-
-    public String getFirstName() {
-        return firstName;
-    }
-
-    public String getLastName() {
-        return lastName;
-    }
-
-    public boolean getStatus() {
-        return status;
-    }
-
-    public VarConf.Role getRole() {
-        return role;
-    }
-
-    public void setFirstName(String firstName) {
-        this.firstName = firstName;
-    }
-
-    public void setLastName(String lastName) {
-        this.lastName = lastName;
+    public void setUsername(String username) {
+        this.username.set(username);
     }
 
     public void setPassword(String password) {
-        this.password = password;
+        this.password.set(BCrypt.withDefaults().hashToString(12, password.toCharArray()));
     }
 
-    public void setStatus(boolean status) {
-        this.status = status;
+    public void setRole(Role role) {
+        this.role.set(role);
     }
 
-    public void setTime(LocalDateTime latestLogin) {
-        this.latestLogin = latestLogin;
+    public void setLastLogon(LocalDateTime lastLogon) {
+        this.lastLogon.set(lastLogon);
     }
 
-    public CoTeamList getCoTeamList() {
-        return coTeamList;
+    public String getUsername() {
+        return username.get();
     }
 
-    public LocalDateTime getLatestLogin() {
-        return latestLogin;
+    public String getPassword() {
+        return password.get();
+    }
+
+    public Role getRole() {
+        return role.get();
+    }
+
+    public LocalDateTime getLastLogon() {
+        return lastLogon.get();
+    }
+
+    public StringProperty usernameProperty() {
+        return username;
+    }
+
+    public StringProperty passwordProperty() {
+        return password;
+    }
+
+    public ObjectProperty<Role> roleProperty() {
+        return role;
+    }
+
+    public ObjectProperty<LocalDateTime> lastLogonProperty() {
+        return lastLogon;
+    }
+
+    @Override
+    public String getId() {
+        return getUsername();
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        User user = (User) o;
+        return Objects.equals(username, user.username);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(username);
     }
 }

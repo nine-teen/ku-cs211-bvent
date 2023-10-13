@@ -69,17 +69,11 @@ public class FXComponentRouter {
 
         layoutComponentMap.addListener((MapChangeListener<Layout, Component>) change -> {
             if (change.wasRemoved()) {
-                change.getValueRemoved().view().setLoaded(false);
-
-                CSSManager.remove(change.getValueRemoved().cssLabel());
+                borderPaneLayoutPropertyMap.get(change.getKey()).set(null);
             }
 
             if (change.wasAdded()) {
-                change.getValueAdded().view().setLoaded(true);
                 borderPaneLayoutPropertyMap.get(change.getKey()).set(change.getValueAdded().view().getRoot());
-
-
-                CSSManager.load(change.getValueAdded().cssLabel());
             }
         });
     }
@@ -131,14 +125,35 @@ public class FXComponentRouter {
     }
 
     public static void set(String label, Layout layout, Object data) {
-        Component component = labelComponentMap.get(label);
+        if (layoutComponentMap.get(layout) != null) {
+            layoutComponentMap.get(layout).view.setLoaded(false);
+            CSSManager.remove(layoutComponentMap.get(layout).cssLabel);
+        }
 
-        component.controller.setData(data);
-        Platform.runLater(component.controller()::initialize);
-        
-        layoutComponentMap.put(layout, component);
+        if (label == null || label.isEmpty()) {
+            layoutComponentMap.remove(layout);
+        } else {
+            Component component = labelComponentMap.get(label);
+            component.view.setLoaded(true);
 
-        CSSManager.get().forEach(path -> scene.getStylesheets().add(path));
+            component.controller.setData(data);
+
+            Thread thread = new Thread(() -> {
+                try {
+                    Thread.sleep(300);
+                    Platform.runLater(component.controller::initialize);
+                } catch (InterruptedException e) {
+                    throw new RuntimeException(e);
+                }
+            });
+            thread.start();
+
+            layoutComponentMap.put(layout, component);
+            CSSManager.load(component.cssLabel);
+
+            scene.getStylesheets().clear();
+            CSSManager.get().forEach(path -> scene.getStylesheets().add(path));
+        }
     }
 
     public static void push(Node content) {
@@ -252,6 +267,10 @@ public class FXComponentRouter {
         return height;
     }
 
+    public static Stage getStage() {
+        return stage;
+    }
+
     public static class CSSManager {
         private record Component(String path, boolean sync) { }
 
@@ -264,7 +283,7 @@ public class FXComponentRouter {
 
         private static void add(String path, boolean sync) {
             final Pattern pattern = Pattern.compile("\\b(?<label>[\\w-]+)(.\\w+)?\\b");
-            final List<Path> paths = new FXResourceLoader(application).load(path);
+            final List<Path> paths = new FXResourceLoader().load(path);
 
             paths.forEach(p -> {
                 final Matcher matcher = pattern.matcher(p.getFileName().toString());

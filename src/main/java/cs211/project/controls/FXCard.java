@@ -16,7 +16,6 @@ import javafx.scene.paint.Color;
 import javafx.util.Duration;
 
 public class FXCard extends StackPane {
-
     protected String fxCardId;
     protected EventHandler<MouseEvent> onCardClicked;
     protected final Timeline scaleDownTimeline = new Timeline();

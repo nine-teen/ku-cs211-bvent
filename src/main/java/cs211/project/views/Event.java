@@ -1,15 +1,15 @@
 package cs211.project.views;
 
-
 import cs211.project.component.FXView;
-import cs211.project.controls.FXCard;
+import de.jensd.fx.glyphs.GlyphsDude;
+import de.jensd.fx.glyphs.fontawesome.FontAwesomeIcon;
 import javafx.geometry.HPos;
 import javafx.geometry.Insets;
+import javafx.geometry.Pos;
 import javafx.scene.control.ScrollPane;
-import javafx.scene.layout.ColumnConstraints;
-import javafx.scene.layout.GridPane;
-import javafx.scene.layout.Priority;
-import javafx.scene.layout.VBox;
+import javafx.scene.control.TextField;
+import javafx.scene.layout.*;
+import javafx.scene.text.Text;
 
 import java.util.Arrays;
 import java.util.List;
@@ -22,10 +22,29 @@ public class Event extends FXView {
         
         VBox main = new VBox();
         main.setId("main");
+
+        HBox searchBarHBox = new HBox();
+        searchBarHBox.setId("searchBarHBox");
+
+        Text icon = GlyphsDude.createIcon(FontAwesomeIcon.SEARCH);
+
+        HBox searchBarBox = new HBox();
+        searchBarBox.setAlignment(Pos.BASELINE_LEFT);
+        searchBarBox.setId("searchBarBox");
+        TextField searchTextField = new TextField();
+        searchTextField.setId("searchTextField");
+        searchTextField.setPromptText("Search ...");
+
+        searchBarBox.getChildren().add(icon);
+        searchBarBox.getChildren().add(searchTextField);
+
+        searchBarHBox.getChildren().add(searchBarBox);
         
         
         ScrollPane scrollPane = new ScrollPane();
+        main.getChildren().add(searchBarHBox);
         main.getChildren().add(scrollPane);
+        VBox.setVgrow(scrollPane, Priority.ALWAYS);
         scrollPane.setId("scrollPane");
         scrollPane.setFitToWidth(true);
         scrollPane.setPadding(new Insets(20));
@@ -41,7 +60,8 @@ public class Event extends FXView {
         
         getRoot().getChildren().add(main);
     }
-    protected List<ColumnConstraints> createColumnConstraints() {
+
+    private List<ColumnConstraints> createColumnConstraints() {
         ColumnConstraints col1 = new ColumnConstraints();
         ColumnConstraints col2 = new ColumnConstraints();
         ColumnConstraints col3 = new ColumnConstraints();
@@ -53,6 +73,10 @@ public class Event extends FXView {
         col1.setHalignment(HPos.CENTER);
         col2.setHalignment(HPos.CENTER);
         col3.setHalignment(HPos.CENTER);
+
+        col1.setPercentWidth(32);
+        col2.setPercentWidth(32);
+        col3.setPercentWidth(32);
         
         return Arrays.asList(col1, col2, col3);
     }

@@ -1,6 +1,6 @@
 .root {
     -white:         #FFFFFF;
-    -red:           #D26C6C;
+    -red:           #d26c6c;
     -pink:          #EEC8C9;
     -orange:        #FF9767;
     -yellow:        #F7E987;
@@ -12,4 +12,8 @@
     -gray:          #D3D3D3;
     -dark-gray:     #ADADAD;
     -black:         #393E46;
+
+    -red-op: rgba(210, 108, 108, 0.7);
+    -green-op: rgba(0, 168, 108, 0.7);
+    -blue-op: rgba(0, 173, 181, 0.7);
 }

@@ -1,191 +1,167 @@
 package cs211.project.models;
 
-import cs211.project.services.FXUtils;
+import java.time.LocalDateTime;
 
-import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
+import java.util.Objects;
 
-public class Event {
-    private final String id;
-    private String name;
-    private String description;
-    private String location;
-    private LocalDate start;
-    private LocalDate end;
-    private String organizerName;
-    public enum EventStatus { COMING , IN_PROGRESS , ENDED}
-    private EventStatus status = EventStatus.COMING;
-    public enum NumMemberStatus  {NOT_FULL, FULL}
-    private NumMemberStatus numMemberStatus =  NumMemberStatus.NOT_FULL;
-    private int maxMember;
-    private UserList members;
-    private CoTeamList coTeams = new CoTeamList();
-    private ActivityList activityList = new ActivityList();
+import javafx.beans.property.*;
 
-    public static DateTimeFormatter formatter = FXUtils.getDateTimeFormatter();
+public class Event implements StringIdentifiable {
+    public enum Status { UPCOMING, ONGOING, COMPLETED}
 
-    public Event(String id,String organizerName, String name, String description,String location, String start, String end, int maxMember){
-        this(id,organizerName, name, description,location, LocalDate.parse(start.trim(),formatter),LocalDate.parse(end.trim(),formatter),maxMember);
-    }
-    public Event(String id,String organizerName, String name, String description,String location, LocalDate start, LocalDate end, int maxMember) {
-        this.id = id;
-        this.organizerName = organizerName;
-        this.name = name;
-        this.description = description;
-        this.location = location;
-        this.start = start;
-        this.end = end;
-        this.maxMember = maxMember;
+    private final StringProperty id = new SimpleStringProperty(this, "id");
+    private final StringProperty username = new SimpleStringProperty(this, "username");
+    
+    private final StringProperty name = new SimpleStringProperty(this, "name");
+    private final StringProperty description = new SimpleStringProperty(this, "description");
+    private final StringProperty location = new SimpleStringProperty(this, "location");
+    private final IntegerProperty maxMember = new SimpleIntegerProperty(this, "maxMember");
+    private final BooleanProperty cancelled = new SimpleBooleanProperty(this, "cancelled");
 
-        members = new UserList();
+    private final ObjectProperty<Interval<LocalDateTime>> time = new SimpleObjectProperty<>(this, "time");
+    private final ObjectProperty<Status> status = new SimpleObjectProperty<>(this, "status");
 
+    public Event() { }
+
+    public Event(String id, String username, String name, String description, String location, int maxMember, Interval<LocalDateTime> time) {
+        this.id.set(id);
+        this.username.set(username);
+
+        setName(name);
+        setDescription(description);
+        setLocation(location);
+        setMaxMember(maxMember);
+        setTime(time);
     }
 
-    public Event(String id,String organizerName, String name, String description,String location,int maxMember) {
-        this.id = id;
-        this.organizerName = organizerName;
-        this.name = name;
-        this.description = description;
-        this.location = location;
-        this.maxMember = maxMember;
-
-        members = new UserList();
-
+    public void setUsername(String username) {
+        this.username.set(username);
     }
-
-    public void updateStatus(){
-        LocalDate now = LocalDate.now();
-        if(now.isBefore(start)){
-            setStatus(EventStatus.COMING);
-        }else if(now.isAfter(end)){
-            setStatus(EventStatus.ENDED);
-        }else{
-            setStatus(EventStatus.IN_PROGRESS);
-        }
-    }
-
-    public void updateNumMemberStatus(){
-        if(members.getSize() >= maxMember){
-            numMemberStatus = NumMemberStatus.FULL;
-        }
-    }
-
-    public void addMember(User user){
-        if(numMemberStatus == NumMemberStatus.NOT_FULL){
-            members.addUser(user);
-        }
-
-    }
-    public void removeMember(User user){
-        if(members.getSize() != 0){
-            members.removeUser(user);
-        }
-
-    }
-    public void addCoTeam(CoTeam coTeam){
-        coTeams.addCoTeam(coTeam);
-    }
-
-    public void removeCoTeam(CoTeam coTeam){
-        if(coTeams.getSize() != 0){
-            coTeams.removeCoTeam(coTeam);
-        }
-    }
-
-    public void addActivity(Activity activity) {
-        activityList.addActivity(activity);
-
-    }
-
-    public boolean isId(String id){
-        return this.id.equals(id);
-    }
-
-    public boolean isName(String name){
-        return this.name.equals(name);
-    }
-
-
-    public String getId() {
-        return id;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public String getDescription() {
-        return description;
-    }
-
-    public String getLocation() {
-        return location;
-    }
-
-    public LocalDate getEnd() {
-        return end;
-    }
-
-    public LocalDate getStart() {
-        return start;
-    }
-
-    public String getOrganizerName() {
-        return organizerName;
-    }
-
 
     public void setName(String name) {
-        this.name = name;
+        this.name.set(name);
     }
 
     public void setDescription(String description) {
-        this.description = description;
+        this.description.set(description);
     }
 
     public void setLocation(String location) {
-        this.location = location;
-    }
-
-    public void setStart(LocalDate start) {
-        this.start = start;
-    }
-
-    public void setEnd(LocalDate end) {
-        this.end = end;
-    }
-    public void setOrganizerName(String organizerName) {
-        this.organizerName = organizerName;
+        this.location.set(location);
     }
 
     public void setMaxMember(int maxMember) {
-        this.maxMember = maxMember;
+        this.maxMember.set(maxMember);
     }
-    public void setStatus(EventStatus status) {
-        this.status = status;
+
+    public void setCancelled(boolean cancelled) {
+        this.cancelled.set(cancelled);
+    }
+
+    public void setTime(Interval<LocalDateTime> time) {
+        this.time.set(time);
+    }
+
+    public void setStatus(Status status) {
+        this.status.set(status);
+    }
+    
+    @Override
+    public String getId() {
+        return id.get();
+    }
+
+    public String getUsername() {
+        return username.get();
+    }
+
+    public String getName() {
+        return name.get();
+    }
+
+    public String getDescription() {
+        return description.get();
+    }
+
+    public String getLocation() {
+        return location.get();
     }
 
     public int getMaxMember() {
+        return maxMember.get();
+    }
+
+    public boolean isCancelled() {
+        return cancelled.get();
+    }
+
+    public Interval<LocalDateTime> getTime() {
+        return time.get();
+    }
+
+    public Status getStatus() {
+        return status.get();
+    }
+
+    public StringProperty idProperty() {
+        return id;
+    }
+
+    public StringProperty usernameProperty() {
+        return username;
+    }
+
+    public StringProperty nameProperty() {
+        return name;
+    }
+
+    public StringProperty descriptionProperty() {
+        return description;
+    }
+
+    public StringProperty locationProperty() {
+        return location;
+    }
+
+    public IntegerProperty maxMemberProperty() {
         return maxMember;
     }
 
-    public CoTeamList getCoTeams() {
-        return coTeams;
+    public BooleanProperty cancelledProperty() {
+        return cancelled;
     }
 
-    public UserList getMembers() {
-        return members;
+    public ObjectProperty<Interval<LocalDateTime>> timeProperty() {
+        return time;
     }
 
-    public EventStatus getStatus() {
+    public ObjectProperty<Status> statusProperty() {
         return status;
     }
 
-    public ActivityList getActivityList() {
-        return activityList;
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Event event = (Event) o;
+        return Objects.equals(id, event.id);
     }
 
-    public NumMemberStatus getNumMemberStatus() {
-        return numMemberStatus;
+    @Override
+    public String toString() {
+        return "Event{" +
+                "id=" + id +
+                ", name=" + name +
+                ", description=" + description +
+                ", location=" + location +
+                ", maxMember=" + maxMember +
+                ", time=" + time +
+                ", status=" + status +
+                '}';
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(id);
     }
 }

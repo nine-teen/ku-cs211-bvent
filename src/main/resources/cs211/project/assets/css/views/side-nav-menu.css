@@ -1,19 +1,41 @@
 #sideNavMenu {
-    -fx-min-width: 300px;
-    -fx-max-width: 400px;
+    -fx-min-width: 350;
 
     -fx-background-color: white;
 
-    -fx-spacing: 30px;
-
-    -fx-padding: 50px;
+    -fx-padding: 30;
 }
 
-#sideNavMenu .logo {
+#sideNavMenu .head > * {
     -fx-font-size: 1.4em;
     -fx-font-weight: bold;
+    -fx-text-fill: -primary;
+    -fx-fill: -primary;
+}
+#sideNavMenu .head .icon {
+    -fx-scale-x: 1.2;
+    -fx-scale-y: 1.2;
+}
 
-    -fx-alignment: center-left;
+#sideNavMenu .separator {
+    -fx-background-color: -gray;
+}
 
-    -fx-spacing: 10px;
+#sideNavMenu .scroll-pane {
+    -fx-background-color: white;
+}
+#sideNavMenu .scroll-pane .viewport {
+    -fx-background-color: white;
+}
+
+#logoutBody {
+    -fx-min-width: 290;
+    -fx-max-width: 290;
+    -fx-min-height: 180;
+    -fx-max-height: 180;
+
+    -fx-background-color: white;
+    -fx-background-radius: 4;
+
+    -fx-padding: 50;
 }

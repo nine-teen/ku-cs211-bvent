@@ -1,82 +1,107 @@
 package cs211.project.models;
 
-import java.util.ArrayList;
+import java.time.LocalDateTime;
 
-public class CoTeam {
-    private String leaderName;
-    private String name;
-    private final String id;
-    private final String eventId;
-    private UserList coTeamUser = new UserList();
-    public enum TeamStatus  {NOT_FULL, FULL}
-    private TeamStatus teamStatus = TeamStatus.NOT_FULL;
-    private int maxMember;
+import java.util.Objects;
 
-    public CoTeam(String leaderName, String name, String id, String eventId, int maxMember) {
-        this.leaderName = leaderName;
-        this.name = name;
-        this.id = id;
-        this.eventId = eventId;
-        this.maxMember = maxMember;
-    }
+import javafx.beans.property.*;
 
-    public CoTeam(String name, String id, String eventId, int maxMember) {
-        this.name = name;
-        this.id = id;
-        this.eventId = eventId;
-        this.maxMember = maxMember;
-    }
+public class CoTeam implements StringIdentifiable {
+    private final StringProperty id = new SimpleStringProperty(this, "id");
+    private final StringProperty eventId = new SimpleStringProperty(this, "eventId");
 
-    public void updateStatus(){
-        if(this.coTeamUser.getSize() >= maxMember){
-            teamStatus = TeamStatus.FULL;
-        }
+    private final StringProperty name = new SimpleStringProperty(this, "name");
+    private final IntegerProperty maxMember = new SimpleIntegerProperty(this, "maxMember");
+
+    private final ObjectProperty<Interval<LocalDateTime>> time = new SimpleObjectProperty<>(this, "time");
+    private final ObjectProperty<Event.Status> status = new SimpleObjectProperty<>(this, "status");
+
+    public CoTeam() { }
+
+    public CoTeam(String id, String eventId, String name, int maxMember, Interval<LocalDateTime> time) {
+        this.id.set(id);
+        this.eventId.set(eventId);
+
+        setName(name);
+        setMaxMember(maxMember);
+        setTime(time);
     }
 
     public void setName(String name) {
-        this.name = name;
-    }
-
-
-    public void setLeaderName(String leaderName) {
-        this.leaderName = leaderName;
+        this.name.set(name);
     }
 
     public void setMaxMember(int maxMember) {
-        this.maxMember = maxMember;
+        this.maxMember.set(maxMember);
     }
 
-
-
-    public String getName() {
-        return name;
+    public void setStatus(Event.Status status) {
+        this.status.set(status);
     }
 
+    public void setTime(Interval<LocalDateTime> time) {
+        this.time.set(time);
+    }
+
+    @Override
     public String getId() {
-        return id;
-    }
-
-    public UserList getCoTeamUser() {
-        return coTeamUser;
+        return id.get();
     }
 
     public String getEventId() {
-        return eventId;
+        return eventId.get();
     }
 
-    public String getLeaderName() {
-        return leaderName;
+    public String getName() {
+        return name.get();
     }
 
     public int getMaxMember() {
+        return maxMember.get();
+    }
+
+    public Event.Status getStatus() {
+        return status.get();
+    }
+
+    public Interval<LocalDateTime> getTime() {
+        return time.get();
+    }
+
+    public StringProperty idProperty() {
+        return id;
+    }
+
+    public StringProperty eventIdProperty() {
+        return eventId;
+    }
+
+    public StringProperty nameProperty() {
+        return name;
+    }
+
+    public IntegerProperty maxMemberProperty() {
         return maxMember;
     }
 
-
-    public TeamStatus getTeamStatus() {
-        return teamStatus;
+    public ObjectProperty<Event.Status> statusProperty() {
+        return status;
     }
 
+    public ObjectProperty<Interval<LocalDateTime>> timeProperty() {
+        return time;
+    }
 
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        CoTeam coTeam = (CoTeam) o;
+        return Objects.equals(id, coTeam.id);
+    }
 
+    @Override
+    public int hashCode() {
+        return Objects.hash(id);
+    }
 }

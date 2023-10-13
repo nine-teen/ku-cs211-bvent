@@ -1,0 +1,25 @@
+.nameText{
+    -fx-font-size: 1.25em;
+    -fx-font-weight: bold;
+}
+
+#coTeam #searchTextField{
+    -fx-background-color: -white;
+
+    -fx-pref-width: 800px;
+    -fx-min-width: 800px;
+    -fx-max-width: 800px;
+
+    -fx-min-height: 40px;
+    -fx-pref-height: 40px;
+    -fx-max-height: 40px;
+
+}
+
+#coTeam #searchBarHBox{
+    -fx-padding: 0 0 0 30;
+    -fx-background-color: -white;
+}
+#coTeam #searchBarBox{
+    -fx-background-color: -white;
+}

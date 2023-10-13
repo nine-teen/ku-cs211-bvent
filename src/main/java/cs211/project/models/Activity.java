@@ -1,60 +1,114 @@
 package cs211.project.models;
 
-import javafx.scene.control.Label;
-import javafx.scene.input.DataFormat;
+import java.time.LocalDateTime;
 
-import java.io.Serializable;
+import java.util.Objects;
 
-public class Activity implements Serializable {
-    private String name;
-    private String description;
-    private String id;
-    private String eventId;
+import javafx.beans.property.*;
 
-    public static final DataFormat FORMAT = new DataFormat("cs211.project.models.Activity");
+public class Activity implements StringIdentifiable ,Comparable<Activity>{
+    private final StringProperty id = new SimpleStringProperty(this, "id");
+    private final StringProperty parentId = new SimpleStringProperty(this, "parentId");
 
-    public Activity(String id, String actName){
-        this.name = actName;
-        this.id = id;
-    }
+    private final StringProperty name = new SimpleStringProperty(this, "name");
+    private final StringProperty description = new SimpleStringProperty(this, "description");
+    private final BooleanProperty finished = new SimpleBooleanProperty(this, "finished");
 
-    public Activity(String id, String name, String description, String eventId){
-        this.name = name;
-        this.id = id;
-        this.eventId =eventId;
-        this.description = description;
-    }
+    private final ObjectProperty<Interval<LocalDateTime>> time = new SimpleObjectProperty<>(this, "time");
 
-    public boolean isId(String id){
-        return this.id.equals(id);
-    }
+    public Activity() { }
 
-    public boolean isName(String name){
-        return this.name.equals(name);
-    }
+    public Activity(String id, String parentId, String name, String description, Interval<LocalDateTime> time) {
+        this.id.set(id);
+        this.parentId.set(parentId);
 
-    public void setDescription(String description) {
-        this.description = description;
+        setName(name);
+        setDescription(description);
+        setTime(time);
     }
 
     public void setName(String name) {
-        this.name = name;
+        this.name.set(name);
+    }
+
+    public void setDescription(String description) {
+        this.description.set(description);
+    }
+
+    public void setTime(Interval<LocalDateTime> time) {
+        this.time.set(time);
+    }
+
+    public void setFinished(boolean finished) {
+        this.finished.set(finished);
+    }
+
+    @Override
+    public String getId() {
+        return id.get();
+    }
+
+    public String getParentId() {
+        return parentId.get();
     }
 
     public String getName() {
-        return name;
-    }
-
-    public String getId() {
-        return id;
-    }
-
-    public String getEventId() {
-        return eventId;
+        return name.get();
     }
 
     public String getDescription() {
+        return description.get();
+    }
+
+    public boolean isFinished() {
+        return finished.get();
+    }
+
+    public Interval<LocalDateTime> getTime() {
+        return time.get();
+    }
+
+    public StringProperty idProperty() {
+        return id;
+    }
+
+    public StringProperty parentIdProperty() {
+        return parentId;
+    }
+
+    public StringProperty nameProperty() {
+        return name;
+    }
+
+    public StringProperty descriptionProperty() {
         return description;
     }
 
+    public BooleanProperty finishedProperty() {
+        return finished;
+    }
+
+    public ObjectProperty<Interval<LocalDateTime>> timeProperty() {
+        return time;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Activity activity = (Activity) o;
+        return Objects.equals(id, activity.id);
+    }
+
+
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(id);
+    }
+
+    @Override
+    public int compareTo(Activity other) {
+        return this.getTime().getStart().compareTo(other.getTime().getStart());
+    }
 }
