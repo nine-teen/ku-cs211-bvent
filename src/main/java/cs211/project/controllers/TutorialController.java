@@ -2,6 +2,7 @@ package cs211.project.controllers;
 
 import cs211.project.component.FXController;
 import cs211.project.controls.FXButton;
+import cs211.project.services.FXResourceLoader;
 import javafx.embed.swing.SwingFXUtils;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
@@ -16,6 +17,7 @@ import org.apache.pdfbox.rendering.PDFRenderer;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
+import java.nio.file.Path;
 import java.util.ArrayList;
 
 public class TutorialController extends FXController {
@@ -38,8 +40,9 @@ public class TutorialController extends FXController {
         next = (FXButton) getRoot().lookup("#next");
         prev = (FXButton) getRoot().lookup("#prev");
         numPage = (Label) getRoot().lookup("#numPage");
-        
-        File file = new File(".\\document\\tutorial.pdf");
+
+        Path path = new FXResourceLoader().load("/cs211/project/assets/document/tutorial.pdf").get(0);
+        File file = new File(path.toUri());
         PDDocument document;
         
         try {

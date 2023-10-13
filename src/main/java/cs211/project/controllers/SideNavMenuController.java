@@ -165,10 +165,10 @@ public class SideNavMenuController extends FXController {
                     navBox.getChildren().add(admin);
                 }
 
-                navBox.getChildren().add(contact);
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
         }
+        navBox.getChildren().add(contact);
     }
 }
