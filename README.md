@@ -6,7 +6,6 @@ https://saacsos.notion.site/Project-CS211-2566-1c8e195c0ebd4071aea8f733692e3989?
 
 ---
 
-
 ## ตัวอย่างข้อมูลผู้ใช้ระบบ : 
 
 1. Admin 
@@ -56,18 +55,20 @@ https://saacsos.notion.site/Project-CS211-2566-1c8e195c0ebd4071aea8f733692e3989?
 
 แบ่งเป็น  sources และ resources
 ในส่วนของ ./src/main/java/cs211/project จะเก็บข้อมูลของโค้ตโดยแบ่งเป็นการแยก folder ดังนี้
-1. ./.../component มีหน้าที่เก็บไฟล์ class ของส่วนประกอบที่สำคัญเป็นหลักโดยมี controller, view, component ที่จะเป็นคุณสมบัติพื้นฐานของ class
+1. ./.../component มีหน้าที่เก็บไฟล์ class ของส่วนประกอบที่สำคัญเป็นหลักโดยมี controller, view, component ที่จะเป็นคุณสมบัติพื้นฐานของ class 
 2. ./.../controllers มีหน้าที่เก็บไฟล์ class ที่เป็นส่วนของการติดต่อระหว่าง view และ model ที่ได้รับคำสั่งมา รวมถึงการใช้ส่วนของอ่านเขียนและปรับเปลี่ยนข้อมูลในแต่ละระบบ
 3. ./.../controls มีหน้าที่เก็บ ไฟล์ class ของส่วนที่เป็น button หรือ textfield ที่มีการปรับแต่งและเสริมความสามารถต่างๆ เพื่อใช้ภายใน project
 4. ./.../cs211661project เป็นส่วนของการเก็บ class ที่เป็นพื้นฐานของระบบ เช่น ไฟล์ที่เก็บลักษณะของ application เช่นชื่อ, และลักษณะผู้ใช้ที่กำลังล็อกอิน, และส่วนของการเข้าถึง stylepaths, และการทำงานของโปรแกรม
 5. ./.../models เป็นส่วนของการเก็บ class ที่ใช้ระบุถึงประเภทข้อมูลและลักษณะคุณสมบัติต่างๆที่จะเก็บและใช้ภายในโปรแกรม
-6. ./.../services เป็นส่วนของการเก็บ class ที่คอยช่วยเหลือในการทำงานและการเขียนโปรแกรม
+6. ./.../services เป็นส่วนของการเก็บ class ที่คอยช่วยเหลือในการทำงานและการเขียนโปรแกรม 
 7. ./.../views เป็นส่วนของการเก็บ class ที่ใช้เพื่อออกแบบโครงสร้างการแสดงผลข้อมูลของแต่ละบบภายในโปรแกรม
-8. ./.../document เป็นส่วนของการเก็บรูปภาพของ UML ของ class ที่มีการทำงาน
-9. ./.../data เป็นส่วนของการเก็บข้อมูลที่ใช้ภายในโปรแกรมจากการบันทึกค่าต่างๆลงใน csv
-10. ./.../img ที่เก็บรูปภาพของโปรแกรม
 
-มีการวางไฟล์ข้อมูลไว้ใน Path คือ ./data/ และ ./img/
+และโฟล์เดอร์อื่นๆ
+1. ./.../document เป็นส่วนของการเก็บรูปภาพของ UML ของ class ที่มีการทำงาน
+2. ./.../data เป็นส่วนของการเก็บข้อมูลที่ใช้ภายในโปรแกรมจากการบันทึกค่าต่างๆลงใน csv
+3. ./.../img ที่เก็บรูปภาพของโปรแกรม
+
+มีการวางไฟล์ข้อมูลไว้ใน Path คือ ./data/ และ ./img/ 
 ## ./data เป็น path ที่เก็บข้อมูลส่วนใหญ่ที่มีใช้ภายในแอพ โดยมีชื่อไฟล์และหน้าที่ของแต่ละไฟล์ดังนี้
 
 ### activity.csv
@@ -86,7 +87,7 @@ id_activity, name , description, start_time->end_time
 - id activity ใช้เพื่อค้นหาและเชื่อมโยงกันของแต่ละไฟล์ที่มีการเข้าถึง activity ที่ต้องการ
 - name เป็นชื่อของ activity
 - description เป็นคำอธิบายของ activity
-- start_time->end_time เป็นเวลาเริ่มและเวลาจบของ activity
+- start_time->end_time เป็นเวลาเริ่มและเวลาจบของ activity 
 
 ### co_team.csv
 #### ตัวอย่างลักษณะการเก็บ:
@@ -102,7 +103,7 @@ id_coTeam, id_event, name, max_member, start_time->end_time
 มีหน้าที่ดังนี้
 - id_coTeam ใช้เพื่อค้นหาและเชื่อมโยงกันของแต่ละไฟล์ที่มีการเข้าถึง coTeam ที่ต้องการ โดยจะมีความเชื่อมโยงกับ event , history , chat , user และส่วนของ CoTeam ต่างๆ
 - id_event ใช้เพื่อระบุว่า coTeam นี้เป็นของ event ไหน ในการแสดงข้อมูล
-- name ชื่อของ CoTeam
+- name ชื่อของ CoTeam 
 - max_member จำนวนคนสูงสุดที่สามารถเข้าร่วมได้
 - start_time->end_time เป็นเวลาเริ่มและเวลาจบของ CoTeam ที่มีส่วนร่วม
 ### event.csv
@@ -116,10 +117,10 @@ a174d1e9-bd7b-4b4b-b877-a259450fde5c,test123,eventname,description,eventlocation
 เป็นไฟล์ที่เก็บข้อมูลของ event ทั้งหมดในโปรแกรมโดยจะมีการเก็บข้อมูลในรูปแบบ
 id, organizer_name, event_name, event_description, event_location, max_member, status, start_time->end_time
 มีหน้าที่ดังนี้
-- id ใช้เพื่อค้นหาและเชื่อมโยงกันของแต่ละไฟล์ที่มีการเข้าถึง event เช่น coteam,
+- id ใช้เพื่อค้นหาและเชื่อมโยงกันของแต่ละไฟล์ที่มีการเข้าถึง event เช่น coteam, 
 - organizer_name ชื่อของผู้จัดทำ event
-- event_name ชื่อของ event
-- event_description คำอธิบาย event
+- event_name ชื่อของ event 
+- event_description คำอธิบาย event 
 - event_location สถานที่ event
 - max_member จำนวนคนสูงสุดที่สามารถเข้าร่วมได้
 - status สถานะของ event นี้ว่าถูกยกเลิกหรือยัง
@@ -134,7 +135,7 @@ UYardley,cae9a162-e95f-4b52-88ab-5db73c5fe7ec,2023-10-12T20:53:07.606643,test
 
 #### หน้าที่และการเก็บข้อมูลของไฟล์นี้
 
-เป็นไฟล์ที่เก็บข้อมูลของข้อความที่ใช้สนทนากันภายใน CoTeam ระหว่าง Organizer และ CoTeam_member
+เป็นไฟล์ที่เก็บข้อมูลของข้อความที่ใช้สนทนากันภายใน CoTeam ระหว่าง Organizer และ CoTeam_member 
 sender_name, id_coTeam, timestamp, text
 มีหน้าที่ดังนี้
 - sender ชื่อของผู้ส่ง
@@ -218,21 +219,21 @@ username, id_event
 # สรุปสิ่งที่พัฒนาในแต่ละครั้งที่ส่งความก้าวหน้าของระบบ
 
 1.  ธนโชติ งามคณะ รหัสนิสิต 6510450933 Git hub username: gbb19f
-    - ความก้าวหน้าของระบบครั้งที่ 1
-    - ความก้าวหน้าของระบบครั้งที่ 2
-    - ความก้าวหน้าของระบบครั้งที่ 3
-    - ความก้าวหน้าของระบบครั้งที่ 4 (โครงงานที่สมบูรณ์)
+	- ความก้าวหน้าของระบบครั้งที่ 1 
+	- ความก้าวหน้าของระบบครั้งที่ 2 
+	- ความก้าวหน้าของระบบครั้งที่ 3
+	- ความก้าวหน้าของระบบครั้งที่ 4 (โครงงานที่สมบูรณ์) 
 2. วัชราพร ภูวะนสุขสุนทร รหัสนิสิต 6510450933 Git hub username: pickky007
-    - ความก้าวหน้าของระบบครั้งที่ 1
-        - -มีการเพิ่มหน้า Register & Login View
-    - ความก้าวหน้าของระบบครั้งที่ 2
-        - -ทำการ refactor Register & Login View -มีการเพิ่มหน้า event manager view -มีการเพิ่ม event manager controller -เพิ่ม model Activity -เพิ่มระบบ drag and drop ในการจัดการ activity ใน event
-    - ความก้าวหน้าของระบบครั้งที่ 3
-        - -ทำการเพิ่ม model Acitivity, ActivityList, CoTeam, CoTeamList, Event, EventList, User, UserList -มีการเพิ่มหน้า view CoTeamManager -มีการเพิ่ม CoTeamManagerController
-    - ความก้าวหน้าของระบบครั้งที่ 4 (โครงงานที่สมบูรณ์)
-        - -มีการเพิ่มหน้า view ในการแสดง GUI ที่มีข้อมูลของผู้จัดทำ -เพิ่มระบบการใส่รูปภาพใน user และ event -เพิ่มการโหลดภาพ Deafault ของทั้ง User และ Event -เพิ่มหน้า EventScheduleManager, เพิ่ม EventScheduleManagerController -เพิ่มหน้า CoTeamScheduleManager, เพิ่ม CoTeamScheduleManagerController -เพิ่มหน้า CoTeamInformation, เพิ่ม CoTeamInformationController -มีการเพิ่มระบบ ค้นหาได้จากชื่อบางส่วนของ event
+	- ความก้าวหน้าของระบบครั้งที่ 1 
+		- -มีการเพิ่มหน้า Register & Login View
+	- ความก้าวหน้าของระบบครั้งที่ 2 
+		- -ทำการ refactor Register & Login View -มีการเพิ่มหน้า event manager view -มีการเพิ่ม event manager controller -เพิ่ม model Activity -เพิ่มระบบ drag and drop ในการจัดการ activity ใน event
+	- ความก้าวหน้าของระบบครั้งที่ 3
+		- -ทำการเพิ่ม model Acitivity, ActivityList, CoTeam, CoTeamList, Event, EventList, User, UserList -มีการเพิ่มหน้า view CoTeamManager -มีการเพิ่ม CoTeamManagerController
+	- ความก้าวหน้าของระบบครั้งที่ 4 (โครงงานที่สมบูรณ์) 
+		- -มีการเพิ่มหน้า view ในการแสดง GUI ที่มีข้อมูลของผู้จัดทำ -เพิ่มระบบการใส่รูปภาพใน user และ event -เพิ่มการโหลดภาพ Deafault ของทั้ง User และ Event -เพิ่มหน้า EventScheduleManager, เพิ่ม EventScheduleManagerController -เพิ่มหน้า CoTeamScheduleManager, เพิ่ม CoTeamScheduleManagerController -เพิ่มหน้า CoTeamInformation, เพิ่ม CoTeamInformationController -มีการเพิ่มระบบ ค้นหาได้จากชื่อบางส่วนของ event
 3. ศุภกฤต ปะมาคะมา รหัสนิสิต 6510450968 Git hub username: ZerTeens
-    - ความก้าวหน้าของระบบครั้งที่ 1
-    - ความก้าวหน้าของระบบครั้งที่ 2
-    - ความก้าวหน้าของระบบครั้งที่ 3
-    - ความก้าวหน้าของระบบครั้งที่ 4 (โครงงานที่สมบูรณ์) 
+	- ความก้าวหน้าของระบบครั้งที่ 1 
+	- ความก้าวหน้าของระบบครั้งที่ 2 
+	- ความก้าวหน้าของระบบครั้งที่ 3
+	- ความก้าวหน้าของระบบครั้งที่ 4 (โครงงานที่สมบูรณ์) 
