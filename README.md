@@ -219,19 +219,44 @@ username, id_event
 # สรุปสิ่งที่พัฒนาในแต่ละครั้งที่ส่งความก้าวหน้าของระบบ
 
 1.  ธนโชติ งามคณะ รหัสนิสิต 6510450933 Git hub username: gbb19f
-	- ความก้าวหน้าของระบบครั้งที่ 1 
-	- ความก้าวหน้าของระบบครั้งที่ 2 
-	- ความก้าวหน้าของระบบครั้งที่ 3
-	- ความก้าวหน้าของระบบครั้งที่ 4 (โครงงานที่สมบูรณ์) 
+    - ความก้าวหน้าของระบบครั้งที่ 1
+        - เพิ่มหน้าของการ AccountSetting และ Styesheet
+    - ความก้าวหน้าของระบบครั้งที่ 2
+        - เปลี่ยนหน้าต่างของ AccountSetting และ Stylesheet
+        - เพิ่มหน้าต่างของ PasswordSetting และ Stylesheet
+        - สร้าง FXCard สำหรับการใช้งาน โดยมีการกำหนดลักษณะได้เช่น Animattion
+    - ความก้าวหน้าของระบบครั้งที่ 3
+        - สร้าง FXDateCard, FXHistoryCard
+        - สร้างหน้าและControllerของ Event และ Stylesheet
+        - เพิ่ม Animation สำหรับการ push และ pop
+    - ความก้าวหน้าของระบบครั้งที่ 4 (โครงงานที่สมบูรณ์)
+        - สร้าง FXAgendaPane สำหรับการแสดงผล Activity
+        - เพิ่มController AccountSetting, PasswordSetting
+        - ปรับปรุง ActivityCollection
+        - สร้างหน้าและControllerของ Chat
+        - สร้างหน้าและControllerของ Tutorial
+        - ปรับปรุงระบบ CoteamManager
 2. วัชราพร ภูวะนสุขสุนทร รหัสนิสิต 6510450933 Git hub username: pickky007
 	- ความก้าวหน้าของระบบครั้งที่ 1 
-		- -มีการเพิ่มหน้า Register & Login View
+		- มีการเพิ่มหน้า Register & Login View
 	- ความก้าวหน้าของระบบครั้งที่ 2 
-		- -ทำการ refactor Register & Login View -มีการเพิ่มหน้า event manager view -มีการเพิ่ม event manager controller -เพิ่ม model Activity -เพิ่มระบบ drag and drop ในการจัดการ activity ใน event
+		- ทำการ refactor Register & Login View 
+        - มีการเพิ่มหน้า event manager view 
+        - มีการเพิ่ม event manager controller 
+        - เพิ่ม model Activity 
+        - เพิ่มระบบ drag and drop ในการจัดการ activity ใน event
 	- ความก้าวหน้าของระบบครั้งที่ 3
-		- -ทำการเพิ่ม model Acitivity, ActivityList, CoTeam, CoTeamList, Event, EventList, User, UserList -มีการเพิ่มหน้า view CoTeamManager -มีการเพิ่ม CoTeamManagerController
+		- ทำการเพิ่ม model Acitivity, ActivityList, CoTeam, CoTeamList, Event, EventList, User, UserList 
+        - มีการเพิ่มหน้า view CoTeamManager 
+        - มีการเพิ่ม CoTeamManagerController
 	- ความก้าวหน้าของระบบครั้งที่ 4 (โครงงานที่สมบูรณ์) 
-		- -มีการเพิ่มหน้า view ในการแสดง GUI ที่มีข้อมูลของผู้จัดทำ -เพิ่มระบบการใส่รูปภาพใน user และ event -เพิ่มการโหลดภาพ Deafault ของทั้ง User และ Event -เพิ่มหน้า EventScheduleManager, เพิ่ม EventScheduleManagerController -เพิ่มหน้า CoTeamScheduleManager, เพิ่ม CoTeamScheduleManagerController -เพิ่มหน้า CoTeamInformation, เพิ่ม CoTeamInformationController -มีการเพิ่มระบบ ค้นหาได้จากชื่อบางส่วนของ event
+		- มีการเพิ่มหน้า view ในการแสดง GUI ที่มีข้อมูลของผู้จัดทำ 
+        - เพิ่มระบบการใส่รูปภาพใน user และ event 
+        - เพิ่มการโหลดภาพ Deafault ของทั้ง User และ Event 
+        - เพิ่มหน้า EventScheduleManager, เพิ่ม EventScheduleManagerController 
+        - เพิ่มหน้า CoTeamScheduleManager, เพิ่ม CoTeamScheduleManagerController 
+        - เพิ่มหน้า CoTeamInformation, เพิ่ม CoTeamInformationController 
+        - มีการเพิ่มระบบ ค้นหาได้จากชื่อบางส่วนของ event
 3. ศุภกฤต ปะมาคะมา รหัสนิสิต 6510450968 Git hub username: ZerTeens
 	- ความก้าวหน้าของระบบครั้งที่ 1
       - design การเขียน view ของทั้ง project โดยเขียนผ่าน java class ทั้งหมด (ไม่มีการเขียนด้วย .fxml) เนื่องจากต้องการนำบางส่วนของ view ที่ใช้งานบ่อยๆ แยกออกมาเป็น control แยก (ภายใน .controls package)
