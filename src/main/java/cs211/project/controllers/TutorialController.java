@@ -17,6 +17,7 @@ import org.apache.pdfbox.rendering.PDFRenderer;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
+import java.io.InputStream;
 import java.nio.file.Path;
 import java.util.ArrayList;
 
@@ -40,19 +41,20 @@ public class TutorialController extends FXController {
         next = (FXButton) getRoot().lookup("#next");
         prev = (FXButton) getRoot().lookup("#prev");
         numPage = (Label) getRoot().lookup("#numPage");
+        InputStream in = (new Object() {}).getClass().getResourceAsStream("/cs211/project/assets/document/tutorial.pdf");
 
-        Path path = new FXResourceLoader().load("/cs211/project/assets/document/tutorial.pdf").get(0);
-        File file = new File(path.toUri());
+
         PDDocument document;
-        
+
+
         try {
-            document = Loader.loadPDF(file);
+            document = Loader.loadPDF(in.readAllBytes());
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-        
+
         PDFRenderer pdfRenderer = new PDFRenderer(document);
-        
+
         for (int page = 0; page < document.getNumberOfPages(); ++page) {
             BufferedImage pI = null;
             try {
@@ -64,23 +66,23 @@ public class TutorialController extends FXController {
             ImageView iV = new ImageView(im);
             imageViews.add(iV);
         }
-        
+
         showImage();
-        
+
         next.setOnAction(mouseEvent -> {
             if (index < imageViews.size() - 1) {
                 index++;
                 showImage();
             }
         });
-        
+
         prev.setOnAction(mouseEvent -> {
             if (index > 0) {
                 index--;
                 showImage();
             }
         });
-        
+
         try {
             document.close();
         } catch (IOException e) {
