@@ -41,7 +41,7 @@ public class EventManagerController extends FXController {
 
     }
 
-    public void setSaveButton(Event e, FXButton saveButton, FXTextField eventName, FXTextField location, FXTextField maxMemberTextField, FXTextField startTimeRegisTextFieldView, FXTextField endTimeRegisTextField, DatePicker startRegis, DatePicker endRegis, TextArea description, EventCollection eventCollection, String path){
+    public void setSaveButton(Event e, FXButton saveButton, FXTextField eventName, FXTextField location, FXTextField maxMemberTextField, FXTextField startTimeRegisTextFieldView, FXTextField endTimeRegisTextField, DatePicker startRegis, DatePicker endRegis, TextArea description, EventCollection eventCollection, String path,String name){
         saveButton.setOnMouseClicked(mouseEvent -> {
 
             if (eventName.getTextField().getText().isEmpty() || location.getTextField().getText().isEmpty() || maxMemberTextField.getTextField().getText().isEmpty() || startTimeRegisTextFieldView.getTextField().getText().isEmpty() || endTimeRegisTextField.getTextField().getText().isEmpty() || startRegis.getValue().isAfter(endRegis.getValue()) || startRegis.getValue().toString().isEmpty() || endRegis.getValue().toString().isEmpty() || description.getText().isEmpty()) {
@@ -93,7 +93,8 @@ public class EventManagerController extends FXController {
                             dateMain.setAlignment(Pos.TOP_CENTER);
                             dateMain.setSpacing(10);
 
-                            Label label = new Label("Please fill start and end date for this event.");
+                            Label label = new Label("Please fill start and end date for this "+name+".");
+
                             label.setId("inPopLabel");
 
                             FXButton doneButton = new FXButton("Done");
@@ -297,9 +298,9 @@ public class EventManagerController extends FXController {
                     description.setText(event.getDescription());
                 }
 
-                setSaveButton(event, saveButton,eventName,location,maxMemberTextField,startTimeRegisTextFieldView,endTimeRegisTextField,startRegis,endRegis,description,eventCollection,"event");
-                setSaveButton(event, goToSchedule,eventName,location,maxMemberTextField,startTimeRegisTextFieldView,endTimeRegisTextField,startRegis,endRegis,description,eventCollection,"eventScheduleManager");
-                setSaveButton(event, goToCoTeam,eventName,location,maxMemberTextField,startTimeRegisTextFieldView,endTimeRegisTextField,startRegis,endRegis,description,eventCollection,"coTeamManager");
+                setSaveButton(event, saveButton,eventName,location,maxMemberTextField,startTimeRegisTextFieldView,endTimeRegisTextField,startRegis,endRegis,description,eventCollection,"event","save");
+                setSaveButton(event, goToSchedule,eventName,location,maxMemberTextField,startTimeRegisTextFieldView,endTimeRegisTextField,startRegis,endRegis,description,eventCollection,"eventScheduleManager","event");
+                setSaveButton(event, goToCoTeam,eventName,location,maxMemberTextField,startTimeRegisTextFieldView,endTimeRegisTextField,startRegis,endRegis,description,eventCollection,"coTeamManager","co-team");
 
                 if (event != null) {
                     FXButton deletedButton = new FXButton("Delete", Status.DANGER);
