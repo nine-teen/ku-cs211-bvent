@@ -8,42 +8,6 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 
 public class About extends FXView {
-    private FXCard creatMemberCard(String name,String nickName,String id){
-        HBox base = new HBox();
-        base.getStyleClass().add("base-card");
-
-        base.setSpacing(30);
-
-        VBox photoVBox = new VBox();
-        photoVBox.getStyleClass().add("photo-vbox");
-
-        VBox informationBox = new VBox();
-        informationBox.getStyleClass().add("information-box");
-        informationBox.setAlignment(Pos.CENTER_LEFT);
-
-        informationBox.setSpacing(15);
-
-        Label nameLabel = new Label("Name : "+name);
-        nameLabel.getStyleClass().add("name-label");
-
-        Label nickNameLabel = new Label("Nickname : "+nickName);
-        nickNameLabel.getStyleClass().add("nick-name-label");
-
-        Label idLabel = new Label("Student id : "+id);
-        idLabel.getStyleClass().add("id-label");
-
-        informationBox.getChildren().add(nameLabel);
-        informationBox.getChildren().add(nickNameLabel);
-        informationBox.getChildren().add(idLabel);
-
-        base.getChildren().add(photoVBox);
-        base.getChildren().add(informationBox);
-
-        FXCard card = new FXCard(base,true);
-
-        return card;
-    }
-
     @Override
     public void initialize() {
         super.initialize();
@@ -59,8 +23,5 @@ public class About extends FXView {
         memberHeadLabelBox.getChildren().add(headLabel);
 
         getRoot().getChildren().add(memberHeadLabelBox);
-        getRoot().getChildren().add(creatMemberCard("Thanachote Ngamkana","Gift","6510450411"));
-        getRoot().getChildren().add(creatMemberCard("Watcharaporn Puvanasuksuntorn","Pin","6510450933"));
-        getRoot().getChildren().add(creatMemberCard("Supakrit Pamakama","Teen","6510450968"));
     }
 }
