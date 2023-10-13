@@ -286,7 +286,7 @@ username, id_event
       - มีการ refactor ครั้งใหญ่ เพื่อแก้ไข design ที่ผิดพลาด เตรียมความพร้อมสำหรับการติดต่อไฟล์ csv ภายนอกโปรเจ็ค โดย
         - มีการสร้าง Loader\<T> functional interface โดยมี method load ที่ใส่ path string และ reture เป็น Collection\<T> ที่โหลดได้
         - สร้าง FXClassLoader\<T> implement Loader<Class<? extend T>> ที่ใส่ path string และจะ return เป็น Collection ของ Class<? extend T> ที่กำหนด
-        - สร้าง FXResourceLoader implement Loader<Path> ที่ใส่ path string และจะ return เป็น Collection ของ Path instance ที่ได้
+        - สร้าง FXResourceLoader implement Loader\<Path> ที่ใส่ path string และจะ return เป็น Collection ของ Path instance ที่ได้
         - refactor FXComponentRouter ใหม่ (FXComponentLoader เดิม)
           - ปรับมาเขียนด้วย JavaFX bean 2.0 แทน (เก็บข้อมูลผ่าน object property ทั้งหมด)
           - upgrade การ map label เข้ากับ component (view+controller+css) ใหม่ โดยสามารถกำหนด package ที่เก็บ java class ของ component เหล่านั้นได้ และจะทำการ map ให้อัตโนมัติทั้งหมด โดยทำงานร่วมกันกับ FXClassLoader
@@ -306,4 +306,24 @@ username, id_event
             - ใช้งานร่วมกันกับ FXComponentRouter เพื่อทำการโหลด controller และ css ที่ class/file name อยู่ใน format ที่ต่างกันตามที่ระบุไว้ข้างต้น เพื่อทำการนำมา map รวมกันไว้
         - สร้าง Tokenizer\<T> functional interface extent Function\<T, T[]> functional interface (อยู่ใน java.util.function) ที่ reture เป็น array ของ type T ตามที่กำหนด
         - สร้าง StringTokenizer extend Tokenizer\<String> สำหรับใช้ใน cs211.java.service.FXUtils.textNormalize()
-	- ความก้าวหน้าของระบบครั้งที่ 4 (โครงงานที่สมบูรณ์) 
+        - refactor component package โดย
+          - refactor FXView ซึ่งเป็น super class สำหรับ view ทั้งหมด ให้มี BooleanProperty loaded ที่จะแสดงสถานะปัจจุบันของ view นั้นๆว่าอยู่ภายใน scene graph หรือไม่
+          - refactor FXController ซึ่งเป็น super class สำหรับ controller ทั้งหมด โดยเพิ่ม ObjectProperty<Object> data สำหรับข้อมูลที่ส่งระหว่าง view เพื่อใช้ในการแสดงผลที่ถูกต้อง
+          - refactor FXComponent เป็น super class ของ FXView และ FXController อีกที โดยปรับจาก root เป็น ObjectProperty<StackPane> root แทน
+          โดยทั้ง property root load และ data ถูกจัดการโดย FXComponentRouter คนที่เขียน view และ controller เพียงแค่ getRoot() getData() or isLoaded() เพื่อใช้งานพอ
+	- ความก้าวหน้าของระบบครั้งที่ 4 (โครงงานที่สมบูรณ์)
+      - สร้าง CSVReader/<//S> และ CSVWriter/<//S> โดยสามารถ อ่าน/เขียน กับ object model (S) ได้โดยตรง โดยจะถูก config ด้วย CSVField/<S, T> ซึ่งภายในจะมี stringConverter<//S> และ valueFactory<S, T>
+      - สร้าง DEFAULT_STRING_CONVERTER และ DEFAULT_CSV_FIELDS สำหรับทุก model ใน FXUtils
+      - design logic การทำงานของ application และ เชื่อมการทำงานของ view ทุก view
+      - พัฒนาระบบติดต่อไฟล์ของทุก view ผ่าน controller class ของ view นั้นๆ
+      - สร้าง accountManagement view สำหรับ admin
+      - สร้าง eventHistory view สำหรับ user ที่เคยเข้าร่วม event ใดๆ
+      - สร้าง coTeamHistory view สำหรับ user ที่เข้าร่วม coTeam ใดๆ
+      - พัฒนาระบบ search ทุกหน้า view และระบบ filter (checkbox filter) โดยให้ทำงานร่วมกันกับระบบ text search ของหน้า history ได้
+      - refactor model
+        - implement Identifiable/<T> ทั้งหมด โดย เป็นการกำหนด key ในการค้นหาข้อมูล โดย key จะต้องไม่ซ้ำใน collectionModel ที่ใส่ model ประเภทนี้
+          - สำหรับบาง model ที่จะต้องใช้ 2 fields เพื่อเป็น key จะมีการสร้าง nested class ที่ชื่อเดียวกันกับ model และตามด้วย Id เพื่อเป็น id ให้กับ model นั้น
+            - เช่น UserEvent model จะต้องใช้มูล username และ eventId ร่วมกันเพื่อเป็น id สำหรับ model นี้ จะมี
+              - UserEventId เป็น nested class อยู่ภายใน และมีการ override method equals และ hash
+              - สำหรับ files ที่ไม่ได้เป็น key จะทำการเก็บใน model หลักเป็นปกติ
+      - สร้าง abstract ModelCollection/<K, E extend Identifiable<? extend K>> ซึ่งใช้ K ในการระบุความ unique ของ model E ภายใน ซึ่ง model จะต้อง implement Identifiable ที่ตรงกับ K หรือเป็น subclass ของ K เท่านั้น
